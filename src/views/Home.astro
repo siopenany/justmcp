@@ -108,7 +108,10 @@ const entries: DirectoryEntry[] = allListings()
 
 const chips = taskChipIds(entries.map((entry) => entry.tasks));
 const newestFirst = variant === "all";
-const firstPage = applyDirectory(entries, { view: newestFirst ? "all" : "", task: "", q: "" }).slice(0, PAGE_SIZE);
+const directoryQuery = { view: newestFirst ? "all" : "", task: "", q: "" };
+const matchedEntries = applyDirectory(entries, directoryQuery);
+const firstPage = matchedEntries.slice(0, PAGE_SIZE);
+const hasMore = matchedEntries.length > firstPage.length;
 const payload = JSON.stringify(entries).replace(/</g, "\\u003c");
 const jsonLd = compactJsonLd([
   websiteJsonLd(description),
@@ -193,8 +196,16 @@ function firstPageSource(items: DirectoryEntry[]): DirectoryEntry[] {
         ))}
       </div>
       <p id="dir-empty" class="dir-empty" hidden>{zh ? "没有符合的服务器。" : "No servers match."}</p>
-      <button type="button" id="dir-more" class="button secondary" hidden>{zh ? "加载更多" : "Load more"}</button>
+      <div id="dir-sentinel" class="dir-sentinel" aria-hidden="true"></div>
+      <p id="dir-loading" class="dir-loading" hidden>{zh ? "正在加载" : "Loading"}</p>
+      <button type="button" id="dir-more" class="button secondary" hidden={!hasMore}>{zh ? "加载更多" : "Load more"}</button>
       <p id="dir-status" class="visually-hidden" aria-live="polite"></p>
+      <script is:inline>
+        try {
+          var nav = performance.getEntriesByType("navigation")[0];
+          if (nav && nav.type === "back_forward") history.scrollRestoration = "manual";
+        } catch (error) {}
+      </script>
   </section>
 
   <section class="home-links" id="categories" aria-labelledby="categories-heading">
@@ -237,6 +248,8 @@ function firstPageSource(items: DirectoryEntry[]): DirectoryEntry[] {
     const grid = document.querySelector<HTMLElement>("#server-grid");
     const empty = document.querySelector<HTMLElement>("#dir-empty");
     const more = document.querySelector<HTMLButtonElement>("#dir-more");
+    const sentinel = document.querySelector<HTMLElement>("#dir-sentinel");
+    const loadingEl = document.querySelector<HTMLElement>("#dir-loading");
     const status = document.querySelector<HTMLElement>("#dir-status");
     const chips = document.querySelector<HTMLElement>(".task-row");
     const form = document.querySelector<HTMLFormElement>(".hero-home .search");
@@ -246,6 +259,18 @@ function firstPageSource(items: DirectoryEntry[]): DirectoryEntry[] {
     const emptyText = empty?.textContent || "";
     const showDates = grid?.dataset.dates === "1";
     const state = { view: showDates ? "all" : "", task: "", q: "", shown: PAGE_SIZE };
+    const scrollKey = `justmcp-dir:${location.pathname}${location.search}`;
+    const navEntry = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const fromHistory = navEntry?.type === "back_forward";
+    let savedScroll: { shown?: number; y?: number } | null = null;
+    if (fromHistory) {
+      try {
+        savedScroll = JSON.parse(sessionStorage.getItem(scrollKey) || "null");
+      } catch {
+        savedScroll = null;
+      }
+      if (savedScroll && (savedScroll.shown || 0) > PAGE_SIZE) state.shown = savedScroll.shown || PAGE_SIZE;
+    }
 
     function hue(owner: string) {
       let sum = 0;
@@ -317,6 +342,7 @@ function firstPageSource(items: DirectoryEntry[]): DirectoryEntry[] {
         }
       }
       if (more) more.hidden = state.shown >= matches.length;
+      if (loadingEl && state.shown >= matches.length) loadingEl.hidden = true;
       if (empty) empty.hidden = matches.length !== 0;
       if (status && chips) {
         const taskChip = [...chips.querySelectorAll<HTMLElement>("[data-task]")].find(
@@ -406,9 +432,56 @@ function firstPageSource(items: DirectoryEntry[]): DirectoryEntry[] {
     }
     if (input && state.q) input.value = state.q;
 
+    function rememberScroll() {
+      try {
+        const key = `justmcp-dir:${location.pathname}${location.search}`;
+        sessionStorage.setItem(key, JSON.stringify({ shown: state.shown, y: window.scrollY }));
+      } catch {
+        /* storage can be unavailable */
+      }
+    }
+
+    let paging = false;
+    let observer: IntersectionObserver | null = null;
+
+    function loadMore() {
+      const matches = applyDirectory(directory, state);
+      if (paging || state.shown >= matches.length) {
+        if (state.shown >= matches.length) {
+          observer?.disconnect();
+          if (loadingEl) loadingEl.hidden = true;
+          if (more) more.hidden = true;
+        }
+        return;
+      }
+      paging = true;
+      if (loadingEl) loadingEl.hidden = false;
+      grid?.setAttribute("aria-busy", "true");
+      requestAnimationFrame(() => {
+        state.shown = Math.min(state.shown + PAGE_SIZE, matches.length);
+        paint(false);
+        paging = false;
+        grid?.removeAttribute("aria-busy");
+        if (loadingEl) loadingEl.hidden = true;
+        rememberScroll();
+        if (state.shown >= matches.length) observer?.disconnect();
+        else requestAnimationFrame(fillIfNear);
+      });
+    }
+
+    function fillIfNear() {
+      if (!sentinel || paging) return;
+      const rect = sentinel.getBoundingClientRect();
+      if (rect.top <= window.innerHeight + 600) loadMore();
+    }
+
     const filtering = Boolean(state.view || state.task || state.q);
-    if (filtering) paint(false);
+    if (filtering || state.shown > PAGE_SIZE) paint(false);
     else syncChrome(directory);
+    if (fromHistory && (savedScroll?.y || 0) > 0) {
+      const y = savedScroll?.y || 0;
+      requestAnimationFrame(() => window.scrollTo(0, y));
+    }
     fitTaskChips();
     window.addEventListener("resize", () => {
       if (!tasksExpanded) fitTaskChips();
@@ -426,6 +499,8 @@ function firstPageSource(items: DirectoryEntry[]): DirectoryEntry[] {
       const task = chip.dataset.task || "";
       state.task = state.task === task ? "" : task;
       state.shown = PAGE_SIZE;
+      observer?.disconnect();
+      if (sentinel && observer) observer.observe(sentinel);
       paint(true);
       writeUrl();
     });
@@ -433,6 +508,8 @@ function firstPageSource(items: DirectoryEntry[]): DirectoryEntry[] {
     input?.addEventListener("input", () => {
       state.q = input.value;
       state.shown = PAGE_SIZE;
+      observer?.disconnect();
+      if (sentinel && observer) observer.observe(sentinel);
       paint(false);
       writeUrl();
     });
@@ -441,13 +518,25 @@ function firstPageSource(items: DirectoryEntry[]): DirectoryEntry[] {
       event.preventDefault();
       state.q = input?.value || "";
       state.shown = PAGE_SIZE;
+      observer?.disconnect();
+      if (sentinel && observer) observer.observe(sentinel);
       paint(false);
       writeUrl();
     });
 
     more?.addEventListener("click", () => {
-      state.shown += PAGE_SIZE;
-      paint(false);
+      loadMore();
     });
+
+    if (sentinel && "IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) loadMore();
+        },
+        { rootMargin: "600px" },
+      );
+      observer.observe(sentinel);
+    }
+    window.addEventListener("pagehide", rememberScroll);
   </script>
 </Base>
