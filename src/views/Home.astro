@@ -120,9 +120,10 @@ const payload = JSON.stringify(entries).replace(/</g, "\\u003c");
       <button type="submit">{zh ? "搜索" : "Search"}</button>
     </form>
     <div class="task-row" role="toolbar" aria-label={zh ? "按任务筛选" : "Filter by task"}>
-      {chips.map((task) => (
-        <button type="button" class="task-chip" data-task={task} aria-pressed="false">{taskLabel(task, zh)}</button>
+      {chips.map((task, index) => (
+        <button type="button" class="task-chip" data-task={task} aria-pressed="false" hidden={index >= 8}>{taskLabel(task, zh)}</button>
       ))}
+      <button type="button" class="task-chip task-more" id="task-more" aria-expanded="false">{zh ? "更多任务" : "More tasks"}</button>
     </div>
   </section>
 
@@ -132,7 +133,7 @@ const payload = JSON.stringify(entries).replace(/</g, "\\u003c");
         <a href={home} data-view="" aria-current="true">{zh ? "全部" : "All"}</a>
         <a href={`${home}?view=recent`} data-view="recent">{zh ? "最近收录" : "Recently added"}</a>
         <span class="dir-group" id="categories">{zh ? "分类" : "Categories"}</span>
-        {CATEGORIES.map((category) => (
+        {CATEGORIES.slice(0, 5).map((category) => (
           <a
             href={categoryPath(locale, category.slug)}
             data-view={`cat:${category.slug}`}
@@ -141,8 +142,20 @@ const payload = JSON.stringify(entries).replace(/</g, "\\u003c");
             {zh ? category.name_zh : category.name_en}
           </a>
         ))}
+        <div class="dir-extra" data-extra="categories" hidden>
+          {CATEGORIES.slice(5).map((category) => (
+            <a
+              href={categoryPath(locale, category.slug)}
+              data-view={`cat:${category.slug}`}
+              title={zh ? category.name_zh : category.name_en}
+            >
+              {zh ? category.name_zh : category.name_en}
+            </a>
+          ))}
+        </div>
+        <button type="button" class="dir-more" data-expand="categories" aria-expanded="false">{zh ? "更多" : "More"}</button>
         <span class="dir-group" id="collections">{zh ? "合集" : "Collections"}</span>
-        {COLLECTIONS.map((collection) => {
+        {COLLECTIONS.slice(0, 4).map((collection) => {
           const short = collectionShort[collection.slug];
           const label = short ? (zh ? short.zh : short.en) : zh ? collection.title_zh : collection.title_en;
           const full = zh ? collection.title_zh : collection.title_en;
@@ -152,6 +165,19 @@ const payload = JSON.stringify(entries).replace(/</g, "\\u003c");
             </a>
           );
         })}
+        <div class="dir-extra" data-extra="collections" hidden>
+          {COLLECTIONS.slice(4).map((collection) => {
+            const short = collectionShort[collection.slug];
+            const label = short ? (zh ? short.zh : short.en) : zh ? collection.title_zh : collection.title_en;
+            const full = zh ? collection.title_zh : collection.title_en;
+            return (
+              <a href={collectionPath(locale, collection.slug)} data-view={`col:${collection.slug}`} title={full}>
+                {label}
+              </a>
+            );
+          })}
+        </div>
+        <button type="button" class="dir-more" data-expand="collections" aria-expanded="false">{zh ? "更多" : "More"}</button>
       </nav>
     </div>
     <div class="dir-main">
@@ -237,8 +263,8 @@ const payload = JSON.stringify(entries).replace(/</g, "\\u003c");
       const img = document.createElement("img");
       img.src = `https://github.com/${item.owner}.png?size=64`;
       img.alt = "";
-      img.width = 28;
-      img.height = 28;
+      img.width = 36;
+      img.height = 36;
       img.loading = "lazy";
       img.decoding = "async";
       img.dataset.letter = item.letter;
@@ -289,6 +315,60 @@ const payload = JSON.stringify(entries).replace(/</g, "\\u003c");
         const parts = [viewLink?.textContent?.trim() || "", taskChip?.textContent?.trim() || "", state.q.trim()].filter(Boolean);
         status.textContent = matches.length === 0 ? emptyText : parts.join(", ");
       }
+      const current = nav.querySelector<HTMLAnchorElement>("a[aria-current='true']");
+      const extra = current?.closest<HTMLElement>("[data-extra]");
+      if (extra?.dataset.extra) setGroup(extra.dataset.extra, true);
+    }
+
+    const zhUi = document.documentElement.lang.toLowerCase().startsWith("zh");
+    const taskMore = document.querySelector<HTMLButtonElement>("#task-more");
+    let tasksExpanded = false;
+
+    function setGroup(name: string, open: boolean) {
+      if (!nav) return;
+      const extra = nav.querySelector<HTMLElement>(`[data-extra="${name}"]`);
+      const button = nav.querySelector<HTMLButtonElement>(`[data-expand="${name}"]`);
+      if (!extra || !button) return;
+      extra.hidden = !open;
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+      button.textContent = open ? (zhUi ? "收起" : "Less") : zhUi ? "更多" : "More";
+    }
+
+    function fitTaskChips() {
+      if (!chips || !taskMore) return;
+      const buttons = [...chips.querySelectorAll<HTMLButtonElement>("[data-task]")];
+      const showAll = () => {
+        for (const button of buttons) button.hidden = false;
+      };
+      if (tasksExpanded) {
+        showAll();
+        taskMore.hidden = false;
+        taskMore.setAttribute("aria-expanded", "true");
+        taskMore.textContent = zhUi ? "收起任务" : "Fewer tasks";
+        return;
+      }
+      showAll();
+      taskMore.hidden = true;
+      const tops = [...new Set(buttons.map((button) => button.offsetTop))].sort((a, b) => a - b);
+      if (tops.length <= 2) {
+        taskMore.hidden = true;
+        return;
+      }
+      const second = tops[1] ?? tops[0] ?? 0;
+      taskMore.hidden = false;
+      taskMore.setAttribute("aria-expanded", "false");
+      taskMore.textContent = zhUi ? "更多任务" : "More tasks";
+      for (let index = buttons.length - 1; index >= 0; index -= 1) {
+        if (taskMore.offsetTop <= second + 1) break;
+        const button = buttons[index];
+        if (!button || button.dataset.task === state.task) continue;
+        button.hidden = true;
+      }
+      const active = buttons.find((button) => button.dataset.task === state.task);
+      if (active?.hidden) {
+        tasksExpanded = true;
+        fitTaskChips();
+      }
     }
 
     function paint(scroll: boolean) {
@@ -323,8 +403,20 @@ const payload = JSON.stringify(entries).replace(/</g, "\\u003c");
     const filtering = Boolean(state.view || state.task || state.q);
     if (filtering) paint(false);
     else syncChrome(directory);
+    fitTaskChips();
+    window.addEventListener("resize", () => {
+      if (!tasksExpanded) fitTaskChips();
+    });
+    document.fonts?.ready.then(() => fitTaskChips()).catch(() => undefined);
 
     nav?.addEventListener("click", (event) => {
+      const toggle = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>(".dir-more");
+      if (toggle && nav.contains(toggle)) {
+        const name = toggle.dataset.expand || "";
+        const extra = nav.querySelector<HTMLElement>(`[data-extra="${name}"]`);
+        setGroup(name, Boolean(extra?.hidden));
+        return;
+      }
       const link = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>("a[data-view]");
       if (!link || !nav.contains(link)) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
@@ -333,6 +425,11 @@ const payload = JSON.stringify(entries).replace(/</g, "\\u003c");
       state.shown = PAGE_SIZE;
       paint(true);
       writeUrl();
+    });
+
+    taskMore?.addEventListener("click", () => {
+      tasksExpanded = !tasksExpanded;
+      fitTaskChips();
     });
 
     chips?.addEventListener("click", (event) => {
