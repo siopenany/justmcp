@@ -1,0 +1,20 @@
+{
+  "name": "Fresh Connect by FreshStore",
+  "repo": "https://github.com/freshlabs/freshstore-skills",
+  "summary_en": "Read work on your FreshStore affiliate sites: content, settings, design, SEO tools, stats and new sites.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://my.freshstore.com/mcp"
+  },
+  "registry_name": "com.freshstore/fresh-connect",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-08",
+  "subfolder": "plugins/fresh-connect"
+}

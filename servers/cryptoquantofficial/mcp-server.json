@@ -1,0 +1,36 @@
+{
+  "name": "CryptoQuant",
+  "repo": "https://github.com/CryptoQuantOfficial/cryptoquant-mcp",
+  "summary_en": "Query cryptocurrency on-chain data, OHLCV prices, market data, and Research & QuickTake insights.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "cryptoquant-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "cryptoquant-mcp"
+    ],
+    "env": [
+      {
+        "name": "CRYPTOQUANT_API_KEY",
+        "secret": true,
+        "description": "Your CryptoQuant API key ("
+      },
+      {
+        "name": "CRYPTOQUANT_MCP_URL",
+        "secret": false,
+        "description": "Overrides the remote server URL (default"
+      }
+    ]
+  },
+  "registry_name": "com.cryptoquant/mcp-server",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-07"
+}

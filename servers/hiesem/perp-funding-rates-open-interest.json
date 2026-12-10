@@ -1,0 +1,19 @@
+{
+  "name": "Crypto Derivatives Data API",
+  "repo": "https://github.com/hiesem/x402-crypto-derivatives-data",
+  "summary_en": "Read perp funding rates, open interest, futures basis, IV, liquidations, order books on 8 exchanges.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://derivs.duoleads.com/mcp"
+  },
+  "registry_name": "com.duoleads.derivs/perp-funding-rates-open-interest",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-09"
+}

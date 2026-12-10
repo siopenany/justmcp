@@ -1,0 +1,19 @@
+{
+  "name": "Green Screen Memes",
+  "repo": "https://github.com/green-screen-memes/green-screen-memes-api",
+  "summary_en": "Read 2,000+ green screen meme clips to search, with an ffmpeg recipe to key each over video.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.greenscreenmemes.app/mcp"
+  },
+  "registry_name": "app.greenscreenmemes.api/green-screen-memes",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-03"
+}

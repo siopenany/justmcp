@@ -1,0 +1,20 @@
+{
+  "name": "Tolca",
+  "repo": "https://github.com/yayabough/tolca",
+  "summary_en": "Read web search + clean page text with sha256 proof, and company, sanctions and licence checks (x402).",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://tolca.tonbot.ca/mcp"
+  },
+  "registry_name": "ca.tonbot.tolca/tolca",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-09"
+}

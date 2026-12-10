@@ -1,0 +1,19 @@
+{
+  "name": "DataDoe MCP",
+  "repo": "https://github.com/Deltologic/datadoe-mcp",
+  "summary_en": "Read hosted Amazon Seller and Vendor MCP server for Claude, ChatGPT, Cursor, Codex, Gemini, Copilot.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.datadoe.com/mcp/v1"
+  },
+  "registry_name": "com.datadoe/amazon-seller-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-05-18"
+}

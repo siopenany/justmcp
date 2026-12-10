@@ -1,0 +1,19 @@
+{
+  "name": "LaunchFiles",
+  "repo": "https://github.com/venkork/launchfiles-mcp",
+  "summary_en": "Read live checkout, UX, Search Console SEO, horizon memory, and zero-touch distribution via MCP.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://launchfiles.app/api/mcp"
+  },
+  "registry_name": "app.launchfiles/launchfiles",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-16"
+}

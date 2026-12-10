@@ -1,0 +1,20 @@
+{
+  "name": "Mycodi",
+  "repo": "https://github.com/realaios/mycodi",
+  "summary_en": "Read hands for your AI: it builds web pages, documents, spreadsheets and slides, and checks them.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://door.67aios.com/mcp"
+  },
+  "registry_name": "com.67aios/mycodi",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-01"
+}

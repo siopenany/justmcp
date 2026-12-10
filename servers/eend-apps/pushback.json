@@ -1,0 +1,19 @@
+{
+  "name": "Pushback",
+  "repo": "https://github.com/Eend-Apps/pushback-plugin",
+  "summary_en": "Read your flights in your assistant: live status, seats, lounges, connections and airport boards.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://thepushback.app/mcp"
+  },
+  "registry_name": "app.thepushback/pushback",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

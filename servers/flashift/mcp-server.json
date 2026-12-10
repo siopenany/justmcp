@@ -1,0 +1,19 @@
+{
+  "name": "Flashift",
+  "repo": "https://github.com/flashift/flashift-mcp-server",
+  "summary_en": "Read zero-key, non-custodial cross-chain crypto swap aggregator for AI agents: 100+ chains, 15+ providers.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.flashift.app/mcp"
+  },
+  "registry_name": "app.flashift/mcp-server",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-19"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Bitvoya MCP",
+  "repo": "https://github.com/seanbabalala/bitvoya-mcp",
+  "summary_en": "Read luxury hotel search, rate comparison, booking quotes, and secure checkout handoff.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://bitvoya.com/api/mcp"
+  },
+  "registry_name": "com.bitvoya/bitvoya-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-04-13"
+}

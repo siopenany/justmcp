@@ -1,0 +1,19 @@
+{
+  "name": "MergeSafe",
+  "repo": "https://github.com/mergesafe-ai/mergesafe-mcp",
+  "summary_en": "Read the GitHub gatekeeper for builders: read review findings, fix them, ask for a re-review.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.mergesafe.ai/"
+  },
+  "registry_name": "ai.mergesafe/mergesafe",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-20"
+}

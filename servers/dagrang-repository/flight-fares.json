@@ -1,0 +1,19 @@
+{
+  "name": "flight-fares",
+  "repo": "https://github.com/dagrang-repository/aplusz",
+  "summary_en": "Read cheapest observed fare, 6-month low and departure date for a city pair.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://aplusz.app/mcp"
+  },
+  "registry_name": "app.aplusz/flight-fares",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-13"
+}

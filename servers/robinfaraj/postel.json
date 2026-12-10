@@ -1,0 +1,19 @@
+{
+  "name": "Postel",
+  "repo": "https://github.com/robinfaraj/postel-mcp",
+  "summary_en": "Read write posts in your voice from what's going viral in your niche. Schedule to X, LinkedIn and more.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.postel.app/api/mcp"
+  },
+  "registry_name": "app.postel/postel",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-04"
+}

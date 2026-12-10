@@ -1,0 +1,19 @@
+{
+  "name": "SellerForge for Amazon Sellers",
+  "repo": "https://github.com/SellerForgeAI/sellerforge-mcp",
+  "summary_en": "Read amazon Seller Central and Ads data for AI: account health, FBA inventory, reimbursements, keywords.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.sellerforge.ai/api/mcp"
+  },
+  "registry_name": "ai.sellerforge/sellerforge",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-13"
+}

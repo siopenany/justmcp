@@ -1,0 +1,19 @@
+{
+  "name": "Tenured",
+  "repo": "https://github.com/adamsebti/tenured-plugin",
+  "summary_en": "Read dated, cited playbooks for AI agents: marketing, SEO, design, product, sales, growth & engineering.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://asktenured.com/mcp"
+  },
+  "registry_name": "com.asktenured/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-09"
+}

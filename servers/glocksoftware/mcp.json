@@ -1,0 +1,19 @@
+{
+  "name": "GlockApps — Inbox Placement Testing",
+  "repo": "https://github.com/glocksoftware/glockapps-mcp",
+  "summary_en": "Read inbox placement tests across Gmail, Outlook, Yahoo and 30+ providers.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.glockapps.com/mcp"
+  },
+  "registry_name": "com.glockapps/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-29"
+}

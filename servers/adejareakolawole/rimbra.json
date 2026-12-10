@@ -1,0 +1,20 @@
+{
+  "name": "Rimbra",
+  "repo": "https://github.com/AdejareAkolawole/rimbra-agents",
+  "summary_en": "Read deploy apps, run databases and domains, read logs, and send email and WhatsApp messages on Rimbra.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.rimbra.app/mcp"
+  },
+  "registry_name": "app.rimbra/rimbra",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-23"
+}

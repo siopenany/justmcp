@@ -1,0 +1,19 @@
+{
+  "name": "Nameclick: Email Finder & Lookup Tool",
+  "repo": "https://github.com/auscaster/nameclick",
+  "summary_en": "Read email finder and enrichment: LinkedIn, GitHub, or a person's name on any page, X and YouTube too.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.nameclick.co/mcp"
+  },
+  "registry_name": "co.nameclick/nameclick",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-15"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Concierge Drawer",
+  "repo": "https://github.com/concierge-drawer/concierge-drawer-plugins",
+  "summary_en": "Run hotel and restaurant vouchers from a chat: offers, guest sends, results and staff.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.conciergedrawer.com/mcp"
+  },
+  "registry_name": "com.conciergedrawer/concierge-drawer",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-27"
+}

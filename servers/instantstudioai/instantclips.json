@@ -1,0 +1,31 @@
+{
+  "name": "InstantClips",
+  "repo": "https://github.com/InstantStudioAI/instantclips-mcp",
+  "summary_en": "Read create branded vertical video ads from ecommerce product URLs or product photos.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "instantclips-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "instantclips-mcp"
+    ],
+    "env": [
+      {
+        "name": "INSTANTCLIPS_TOKEN",
+        "secret": true,
+        "description": "Bearer token from app.instantclips.ai/settingsai-access"
+      }
+    ]
+  },
+  "registry_name": "ai.instantclips/instantclips",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-27"
+}

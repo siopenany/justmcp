@@ -1,0 +1,19 @@
+{
+  "name": "Event Escapes",
+  "repo": "https://github.com/eventescapes/eventescapes-mcp-server",
+  "summary_en": "Read event travel for AI agents: sports and concert events, hotels near venues, packages, payment links.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.eventescapes.com/mcp"
+  },
+  "registry_name": "com.eventescapes/event-escapes",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-29"
+}

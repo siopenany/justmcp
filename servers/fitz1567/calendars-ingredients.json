@@ -1,0 +1,19 @@
+{
+  "name": "FitzTopPicks APIs: calendars, recipes, names, places, sizes",
+  "repo": "https://github.com/fitz1567/fitztoppicks-mcp",
+  "summary_en": "Read calendars, recipes, baby names, cities, coordinates, sizes, hazmat, per diem, tires and puzzles.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.fitztoppicks.com/mcp"
+  },
+  "registry_name": "com.fitztoppicks/calendars-ingredients",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-21"
+}

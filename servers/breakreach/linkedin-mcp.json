@@ -1,0 +1,36 @@
+{
+  "name": "LinkedIn MCP Server",
+  "repo": "https://github.com/Breakreach/linkedin-mcp",
+  "summary_en": "Read linkedIn MCP server: post and schedule text, images, video or a PDF carousel, read metrics.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@breakreach/linkedin-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@breakreach/linkedin-mcp"
+    ],
+    "env": [
+      {
+        "name": "BREAKREACH_API_KEY",
+        "secret": true,
+        "description": "Breakreach API key (Settings → API & MCP), which holds the connected account"
+      },
+      {
+        "name": "BREAKREACH_WORKSPACE",
+        "secret": false,
+        "description": "Workspace slug, when the account has several"
+      }
+    ]
+  },
+  "registry_name": "com.breakreach/linkedin-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-03"
+}

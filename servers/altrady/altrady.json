@@ -1,0 +1,19 @@
+{
+  "name": "Altrady",
+  "repo": "https://github.com/altrady/altrady-mcp",
+  "summary_en": "Read crypto trading on 19+ exchanges: scan markets, analyze charts, manage positions, bots and alerts.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.altrady.com/mcp"
+  },
+  "registry_name": "com.altrady/altrady",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-01"
+}

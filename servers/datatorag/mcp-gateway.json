@@ -1,0 +1,19 @@
+{
+  "name": "DataToRAG",
+  "repo": "https://github.com/datatorag/mcp-gateway",
+  "summary_en": "Read hosted MCP for Google Workspace, Atlassian and Notion: one OAuth, per-user accounts, write access.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://datatorag.com/mcp"
+  },
+  "registry_name": "com.datatorag/mcp-gateway",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-09"
+}

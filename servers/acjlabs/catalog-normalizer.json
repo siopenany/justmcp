@@ -1,0 +1,19 @@
+{
+  "name": "Catalog Attribute Normalizer",
+  "repo": "https://github.com/acjlabs/catalog-normalizer",
+  "summary_en": "Read catalog attribute normalizer, taxonomy-grounded — no fabricated Google/Shopify category IDs.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://catalog-normalizer.acjlabs.com/mcp"
+  },
+  "registry_name": "com.acjlabs/catalog-normalizer",
+  "thin": true,
+  "status": "active",
+  "added": "2026-07-31"
+}

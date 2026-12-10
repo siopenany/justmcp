@@ -1,0 +1,19 @@
+{
+  "name": "CreatorDB",
+  "repo": "https://github.com/CreatorDB/creatordb-mcp-server",
+  "summary_en": "Read creator discovery & analytics across YouTube, Instagram, TikTok (30M+) + brand/sponsor intel.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.creatordb.app/mcp"
+  },
+  "registry_name": "app.creatordb/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07"
+}

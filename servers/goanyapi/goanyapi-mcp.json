@@ -1,0 +1,20 @@
+{
+  "name": "GoAnyAPI MCP",
+  "repo": "https://github.com/GoAnyAPI/goanyapi-mcp",
+  "summary_en": "Read goAnyAPI SEO MCP: traffic, DR, backlinks, keywords, Google/Bing SERP/autocomplete, Ads Transparency.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.goanyapi.com/mcp"
+  },
+  "registry_name": "com.goanyapi/goanyapi-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-31"
+}

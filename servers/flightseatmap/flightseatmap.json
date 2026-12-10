@@ -1,0 +1,19 @@
+{
+  "name": "FlightSeatMap",
+  "repo": "https://github.com/FlightSeatmap/mcp",
+  "summary_en": "Read seat maps, seat ratings, traveller reviews and seat alerts for 150+ airlines.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.flightseatmap.com/mcp"
+  },
+  "registry_name": "com.flightseatmap/flightseatmap",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-29"
+}

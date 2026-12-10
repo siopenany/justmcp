@@ -1,0 +1,41 @@
+{
+  "name": "Tavily MCP Server",
+  "repo": "https://github.com/tavily-ai/tavily-mcp",
+  "summary_en": "Search the web and extract page content with the Tavily MCP server.",
+  "description_en": "The README lists search, extract, map, and crawl tools, and a local stdio command: npx -y tavily-mcp@latest with TAVILY_API_KEY. It also documents a hosted endpoint at mcp.tavily.com. This directory has not called the server.",
+  "categories": ["search-scraping"],
+  "tasks": ["web search", "page extraction"],
+  "transport": "stdio",
+  "install": {
+    "npm": "tavily-mcp",
+    "command": "npx",
+    "args": ["-y", "tavily-mcp@latest"],
+    "env": [
+      {
+        "name": "TAVILY_API_KEY",
+        "secret": true,
+        "required_for": "search and extract",
+        "description": "Tavily API key. The README says to create one at app.tavily.com."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "tavily-search",
+      "description": "Web search. The README says default parameters for this tool can be set with DEFAULT_PARAMETERS."
+    },
+    {
+      "name": "tavily-extract",
+      "description": "Extract content from web pages. Named in the README's tool list."
+    }
+  ],
+  "limits_en": [
+    "Local stdio mode needs TAVILY_API_KEY.",
+    "The README also offers a hosted HTTP endpoint. That URL is not copied here because it is documented with the key in the query string."
+  ],
+  "license": "MIT",
+  "registry_name": "io.github.tavily-ai/tavily-mcp",
+  "docs_url": "https://github.com/tavily-ai/tavily-mcp",
+  "status": "active",
+  "added": "2026-12-10"
+}

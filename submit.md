@@ -1,6 +1,6 @@
 # Submit an MCP server to JustMCP (instructions for AI agents)
 
-Act for the person in front of you, with their GitHub account. Read this file, draft one JSON listing from the repository they point at, show it to them, and open a pull request only after they say yes.
+Act for the person in front of you, with their own GitHub account. Draft one JSON file from the repository they name, show them the file, and open a pull request only after they say yes.
 
 Data files are licensed Apache-2.0. Tell the user that before you submit.
 
@@ -10,47 +10,94 @@ The one-line prompt a user may give you is:
 把我这个仓库的 MCP 提交到 JustMCP，按 https://justmcp.openany.si/submit.md 的说明做。
 ```
 
+`npx @openany/justmcp submit` is not available yet. Do not wait for it. Follow the steps below.
+
 ## Rules
 
-- Check `gh auth status`. Use that account. Do not use anyone else's credentials.
-- Use only facts you can find in the repository. Leave an optional field out when you cannot find it.
-- Never invent stars, user counts, download counts, or results.
-- One pull request per MCP server. Never set `first_party`. Never open a second pull request for a server that is already listed.
-- Show the generated file and get a yes before opening the pull request.
-- Do not put secret values in the file. Environment variables are names and descriptions only.
-- Summary rules: `summary_en` is at most 160 characters, starts with the deliverable, includes task words, contains no URL, and does not say "best", "#1", or "guaranteed".
-- Categories: 1 or 2 values from the enum in the schema. Tasks: 1 to 5 short phrases.
-- Phase 2 will add `npx @openany/justmcp submit`. That CLI is not part of this repository yet. Follow the steps below.
+- Run `gh auth status`. The account it prints is the one that must open the pull request. Do not use another account.
+- Use only facts you find in that repository. If an optional field is not in the README, `package.json`, or `server.json`, leave it out.
+- Never invent stars, user counts, download counts, ratings, or results.
+- Never set `first_party`. Never set `thin`. Those are maintainer fields.
+- One pull request, one new file: `servers/<owner>/<slug>.json`. Do not edit other listings in the same pull request.
+- Do not open a pull request when the same `repo` plus `subfolder`, the same npm or PyPI package, or the same `registry_name` is already under `servers/`.
+- Show the file and wait for an explicit yes before `git push` or `gh pr create`.
+- Environment variables are names and descriptions only. Never paste a real key.
+- `summary_en` is 20 to 160 characters. The first words name what the server returns or does. Include a task phrase such as "web search" or "fetch a url". No URL. Do not use "best", "#1", "number one", or "guaranteed".
+- `summary_zh` only if the repository already has Chinese text you can use. Do not machine-translate a short English blurb and present it as the project's Chinese description.
+- `example_prompts`: copy at most five lines that the README already gives as prompts. If the README has none, omit the field.
+- Categories: one or two of `search-scraping`, `seo-keywords`, `social-content`, `ecommerce-sourcing`, `leads-companies-jobs`, `finance-crypto`, `developer-tools`, `databases-analytics`, `browser-automation`, `productivity`, `research-knowledge`, `travel-maps-property`, `media-food-hobby`.
+- Tasks: 1 to 5 short phrases, each at most 40 characters.
+- `transport` is `stdio`, `streamable-http`, or `sse`.
+- The pull request author must be the GitHub owner of the source repository. If you are submitting for someone else, say so in the pull request body. A JustMCP maintainer has to add the `on-behalf` label or CI rejects the pull request.
+- Prose must not contain short links, affiliate links, or `utm_` parameters. A documentation link has to be the source repository or its docs site. The install URL for a remote server belongs in `install.url`, not in the summary.
 
 ## 1. Read the repo
 
-- `package.json`: name, description, mcpName, repository.directory, license, bin
-- `server.json` if present: name, description, packages, remotes, environmentVariables
-- README: what it delivers, the tools list, example prompts, the install command, required environment variable names
+Confirm the repository is public, not archived, and has a README. If `https://github.com/<owner>/<name>` returns 404, stop. A private repository cannot be listed.
 
-## 2. Write servers/<owner>/<slug>.json
+Read:
 
-- Schema: https://justmcp.openany.si/schema/server.v1.json
-- `<owner>` is the GitHub owner of the source repository, lowercase.
-- `<slug>` is lowercase and hyphenated.
-- `repo` is `https://github.com/<owner>/<name>` with no `.git` suffix.
-- `install` must include at least one of `npm`, `pypi`, `docker`, `url` (https), or `command` plus `args`.
-- Copy the install command and args from the README.
-- `transport` is `stdio`, `streamable-http`, or `sse`.
-- A Chinese page is created only when `summary_zh` is real Chinese you found in the repo. Do not translate a thin English blurb and present it as an original Chinese description unless the user asks you to write one and confirms it.
+- `package.json`: `name`, `description`, `mcpName`, `repository.directory`, `license`
+- `server.json` if present: `name`, `description`, `packages`, `remotes`, `environmentVariables`
+- README: what it returns, the tool names, example prompts, the install command, and environment variable names
+
+`<owner>` is the GitHub user or organization in the source URL, written in lowercase. It is not the npm scope. `<slug>` is lowercase words separated by hyphens. For a monorepo, set `subfolder` from `repository.directory` or the registry `subfolder`, and make `<slug>` that package's name, not the monorepo name.
+
+`repo` is `https://github.com/<owner>/<name>` with no `.git` suffix and no extra path.
+
+## 2. Write the file
+
+Schema, in this order if the live site is still a placeholder:
+
+1. `schema/server.v1.json` in the `siopenany/justmcp` repository
+2. https://github.com/siopenany/justmcp/blob/main/schema/server.v1.json
+3. https://justmcp.openany.si/schema/server.v1.json
+
+`install` needs at least one of `npm`, `pypi`, `docker`, `url` (https only), or both `command` and `args`. Copy the command from the README. For `npx`, `args` usually starts with `-y` and the package name.
+
+`registry_name` only if you found that exact id in the official MCP Registry (`registry.modelcontextprotocol.io`). Omit it when you are not sure. A wrong id fails CI.
+
+`added` is optional. If you set it, use `YYYY-MM-DD` for the day you submit, not a guessed publish date.
+
+Do not put the npm package's star count, version, or download count in the file. CI and the site read those separately when they can, and omit them when they cannot.
 
 ## 3. Check for duplicates
 
-- Search https://justmcp.openany.si/search/ and the `servers/` tree for the same `repo` + `subfolder`, the same npm package, or the same `registry_name`.
-- If it is already listed, stop and give the user the existing URL.
+The public site can lag the repository, and it stays `noindex` until launch, so do not rely on the website search alone.
 
-## 4. Open the pull request
+In a clone of `siopenany/justmcp`, search `servers/` for:
+
+- the same `repo` and `subfolder`
+- the same `install.npm` or `install.pypi`
+- the same `registry_name`
+
+If one matches, stop and give the user the existing path.
+
+## 4. Validate locally
+
+From the clone, after the file is saved:
+
+```sh
+node scripts/validate.mjs
+```
+
+Fix every reported error before opening the pull request. `node scripts/validate.mjs --online` also checks that the GitHub repository is public and has a README, that the npm or PyPI package exists, and that a remote `install.url` answers over HTTPS. A GitHub 404 fails the check. A rate limit or network error does not; it is reported as skipped. Do not treat a skipped check as success. Re-run when the API answers.
+
+CI does not execute code from the pull request. It only reads the JSON.
+
+## 5. Open the pull request
+
+If `./justmcp` already exists, `cd justmcp` and `git fetch origin`. Otherwise:
 
 ```sh
 gh repo fork siopenany/justmcp --clone
 cd justmcp
+```
+
+Then:
+
+```sh
 git checkout -b add-<owner>-<slug>
-# add servers/<owner>/<slug>.json
 git add servers/<owner>/<slug>.json
 git commit -m "Add <owner>/<slug>"
 git push -u origin add-<owner>-<slug>
@@ -73,9 +120,11 @@ EOF
 )"
 ```
 
-## 5. Report back
+`git push` sends the branch to the fork named by `gh auth status`, not to `siopenany/justmcp`. `gh pr create --repo siopenany/justmcp` opens the pull request against this repository.
+
+## 6. Report back
 
 - Give the user the pull request URL.
-- CI posts a comment. It does not run code from the pull request.
+- CI posts a comment from the base branch's checker. It does not run the pull request's code.
 - Merges usually happen within 2 days. That is a target, not a guarantee.
 - Questions: team@openany.si or https://github.com/siopenany/justmcp/issues

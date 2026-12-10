@@ -1,0 +1,19 @@
+{
+  "name": "Vigía",
+  "repo": "https://github.com/MatiasDelosSantos/vigia",
+  "summary_en": "Read what breaks between versions, vulnerabilities, compatible versions, EOL dates: npm, PyPI, Rust, PHP.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://vigia.coredls.cloud/mcp"
+  },
+  "registry_name": "cloud.coredls.vigia/vigia",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-10"
+}

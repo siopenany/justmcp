@@ -1,0 +1,20 @@
+{
+  "name": "Levea — Autonomous AI Video Editor (37 Tools, 280+ Caption",
+  "repo": "https://github.com/brajendrak00068/agentic-ai-video-production",
+  "summary_en": "Read autonomous AI video editor over MCP: 280+ captions, 9:16 reframe, B-roll, podcast sync, VFX, MP4.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.livecore.ai/api/v1/misc/mcp"
+  },
+  "registry_name": "ai.livecore/ai-video-editor-captions-subtitles-tiktok-shorts-reels-podcast",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-18",
+  "subfolder": "mcp-server"
+}

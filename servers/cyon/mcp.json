@@ -1,0 +1,20 @@
+{
+  "name": "cyon",
+  "repo": "https://github.com/cyon/cyon-plugin",
+  "summary_en": "Read build and publish websites on cyon hosting: sites, domains, databases, HTTPS and deployment.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.cyon.ch/mcp"
+  },
+  "registry_name": "ch.cyon/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-12"
+}

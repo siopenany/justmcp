@@ -1,0 +1,19 @@
+{
+  "name": "AI SEO Tracker",
+  "repo": "https://github.com/Illyism/aiseotracker-mcp",
+  "summary_en": "Track brand visibility, citations, prompts & missing sources across ChatGPT, Perplexity, Gemini.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://aiseotracker.com/api/agent/mcp"
+  },
+  "registry_name": "com.aiseotracker/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-07"
+}

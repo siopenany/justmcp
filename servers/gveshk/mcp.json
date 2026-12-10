@@ -1,0 +1,24 @@
+{
+  "name": "AtlasYield",
+  "repo": "https://github.com/gveshk/atlasyield-mcp",
+  "summary_en": "Read deFi vault judgment for agents: 16-factor Atlas Score, route survival, blowup alerts. Read-only.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@atlasyield/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@atlasyield/mcp"
+    ]
+  },
+  "registry_name": "club.atlasyield/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-19"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "APICK Web Page Tools",
+  "repo": "https://github.com/lead788/apick-mcp-servers",
+  "summary_en": "Fetch web pages as HTML or Markdown, capture screenshots and compare URL similarity.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://apick.app/mcp/web-page-tools"
+  },
+  "registry_name": "app.apick/web-page-tools",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07",
+  "subfolder": "features/web-page-tools"
+}

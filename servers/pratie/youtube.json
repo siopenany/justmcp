@@ -1,0 +1,19 @@
+{
+  "name": "BulkTranscripts YouTube",
+  "repo": "https://github.com/pratie/bulktranscripts-mcp",
+  "summary_en": "Read youTube transcripts for AI agents: one video, a whole channel or playlist, search, new uploads.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://bulktranscripts.co/mcp"
+  },
+  "registry_name": "co.bulktranscripts/youtube",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-17"
+}

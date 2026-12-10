@@ -1,0 +1,19 @@
+{
+  "name": "Saypage",
+  "repo": "https://github.com/saypage-ai/saypage-plugin",
+  "summary_en": "Read build and host link-in-bio pages and run Instagram comment-to-DM automations from the conversation.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.saypage.ai/mcp"
+  },
+  "registry_name": "ai.saypage/saypage",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-19"
+}

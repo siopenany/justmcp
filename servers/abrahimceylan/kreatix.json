@@ -1,0 +1,19 @@
+{
+  "name": "Kreatix",
+  "repo": "https://github.com/abrahimceylan/kreatix-mcp",
+  "summary_en": "Read social media scheduler: run many accounts like one on Instagram, TikTok, YouTube, Facebook and X.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.kreatix.cc/mcp"
+  },
+  "registry_name": "cc.kreatix/kreatix",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-09"
+}

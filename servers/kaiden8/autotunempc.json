@@ -1,0 +1,19 @@
+{
+  "name": "AutoTuneMPC",
+  "repo": "https://github.com/kaiden8/autotunempc-examples",
+  "summary_en": "Read constrained nonlinear MPC and Optuna tuning over HTTPS JSON.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.autotunempc.com/mcp"
+  },
+  "registry_name": "com.autotunempc/autotunempc",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-21"
+}

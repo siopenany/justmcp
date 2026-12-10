@@ -1,0 +1,36 @@
+{
+  "name": "TikTok MCP Server",
+  "repo": "https://github.com/Breakreach/tiktok-mcp",
+  "summary_en": "Read tikTok MCP server: publish or schedule a video or a photo post, read its metrics.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@breakreach/tiktok-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@breakreach/tiktok-mcp"
+    ],
+    "env": [
+      {
+        "name": "BREAKREACH_API_KEY",
+        "secret": true,
+        "description": "Breakreach API key (Settings → API & MCP), which holds the connected account"
+      },
+      {
+        "name": "BREAKREACH_WORKSPACE",
+        "secret": false,
+        "description": "Workspace slug, when the account has several"
+      }
+    ]
+  },
+  "registry_name": "com.breakreach/tiktok-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-03"
+}

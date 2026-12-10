@@ -1,0 +1,20 @@
+{
+  "name": "Shotmint — 54 Agent Tools: Web, PDF, Inboxes, Watchdogs &",
+  "repo": "https://github.com/creasework/n8n-nodes-shotmint",
+  "summary_en": "Read 54 tools: scrape/crawl, PDF/OCR, Excel/Word, QA audit, inboxes/OTP, watchdogs, webhooks & media.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://shotmint.creasework.com/mcp"
+  },
+  "registry_name": "com.creasework.shotmint/shotmint",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07"
+}

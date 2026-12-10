@@ -1,0 +1,20 @@
+{
+  "name": "Parallel Search MCP",
+  "repo": "https://github.com/parallel-web/search-mcp",
+  "summary_en": "Read the web search for your AI Agent.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://search-mcp.parallel.ai/mcp"
+  },
+  "registry_name": "ai.parallel/search-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-01-09"
+}

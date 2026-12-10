@@ -1,0 +1,19 @@
+{
+  "name": "CoinPaprika",
+  "repo": "https://github.com/coinpaprika/coinpaprika-mcp",
+  "summary_en": "Read real-time crypto market data: prices, tickers, exchanges, OHLCV candles, and metadata.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.coinpaprika.com/streamable-http"
+  },
+  "registry_name": "com.coinpaprika/coinpaprika",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-09"
+}

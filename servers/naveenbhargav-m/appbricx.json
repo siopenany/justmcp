@@ -1,0 +1,20 @@
+{
+  "name": "Appbricx",
+  "repo": "https://github.com/Naveenbhargav-m/appbricx-examples",
+  "summary_en": "Read build, verify and deploy full-stack apps: Postgres, sign-in, workflows, realtime, AI, rollback.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.appbricx.com/api/mcp"
+  },
+  "registry_name": "com.appbricx/appbricx",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-13"
+}

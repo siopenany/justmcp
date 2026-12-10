@@ -1,0 +1,19 @@
+{
+  "name": "AppClimb",
+  "repo": "https://github.com/skverall/Appclimb",
+  "summary_en": "Read app Store keyword research: Apple popularity, difficulty with evidence, verdicts and app rankings.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://appclimb.app/mcp"
+  },
+  "registry_name": "app.appclimb/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-03"
+}

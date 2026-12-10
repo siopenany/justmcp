@@ -1,0 +1,19 @@
+{
+  "name": "Fitzap",
+  "repo": "https://github.com/LinusWestling/FitzapMCP",
+  "summary_en": "Read your Fitzap workout and nutrition data and create workout drafts and recipes for review.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://fitzapapps.com/mcp"
+  },
+  "registry_name": "com.fitzapapps/fitzap",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-16"
+}

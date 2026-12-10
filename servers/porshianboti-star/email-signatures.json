@@ -1,0 +1,19 @@
+{
+  "name": "ProSignature email signatures",
+  "repo": "https://github.com/porshianboti-star/prosignature-mcp",
+  "summary_en": "Read email signatures for Gmail, Workspace, Outlook: design 3-4, free HTML, prices, install steps.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://prosignature.co/mcp"
+  },
+  "registry_name": "co.prosignature/email-signatures",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-06"
+}

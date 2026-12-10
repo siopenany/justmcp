@@ -1,0 +1,19 @@
+{
+  "name": "Timothe's Growth Calendar",
+  "repo": "https://github.com/u17g/timothe-ai-plugins",
+  "summary_en": "Read plan, schedule and generate SEO articles on a content calendar, from your agent.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://timothe.ai/mcp/growth-calendar"
+  },
+  "registry_name": "ai.timothe/growth-calendar",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-01"
+}

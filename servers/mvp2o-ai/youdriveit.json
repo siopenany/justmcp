@@ -1,0 +1,19 @@
+{
+  "name": "youdriveit",
+  "repo": "https://github.com/Mvp2o-ai/youdriveit-mcp",
+  "summary_en": "Read browser automation MCP in your own desktop Chrome, signed in where you already are. Hosted; OAuth.",
+  "categories": [
+    "browser-automation"
+  ],
+  "tasks": [
+    "browser automation"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.youdriveit.ai/mcp"
+  },
+  "registry_name": "ai.youdriveit/youdriveit",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-09"
+}

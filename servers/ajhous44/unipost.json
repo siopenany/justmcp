@@ -1,0 +1,19 @@
+{
+  "name": "UniPost",
+  "repo": "https://github.com/ajhous44/unipost-agent",
+  "summary_en": "Read hosted MCP server for AI agents to post to LinkedIn profiles and X and upload to YouTube.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.unipost.ai/mcp"
+  },
+  "registry_name": "ai.unipost/unipost",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-27"
+}

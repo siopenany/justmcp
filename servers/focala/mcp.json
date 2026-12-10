@@ -1,0 +1,19 @@
+{
+  "name": "Focala",
+  "repo": "https://github.com/Focala/mcp",
+  "summary_en": "Read aEO, GEO & SEO AI visibility: brand mentions, citations, GA4, GSC & buyer insights.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.focala.ai/api/mcp"
+  },
+  "registry_name": "ai.focala/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-29"
+}

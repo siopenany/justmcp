@@ -1,0 +1,30 @@
+{
+  "name": "mcp",
+  "repo": "https://github.com/tdnupe3/mcp-server-coinrailz",
+  "summary_en": "Read 63 paid services via USDC: crypto analytics, satellite, IoT, AI inference, prediction markets.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "coinrailz-mcp",
+    "command": "uvx",
+    "args": [
+      "coinrailz-mcp"
+    ],
+    "env": [
+      {
+        "name": "COINRAILZ_API_KEY",
+        "secret": true,
+        "description": "API key for paid services — get one at"
+      }
+    ]
+  },
+  "registry_name": "com.coinrailz/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-06-12"
+}

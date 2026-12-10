@@ -1,0 +1,20 @@
+{
+  "name": "Marketing Intelligence & Optimization",
+  "repo": "https://github.com/Saify-Technologies/saifs-ai-mcps-docs",
+  "summary_en": "Read analyze Product performance on Platforms like youtube, instagram etc. To optimize Marketing.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://marketing-analysis-mcp.saifs.ai/mcp"
+  },
+  "registry_name": "ai.saifs/marketing-intelligence",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-21",
+  "subfolder": "servers/marketing-intelligence"
+}

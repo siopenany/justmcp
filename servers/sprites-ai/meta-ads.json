@@ -1,0 +1,19 @@
+{
+  "name": "Meta Ads (Sprites)",
+  "repo": "https://github.com/sprites-ai/meta-ads-mcp-server",
+  "summary_en": "Read and change Meta (Facebook, Instagram) ads, budgets and audiences, with approval cards.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.sprites.ai/mcp"
+  },
+  "registry_name": "ai.sprites/meta-ads",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-05"
+}

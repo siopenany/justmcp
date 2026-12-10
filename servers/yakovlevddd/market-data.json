@@ -1,0 +1,19 @@
+{
+  "name": "MarketCrew — live market data & stock analysis",
+  "repo": "https://github.com/yakovlevddd/marketcrew-mcp",
+  "summary_en": "Read stock prices, charts & technical analysis for US stocks, ETFs and crypto. Read-only, no signup.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://marketcrew.ai/mcp"
+  },
+  "registry_name": "ai.marketcrew/market-data",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-07"
+}

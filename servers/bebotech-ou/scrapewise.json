@@ -1,0 +1,20 @@
+{
+  "name": "Scrapewise",
+  "repo": "https://github.com/BEBOTECH-OU/scrapewise-mcp",
+  "summary_en": "Read clean, matched, AI-ready product data from any website.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.scrapewise.ai/mcp"
+  },
+  "registry_name": "ai.scrapewise/scrapewise",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-10"
+}

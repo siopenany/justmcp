@@ -1,0 +1,31 @@
+{
+  "name": "gtm-api: LinkedIn MCP Server",
+  "repo": "https://github.com/gtm-api/linkedin-mcp",
+  "summary_en": "Read managed LinkedIn MCP server for AI agents: search, connect, message and enrich on accounts you own.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@gtm-api/linkedin-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@gtm-api/linkedin-mcp"
+    ],
+    "env": [
+      {
+        "name": "GTM_MCP_URL",
+        "secret": false,
+        "description": "Endpoint override. Defaults to Authentication is OAuth, run by the launcher on first use, so no credential goes in the client config."
+      }
+    ]
+  },
+  "registry_name": "com.gtm-api/linkedin-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-03"
+}

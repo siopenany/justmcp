@@ -1,0 +1,19 @@
+{
+  "name": "AEORank — SEO, AEO & GEO Audit Engine",
+  "repo": "https://github.com/aizaloapp/aeorank",
+  "summary_en": "Read live 62-rule SEO, AEO & GEO audit, RFC 9727 api-catalog, llms.txt & AI citation tools.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.aeorank.app/mcp"
+  },
+  "registry_name": "app.aeorank/aeorank-geo-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-12"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "OwlX AI Agent — Trading Intelligence",
+  "repo": "https://github.com/Chungor/owlx-mcp",
+  "summary_en": "Read aI trading coach for crypto: structure scores, MemeSniper, token & stock financials. Education only.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://owlx.app/mcp"
+  },
+  "registry_name": "app.owlx/owlx",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-19"
+}

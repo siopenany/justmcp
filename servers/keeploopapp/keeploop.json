@@ -1,0 +1,19 @@
+{
+  "name": "Keeploop",
+  "repo": "https://github.com/keeploopapp/claude-plugin",
+  "summary_en": "Read mail, Calendar, Messages, Notes, Contacts, Slack on your Mac for AI. Remote needs Pro or free trial.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.keeploop.app/mcp"
+  },
+  "registry_name": "app.keeploop/keeploop",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-09"
+}

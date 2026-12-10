@@ -1,0 +1,19 @@
+{
+  "name": "RiskState — Crypto Risk Engine",
+  "repo": "https://github.com/Riskstate/mcp",
+  "summary_en": "Read live BTC/ETH risk state: risk policy, market structure and trading playbooks. Keyless free tier.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.riskstate.ai/mcp"
+  },
+  "registry_name": "ai.riskstate/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-10"
+}

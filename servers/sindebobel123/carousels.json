@@ -1,0 +1,19 @@
+{
+  "name": "Uniscript — AI Carousel Maker",
+  "repo": "https://github.com/sindebobel123/uniscript-mcp",
+  "summary_en": "Read finished TikTok/Instagram carousels from a topic, photos or video. Edit any layer, export PSD/SVG.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://carousel.uniscript.app/mcp"
+  },
+  "registry_name": "app.uniscript/carousels",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-17"
+}

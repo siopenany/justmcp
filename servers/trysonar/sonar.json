@@ -1,0 +1,36 @@
+{
+  "name": "sonar",
+  "repo": "https://github.com/trysonar/mcp",
+  "summary_en": "Read aSO tools for AI agents: keyword research, rank tracking, competitor analysis (iOS & Android).",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@sonarapp/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@sonarapp/mcp"
+    ],
+    "env": [
+      {
+        "name": "SONAR_API_KEY",
+        "secret": true,
+        "description": "Your Sonar API key (aso...). Create one at"
+      },
+      {
+        "name": "SONAR_API_URL",
+        "secret": false,
+        "description": "API base URL. Defaults to"
+      }
+    ]
+  },
+  "registry_name": "app.trysonar/sonar",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-17"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Atlassian Rovo MCP Server",
+  "repo": "https://github.com/atlassian/atlassian-mcp-server",
+  "summary_en": "Read connect to Atlassian Jira, Confluence, Loom, and more to search, create, and manage your work.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.atlassian.com/v2/mcp"
+  },
+  "registry_name": "com.atlassian/atlassian-mcp-server",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-09"
+}

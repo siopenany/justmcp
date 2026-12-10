@@ -1,0 +1,32 @@
+{
+  "name": "Keenable Web Search",
+  "repo": "https://github.com/keenableai/keenable-mcp",
+  "summary_en": "Read live web search and clean-markdown page fetch over the Keenable web index.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@keenable/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@keenable/mcp"
+    ],
+    "env": [
+      {
+        "name": "KEENABLE_API_KEY",
+        "secret": true,
+        "description": "Optional Keenable API key. Keyless by default (rate-limited); a key lifts the hourly cap."
+      }
+    ]
+  },
+  "registry_name": "ai.keenable/web-search",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-02"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Basedash",
+  "repo": "https://github.com/Basedash/mcp",
+  "summary_en": "Read governed BI MCP. Ask questions of live company data and list workspace sources via OAuth.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://charts.basedash.com/api/public/mcp"
+  },
+  "registry_name": "com.basedash/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-20"
+}

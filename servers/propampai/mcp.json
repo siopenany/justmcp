@@ -1,0 +1,19 @@
+{
+  "name": "Propamp.ai",
+  "repo": "https://github.com/PropampAI/Propamp.ai-for-Amazon-Sellers-MCP-",
+  "summary_en": "Read connect your Amazon Seller Central data to Claude, Codex, Cursor, and other AI tools via MCP.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.propamp.ai/mcp"
+  },
+  "registry_name": "ai.propamp/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-03"
+}

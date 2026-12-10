@@ -1,0 +1,19 @@
+{
+  "name": "Multi Mail",
+  "repo": "https://github.com/lumman-lab/multi-mail",
+  "summary_en": "Read gmail, Outlook, Hotmail, Microsoft 365, Yahoo, iCloud and other IMAP mailboxes: search, read, send.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mail.lumman.co/mcp"
+  },
+  "registry_name": "co.lumman/mail",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-12"
+}

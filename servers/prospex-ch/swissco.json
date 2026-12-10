@@ -1,0 +1,45 @@
+{
+  "name": "Swiss company data",
+  "repo": "https://github.com/prospex-ch/swissco-cli",
+  "summary_en": "Read swiss company data: Zefix register, SHAB gazette, simap tenders, FINMA, GLEIF and ARAMIS.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "swissco-mcp",
+    "command": "uvx",
+    "args": [
+      "swissco-mcp"
+    ],
+    "env": [
+      {
+        "name": "ZEFIX_USER",
+        "secret": false,
+        "description": "Zefix PublicREST username, issued by zefix@bj.admin.ch. Optional: every tool works without it."
+      },
+      {
+        "name": "ZEFIX_PASSWORD",
+        "secret": true,
+        "description": "The matching Zefix PublicREST password."
+      },
+      {
+        "name": "SWISSCO_STATE",
+        "secret": false,
+        "description": "Where gazette bodies and the two FINMA files are cached. Defaults to ~/.swissco."
+      },
+      {
+        "name": "SWISSCO_INTERVAL",
+        "secret": false,
+        "description": "Seconds between requests. Raises the floor of 0.5s and cannot lower it."
+      }
+    ]
+  },
+  "registry_name": "ch.prospex/swissco",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-07"
+}

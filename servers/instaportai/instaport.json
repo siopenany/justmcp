@@ -1,0 +1,19 @@
+{
+  "name": "Instaport",
+  "repo": "https://github.com/instaportai/instaport-mcp",
+  "summary_en": "Research stocks, funds, crypto and your portfolio in Claude, ChatGPT, Muse, Grok or Gemini.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.instaport.ai/mcp"
+  },
+  "registry_name": "ai.instaport/instaport",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-03"
+}

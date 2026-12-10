@@ -1,0 +1,19 @@
+{
+  "name": "HubSpot by Sprites",
+  "repo": "https://github.com/sprites-ai/hubspot-mcp-server",
+  "summary_en": "Read hubSpot for marketing agents: pipeline and lead sources beside ad spend. Read-only.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.sprites.ai/mcp"
+  },
+  "registry_name": "ai.sprites/hubspot",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-05"
+}

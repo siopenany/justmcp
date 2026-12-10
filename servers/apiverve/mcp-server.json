@@ -1,0 +1,19 @@
+{
+  "name": "APIVerve",
+  "repo": "https://github.com/apiverve/mcp-server",
+  "summary_en": "Read 380+ live data, validation and utility APIs in one MCP server: IP, DNS, email, FX, weather and more.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.apiverve.com/v1/mcp"
+  },
+  "registry_name": "com.apiverve/mcp-server",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-25"
+}

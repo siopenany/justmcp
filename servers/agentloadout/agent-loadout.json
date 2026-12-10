@@ -1,0 +1,19 @@
+{
+  "name": "Agent Loadout",
+  "repo": "https://github.com/agentloadout/mcp",
+  "summary_en": "Read live SEO, Maps, ads, contacts and AI search data, with 62 methods to win and serve agency clients.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.agentloadout.com/mcp"
+  },
+  "registry_name": "com.agentloadout/agent-loadout",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-19"
+}

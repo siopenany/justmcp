@@ -1,0 +1,19 @@
+{
+  "name": "AgenticPost",
+  "repo": "https://github.com/JosiMou/agenticpost-plugin",
+  "summary_en": "Read manage your social media with AI agents: schedule Instagram reels and YouTube videos and Shorts.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://agenticpost.app/mcp"
+  },
+  "registry_name": "app.agenticpost/agenticpost",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-01"
+}

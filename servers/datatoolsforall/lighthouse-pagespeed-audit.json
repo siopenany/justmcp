@@ -1,0 +1,20 @@
+{
+  "name": "Bulk Lighthouse & PageSpeed Audit (via Apify)",
+  "repo": "https://github.com/DataToolsForAll/datatoolsforall-tools",
+  "summary_en": "Read bulk Lighthouse audits of URL lists or sitemaps, mobile & desktop, no Google API key. $0.02/audit.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.apify.com/?tools=datatoolsforall/bulk-lighthouse-pagespeed-audit"
+  },
+  "registry_name": "com.datatoolsforall/lighthouse-pagespeed-audit",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-29",
+  "subfolder": "servers/lighthouse-pagespeed-audit"
+}

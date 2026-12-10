@@ -1,0 +1,19 @@
+{
+  "name": "SwapWallet",
+  "repo": "https://github.com/SwapWallet/swapwallet-mcp",
+  "summary_en": "Read crypto wallet: balances, P&L, history. Swaps, transfers and withdrawals need Telegram approval.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://swapwallet.app/mcp"
+  },
+  "registry_name": "app.swapwallet/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-12"
+}

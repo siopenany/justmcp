@@ -1,0 +1,19 @@
+{
+  "name": "MarketTrace Crypto MCP",
+  "repo": "https://github.com/MarketTrace/markettrace-agent-feed",
+  "summary_en": "Read crypto perps for AI agents: funding, OI, liquidations, order book, CVD, volume profile, footprint.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.markettrace.ai/mcp"
+  },
+  "registry_name": "ai.markettrace/agent-feed",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-04"
+}

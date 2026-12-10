@@ -1,0 +1,19 @@
+{
+  "name": "FlightClaw",
+  "repo": "https://github.com/flightclaw/agents",
+  "summary_en": "Search, price-track and book flights from about 300 airlines, paid on a hosted checkout link.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.flightclaw.com/mcp"
+  },
+  "registry_name": "com.flightclaw/flightclaw",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-21"
+}

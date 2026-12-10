@@ -1,0 +1,20 @@
+{
+  "name": "Serpent API",
+  "repo": "https://github.com/apiserpent/apiserpent-mcp",
+  "summary_en": "Search engine results and web data for AI agents, as structured JSON. One tool per Serpent API.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.apiserpent.com/mcp"
+  },
+  "registry_name": "com.apiserpent/serpent",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-26"
+}

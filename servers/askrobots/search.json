@@ -1,0 +1,20 @@
+{
+  "name": "AskRobots Search",
+  "repo": "https://github.com/askrobots/askrobots-search-mcp",
+  "summary_en": "Read web search from an independent index, with page and site facts, backlinks and stored page text.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://search.askrobots.com/api/v1/mcp"
+  },
+  "registry_name": "com.askrobots/search",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-11"
+}

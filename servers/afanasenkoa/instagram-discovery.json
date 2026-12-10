@@ -1,0 +1,31 @@
+{
+  "name": "InstaVision — Instagram niche discovery",
+  "repo": "https://github.com/afanasenkoa/instavision-mcp",
+  "summary_en": "Find Instagram creators and leads by niche, city, follower range or lookalike accounts.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "instavision-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "instavision-mcp"
+    ],
+    "env": [
+      {
+        "name": "INSTAVISION_API_KEY",
+        "secret": true,
+        "description": "Your InstaVision API key (ivsk...). Create one at"
+      }
+    ]
+  },
+  "registry_name": "co.instavision/instagram-discovery",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-16"
+}

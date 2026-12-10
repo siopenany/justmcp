@@ -1,0 +1,61 @@
+{
+  "name": "trade-router-mcp",
+  "repo": "https://github.com/TradeRouter/trade-router-mcp",
+  "summary_en": "Read non-custodial Solana swap & limit order engine for AI agents.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@traderouter/trade-router-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@traderouter/trade-router-mcp"
+    ],
+    "env": [
+      {
+        "name": "TRADEROUTER_PRIVATE_KEY",
+        "secret": true,
+        "description": "Solana base58-encoded private key. Local signing only, never transmitted. See SECURITY.md."
+      },
+      {
+        "name": "SOLANA_RPC_URL",
+        "secret": false,
+        "description": "Optional RPC endpoint override (default"
+      },
+      {
+        "name": "TRADEROUTER_SERVER_PUBKEY",
+        "secret": false,
+        "description": "Optional override for the server public key used to verify orderfilled ed25519 signatures."
+      },
+      {
+        "name": "TRADEROUTER_SERVER_PUBKEY_NEXT",
+        "secret": false,
+        "description": "Optional second server public key accepted during key rotation."
+      },
+      {
+        "name": "TRADEROUTER_REQUIRE_SERVER_SIGNATURE",
+        "secret": false,
+        "description": "Default 'true'. Verify server signatures on orderfilled / twapexecution."
+      },
+      {
+        "name": "TRADEROUTER_REQUIRE_ORDER_CREATED_SIGNATURE",
+        "secret": false,
+        "description": "Default 'true'. Verify server signatures on ordercreated."
+      },
+      {
+        "name": "TRADEROUTER_DRY_RUN",
+        "secret": false,
+        "description": "Default 'false'. When 'true', write-action tools (submitsignedswap, autoswap, placeorder, cancelorder, extendorder) short-circuit and return { dryrun: true, ... } instead of calling the API. Read-only tools execute normally."
+      }
+    ]
+  },
+  "registry_name": "ai.traderouter/trade-router-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-04-27"
+}

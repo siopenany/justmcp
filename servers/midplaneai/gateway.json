@@ -1,0 +1,33 @@
+{
+  "name": "Midplane",
+  "repo": "https://github.com/midplaneai/midplane",
+  "summary_en": "Read a gateway between AI agents and Postgres: table access, masking at the source, approvals and audit.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "midplane",
+    "command": "npx",
+    "args": [
+      "-y",
+      "midplane"
+    ],
+    "env": [
+      {
+        "name": "MIDPLANE_TOKEN",
+        "secret": true,
+        "description": "A token from midplane token, verified at start and on every call. It stays in this entry, so give it a --ttl (seconds) as long as the entry should work: the default is an hour."
+      }
+    ]
+  },
+  "registry_name": "ai.midplane/midplane",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-18",
+  "subfolder": "apps/gateway"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Tsoden SEO & AEO",
+  "repo": "https://github.com/notformal/tsoden-ai-plugins",
+  "summary_en": "Read google rankings and brand visibility in AI answers from a Tsoden SERP Checker account (OAuth).",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://serp.tsoden.ai/mcp"
+  },
+  "registry_name": "ai.tsoden.serp/tsoden-seo",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-22",
+  "subfolder": "plugins/tsoden-seo"
+}

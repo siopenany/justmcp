@@ -1,0 +1,20 @@
+{
+  "name": "GMapsScraper",
+  "repo": "https://github.com/coodersio/gmapsscraper-mcp",
+  "summary_en": "Read google Maps business data: search businesses, whole cities, Place IDs and website emails.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://gmapsscraper.app/mcp"
+  },
+  "registry_name": "app.gmapsscraper/google-maps",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07"
+}

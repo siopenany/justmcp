@@ -1,0 +1,20 @@
+{
+  "name": "BlindBoxShop — Blind Box Weight Database, Chase Odds & Auth",
+  "repo": "https://github.com/AbigailDavised/blindboxshop-mcp",
+  "summary_en": "Look up blind box gram weights, calculate 1:144 chase odds & verify Labubu batch authenticity.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://blindboxshop.com/api/mcp"
+  },
+  "registry_name": "com.blindboxshop/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-11"
+}

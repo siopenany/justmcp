@@ -1,0 +1,19 @@
+{
+  "name": "ChatterAPI",
+  "repo": "https://github.com/Amplifyx-Labs/chatterapi-skill",
+  "summary_en": "Read live Reddit and X (Twitter) data: search, threads, users, subreddits, leads and mentions.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.chatterapi.com/mcp"
+  },
+  "registry_name": "com.chatterapi/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-18"
+}

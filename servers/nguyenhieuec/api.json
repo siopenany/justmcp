@@ -1,0 +1,19 @@
+{
+  "name": "Agent Tools API",
+  "repo": "https://github.com/nguyenhieuec/agent-tools-plugins",
+  "summary_en": "Read youTube transcripts, open jobs from careers pages, app store reviews and X posts for AI agents.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.openkrill.app/mcp"
+  },
+  "registry_name": "app.openkrill/api",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-21"
+}

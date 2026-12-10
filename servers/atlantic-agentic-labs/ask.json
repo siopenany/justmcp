@@ -1,0 +1,19 @@
+{
+  "name": "Atlantic Agentic Labs",
+  "repo": "https://github.com/Atlantic-Agentic-Labs/mcp-server",
+  "summary_en": "Search and read the public LightHouse™ documentation and Atlantic's published items.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://ask.atlanticagenticlabs.com/mcp"
+  },
+  "registry_name": "com.atlanticagenticlabs/ask",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-17"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Sofya",
+  "repo": "https://github.com/sofya-co/sofya-mcp",
+  "summary_en": "Read web search, fetch, extract, and research for AI agents. Markdown output + AI-synthesized answers.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.sofya.co/mcp"
+  },
+  "registry_name": "co.sofya/sofya",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-15"
+}

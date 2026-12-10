@@ -1,0 +1,19 @@
+{
+  "name": "Crawlie",
+  "repo": "https://github.com/spronta/crawlie",
+  "summary_en": "Read technical SEO + GEO (AI-search) site audits: hosted crawls, prioritized fixes, report diffs.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://crawlie.app/mcp"
+  },
+  "registry_name": "app.crawlie/crawlie",
+  "thin": true,
+  "status": "active",
+  "added": "2026-07-11"
+}

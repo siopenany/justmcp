@@ -219,9 +219,8 @@ async function checkRepo(entry, headers) {
   if (created && Date.now() - created.getTime() < 7 * 24 * 60 * 60 * 1000) {
     warn(`${label}: repository was created less than 7 days ago (${body.created_at}). Review manually.`);
   }
-  if ((body.size ?? 1) === 0) {
-    warn(`${label}: repository reports no content. Review manually.`);
-  }
+  // GitHub's size field is kilobytes and can read 0 while a README still exists.
+  // A missing README is the check below, not size === 0.
   const readme = await fetchGithubReadme(owner, name, headers);
   if (readme.kind === "not_found") fail(`${label}: repository has no README`);
   else if (readme.kind !== "ok") {

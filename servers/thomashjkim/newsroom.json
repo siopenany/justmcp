@@ -1,0 +1,19 @@
+{
+  "name": "CryptoCasinoMedia Newsroom",
+  "repo": "https://github.com/thomashjkim/Cryptocasinomedia",
+  "summary_en": "Read live crypto casino & iGaming news search, article metadata, and newsroom metrics via MCP.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://cryptocasinomedia.com/api/mcp/"
+  },
+  "registry_name": "com.cryptocasinomedia/newsroom",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-25"
+}

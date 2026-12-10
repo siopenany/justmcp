@@ -1,0 +1,20 @@
+{
+  "name": "DataClawe — Database as a Utility",
+  "repo": "https://github.com/DataClawe/dcl-spec",
+  "summary_en": "Read aI-native database utility. Talk to your DB in plain language. No SQL. MySQL & PostgreSQL.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "sse",
+  "install": {
+    "url": "https://mcp.dataclawe.com/sse"
+  },
+  "registry_name": "com.dataclawe/dataclawe-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-03-28"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Kaiva Postgres MCP",
+  "repo": "https://github.com/ai-kaiva/postgres-mcp",
+  "summary_en": "Read-only PostgreSQL MCP server. Drop-in replacement for the archived server-postgres.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@kaiva/postgres-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@kaiva/postgres-mcp"
+    ]
+  },
+  "registry_name": "ai.kaiv/postgres",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07"
+}

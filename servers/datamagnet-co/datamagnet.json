@@ -1,0 +1,19 @@
+{
+  "name": "Datamagnet",
+  "repo": "https://github.com/datamagnet-co/datamagnet-mcp",
+  "summary_en": "Read live LinkedIn people, company, post and job data, ICP search and job-change signals for AI agents.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.datamagnet.co/mcp"
+  },
+  "registry_name": "co.datamagnet/datamagnet",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-23"
+}

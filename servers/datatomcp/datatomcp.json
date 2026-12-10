@@ -1,0 +1,20 @@
+{
+  "name": "datatomcp",
+  "repo": "https://github.com/datatomcp/datatomcp-mcp",
+  "summary_en": "Read aI-native data layer: sheets, databases and apps for every agent, with exact answers and audit.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.datatomcp.com/mcp"
+  },
+  "registry_name": "com.datatomcp/datatomcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-05"
+}

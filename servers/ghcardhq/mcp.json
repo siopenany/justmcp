@@ -1,0 +1,31 @@
+{
+  "name": "GitHubCard",
+  "repo": "https://github.com/ghcardhq/githubcard-mcp",
+  "summary_en": "Read create GitHub profile and repository cards for READMEs, link previews and social posts.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@ghcardhq/ghcard",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@ghcardhq/ghcard"
+    ],
+    "env": [
+      {
+        "name": "GHCARD_API_KEY",
+        "secret": true,
+        "description": "API key from Needed to create cards."
+      }
+    ]
+  },
+  "registry_name": "com.githubcard/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-28"
+}

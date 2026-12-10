@@ -1,0 +1,20 @@
+{
+  "name": "EveryInfra",
+  "repo": "https://github.com/everyinfra/everyinfra-agent-plugins",
+  "summary_en": "Read structured data from 110 platforms (RedNote, Douyin, TikTok, Amazon), web search, CAPTCHA solving.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.everyinfra.com/mcp"
+  },
+  "registry_name": "com.everyinfra/everyinfra",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-28"
+}

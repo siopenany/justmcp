@@ -1,0 +1,33 @@
+{
+  "name": "Atlas Web Compiler & Scraper",
+  "repo": "https://github.com/Atlas-Compiler/Atlas",
+  "summary_en": "Read deterministic Zero-LLM Web Compiler, Scraper, Crawler, and Site Mapper for AI Agents.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@atlascompiler/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@atlascompiler/mcp"
+    ],
+    "env": [
+      {
+        "name": "ATLAS_API_KEY",
+        "secret": true,
+        "description": "Your Atlas API key. Obtain one at"
+      }
+    ]
+  },
+  "registry_name": "com.atlas-compiler/atlas",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-25",
+  "subfolder": "mcp"
+}

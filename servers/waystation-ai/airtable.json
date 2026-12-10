@@ -1,0 +1,19 @@
+{
+  "name": "airtable",
+  "repo": "https://github.com/waystation-ai/mcp",
+  "summary_en": "Read access and manage your Airtable bases, tables, and records seamlessly.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://waystation.ai/airtable/mcp"
+  },
+  "registry_name": "ai.waystation/airtable",
+  "thin": true,
+  "status": "active",
+  "added": "2025-09-09"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "DroneBundle",
+  "repo": "https://github.com/DroneBundle/dronebundle-mcp",
+  "summary_en": "Read ask about your drone operation: projects, jobs, flights, pilots, maintenance and safety. Read-only.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.dronebundle.com/v1/mcp"
+  },
+  "registry_name": "com.dronebundle/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-31"
+}

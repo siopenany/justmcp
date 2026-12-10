@@ -1,0 +1,19 @@
+{
+  "name": "RoboWrite: SEO/GEO Content Research and Writing",
+  "repo": "https://github.com/RoboAdApp/robowrite-plugin",
+  "summary_en": "Read sEO/GEO content grounded in keyword research, competitor insights, brand voice, and knowledge.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.robowrite.ai/mcp"
+  },
+  "registry_name": "ai.robowrite/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-05"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Leadee",
+  "repo": "https://github.com/leadee-ai/leadee-mcp",
+  "summary_en": "Read sEO + GEO for AI agents: audit pages, track AI visibility, get prioritized fixes, re-measure.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://leadee.ai/mcp"
+  },
+  "registry_name": "ai.leadee/leadee",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-30"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "AdsCove",
+  "repo": "https://github.com/Nikoismaster/adscove-mcp",
+  "summary_en": "Read remote MCP for Shopify, Meta Ads, Google Ads and TikTok Ads with human approval for writes.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://adscove.com/api/mcp"
+  },
+  "registry_name": "com.adscove/adscove",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-23"
+}

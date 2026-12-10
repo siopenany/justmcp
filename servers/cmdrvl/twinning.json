@@ -1,0 +1,25 @@
+{
+  "name": "Postgres and REST twins",
+  "repo": "https://github.com/cmdrvl/twinning",
+  "summary_en": "Read twins for Postgres and REST: declared-subset Postgres, spec-defined REST, migration proof.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@cmdrvl/twinning-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@cmdrvl/twinning-mcp"
+    ]
+  },
+  "registry_name": "com.cmdrvl/twinning",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-02"
+}

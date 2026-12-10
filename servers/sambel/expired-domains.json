@@ -1,0 +1,19 @@
+{
+  "name": "CatchDoms — Expired Domains API",
+  "repo": "https://github.com/Sambel/catchdoms-mcp",
+  "summary_en": "Search 22 sources of expired domains with SEO metrics, 183,537 aged ccTLDs, and pending-delete.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "sse",
+  "install": {
+    "url": "https://catchdoms.com/mcp/catchdoms/free"
+  },
+  "registry_name": "com.catchdoms/expired-domains",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-26"
+}

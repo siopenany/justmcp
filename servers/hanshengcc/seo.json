@@ -1,0 +1,20 @@
+{
+  "name": "CallAI SEO",
+  "repo": "https://github.com/hanshengcc/callai-seo-mcp",
+  "summary_en": "Read live SEO data: Google/Bing SERP, AI Overview sources, keyword difficulty, backlinks, page audits.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.callaiapi.com/mcp"
+  },
+  "registry_name": "com.callaiapi/seo",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-03"
+}

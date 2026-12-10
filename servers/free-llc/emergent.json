@@ -1,0 +1,19 @@
+{
+  "name": "Emergent Technologies",
+  "repo": "https://github.com/Free-LLC/emergent-mcp",
+  "summary_en": "Read aI agents and automation consulting for businesses, plus licensing company data to AI labs.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://emergenttechnologies.ai/mcp"
+  },
+  "registry_name": "ai.emergenttechnologies/emergent",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-22"
+}

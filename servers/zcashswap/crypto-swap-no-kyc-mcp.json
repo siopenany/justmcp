@@ -1,0 +1,24 @@
+{
+  "name": "Crypto Swap No KYC",
+  "repo": "https://github.com/zcashswap/crypto-swap-no-kyc-mcp",
+  "summary_en": "Read no KYC crypto swap for agents: any pair among 600+ coins on 69 networks. Quote, swap and track.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "crypto-swap-no-kyc-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "crypto-swap-no-kyc-mcp"
+    ]
+  },
+  "registry_name": "app.zcashswap/crypto-swap-no-kyc-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-08"
+}

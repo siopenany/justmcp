@@ -1,0 +1,37 @@
+{
+  "name": "Trawlia",
+  "repo": "https://github.com/ayhoung/trawlia-mcp",
+  "summary_en": "Read web search and page extraction for agents, returned as readable text rather than raw JSON.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "trawlia-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "trawlia-mcp"
+    ],
+    "env": [
+      {
+        "name": "TRAWLIA_API_KEY",
+        "secret": true,
+        "description": "A Trawlia API key. Free at 100 credits a month, no card."
+      },
+      {
+        "name": "TRAWLIA_BASE_URL",
+        "secret": false,
+        "description": "Override the API origin. Defaults to only needed to point at a local server."
+      }
+    ]
+  },
+  "registry_name": "co.trawlia/trawlia-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-29"
+}

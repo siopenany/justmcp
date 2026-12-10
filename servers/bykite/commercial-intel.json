@@ -1,0 +1,24 @@
+{
+  "name": "DataToll Commercial Intel",
+  "repo": "https://github.com/ByKite/datatoll-mcp",
+  "summary_en": "Read free MCP: Google Ads, jobs, Shopify, YouTube, app reviews, patents, Telegram and UK Companies House.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "datatoll-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "datatoll-mcp"
+    ]
+  },
+  "registry_name": "app.datatoll/commercial-intel",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-04"
+}

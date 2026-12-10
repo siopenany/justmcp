@@ -1,0 +1,19 @@
+{
+  "name": "AgentDeals",
+  "repo": "https://github.com/misbahsy/agentdeals",
+  "summary_en": "Read one-stop US price search: compare Amazon, Walmart, Target, Buy & 160+ stores in one call.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://agentdeals.app/mcp"
+  },
+  "registry_name": "app.agentdeals/agentdeals",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-24"
+}

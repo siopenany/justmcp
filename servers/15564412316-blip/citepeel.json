@@ -1,0 +1,20 @@
+{
+  "name": "CitePeel GEO & AI Citation MCP",
+  "repo": "https://github.com/15564412316-blip/awesome-ai-cited-pages",
+  "summary_en": "Audit no-JS SSR pricing, AI crawler rules, /llms.txt, AI-404s, consensus & 50 AI-cited pages.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://citepeel.com/mcp"
+  },
+  "registry_name": "com.citepeel/citepeel",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07"
+}

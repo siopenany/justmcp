@@ -1,0 +1,19 @@
+{
+  "name": "AgentFirstStack Tags",
+  "repo": "https://github.com/StartGlobal-AI/agentfirststack",
+  "summary_en": "Read tag manager with server-side conversions for GA4, Google Ads, Meta and TikTok, set up by an agent.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://tags.agentfirststack.com/mcp"
+  },
+  "registry_name": "com.agentfirststack/tags",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-04"
+}

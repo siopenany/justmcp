@@ -1,0 +1,20 @@
+{
+  "name": "Vexon by Semavex",
+  "repo": "https://github.com/semavex-ai/vexon-mcp",
+  "summary_en": "Read vexon, the AI agent in Semavex, answers questions in plain language about your own databases.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.semavex.ai/mcp"
+  },
+  "registry_name": "ai.semavex/vexon",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-05"
+}

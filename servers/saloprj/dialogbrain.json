@@ -1,0 +1,19 @@
+{
+  "name": "dialogbrain",
+  "repo": "https://github.com/saloprj/dialogbrain-claude-plugin",
+  "summary_en": "Read your customer inbox as tools: read and answer WhatsApp, Telegram, Instagram and e-mail.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.dialogbrain.com/mcp/"
+  },
+  "registry_name": "com.dialogbrain/dialogbrain",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-29"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Tume AI",
+  "repo": "https://github.com/Tume-AI/tume-ai-mcp",
+  "summary_en": "Read-only energy market data: ISO prices, load, generation, regulatory dockets and weather.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.tume.ai/mcp"
+  },
+  "registry_name": "ai.tume/energy-data",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-04"
+}

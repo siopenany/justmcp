@@ -1,0 +1,19 @@
+{
+  "name": "FeedHorizon",
+  "repo": "https://github.com/bash-bash/feedhorizon-mcp",
+  "summary_en": "Read schedule and publish posts on X, LinkedIn, Instagram, Bluesky and Pinterest.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://feedhorizon.com/mcp"
+  },
+  "registry_name": "com.feedhorizon/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-05"
+}

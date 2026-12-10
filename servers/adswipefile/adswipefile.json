@@ -1,0 +1,19 @@
+{
+  "name": "Ad Swipe File",
+  "repo": "https://github.com/adswipefile/adswipefile-plugin",
+  "summary_en": "Read ad library and ad spy for AI agents: winning Facebook and Instagram ads, competitor ads and hooks.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://adswipefile.com/api/mcp"
+  },
+  "registry_name": "com.adswipefile/adswipefile",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-19"
+}

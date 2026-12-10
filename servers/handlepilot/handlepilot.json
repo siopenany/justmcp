@@ -1,0 +1,19 @@
+{
+  "name": "HandlePilot",
+  "repo": "https://github.com/Handlepilot/instagram-mcp",
+  "summary_en": "Read instagram content hub for your AI agent: competitor research, reel breakdowns, plans and carousels.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.handlepilot.com/mcp"
+  },
+  "registry_name": "com.handlepilot/handlepilot",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-26"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "ASO Atlas",
+  "repo": "https://github.com/asoatlas/mcp",
+  "summary_en": "Read aSO for App Store and Google Play: keyword research, rank tracking, in-app feedback and analytics.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://asoatlas.com/mcp"
+  },
+  "registry_name": "com.asoatlas/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-24"
+}

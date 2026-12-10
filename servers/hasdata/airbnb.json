@@ -1,0 +1,31 @@
+{
+  "name": "HasData Airbnb",
+  "repo": "https://github.com/HasData/airbnb-mcp",
+  "summary_en": "Read airbnb stays by location and dates, and full listing details, as structured JSON.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@hasdata/airbnb-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@hasdata/airbnb-mcp"
+    ],
+    "env": [
+      {
+        "name": "HASDATA_API_KEY",
+        "secret": true,
+        "description": "HasData API key, created at app.hasdata.com. 1,000 free credits every month, no card."
+      }
+    ]
+  },
+  "registry_name": "com.hasdata/airbnb",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-24"
+}

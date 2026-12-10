@@ -1,0 +1,19 @@
+{
+  "name": "Weather & Geo Intel MCP",
+  "repo": "https://github.com/datakoot/weather-intel-mcp",
+  "summary_en": "Read uS weather & geo for AI agents: forecasts, alerts, earthquakes, elevation, geocoding. No keys.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://weather.datakoot.com/mcp"
+  },
+  "registry_name": "com.datakoot/us-weather-forecast-alerts",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-04"
+}

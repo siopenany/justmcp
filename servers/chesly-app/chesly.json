@@ -1,0 +1,19 @@
+{
+  "name": "Chesly",
+  "repo": "https://github.com/chesly-app/mcp",
+  "summary_en": "Read, search and answer your messages on WhatsApp, iMessage, Slack, Telegram and 17 more networks.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.chesly.app/mcp"
+  },
+  "registry_name": "app.chesly/chesly",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-15"
+}

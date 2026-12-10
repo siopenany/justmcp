@@ -1,0 +1,31 @@
+{
+  "name": "ReviewGuard",
+  "repo": "https://github.com/eclipsesource/review-guard",
+  "summary_en": "Read safety boundary for agent written GitHub PR reviews: pending and invisible, submitting is opt-in.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@eclipsesource/review-guard-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@eclipsesource/review-guard-mcp"
+    ],
+    "env": [
+      {
+        "name": "GITHUB_TOKEN",
+        "secret": true,
+        "description": "GitHub token with pull request read and write access. Can be left unset if the GitHub CLI is authenticated, because the server then falls back to gh auth token."
+      }
+    ]
+  },
+  "registry_name": "com.eclipsesource/review-guard",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-12"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "FoxAway",
+  "repo": "https://github.com/evgertner/foxaway-mcp",
+  "summary_en": "Read cheap flights from Russia and the CIS: fares, deals, flight status, airport boards and visas.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://foxaway.app/mcp"
+  },
+  "registry_name": "app.foxaway/foxaway",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-05"
+}

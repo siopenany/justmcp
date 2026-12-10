@@ -1,0 +1,20 @@
+{
+  "name": "FLUX by FlowFi",
+  "repo": "https://github.com/flowfiengine/Flowfi-Public",
+  "summary_en": "Read solana token safety check before a trade, what's moving, Early Radar. Agents pay per answer (x402).",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://flowfiengine.app/api/mcp"
+  },
+  "registry_name": "app.flowfiengine/flux",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-02",
+  "subfolder": "mcp"
+}

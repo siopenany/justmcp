@@ -1,0 +1,19 @@
+{
+  "name": "Award Flight Daily",
+  "repo": "https://github.com/eCriswell7/award-flight-daily-mcp",
+  "summary_en": "Read official airline award MCP. Search 12.3M+ award flights across 48 loyalty programs.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://awardflightdaily.com/mcp-server/mcp"
+  },
+  "registry_name": "com.awardflightdaily/award-flight-daily",
+  "thin": true,
+  "status": "active",
+  "added": "2026-04-29"
+}

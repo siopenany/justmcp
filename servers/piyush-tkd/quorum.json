@@ -1,0 +1,25 @@
+{
+  "name": "quorum",
+  "repo": "https://github.com/piyush-tkd/quorum-mcp",
+  "summary_en": "Read database tools for AI clients through the Quorum app: reads, masking, approved writes.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "quorum-mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "quorum-mcp-server"
+    ]
+  },
+  "registry_name": "ai.quorumdb/quorum",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-25"
+}

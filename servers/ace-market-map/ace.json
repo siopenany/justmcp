@@ -1,0 +1,20 @@
+{
+  "name": "ACE",
+  "repo": "https://github.com/ace-market-map/ace-agent",
+  "summary_en": "Read stock market search engine for AI agents: themes, supply chains, revenue, from annual reports.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.acemarketmap.com/mcp"
+  },
+  "registry_name": "com.acemarketmap/ace",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-04"
+}

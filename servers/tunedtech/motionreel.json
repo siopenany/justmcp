@@ -1,0 +1,19 @@
+{
+  "name": "Motion Reel",
+  "repo": "https://github.com/tunedtech/motion-reel-plugin",
+  "summary_en": "Read post Reels to Instagram, TikTok and YouTube Shorts, track stats and auto-DM Instagram commenters.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://motionreel.app/mcp"
+  },
+  "registry_name": "app.motionreel/motionreel",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07"
+}

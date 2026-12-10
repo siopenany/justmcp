@@ -1,0 +1,20 @@
+{
+  "name": "APICK Ecommerce Products",
+  "repo": "https://github.com/lead788/apick-mcp-servers",
+  "summary_en": "Read amazon and Coupang product detail lookup.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://apick.app/mcp/ecommerce-products"
+  },
+  "registry_name": "app.apick/ecommerce-products",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07",
+  "subfolder": "features/ecommerce-products"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Narva",
+  "repo": "https://github.com/Negmus/narva-mcp",
+  "summary_en": "Read make faceless YouTube videos and Shorts from a topic or script, then publish to YouTube.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://narva.app/mcp"
+  },
+  "registry_name": "app.narva/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-02"
+}

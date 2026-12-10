@@ -1,0 +1,19 @@
+{
+  "name": "CrowdWisdom Trading",
+  "repo": "https://github.com/CrowdWisdomTradingx402/crowdwisdomtrading-python",
+  "summary_en": "Read crowd sentiment (-100 to +100) for stocks, ETFs, crypto and commodities, plus trending tickers.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.crowdwisdomtrading.com/mcp"
+  },
+  "registry_name": "com.crowdwisdomtrading.api/crowd-wisdom-trading",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-09"
+}

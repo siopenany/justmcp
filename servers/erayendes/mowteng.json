@@ -1,0 +1,19 @@
+{
+  "name": "mowteng",
+  "repo": "https://github.com/erayendes/mowteng-mcp",
+  "summary_en": "Read google Search Console, Bing, Yandex and IndexNow for AI assistants, with live SEO analyses.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mowteng.app/mcp"
+  },
+  "registry_name": "app.mowteng/mowteng",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-07"
+}

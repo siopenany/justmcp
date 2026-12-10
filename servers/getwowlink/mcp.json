@@ -1,0 +1,19 @@
+{
+  "name": "getwowlink",
+  "repo": "https://github.com/getwowlink/mcp",
+  "summary_en": "Check link previews (Open Graph, Twitter cards) on X, LinkedIn, Slack; OG images per page.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.getwowlink.com/"
+  },
+  "registry_name": "com.getwowlink/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-12"
+}

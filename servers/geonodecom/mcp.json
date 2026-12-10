@@ -1,0 +1,20 @@
+{
+  "name": "Geonode MCP Server",
+  "repo": "https://github.com/geonodecom/mcp",
+  "summary_en": "Read web data for agents. Extract web pages, crawl websites, discover URLs, and search the web.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.geonode.com/mcp"
+  },
+  "registry_name": "com.geonode/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-27"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Atlarium Habitat Database MCP",
+  "repo": "https://github.com/techgardeners/atlarium-mcp",
+  "summary_en": "Read structured habitat data and advisory tools for aquariums, marine tanks, terrariums and paludariums.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.atlarium.bio/mcp"
+  },
+  "registry_name": "bio.atlarium/habitat-database",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-17"
+}

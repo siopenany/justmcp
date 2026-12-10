@@ -1,0 +1,38 @@
+{
+  "name": "ZenBrain Memory",
+  "repo": "https://github.com/zensation-ai/zenbrain",
+  "summary_en": "Read agent memory: working, episodic, semantic, procedural and core layers. Local SQLite, no account.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@zensation/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@zensation/mcp"
+    ],
+    "env": [
+      {
+        "name": "ZENBRAIN_DB",
+        "secret": false,
+        "description": "Path to the SQLite file that holds the memory. A leading ~/ means your home directory; a relative path depends on where the client starts the server (some start it in /), so give an absolute or ~/ path. Use ':memory:' for a store that is"
+      },
+      {
+        "name": "ZENBRAIN_CONTEXTS",
+        "secret": false,
+        "description": "Comma-separated context domains, passed to the cross-context layer. No tool uses that layer yet, so the value currently has no effect."
+      }
+    ]
+  },
+  "registry_name": "ai.zensation/zenbrain",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-23",
+  "subfolder": "packages/mcp"
+}

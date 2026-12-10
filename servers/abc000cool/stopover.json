@@ -1,0 +1,19 @@
+{
+  "name": "Stopover",
+  "repo": "https://github.com/abc000cool/stopover-mcp",
+  "summary_en": "Read plans multi-city trips: the cheapest order of cities, the dates, and flights or trains for each leg.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.flystopover.com/mcp"
+  },
+  "registry_name": "com.flystopover/stopover",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-18"
+}

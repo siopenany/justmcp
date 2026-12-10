@@ -1,0 +1,19 @@
+{
+  "name": "Rocketship",
+  "repo": "https://github.com/CarlosJeer/rocketship-mcp",
+  "summary_en": "Read your AI salesperson: find buyers, email them from your own Gmail and track replies and deals.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://deployrocketship.com/mcp"
+  },
+  "registry_name": "com.deployrocketship/rocketship",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-11"
+}

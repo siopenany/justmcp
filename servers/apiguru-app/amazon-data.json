@@ -1,0 +1,35 @@
+{
+  "name": "Apiguru Amazon Data",
+  "repo": "https://github.com/apiguru-app/agent-kit",
+  "summary_en": "Read live Amazon product, review, search, deal, offer/stock and seller data across 23 marketplaces.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "apiguru-mcp",
+    "command": "uvx",
+    "args": [
+      "apiguru-mcp"
+    ],
+    "env": [
+      {
+        "name": "APIGURU_API_KEY",
+        "secret": true,
+        "description": "Optional. An Apiguru API key from Without it the server uses the keyless agent gateway: a small free probe budget, then an HTTP 402 payment challenge payable via x402 (USDC on Base)."
+      },
+      {
+        "name": "APIGURU_BASE_URL",
+        "secret": false,
+        "description": "Optional. Override the API base URL. Only needed for self-hosted or staging deployments."
+      }
+    ]
+  },
+  "registry_name": "app.apiguru/amazon-data",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-01"
+}

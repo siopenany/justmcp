@@ -1,0 +1,19 @@
+{
+  "name": "objekts Production Desk",
+  "repo": "https://github.com/peach420fuzz/objekts-production-desk",
+  "summary_en": "Read aI/VFX, CGI, motion & animation production preflight by objekts: locks, continuity, PoCs, estimates.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.objekts.ai/mcp"
+  },
+  "registry_name": "ai.objekts.mcp/production-desk",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-03"
+}

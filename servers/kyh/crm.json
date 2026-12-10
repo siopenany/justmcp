@@ -1,0 +1,20 @@
+{
+  "name": "dataembed CRM",
+  "repo": "https://github.com/kyh/dataembed",
+  "summary_en": "Read a CRM over your own Postgres: search, read, edit and chart its records, views and schema.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.dataembed.com/mcp"
+  },
+  "registry_name": "com.dataembed/crm",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-27"
+}

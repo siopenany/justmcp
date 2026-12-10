@@ -1,0 +1,19 @@
+{
+  "name": "clips.bio",
+  "repo": "https://github.com/Cryptoproject-art/clips-bio-mcp",
+  "summary_en": "Read youTube Most Replayed moments, titles, hashtags, chapters, hook scoring, thumbnails, clip links.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://clips.bio/mcp"
+  },
+  "registry_name": "bio.clips/clips-bio",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-29"
+}

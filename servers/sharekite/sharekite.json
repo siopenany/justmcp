@@ -1,0 +1,20 @@
+{
+  "name": "Sharekite",
+  "repo": "https://github.com/Sharekite/sharekite-plugin",
+  "summary_en": "Read publish web pages and files from your agent and share them by link or with the people you name.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://studio.sharekite.app/mcp"
+  },
+  "registry_name": "app.sharekite/sharekite",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-26"
+}

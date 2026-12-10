@@ -1,0 +1,20 @@
+{
+  "name": "APICK 유튜브 자막 목록 조회",
+  "repo": "https://github.com/lead788/apick-mcp-servers",
+  "summary_en": "List the manual and auto-generated subtitle languages available for a public YouTube video.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://apick.app/mcp/youtube-subtitle-list"
+  },
+  "registry_name": "app.apick/youtube-subtitle-list",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07",
+  "subfolder": "features/youtube-subtitle-list"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "HarborRank",
+  "repo": "https://github.com/harborrank/harborrank-skills",
+  "summary_en": "Read sEO for AI agents: keywords, SERPs, rank checks, Maps grids, audits, weekly and client reports.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.harborrank.com/mcp"
+  },
+  "registry_name": "com.harborrank/harborrank",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-30"
+}

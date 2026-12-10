@@ -1,0 +1,20 @@
+{
+  "name": "APICK 유튜브 자막 다운로드",
+  "repo": "https://github.com/lead788/apick-mcp-servers",
+  "summary_en": "Read download the subtitles of a public YouTube video in one language as VTT, SRT or plain text.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://apick.app/mcp/youtube-subtitle"
+  },
+  "registry_name": "app.apick/youtube-subtitle",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07",
+  "subfolder": "features/youtube-subtitle"
+}

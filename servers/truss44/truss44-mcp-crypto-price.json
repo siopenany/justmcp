@@ -1,0 +1,19 @@
+{
+  "name": "truss44-mcp-crypto-price",
+  "repo": "https://github.com/truss44/mcp-crypto-price",
+  "summary_en": "Read provide real-time cryptocurrency price data and market analysis.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://server.smithery.ai/@truss44/mcp-crypto-price/mcp"
+  },
+  "registry_name": "ai.smithery/truss44-mcp-crypto-price",
+  "thin": true,
+  "status": "active",
+  "added": "2025-10-02"
+}

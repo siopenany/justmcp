@@ -1,0 +1,19 @@
+{
+  "name": "nekzus-npm-sentinel-mcp",
+  "repo": "https://github.com/Nekzus/npm-sentinel-mcp",
+  "summary_en": "Read provide AI-powered real-time analysis and intelligence on NPM packages, including security, depend….",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://server.smithery.ai/@Nekzus/npm-sentinel-mcp/mcp"
+  },
+  "registry_name": "ai.smithery/Nekzus-npm-sentinel-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2025-09-20"
+}

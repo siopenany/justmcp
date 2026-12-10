@@ -1,0 +1,19 @@
+{
+  "name": "Chime Scheduler",
+  "repo": "https://github.com/wednesday-solutions/chime-scheduler",
+  "summary_en": "Read free social media scheduler: post to LinkedIn, X and 12 more networks from any AI. OAuth, no key.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://schedule.getchime.co/mcp"
+  },
+  "registry_name": "co.getchime/scheduler",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-02"
+}

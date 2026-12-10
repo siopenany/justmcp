@@ -1,0 +1,20 @@
+{
+  "name": "Amarkos",
+  "repo": "https://github.com/amitesh-m/amarkos-mcp",
+  "summary_en": "Read sEO and GEO tools: free AI visibility, AI crawler, llms.txt and link checks; audits with a key.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://amarkos.com/mcp"
+  },
+  "registry_name": "com.amarkos/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

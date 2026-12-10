@@ -1,0 +1,20 @@
+{
+  "name": "Supaboard",
+  "repo": "https://github.com/Supaboard-AI/supaboard-mcp",
+  "summary_en": "Read ask your live database questions and build dashboards, queries and automations in Supaboard.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://prod-api.supaboard.tech/mcp"
+  },
+  "registry_name": "ai.supaboard/supaboard",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-09"
+}

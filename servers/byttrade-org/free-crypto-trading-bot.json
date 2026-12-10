@@ -1,0 +1,35 @@
+{
+  "name": "Free Crypto Trading Bot",
+  "repo": "https://github.com/byttrade-org/free-crypto-trading-bot",
+  "summary_en": "Read status, positions, trades and demo-account control of the Free Crypto Trading Bot panel.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "free-crypto-trading-bot",
+    "command": "uvx",
+    "args": [
+      "free-crypto-trading-bot"
+    ],
+    "env": [
+      {
+        "name": "TREND4H_TOKEN",
+        "secret": true,
+        "description": "Access token created in the panel: Settings, Agents. It decides what the tools may do."
+      },
+      {
+        "name": "TREND4H_URL",
+        "secret": false,
+        "description": "Address of the running panel."
+      }
+    ]
+  },
+  "registry_name": "com.byttrade/free-crypto-trading-bot",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-08"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "CartViral",
+  "repo": "https://github.com/artemecom/cartviral-mcp",
+  "summary_en": "Read aI product videos, photos and ads from a product link: TikTok, Reels and Shorts clips, earn per sale.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.cartviral.com/mcp"
+  },
+  "registry_name": "com.cartviral/cartviral",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-02"
+}

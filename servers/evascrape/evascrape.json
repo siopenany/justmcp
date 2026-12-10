@@ -1,0 +1,37 @@
+{
+  "name": "Evascrape",
+  "repo": "https://github.com/evascrape/evascrape-mcp",
+  "summary_en": "Find business leads with emails from Google Maps, Apollo.io and LinkedIn. Prepaid, API key.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@evascrape/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@evascrape/mcp"
+    ],
+    "env": [
+      {
+        "name": "EVASCRAPE_API_KEY",
+        "secret": true,
+        "description": "API key from"
+      },
+      {
+        "name": "EVASCRAPE_BASE_URL",
+        "secret": false,
+        "description": "Override the API host (https only). Defaults to"
+      }
+    ]
+  },
+  "registry_name": "com.evascrape/evascrape",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-15"
+}

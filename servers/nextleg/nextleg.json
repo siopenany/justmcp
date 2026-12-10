@@ -1,0 +1,19 @@
+{
+  "name": "Nextleg",
+  "repo": "https://github.com/nextleg/plugins",
+  "summary_en": "Read aI-first trip planner: ask about your flights, stays and events, and add or change anything.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.getnextleg.com/mcp"
+  },
+  "registry_name": "com.getnextleg/nextleg",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-24"
+}

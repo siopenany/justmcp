@@ -1,0 +1,19 @@
+{
+  "name": "YouTube Transcript AI",
+  "repo": "https://github.com/zxl777/youtube-transcript-mcp",
+  "summary_en": "Read YouTube transcripts and search what people say across 425k videos. Free API key.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://youtube-transcript.ai/mcp"
+  },
+  "registry_name": "ai.youtube-transcript/youtube-transcript",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-29"
+}

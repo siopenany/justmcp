@@ -1,0 +1,36 @@
+{
+  "name": "OutX",
+  "repo": "https://github.com/outxhq/outx-agent",
+  "summary_en": "Read social listening for your AI agents across LinkedIn, Reddit, X and 50+ forums.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "outx-mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "outx-mcp-server"
+    ],
+    "env": [
+      {
+        "name": "OUTX_API_KEY",
+        "secret": true,
+        "description": "Your OutX API key, from"
+      },
+      {
+        "name": "OUTX_TOOLSETS",
+        "secret": false,
+        "description": "Which tool sets to list: mentions, linkedin, or both (the default)"
+      }
+    ]
+  },
+  "registry_name": "ai.outx/outx",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Sekura",
+  "repo": "https://github.com/sekuraai/sekura-plugins",
+  "summary_en": "Scan a GitHub repository for vulnerabilities, with proof for every finding, from your coding agent.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://sekura.ai/mcp"
+  },
+  "registry_name": "ai.sekura/sekura",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-20"
+}

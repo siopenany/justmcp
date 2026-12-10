@@ -1,0 +1,19 @@
+{
+  "name": "Shoplist",
+  "repo": "https://github.com/shoplist-org/shoplist-mcp",
+  "summary_en": "Find the Shopify stores running any app, who just added or dropped it, and every app's momentum.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.shoplist.co/api/mcp"
+  },
+  "registry_name": "co.shoplist/shoplist",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-08"
+}

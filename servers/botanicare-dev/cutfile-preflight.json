@@ -1,0 +1,19 @@
+{
+  "name": "CutFile Preflight",
+  "repo": "https://github.com/Botanicare-Dev/cutfile-preflight",
+  "summary_en": "Read checks SVG cut files for Cricut Design Space and ZIP packages for Etsy digital downloads.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://cutfile-preflight.vercel.app/mcp"
+  },
+  "registry_name": "app.vercel.cutfile-preflight/cutfile-preflight",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-08"
+}

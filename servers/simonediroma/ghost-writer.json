@@ -1,0 +1,19 @@
+{
+  "name": "Ghost Writer",
+  "repo": "https://github.com/simonediroma/claude-ghost-writer",
+  "summary_en": "Read aI ghostwriter: write a novel, memoir or nonfiction book in your own voice, ready for Amazon KDP.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://claudeghostwriter.com/mcp?src=mcp-registry"
+  },
+  "registry_name": "com.claudeghostwriter/ghost-writer",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

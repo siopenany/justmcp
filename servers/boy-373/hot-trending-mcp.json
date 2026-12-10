@@ -1,0 +1,19 @@
+{
+  "name": "China Hot Trending MCP",
+  "repo": "https://github.com/boy-373/hot-trending-mcp",
+  "summary_en": "Read mCP server aggregating hot-search boards from 8 Chinese platforms (Weibo, Zhihu, Bilibili, Douyin).",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.pianam.cn/hot-mcp/mcp"
+  },
+  "registry_name": "cn.pianam.mcp/hot-trending-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-03"
+}

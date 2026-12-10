@@ -1,0 +1,19 @@
+{
+  "name": "Podly",
+  "repo": "https://github.com/PodlyHQ/podly-mcp",
+  "summary_en": "Read amazon Merch on Demand research and design: 50M+ products, BSR and price history, and Podly Design.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.podly.co/mcp/podly"
+  },
+  "registry_name": "co.podly/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-28"
+}

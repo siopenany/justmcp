@@ -1,0 +1,19 @@
+{
+  "name": "Adflitz: AI Ad Manager for Meta, Google, LinkedIn and",
+  "repo": "https://github.com/Performancebude-PEBU-GmbH/adflitz-mcp",
+  "summary_en": "Read aI ad manager: Meta, Google, LinkedIn, TikTok, ChatGPT, Pinterest, Snapchat, Reddit, X, Microsoft.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://adflitz.com/api/mcp"
+  },
+  "registry_name": "com.adflitz/adflitz",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-20"
+}

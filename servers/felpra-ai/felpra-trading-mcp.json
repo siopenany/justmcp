@@ -1,0 +1,50 @@
+{
+  "name": "FELPRA Trading Intelligence",
+  "repo": "https://github.com/felpra-ai/felpra-trading-mcp",
+  "summary_en": "Read verifiable crypto/KR/US market intelligence for AI agents: signals, hash-chained ledger. Not advice.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "felpra-trading-mcp",
+    "command": "uvx",
+    "args": [
+      "felpra-trading-mcp"
+    ],
+    "env": [
+      {
+        "name": "PG_HOST",
+        "secret": false,
+        "description": "PostgreSQL host (FELPRA-compatible schema; read-only role suffices)"
+      },
+      {
+        "name": "PG_PASSWORD",
+        "secret": true,
+        "description": "PostgreSQL password"
+      },
+      {
+        "name": "PG_USER",
+        "secret": false,
+        "description": "PostgreSQL user (default: autotrader)"
+      },
+      {
+        "name": "PG_DB",
+        "secret": false,
+        "description": "PostgreSQL database (default: autotrader)"
+      },
+      {
+        "name": "MCP_SERVER_PORT",
+        "secret": false,
+        "description": "Server port (default: 8010)"
+      }
+    ]
+  },
+  "registry_name": "ai.felpra/felpra-trading-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-27"
+}

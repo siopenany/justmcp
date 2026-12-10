@@ -1,0 +1,19 @@
+{
+  "name": "Cryptominium",
+  "repo": "https://github.com/wanchwolfred-arch/cryptominium-mcp",
+  "summary_en": "Read what a crypto position would really sell for: measured exit costs, address and transaction lookups.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://cryptominium.com/mcp"
+  },
+  "registry_name": "com.cryptominium/cryptominium",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-06"
+}

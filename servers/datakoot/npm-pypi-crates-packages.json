@@ -1,0 +1,19 @@
+{
+  "name": "Package Intel MCP",
+  "repo": "https://github.com/datakoot/package-intel-mcp",
+  "summary_en": "Read package intelligence for AI agents across npm, PyPI, crates.io and deps.dev. No API keys.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://package.datakoot.com/mcp"
+  },
+  "registry_name": "com.datakoot/npm-pypi-crates-packages",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-04"
+}

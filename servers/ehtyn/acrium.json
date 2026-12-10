@@ -1,0 +1,19 @@
+{
+  "name": "Acrium",
+  "repo": "https://github.com/ehtyn/acrium-mcp",
+  "summary_en": "Read post to social media, run Google Ads, manage Shopify, inventory and phone calls from your AI.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://acriumautomated.com/mcp"
+  },
+  "registry_name": "com.acriumautomated/acrium",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-07"
+}

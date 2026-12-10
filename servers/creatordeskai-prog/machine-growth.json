@@ -1,0 +1,19 @@
+{
+  "name": "Creator Desk Machine Distribution",
+  "repo": "https://github.com/creatordeskai-prog/creator-desk-machine-products",
+  "summary_en": "Read make x402/MCP services discoverable and buyable by agents: audits, preflight, fixes.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.creatordeskai.com/mcp/machine-growth"
+  },
+  "registry_name": "com.creatordeskai/machine-growth",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-27"
+}

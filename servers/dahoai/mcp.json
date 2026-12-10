@@ -1,0 +1,31 @@
+{
+  "name": "Anaella",
+  "repo": "https://github.com/dahoai/anaella-agent-plugin",
+  "summary_en": "Read one API for agents: web, SEO, media and doc tools, plus your email, calendars, ads and social.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@anaella/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@anaella/mcp"
+    ],
+    "env": [
+      {
+        "name": "ANAELLA_API_KEY",
+        "secret": true,
+        "description": "Anaella API key (ana…), from Settings API keys"
+      }
+    ]
+  },
+  "registry_name": "com.anaella/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-03"
+}

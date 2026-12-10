@@ -1,0 +1,20 @@
+{
+  "name": "Automata",
+  "repo": "https://github.com/ju-li/automata-mcp",
+  "summary_en": "Read scoped, revocable access to your WhatsApp, Telegram, IMAP email and PostgreSQL for AI agents.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.getautomata.app/mcp"
+  },
+  "registry_name": "app.getautomata/automata",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-27"
+}

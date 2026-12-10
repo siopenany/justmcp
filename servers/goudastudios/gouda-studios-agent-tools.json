@@ -1,0 +1,19 @@
+{
+  "name": "Gouda Studios Agent Tools",
+  "repo": "https://github.com/goudastudios/gouda-studios-agent-tools",
+  "summary_en": "Read 19 pay-per-result tools: YouTube, transcripts, Google Trends, contacts, reviews, jobs, SEC, SAM.gov.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://gouda-studios-agent-tools.vercel.app/mcp"
+  },
+  "registry_name": "app.vercel.gouda-studios-agent-tools/gouda-studios-agent-tools",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-04"
+}

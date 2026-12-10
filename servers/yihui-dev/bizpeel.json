@@ -1,0 +1,19 @@
+{
+  "name": "BizPeel MCP",
+  "repo": "https://github.com/yihui-dev/bizpeel-mcp",
+  "summary_en": "Read verified startup revenue, traffic, SEO, ads & 700+ growth breakdowns via Streamable HTTP MCP.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://bizpeel.com/mcp"
+  },
+  "registry_name": "com.bizpeel/bizpeel",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-19"
+}

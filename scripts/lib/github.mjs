@@ -5,6 +5,25 @@
  */
 
 const RATE_MESSAGE = /rate limit|secondary rate|abuse detection/i;
+const GITHUB_TIMEOUT_MS = 20_000;
+
+async function githubFetch(url, headers) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), GITHUB_TIMEOUT_MS);
+  try {
+    return { response: await fetch(url, { headers, signal: controller.signal }) };
+  } catch (error) {
+    const aborted = error?.name === "AbortError" || error?.name === "TimeoutError";
+    return {
+      failure: {
+        kind: aborted ? "timeout" : "network",
+        detail: error instanceof Error ? error.message : String(error),
+      },
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 export function classifyGithubResponse({ status, remaining, message }) {
   const text = String(message || "");
@@ -20,23 +39,15 @@ export function classifyGithubResponse({ status, remaining, message }) {
 }
 
 export async function fetchGithubRepo(owner, name, headers) {
-  let response;
-  try {
-    response = await fetch(`https://api.github.com/repos/${owner}/${name}`, { headers });
-  } catch (error) {
-    return { kind: "network", detail: error instanceof Error ? error.message : String(error) };
-  }
-  return classifyResponse(response);
+  const result = await githubFetch(`https://api.github.com/repos/${owner}/${name}`, headers);
+  if (result.failure) return result.failure;
+  return classifyResponse(result.response);
 }
 
 export async function fetchGithubReadme(owner, name, headers) {
-  let response;
-  try {
-    response = await fetch(`https://api.github.com/repos/${owner}/${name}/readme`, { headers });
-  } catch (error) {
-    return { kind: "network", detail: error instanceof Error ? error.message : String(error) };
-  }
-  return classifyResponse(response);
+  const result = await githubFetch(`https://api.github.com/repos/${owner}/${name}/readme`, headers);
+  if (result.failure) return result.failure;
+  return classifyResponse(result.response);
 }
 
 async function classifyResponse(response) {

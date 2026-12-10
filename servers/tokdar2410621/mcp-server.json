@@ -1,0 +1,20 @@
+{
+  "name": "Gridar",
+  "repo": "https://github.com/TokDar2410621/blog-dashboard",
+  "summary_en": "Read sEO toolkit for Quebec sites: audits, Google.ca rankings, keywords, AI-search visibility.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.gridar.app/mcp"
+  },
+  "registry_name": "app.gridar/gridar",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-01",
+  "subfolder": "mcp-server"
+}

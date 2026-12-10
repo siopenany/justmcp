@@ -1,0 +1,31 @@
+{
+  "name": "Wiro Agent Connectors",
+  "repo": "https://github.com/wiroai/Wiro-Agent-Connectors",
+  "summary_en": "Read mCP connectors for 45 services with no official MCP server, such as Gmail, Shopify and YouTube.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@wiro-ai/wiro-agent-connectors",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@wiro-ai/wiro-agent-connectors"
+    ],
+    "env": [
+      {
+        "name": "CONNECTOR_ACCOUNTS",
+        "secret": false,
+        "description": "Optional. JSON that limits a connector whose tools act on one of several accounts (Pages, ad accounts, channels) to the ones you choose, keyed by the account keys --list prints, such as {\"pages\":[\"123\"]}."
+      }
+    ]
+  },
+  "registry_name": "ai.wiro/agent-connectors",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-02"
+}

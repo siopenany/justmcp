@@ -1,0 +1,19 @@
+{
+  "name": "HandleHaul",
+  "repo": "https://github.com/handlehaul/handlehaul-mcp",
+  "summary_en": "Read public Instagram + TikTok data for agents: creators, videos, comments, transcripts, followers.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.handlehaul.com/mcp"
+  },
+  "registry_name": "com.handlehaul/social-data",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-02"
+}

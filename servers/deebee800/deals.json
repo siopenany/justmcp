@@ -1,0 +1,19 @@
+{
+  "name": "Black Friday MCP",
+  "repo": "https://github.com/Deebee800/black-friday-mcp",
+  "summary_en": "Read live Amazon.com (US) deals in your AI chat: search deals, check a price, trending, gift ideas.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://blackfridaymcp.com/mcp"
+  },
+  "registry_name": "com.blackfridaymcp/deals",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-22"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "GitDiagram",
+  "repo": "https://github.com/ahmedkhaleel2004/gitdiagram",
+  "summary_en": "Read architecture diagrams, explanations and Mermaid source for public GitHub repositories.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://gitdiagram.com/mcp"
+  },
+  "registry_name": "com.gitdiagram/gitdiagram",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-29"
+}

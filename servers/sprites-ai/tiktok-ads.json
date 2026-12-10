@@ -1,0 +1,19 @@
+{
+  "name": "TikTok Ads (Sprites)",
+  "repo": "https://github.com/sprites-ai/tiktok-ads-mcp-server",
+  "summary_en": "Read and manage TikTok Ads campaigns and reports from your AI client, with approvals.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.sprites.ai/mcp"
+  },
+  "registry_name": "ai.sprites/tiktok-ads",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-05"
+}

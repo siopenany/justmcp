@@ -1,0 +1,19 @@
+{
+  "name": "Alchemy MCP Server",
+  "repo": "https://github.com/alchemyplatform/alchemy-mcp-server",
+  "summary_en": "Read blockchain data across 100+ chains: token prices, NFTs, transfers, simulation, traces, Solana DAS.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.alchemy.com/mcp"
+  },
+  "registry_name": "com.alchemy/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-11"
+}

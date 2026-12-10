@@ -1,0 +1,19 @@
+{
+  "name": "Competitor Research by Sprites",
+  "repo": "https://github.com/sprites-ai/competitor-research-mcp-server",
+  "summary_en": "Read competitor intelligence for AI agents: rivals' live ads, keywords, backlinks and AI citations.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.sprites.ai/mcp"
+  },
+  "registry_name": "ai.sprites/competitor-research",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-05"
+}

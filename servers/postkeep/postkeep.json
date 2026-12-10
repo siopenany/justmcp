@@ -1,0 +1,19 @@
+{
+  "name": "postkeep",
+  "repo": "https://github.com/postkeep/postkeep",
+  "summary_en": "Read hosted MCP server for Gmail, Outlook, iCloud, Fastmail & Yahoo Mail with per-workspace controls.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.postkeep.ai/mcp"
+  },
+  "registry_name": "ai.postkeep/postkeep",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-27"
+}

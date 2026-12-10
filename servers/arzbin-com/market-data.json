@@ -1,0 +1,19 @@
+{
+  "name": "Arzbin MCP Server",
+  "repo": "https://github.com/arzbin-com/arzbin-mcp",
+  "summary_en": "Read live Iran exchange rates, gold, crypto, and Toman market data for AI agents.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://hub.arzbin.com/mcp"
+  },
+  "registry_name": "com.arzbin/market-data",
+  "thin": true,
+  "status": "active",
+  "added": "2026-06-28"
+}

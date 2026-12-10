@@ -1,0 +1,19 @@
+{
+  "name": "Bubi Ads",
+  "repo": "https://github.com/sednatitan/bubi-ads-mcp",
+  "summary_en": "Read aI ad manager for local businesses: Meta, Google Ads, TikTok and ChatGPT Ads from your assistant.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://bubiads.com/mcp"
+  },
+  "registry_name": "com.bubiads/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-24"
+}

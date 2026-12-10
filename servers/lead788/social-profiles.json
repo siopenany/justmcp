@@ -1,0 +1,20 @@
+{
+  "name": "APICK Social Profiles",
+  "repo": "https://github.com/lead788/apick-mcp-servers",
+  "summary_en": "Read public Instagram, X and LinkedIn profiles, posts, company pages and job postings.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://apick.app/mcp/social-profiles"
+  },
+  "registry_name": "app.apick/social-profiles",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07",
+  "subfolder": "features/social-profiles"
+}

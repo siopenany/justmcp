@@ -1,0 +1,19 @@
+{
+  "name": "Referradar",
+  "repo": "https://github.com/Referadar/skills",
+  "summary_en": "Read free backlink opportunity library plus gap analysis and tracker tools.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://referradar.app/mcp"
+  },
+  "registry_name": "app.referradar/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-06"
+}

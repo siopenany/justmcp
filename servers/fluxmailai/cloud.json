@@ -1,0 +1,19 @@
+{
+  "name": "Fluxmail Cloud",
+  "repo": "https://github.com/fluxmailai/fluxmail",
+  "summary_en": "Read hosted MCP server for your Gmail, Outlook and IMAP mail, with mailboxes and scopes set per agent.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://cloud.fluxmail.ai/mcp"
+  },
+  "registry_name": "ai.fluxmail/cloud",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-08"
+}

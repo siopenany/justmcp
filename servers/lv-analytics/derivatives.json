@@ -1,0 +1,19 @@
+{
+  "name": "LiquidVision — Crypto Derivatives Data",
+  "repo": "https://github.com/lv-analytics/liquidvision-mcp",
+  "summary_en": "Read crypto derivatives data and answers for AI agents: smart money, liquidations, funding, 13 venues.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://liquidvision.app/mcp"
+  },
+  "registry_name": "app.liquidvision/derivatives",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-12"
+}

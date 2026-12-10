@@ -1,0 +1,19 @@
+{
+  "name": "checkmypqc.com",
+  "repo": "https://github.com/lhausermann/checkmypqc",
+  "summary_en": "Check if a website or SSH server uses post-quantum cryptography, and how to fix it.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://checkmypqc.com/mcp"
+  },
+  "registry_name": "com.checkmypqc/checkmypqc",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-05"
+}

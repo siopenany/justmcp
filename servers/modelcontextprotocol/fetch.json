@@ -1,0 +1,31 @@
+{
+  "name": "Fetch",
+  "repo": "https://github.com/modelcontextprotocol/servers",
+  "subfolder": "src/fetch",
+  "summary_en": "Fetch one URL and return its contents as markdown for an agent to read.",
+  "description_en": "The fetch tool reads a single URL and extracts the page as markdown. A start_index argument continues further into a long page. The README says the server follows robots.txt unless --ignore-robots-txt is set, and it refuses private addresses unless --allow-private-ips is set. It does not crawl a site.",
+  "categories": ["search-scraping"],
+  "tasks": ["fetch a url", "page extraction"],
+  "transport": "stdio",
+  "install": {
+    "pypi": "mcp-server-fetch",
+    "command": "uvx",
+    "args": ["mcp-server-fetch"]
+  },
+  "tools": [
+    {
+      "name": "fetch",
+      "description": "Fetches a URL from the internet and extracts its contents as markdown."
+    }
+  ],
+  "limits_en": [
+    "Does not crawl a site. One call reads one URL.",
+    "Follows robots.txt unless the process is started with --ignore-robots-txt.",
+    "Refuses private addresses unless started with --allow-private-ips."
+  ],
+  "license": "MIT",
+  "registry_name": "io.github.modelcontextprotocol/server-fetch",
+  "docs_url": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch",
+  "status": "active",
+  "added": "2026-12-10"
+}

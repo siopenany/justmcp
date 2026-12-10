@@ -1,0 +1,19 @@
+{
+  "name": "Agent Data Co",
+  "repo": "https://github.com/TranscendUK/agentdataco-site",
+  "summary_en": "Read daily AI-ecosystem data: GitHub AI/MCP repos, MCP registry, HF trending, LLM pricing, with history.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://agentdataco.com/mcp"
+  },
+  "registry_name": "com.agentdataco/api",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-14"
+}

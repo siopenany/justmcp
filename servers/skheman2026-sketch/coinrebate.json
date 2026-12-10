@@ -1,0 +1,24 @@
+{
+  "name": "CoinRebate",
+  "repo": "https://github.com/skheman2026-sketch/coinrebate-mcp-server",
+  "summary_en": "Read compliance-filtered crypto exchange fee comparison and rebate-link routing for AI agents.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@coinrebate/mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@coinrebate/mcp-server"
+    ]
+  },
+  "registry_name": "com.halffee/coinrebate",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-27"
+}

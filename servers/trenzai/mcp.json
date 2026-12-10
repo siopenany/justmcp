@@ -1,0 +1,19 @@
+{
+  "name": "Trenz",
+  "repo": "https://github.com/trenzai/trenz-mcp",
+  "summary_en": "Read tikTok Shop product research, AI content generation and social account management for sellers.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.trenz.ai/mcp/oauth?src=mcp-registry"
+  },
+  "registry_name": "ai.trenz/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-10"
+}

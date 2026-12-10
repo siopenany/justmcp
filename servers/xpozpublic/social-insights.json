@@ -1,0 +1,19 @@
+{
+  "name": "Social Media Search API — Twitter, Instagram, Reddit",
+  "repo": "https://github.com/xpozpublic/xpoz-mcp",
+  "summary_en": "Read twitter/X, Instagram, Reddit & TikTok data for AI agents. Billions of posts. No API keys.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.xpoz.ai/mcp"
+  },
+  "registry_name": "ai.xpoz/social-insights",
+  "thin": true,
+  "status": "active",
+  "added": "2026-07-14"
+}

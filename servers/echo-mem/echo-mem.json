@@ -1,0 +1,41 @@
+{
+  "name": "Echo Memory",
+  "repo": "https://github.com/echo-mem/echo-mem",
+  "summary_en": "Read shared memory for AI agents, as a graph in your own Postgres. Writes never call an LLM.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "echo-mem",
+    "command": "uvx",
+    "args": [
+      "echo-mem"
+    ],
+    "env": [
+      {
+        "name": "ECHO_MEMORY_DATABASE_URL",
+        "secret": true,
+        "description": "Postgres connection string. echo-memory quickstart starts a suitable database and prints this."
+      },
+      {
+        "name": "ECHO_MEMORY_USER_ID",
+        "secret": false,
+        "description": "Whose memory this is. Scopes every read and write."
+      },
+      {
+        "name": "ECHO_MEMORY_AGENT_ID",
+        "secret": false,
+        "description": "Which tool is writing: claude-code, cursor, codex, claude-desktop. Recorded on every fact, and what makes a cross-tool recall visible afterwards."
+      }
+    ]
+  },
+  "registry_name": "com.echo-mem/echo-mem",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-18"
+}

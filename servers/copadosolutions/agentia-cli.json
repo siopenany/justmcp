@@ -1,0 +1,24 @@
+{
+  "name": "Agentia MCP Server by Copado",
+  "repo": "https://github.com/CopadoSolutions/agentia-cli-mcp",
+  "summary_en": "Read agentia Headless MCP server: ship Salesforce changes via Copado's governed pipeline from any agent.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@copado/agentia-cli",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@copado/agentia-cli"
+    ]
+  },
+  "registry_name": "com.copado/agentia-cli",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-09"
+}

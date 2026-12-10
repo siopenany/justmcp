@@ -1,0 +1,19 @@
+{
+  "name": "Award Travel Finder",
+  "repo": "https://github.com/AwardTravelFinder/mcp",
+  "summary_en": "Search award flight availability and points pricing across 27 airlines and 23 loyalty programs.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.awardtravelfinder.com/mcp"
+  },
+  "registry_name": "com.awardtravelfinder/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-29"
+}

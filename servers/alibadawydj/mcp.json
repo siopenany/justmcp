@@ -1,0 +1,19 @@
+{
+  "name": "Datajar",
+  "repo": "https://github.com/AliBadawyDJ/datajar-mcp-registry",
+  "summary_en": "Read connect your AI to your ad accounts, stores and analytics: Meta, Google, TikTok, GA4, Shopify.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.datajar.co/mcp"
+  },
+  "registry_name": "co.datajar/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-06"
+}

@@ -77,7 +77,7 @@ function needsKey(server: Listing): string {
             <td>{needsKey(server)}</td>
             <td>{server.install.npm || server.install.pypi || server.install.docker || server.transport}</td>
             <td>{zh ? member.fit_zh : member.fit_en}</td>
-            <td>—</td>
+            <td>{server.added ?? "—"}</td>
             <td>{zh ? "未实测" : "Not run here"}</td>
           </tr>
         ))}
@@ -117,11 +117,11 @@ function needsKey(server: Listing): string {
   <section class="section">
     <h2>{zh ? "怎么装" : "Install"}</h2>
     <p>
-      <a href={guidePath(locale, "claude")}>Claude Desktop</a>
+      <a class="arrow" href={guidePath(locale, "claude")}>Claude Desktop</a>
       {" · "}
-      <a href={guidePath(locale, "cursor")}>Cursor</a>
+      <a class="arrow" href={guidePath(locale, "cursor")}>Cursor</a>
       {" · "}
-      <a href={guidePath(locale, "codex")}>Codex</a>
+      <a class="arrow" href={guidePath(locale, "codex")}>Codex</a>
     </p>
   </section>
 

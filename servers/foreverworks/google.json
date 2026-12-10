@@ -1,0 +1,37 @@
+{
+  "name": "Google Workspace",
+  "repo": "https://github.com/foreverworks/mcps",
+  "summary_en": "Search and work in Gmail, Calendar, Drive, Docs, Sheets and Slides across several Google accounts.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@foreverworks/mcp-google",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@foreverworks/mcp-google"
+    ],
+    "env": [
+      {
+        "name": "CALENDAR_TIME_ZONE",
+        "secret": false,
+        "description": "The time zone a time without an offset is read in, e.g. Europe/Paris."
+      },
+      {
+        "name": "GOOGLE_TOOLSETS",
+        "secret": false,
+        "description": "The products whose tools the server loads, separated by commas, e.g. gmail,calendar. Empty loads every product."
+      }
+    ]
+  },
+  "registry_name": "com.foreverworks/google",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-05",
+  "subfolder": "servers/google"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Ecommerce Data API",
+  "repo": "https://github.com/ecommercedataapi/ecommerce-data-api",
+  "summary_en": "Read amazon, Walmart, TikTok Shop, Meta Ads, 1688, Shopee, Temu & social data API (220+ MCP tools).",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://ecommercedataapi.com/mcp"
+  },
+  "registry_name": "com.ecommercedataapi/ecommerce-data-api",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

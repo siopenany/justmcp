@@ -1,0 +1,19 @@
+{
+  "name": "MerchantFlow",
+  "repo": "https://github.com/MerchantFlow/merchantflow-claude-plugin",
+  "summary_en": "Read-only Shopify and WooCommerce profit analytics: P&L, COGS, product margins, ROAS and LTV.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://merchantflow.ai/api/mcp"
+  },
+  "registry_name": "ai.merchantflow/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-20"
+}

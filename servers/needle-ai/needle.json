@@ -1,0 +1,19 @@
+{
+  "name": "Needle",
+  "repo": "https://github.com/needle-ai/needle-mcp",
+  "summary_en": "Find perfect leads and run outreach campaigns on Linkedin, email, Instagram and more.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://needle.app/mcp/v1"
+  },
+  "registry_name": "app.needle/needle",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-06"
+}

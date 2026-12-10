@@ -1,0 +1,19 @@
+{
+  "name": "SEOcluster.ai — Google Search Console SEO MCP Server",
+  "repo": "https://github.com/jfaccioli/seocluster-mcp",
+  "summary_en": "Read google Search Console page ownership, cannibalization checks, SEO briefs, Page Edits & GEO gate.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://seocluster.ai/api/mcp"
+  },
+  "registry_name": "ai.seocluster/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-26"
+}

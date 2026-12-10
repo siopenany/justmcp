@@ -1,0 +1,19 @@
+{
+  "name": "RankJet",
+  "repo": "https://github.com/rankjet-co/claude-plugin",
+  "summary_en": "Read plan, write and publish Hebrew or English SEO articles to WordPress, Shopify or code sites.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.rankjet.co/mcp"
+  },
+  "registry_name": "co.rankjet/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-03"
+}

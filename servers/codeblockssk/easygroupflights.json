@@ -1,0 +1,19 @@
+{
+  "name": "easygroupflights",
+  "repo": "https://github.com/codeblockssk/easygroupflights-mcp",
+  "summary_en": "Read group flight quotes for parties of 10 or more passengers.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.easygroupflights.com/mcp"
+  },
+  "registry_name": "com.easygroupflights/easygroupflights",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-02"
+}

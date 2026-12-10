@@ -1,0 +1,19 @@
+{
+  "name": "TestFlair",
+  "repo": "https://github.com/TestFlair/testflair-mcp",
+  "summary_en": "Read aI test automation: requirements to test cases, Selenium/Playwright scripts, runs and bugs.",
+  "categories": [
+    "browser-automation"
+  ],
+  "tasks": [
+    "browser automation"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.testflair.ai/mcp"
+  },
+  "registry_name": "ai.testflair/testflair",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-09"
+}

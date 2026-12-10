@@ -1,0 +1,19 @@
+{
+  "name": "Winly",
+  "repo": "https://github.com/getwinly/winly-mcp",
+  "summary_en": "Run your Instagram and Facebook DMs from Claude, ChatGPT or any AI agent.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.sbccrm.com/bld/api/mcp"
+  },
+  "registry_name": "ai.getwinly/winly",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-26"
+}

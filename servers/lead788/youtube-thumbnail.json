@@ -1,0 +1,20 @@
+{
+  "name": "APICK 유튜브 썸네일 다운로드",
+  "repo": "https://github.com/lead788/apick-mcp-servers",
+  "summary_en": "Read download the largest thumbnail of a public YouTube video as a JPG image.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://apick.app/mcp/youtube-thumbnail"
+  },
+  "registry_name": "app.apick/youtube-thumbnail",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07",
+  "subfolder": "features/youtube-thumbnail"
+}

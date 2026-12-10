@@ -1,0 +1,20 @@
+{
+  "name": "Global Database",
+  "repo": "https://github.com/global-database/mcp-server",
+  "summary_en": "Read company data from 400+ official registries: profiles, financials, ownership, directors, KYB checks.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.globaldatabase.com/mcp"
+  },
+  "registry_name": "com.globaldatabase/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-03"
+}

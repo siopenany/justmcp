@@ -1,0 +1,23 @@
+{
+  "name": "SkillTotal",
+  "repo": "https://github.com/pezhik/skilltotal",
+  "summary_en": "Read static security scan of npm and PyPI packages, MCP servers, agent skills and VS Code extensions.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "skilltotal",
+    "command": "uvx",
+    "args": [
+      "skilltotal"
+    ]
+  },
+  "registry_name": "ai.skilltotal/skilltotal",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-09"
+}

@@ -33,12 +33,14 @@ const {
 const robots = site.noindex || !indexable ? "noindex, nofollow" : "index, follow";
 const home = locale === "zh" ? "/zh/" : "/";
 const prefix = locale === "zh" ? "/zh" : "";
+const here = Astro.url.pathname;
 const nav = [
   { href: `${home}#categories`, label: locale === "zh" ? "分类" : "Categories" },
   { href: `${home}#collections`, label: locale === "zh" ? "合集" : "Collections" },
   { href: `${prefix}/submit/`, label: locale === "zh" ? "提交" : "Submit" },
   { href: `${prefix}/about/`, label: locale === "zh" ? "关于" : "About" },
 ];
+const submitHref = `${prefix}/submit/`;
 const crumbLd =
   crumbs.length > 0
     ? {
@@ -68,20 +70,26 @@ const crumbLd =
   </head>
   <body data-pagefind-filter={`lang:${locale === "zh" ? "zh" : "en"}`}>
     <header class="site-header" data-pagefind-ignore>
-      <div class="header-inner">
+      <div class="frame bar">
         <a class="brand" href={home}>
-          <strong>JustMCP</strong>
-          <span>{locale === "zh" ? "MCP 目录" : "MCP directory"}</span>
+          <svg class="mark" viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="10" fill="#111111" />
+          </svg>
+          <strong>Just<span>MCP</span></strong>
         </a>
         <nav>
-          {nav.map((item) => <a href={item.href}>{item.label}</a>)}
-          <a class="lang" href={alternateHref} hreflang={locale === "zh" ? "en" : "zh-Hans"}>
+          {nav.map((item) => (
+            <a href={item.href} aria-current={here === item.href ? "page" : undefined}>{item.label}</a>
+          ))}
+          <a href={alternateHref} hreflang={locale === "zh" ? "en" : "zh-Hans"}>
             {locale === "zh" ? "EN" : "中文"}
           </a>
         </nav>
+        <a class="header-cta" href={submitHref}>{locale === "zh" ? "提交" : "Submit"}</a>
       </div>
     </header>
-    <main class="wrap" data-pagefind-body>
+    <div class="frame page">
+    <main data-pagefind-body>
       {crumbs.length > 0 && (
         <nav class="crumbs" aria-label="Breadcrumb">
           {crumbs.map((crumb, index) => (
@@ -97,7 +105,7 @@ const crumbLd =
     <footer class="site-footer" id="site-footer" data-pagefind-ignore>
       <div class="footer-inner">
         <p>
-          <a href={`${site.openany}?utm_source=justmcp`}>
+          <a class="arrow" href={`${site.openany}?utm_source=justmcp`}>
             {locale === "zh" ? "由 OpenAny 提供" : "Powered by OpenAny"}
           </a>
         </p>
@@ -110,5 +118,6 @@ const crumbLd =
         </p>
       </div>
     </footer>
+    </div>
   </body>
 </html>

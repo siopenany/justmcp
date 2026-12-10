@@ -1,0 +1,19 @@
+{
+  "name": "Hyperliquid Liquidation Heatmap – Crypto Trading – by",
+  "repo": "https://github.com/velinxs/hyperperps-heatmap-plugin",
+  "summary_en": "Read live Hyperliquid liquidation heatmap: liquidation clusters, stop pools, TP walls, crowd positioning.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://hyperperps.app/mcp"
+  },
+  "registry_name": "app.hyperperps/liquidation-heatmap",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-20"
+}

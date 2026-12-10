@@ -1,0 +1,19 @@
+{
+  "name": "Feeduna",
+  "repo": "https://github.com/performeon/feeduna-mcp",
+  "summary_en": "Read try a sample without a key, then get your widget snippet and review Linear drafts in Feeduna.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.feeduna.com/api/mcp"
+  },
+  "registry_name": "com.feeduna.app/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-30"
+}

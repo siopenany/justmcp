@@ -1,0 +1,19 @@
+{
+  "name": "Govseer",
+  "repo": "https://github.com/govseer/govseer-mcp",
+  "summary_en": "Read product compliance checks: EU CLP labels, green claims, Amazon claims, CPSC labs and HTS, US DOT.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://govseer-api-823928849037.europe-west1.run.app/mcp"
+  },
+  "registry_name": "com.govseer/compliance",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-24"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "CoinMarketCal",
+  "repo": "https://github.com/CoinMarketCal/coinmarketcal-api",
+  "summary_en": "Read crypto events calendar: dated, sourced and impact-scored events for 14,000+ coins.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://coinmarketcal.com/mcp"
+  },
+  "registry_name": "com.coinmarketcal/events",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-19"
+}

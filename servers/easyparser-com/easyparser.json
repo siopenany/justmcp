@@ -1,0 +1,31 @@
+{
+  "name": "Easyparser: Amazon Product & Seller Data",
+  "repo": "https://github.com/easyparser-com/mcp-easyparser",
+  "summary_en": "Read real-time Amazon product, seller, and search data for AI agents across 22 marketplaces.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "easyparser-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "easyparser-mcp"
+    ],
+    "env": [
+      {
+        "name": "EASYPARSER_API_KEY",
+        "secret": true,
+        "description": "Your Easyparser API key. Get a free key at"
+      }
+    ]
+  },
+  "registry_name": "com.easyparser/easyparser",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07"
+}

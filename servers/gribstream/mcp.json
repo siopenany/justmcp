@@ -1,0 +1,19 @@
+{
+  "name": "GribStream Weather MCP",
+  "repo": "https://github.com/GribStream/gribstream-mcp",
+  "summary_en": "Read nOAA and ECMWF weather forecast MCP for discovery, validation, and GribStream OAuth queries.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://gribstream.com/mcp"
+  },
+  "registry_name": "com.gribstream/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-18"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "American Cloud",
+  "repo": "https://github.com/American-Cloud/americancloud-mcp",
+  "summary_en": "Read manage American Cloud VMs, Kubernetes, databases, storage, networks and DNS from your AI assistant.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@americancloud/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@americancloud/mcp"
+    ],
+    "env": [
+      {
+        "name": "AMERICANCLOUD_API_TOKEN",
+        "secret": true,
+        "description": "American Cloud API token. Create one at"
+      }
+    ]
+  },
+  "registry_name": "com.americancloud/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-08"
+}
