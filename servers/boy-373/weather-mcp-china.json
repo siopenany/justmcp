@@ -1,0 +1,19 @@
+{
+  "name": "Weather Forecast MCP",
+  "repo": "https://github.com/boy-373/weather-mcp-china",
+  "summary_en": "Read mCP server for current weather and multi-day forecasts worldwide, Chinese city names and output.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.pianam.cn/weather-mcp/mcp"
+  },
+  "registry_name": "cn.pianam.mcp/weather-mcp-china",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-03"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Dataville",
+  "repo": "https://github.com/datavilleorg/dataville-mcp",
+  "summary_en": "Read sEC filings, Wikipedia, arXiv, US Census and more for AI agents, with every answer source-linked.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@dataville/dataville-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@dataville/dataville-mcp"
+    ],
+    "env": [
+      {
+        "name": "DATAVILLE_API_KEY",
+        "secret": true,
+        "description": "Dataville API key from"
+      },
+      {
+        "name": "DATAVILLE_API_BASE_URL",
+        "secret": false,
+        "description": "API base URL; defaults to"
+      }
+    ]
+  },
+  "registry_name": "com.dataville/dataville-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-12"
+}

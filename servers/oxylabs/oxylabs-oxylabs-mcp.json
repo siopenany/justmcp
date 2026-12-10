@@ -1,0 +1,20 @@
+{
+  "name": "oxylabs-oxylabs-mcp",
+  "repo": "https://github.com/oxylabs/oxylabs-mcp",
+  "summary_en": "Fetch and process content from specified URLs using the Oxylabs Web Scraper API.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://server.smithery.ai/@oxylabs/oxylabs-mcp/mcp"
+  },
+  "registry_name": "ai.smithery/oxylabs-oxylabs-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2025-09-18"
+}

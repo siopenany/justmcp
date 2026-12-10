@@ -1,0 +1,31 @@
+{
+  "name": "InsightSocial",
+  "repo": "https://github.com/insightsocial/cli",
+  "summary_en": "Read live public data from TikTok, LinkedIn, YouTube, X, Reddit and 17 more networks, via one key.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "insightsocial",
+    "command": "npx",
+    "args": [
+      "-y",
+      "insightsocial"
+    ],
+    "env": [
+      {
+        "name": "INSIGHTSOCIAL_API_KEY",
+        "secret": true,
+        "description": "InsightSocial API key (isklive...). Create one at Searching and describing endpoints work without it; calling one needs it."
+      }
+    ]
+  },
+  "registry_name": "app.insightsocial/insightsocial",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-23"
+}

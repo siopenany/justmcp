@@ -1,0 +1,19 @@
+{
+  "name": "FlickDirect Movie MCP Server",
+  "repo": "https://github.com/nrose101/flickdirect-movie-mcp-server",
+  "summary_en": "Read movie facts, international dates/ratings, credits-scene notices, news, reviews, videos and podcasts.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://connect.flickdirect.com/mcp"
+  },
+  "registry_name": "com.flickdirect.connect/flickdirect-connect",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-08"
+}

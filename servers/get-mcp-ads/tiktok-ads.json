@@ -1,0 +1,76 @@
+{
+  "name": "TikTok Ads",
+  "repo": "https://github.com/get-mcp-ads/tiktok-ads-mcp-server",
+  "summary_en": "Read tikTok Ads MCP server: 35 read tools, 30 opt-in preview-first writes.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@getmcpads/tiktok-ads-mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@getmcpads/tiktok-ads-mcp-server"
+    ],
+    "env": [
+      {
+        "name": "TIKTOK_ACCESS_TOKEN",
+        "secret": true,
+        "description": "TikTok Business API access token."
+      },
+      {
+        "name": "TIKTOK_APP_ID",
+        "secret": false,
+        "description": "App ID the token belongs to."
+      },
+      {
+        "name": "TIKTOK_ADVERTISER_IDS",
+        "secret": false,
+        "description": "Comma-separated advertiser IDs this server may access. Recommended; required from 3.0.0."
+      },
+      {
+        "name": "TIKTOK_APP_SECRET",
+        "secret": true,
+        "description": "App secret, for endpoints needing app authentication."
+      },
+      {
+        "name": "TIKTOK_ADVERTISER_ID",
+        "secret": false,
+        "description": "Default advertiser ID. When TIKTOKADVERTISERIDS is set, must be one of them."
+      },
+      {
+        "name": "TIKTOK_BC_ID",
+        "secret": false,
+        "description": "Default Business Center ID, for Business Center scoped reads."
+      },
+      {
+        "name": "TIKTOK_BUSINESS_CENTER_ID",
+        "secret": false,
+        "description": "Alias of TIKTOKBCID, read when TIKTOKBCID is unset."
+      },
+      {
+        "name": "TIKTOK_ENABLE_WRITES",
+        "secret": false,
+        "description": "true exposes 30 write tools. Defaults to false. Calls preview unless confirm is true."
+      },
+      {
+        "name": "TIKTOK_ENVIRONMENT",
+        "secret": false,
+        "description": "production (default) or sandbox. Sandbox binds every call to one advertiser ID."
+      },
+      {
+        "name": "LOG_LEVEL",
+        "secret": false,
+        "description": "debug, info (default), warn or error. Logs go to stderr."
+      }
+    ]
+  },
+  "registry_name": "com.getmcpads/tiktok-ads",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-08"
+}

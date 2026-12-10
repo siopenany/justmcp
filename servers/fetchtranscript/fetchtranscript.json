@@ -1,0 +1,30 @@
+{
+  "name": "FetchTranscript",
+  "repo": "https://github.com/fetchtranscript/mcp-server",
+  "summary_en": "Read youTube transcripts, video metadata, chapters, comments, channels and search for AI assistants.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "fetchtranscript-mcp",
+    "command": "uvx",
+    "args": [
+      "fetchtranscript-mcp"
+    ],
+    "env": [
+      {
+        "name": "FETCHTRANSCRIPT_API_KEY",
+        "secret": true,
+        "description": "Your FetchTranscript API key (starts with yt), from"
+      }
+    ]
+  },
+  "registry_name": "com.fetchtranscript/fetchtranscript",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-21"
+}

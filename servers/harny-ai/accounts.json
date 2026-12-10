@@ -1,0 +1,19 @@
+{
+  "name": "Harny Connected Accounts",
+  "repo": "https://github.com/harny-ai/skills",
+  "summary_en": "Read connect a user's Google Calendar, Gmail, Drive, Notion or Slack so your agent reads their data.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.harny.ai/accounts"
+  },
+  "registry_name": "ai.harny/accounts",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-11"
+}

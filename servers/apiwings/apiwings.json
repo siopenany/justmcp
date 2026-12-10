@@ -1,0 +1,36 @@
+{
+  "name": "APIWings",
+  "repo": "https://github.com/apiwings/apiwings-mcp",
+  "summary_en": "Read publish and schedule posts on Instagram, TikTok, LinkedIn, YouTube, X and more from AI agents.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@apiwings/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@apiwings/mcp"
+    ],
+    "env": [
+      {
+        "name": "APIWINGS_API_KEY",
+        "secret": true,
+        "description": "API key from the APIWings dashboard (awtest posts nothing, awlive publishes)"
+      },
+      {
+        "name": "APIWINGS_BASE_URL",
+        "secret": false,
+        "description": "API address (default"
+      }
+    ]
+  },
+  "registry_name": "com.apiwings/apiwings",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-08"
+}

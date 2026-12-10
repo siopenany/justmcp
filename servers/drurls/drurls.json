@@ -1,0 +1,19 @@
+{
+  "name": "DrUrls",
+  "repo": "https://github.com/DrUrls/mcp",
+  "summary_en": "Audit websites for SEO from your AI assistant: scores, issues with fixes, Google indexability.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://drurls.com/mcp"
+  },
+  "registry_name": "com.drurls/drurls",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-12"
+}

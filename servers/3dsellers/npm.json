@@ -1,0 +1,32 @@
+{
+  "name": "3Dsellers",
+  "repo": "https://github.com/3dsellers/ebay-mcp-server",
+  "summary_en": "Run eBay, Amazon, Walmart, Etsy and Shopify stores from your AI assistant. 170+ tools, no code.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "3dsellers-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "3dsellers-mcp"
+    ],
+    "env": [
+      {
+        "name": "THREEDSELLERS_TOKEN",
+        "secret": true,
+        "description": "Your 3Dsellers API token (Settings API / MCP Get API token in app.3dsellers.com)"
+      }
+    ]
+  },
+  "registry_name": "com.3dsellers/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-27",
+  "subfolder": "npm"
+}

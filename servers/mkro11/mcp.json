@@ -1,0 +1,19 @@
+{
+  "name": "EveryMkr — Custom Manufacturing Specs & Quotes",
+  "repo": "https://github.com/mkro11/everymkr",
+  "summary_en": "Search custom manufacturing blanks, load print/CAD specs, preflight files, and compare quotes.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.everymkr.com/mcp"
+  },
+  "registry_name": "com.everymkr/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-08"
+}

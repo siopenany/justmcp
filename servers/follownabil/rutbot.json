@@ -1,0 +1,19 @@
+{
+  "name": "Rutbot - SEO & GEO Audit",
+  "repo": "https://github.com/follownabil/rutbot-mcp",
+  "summary_en": "Read sEO and GEO audit: evidence and ready fixes for Google and AI search, with live page rechecks.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://rutbot.app/mcp"
+  },
+  "registry_name": "app.rutbot/rutbot",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-06"
+}

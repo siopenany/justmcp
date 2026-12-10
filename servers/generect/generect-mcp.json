@@ -1,0 +1,36 @@
+{
+  "name": "Generect",
+  "repo": "https://github.com/generect/generect_mcp",
+  "summary_en": "Read b2B lead and company data for AI agents: free search, pay only for emails, phones, profiles.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "generect-ultimate-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "generect-ultimate-mcp"
+    ],
+    "env": [
+      {
+        "name": "GENERECT_API_KEY",
+        "secret": true,
+        "description": "Your Generect API key from app.generect.com/settings/api (a test key returns fictional data for free)."
+      },
+      {
+        "name": "GENERECT_API_BASE",
+        "secret": false,
+        "description": "API base URL."
+      }
+    ]
+  },
+  "registry_name": "com.generect/generect-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-09"
+}

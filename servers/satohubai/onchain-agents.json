@@ -1,0 +1,24 @@
+{
+  "name": "Sato Hub: Build Onchain & Crypto Agents",
+  "repo": "https://github.com/satohubai/onchain-agents",
+  "summary_en": "Read build any crypto agent: x402, ERC-8004, wallets. Does a server take your key? Hosted? Maintained?",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@satohub/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@satohub/mcp"
+    ]
+  },
+  "registry_name": "ai.satohub/onchain-agents",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-29"
+}

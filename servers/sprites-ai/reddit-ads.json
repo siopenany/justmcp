@@ -1,0 +1,19 @@
+{
+  "name": "Reddit Ads (Sprites)",
+  "repo": "https://github.com/sprites-ai/reddit-ads-mcp-server",
+  "summary_en": "Read create and manage Reddit Ads campaigns by community and interest, with approvals.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.sprites.ai/mcp"
+  },
+  "registry_name": "ai.sprites/reddit-ads",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-05"
+}

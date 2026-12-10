@@ -1,0 +1,42 @@
+{
+  "name": "DIVZ PostgreSQL",
+  "repo": "https://github.com/agenciaraca/divz-mcp",
+  "summary_en": "Read managed PostgreSQL from Brazil: create databases, run SQL and migrations, branches, advisors.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@divz/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@divz/mcp"
+    ],
+    "env": [
+      {
+        "name": "DIVZ_API_KEY",
+        "secret": true,
+        "description": "API key from console.divz.com.br → Settings → API keys"
+      },
+      {
+        "name": "DIVZ_READ_ONLY",
+        "secret": false,
+        "description": "Set to 1 to hide tools that write"
+      },
+      {
+        "name": "DIVZ_PROJECT",
+        "secret": false,
+        "description": "Lock the server to one project (slug)"
+      }
+    ]
+  },
+  "registry_name": "br.com.divz/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-04"
+}

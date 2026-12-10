@@ -1,0 +1,20 @@
+{
+  "name": "pinkpixel-dev-web-scout-mcp",
+  "repo": "https://github.com/pinkpixel-dev/web-scout-mcp",
+  "summary_en": "Search the web and extract clean, readable text from webpages. Process multiple URLs at once to sp….",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://server.smithery.ai/@pinkpixel-dev/web-scout-mcp/mcp"
+  },
+  "registry_name": "ai.smithery/pinkpixel-dev-web-scout-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2025-09-20"
+}

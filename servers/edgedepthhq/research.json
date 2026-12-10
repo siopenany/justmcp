@@ -1,0 +1,31 @@
+{
+  "name": "EdgeDepth Research",
+  "repo": "https://github.com/edgedepthhq/edgedepth-research-mcp",
+  "summary_en": "Read test crypto-perpetual claims using recorded counts, baselines, and replay.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@edgedepth/research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@edgedepth/research-mcp"
+    ],
+    "env": [
+      {
+        "name": "EDGEDEPTH_API_KEY",
+        "secret": true,
+        "description": "Required for the stdio package. Hosted remote clients use browser OAuth instead."
+      }
+    ]
+  },
+  "registry_name": "com.edgedepth/research",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-06"
+}

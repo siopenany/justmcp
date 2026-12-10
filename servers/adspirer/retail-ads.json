@@ -1,0 +1,19 @@
+{
+  "name": "Adspirer Retail Ads",
+  "repo": "https://github.com/Adspirer/adspirer-retail-ads-claude-plugin",
+  "summary_en": "Read amazon Ads & Walmart Connect retail media: ACoS, ROAS, search terms, keywords, bids and budgets.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.adspirer.com/retail-ads"
+  },
+  "registry_name": "com.adspirer/retail-ads",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

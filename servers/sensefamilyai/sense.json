@@ -1,0 +1,19 @@
+{
+  "name": "Sense Family Organizer",
+  "repo": "https://github.com/sensefamilyai/sense-mcp",
+  "summary_en": "Read family calendar, reminders, lists, chores, rewards, recipes and meal plans for your whole family.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.getsense.ai/mcp/"
+  },
+  "registry_name": "ai.getsense/sense",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-09"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Framer by Sprites",
+  "repo": "https://github.com/sprites-ai/framer-mcp-server",
+  "summary_en": "Read framer for AI agents: researched posts and SEO fields written into your Framer CMS.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.sprites.ai/mcp"
+  },
+  "registry_name": "ai.sprites/framer",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-05"
+}

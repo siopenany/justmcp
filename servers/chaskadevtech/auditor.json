@@ -1,0 +1,19 @@
+{
+  "name": "Chaska web auditor",
+  "repo": "https://github.com/chaskadevtech/chaska-agent-ready",
+  "summary_en": "Read free read-only web audit: speed, SEO, AI visibility, business data and security of a public site.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://chaskadev.com/mcp"
+  },
+  "registry_name": "com.chaskadev/auditor",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-01"
+}

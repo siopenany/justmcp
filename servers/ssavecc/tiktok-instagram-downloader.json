@@ -1,0 +1,31 @@
+{
+  "name": "ssave.cc — TikTok & Instagram Downloader",
+  "repo": "https://github.com/ssavecc/ssave-mcp-server",
+  "summary_en": "Extract & download TikTok, Instagram, YouTube, Douyin media — HD, no watermark, MP3 export.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@ssavecc/mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@ssavecc/mcp-server"
+    ],
+    "env": [
+      {
+        "name": "YOUR_API_KEY",
+        "secret": true,
+        "description": "Your API key for the service"
+      }
+    ]
+  },
+  "registry_name": "cc.ssave/tiktok-instagram-downloader",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-22"
+}

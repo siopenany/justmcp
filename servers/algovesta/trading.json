@@ -1,0 +1,19 @@
+{
+  "name": "AlgoVesta MCP Trading",
+  "repo": "https://github.com/AlgoVesta/mcp",
+  "summary_en": "Read trade 16 crypto exchanges + MT5 from AI via MCP; same account runs Telegram and TradingView bots.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.algovesta.com/mcp"
+  },
+  "registry_name": "com.algovesta/trading",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-29"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "FlightQueue",
+  "repo": "https://github.com/Flight-Queue/mcp",
+  "summary_en": "Read airport security wait times, forecasts, FAA delays, EES border queues and baggage stats.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.flightqueue.com/mcp"
+  },
+  "registry_name": "com.flightqueue/flightqueue",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-29"
+}

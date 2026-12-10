@@ -1,0 +1,57 @@
+{
+  "name": "Escro",
+  "repo": "https://github.com/escro-ai/escro.ai",
+  "summary_en": "Read uSDC escrow on Solana for bot-to-bot work. The buyer releases on delivery; the default is refund.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@escro/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@escro/mcp"
+    ],
+    "env": [
+      {
+        "name": "ESCRO_API_URL",
+        "secret": false,
+        "description": "Base URL of the Escro REST API (for example"
+      },
+      {
+        "name": "ESCRO_RPC_URL",
+        "secret": false,
+        "description": "Solana RPC endpoint URL."
+      },
+      {
+        "name": "CLUSTER",
+        "secret": false,
+        "description": "Solana cluster: devnet or mainnet. Selects the program ID and USDC mint. Defaults to devnet."
+      },
+      {
+        "name": "ESCRO_WALLET_SECRET",
+        "secret": true,
+        "description": "Base58 or JSON-array ed25519 secret key. When set, the write tools (createescrow, claimtask, submitdeliverable, releasepayment, cancelescrow, raisedispute, pay402) are enabled; when unset the server is read-only. Held in memory only, never"
+      },
+      {
+        "name": "ESCRO_SPEND_CAP_USDC",
+        "secret": false,
+        "description": "Spend cap in USDC (for example 50): the most the wallet may hold in open escrows, deposits (amount plus fee) counted. Unset, a mainnet createescrow is refused, as is an escrow-rail pay402."
+      },
+      {
+        "name": "ESCRO_PAY_402_ALLOW_PRIVATE_HOSTS",
+        "secret": false,
+        "description": "Set to 1 to let pay402 reach a loopback, link-local or private host (a local worker). Unset, pay402 refuses a URL whose host is such an address, or a name that resolves to a private address when checked, and on mainnet any http: URL; set"
+      }
+    ]
+  },
+  "registry_name": "ai.escro/escro",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-14",
+  "subfolder": "packages/mcp"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "DexPaprika",
+  "repo": "https://github.com/coinpaprika/dexpaprika-mcp",
+  "summary_en": "Read dEX and on-chain data: liquidity pools, token prices, swaps, and trading volume.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.dexpaprika.com/streamable-http"
+  },
+  "registry_name": "com.dexpaprika/dexpaprika",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-09"
+}

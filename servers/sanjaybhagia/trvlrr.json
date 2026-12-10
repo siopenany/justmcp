@@ -1,0 +1,19 @@
+{
+  "name": "Trvlrr",
+  "repo": "https://github.com/sanjaybhagia/trvlrr-mcp",
+  "summary_en": "Read your travel history and upcoming trips: flights, stays, activities, places, photos and stats.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://trvlrr.app/mcp"
+  },
+  "registry_name": "app.trvlrr/trvlrr",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-02"
+}

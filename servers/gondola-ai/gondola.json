@@ -1,0 +1,19 @@
+{
+  "name": "Gondola: Travel for AI Agents",
+  "repo": "https://github.com/gondola-ai/gondola-mcp",
+  "summary_en": "Read the travel infrastructure built for AI agents: search and book flights, hotels, and rental cars.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.gondola.ai/mcp"
+  },
+  "registry_name": "ai.gondola/gondola",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-24"
+}

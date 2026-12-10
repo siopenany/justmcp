@@ -1,0 +1,24 @@
+{
+  "name": "mcp",
+  "repo": "https://github.com/bykarantelicom/bykaranteli-mcp",
+  "summary_en": "Read crypto derivatives data: funding, OI, liquidations, options, ETF flows. Free account key required.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "bykaranteli-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "bykaranteli-mcp"
+    ]
+  },
+  "registry_name": "com.bykaranteli/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-09"
+}

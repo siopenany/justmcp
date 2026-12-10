@@ -1,0 +1,20 @@
+{
+  "name": "ActableSite AI Crawler Monitor",
+  "repo": "https://github.com/unitedideas/actablesite-mcp",
+  "summary_en": "Check AI crawler robots.txt policy and monitor public-site policy, sitemap, and llms.txt changes.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://actablesite.com/mcp/"
+  },
+  "registry_name": "com.actablesite/ai-crawler-robots-monitor",
+  "thin": true,
+  "status": "active",
+  "added": "2026-07-13"
+}

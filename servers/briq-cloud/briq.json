@@ -1,0 +1,20 @@
+{
+  "name": "briq",
+  "repo": "https://github.com/briq-cloud/briq-mcp",
+  "summary_en": "Read give your agent its own cloud: Postgres, Redis, a sandbox or any Docker image, in one MCP call.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.briq.cloud/mcp"
+  },
+  "registry_name": "cloud.briq/briq",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-19"
+}

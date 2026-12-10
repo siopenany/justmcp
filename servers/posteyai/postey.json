@@ -1,0 +1,19 @@
+{
+  "name": "Postey: AI social media manager for Instagram, LinkedIn, X",
+  "repo": "https://github.com/posteyai/skills",
+  "summary_en": "Read create, schedule and publish posts to Instagram, LinkedIn, X, TikTok, YouTube and 4 more networks.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.postey.ai/mcp"
+  },
+  "registry_name": "ai.postey/postey",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-03"
+}

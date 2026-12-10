@@ -1,0 +1,21 @@
+{
+  "name": "APICK 구글 키워드 검색",
+  "repo": "https://github.com/lead788/apick-mcp-servers",
+  "summary_en": "Read google keyword search: return web search results (link, title, snippet) for a keyword.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://apick.app/mcp/google-search-api"
+  },
+  "registry_name": "app.apick/google-search-api",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07",
+  "subfolder": "features/google-search-api"
+}

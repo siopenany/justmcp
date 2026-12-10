@@ -1,0 +1,20 @@
+{
+  "name": "Conqueror",
+  "repo": "https://github.com/Shipper-dot-now/conqueror-skills",
+  "summary_en": "Read turns SEO insight into page changes: keyword research, SERP and rank data, rewrites you approve.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://winwith.conquerorapp.com/mcp"
+  },
+  "registry_name": "com.conquerorapp/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-07"
+}

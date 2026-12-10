@@ -1,0 +1,36 @@
+{
+  "name": "mcp",
+  "repo": "https://github.com/shumi-ai/shumi-mcp",
+  "summary_en": "Read crypto market intelligence: prices, funding rates, narratives, regime, and delta-neutral research.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@shumi-ai/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@shumi-ai/mcp"
+    ],
+    "env": [
+      {
+        "name": "SHUMI_TOKEN",
+        "secret": true,
+        "description": "Shumi API key (shumisk). Create one at"
+      },
+      {
+        "name": "SHUMI_API_URL",
+        "secret": false,
+        "description": "Override the API base URL (defaults to the production coinrotator-ai endpoint)."
+      }
+    ]
+  },
+  "registry_name": "ai.shumi/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-14"
+}

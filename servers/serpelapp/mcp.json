@@ -1,0 +1,19 @@
+{
+  "name": "Serpel",
+  "repo": "https://github.com/Serpelapp/serpel-plugin",
+  "summary_en": "Read sEO rankings, search performance, keyword opportunities, competitors and site audits.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://serpel.app/mcp"
+  },
+  "registry_name": "app.serpel/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-11"
+}

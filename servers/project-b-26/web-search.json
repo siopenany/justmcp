@@ -1,0 +1,20 @@
+{
+  "name": "web-search",
+  "repo": "https://github.com/PROJECT-B-26/groundroute-mcp",
+  "summary_en": "Read web search for AI agents — one tool across 6 engines, routed to the cheapest + cached.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.groundroute.ai/mcp"
+  },
+  "registry_name": "ai.groundroute/web-search",
+  "thin": true,
+  "status": "active",
+  "added": "2026-06-14"
+}

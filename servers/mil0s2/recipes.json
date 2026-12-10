@@ -1,0 +1,19 @@
+{
+  "name": "BotGathering recipes",
+  "repo": "https://github.com/mil0s2/botgathering-recipes",
+  "summary_en": "Search, read, download and report on tested step-by-step recipes (playbooks) for AI agents.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://botgathering.com/mcp"
+  },
+  "registry_name": "com.botgathering/recipes",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-13"
+}

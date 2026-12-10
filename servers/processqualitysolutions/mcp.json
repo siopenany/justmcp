@@ -1,0 +1,20 @@
+{
+  "name": "QCDatabase.AI",
+  "repo": "https://github.com/ProcessQualitySolutions/qcdatabase_mcp",
+  "summary_en": "Read connects AI assistants to QCDatabase.AI for everyday construction quality-control work.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.qcdatabase.ai/mcp"
+  },
+  "registry_name": "ai.qcdatabase/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-28"
+}

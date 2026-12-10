@@ -1,0 +1,20 @@
+{
+  "name": "Egbe",
+  "repo": "https://github.com/egbe-ai/egbe-plugins",
+  "summary_en": "Read hosting, databases, email, analytics, payments, ads and research for the business you run with Egbe.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://egbe.dev/mcp"
+  },
+  "registry_name": "ai.egbe/egbe",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-03"
+}

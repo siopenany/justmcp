@@ -1,0 +1,19 @@
+{
+  "name": "AdvertiserLeads",
+  "repo": "https://github.com/hunterInt/advertiserleads-mcp",
+  "summary_en": "Read ecommerce brands that just started, scaled or stopped Meta ads, with store platform and pixels.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://advertiserleads.com/mcp"
+  },
+  "registry_name": "com.advertiserleads/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-31"
+}

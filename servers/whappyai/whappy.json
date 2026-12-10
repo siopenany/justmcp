@@ -1,0 +1,19 @@
+{
+  "name": "Whappy",
+  "repo": "https://github.com/whappyAI/whappy-ai-plugins",
+  "summary_en": "Read build and rehearse WhatsApp and Instagram AI-setter campaigns, and read leads, chats and results.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.whappy.ai/mcp"
+  },
+  "registry_name": "ai.whappy/whappy",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-22"
+}

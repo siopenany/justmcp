@@ -1,0 +1,42 @@
+{
+  "name": "DBHub",
+  "repo": "https://github.com/bytebase/dbhub",
+  "summary_en": "Query PostgreSQL, MySQL, SQLite, and other databases through one DBHub process.",
+  "description_en": "DBHub's README says one process can connect to PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, ClickHouse, and SQLite. The default tools it names are execute_sql and search_objects. The README's stdio example passes the database URL with --dsn. With --dsn alone, execute_sql can write; a TOML file with readonly = true keeps it read-only. This directory has not called the server.",
+  "categories": ["databases-analytics"],
+  "tasks": ["database query", "sql"],
+  "transport": "stdio",
+  "install": {
+    "npm": "@bytebase/dbhub",
+    "command": "npx",
+    "args": ["-y", "@bytebase/dbhub@latest"],
+    "env": [
+      {
+        "name": "DBHUB_DSN",
+        "secret": true,
+        "required_for": "the Codex plugin path",
+        "description": "Database URL. The README's npx example passes the same URL as --dsn instead of this variable."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "execute_sql",
+      "description": "Run a SQL statement. The README says this can write unless readonly mode is configured."
+    },
+    {
+      "name": "search_objects",
+      "description": "Search schemas, tables, columns, indexes, and procedures."
+    }
+  ],
+  "limits_en": [
+    "execute_sql can write when the server is started with --dsn and no readonly config.",
+    "The README says read-only mode is a guardrail, not a permission boundary. Use a database user that cannot write.",
+    "The README says the older @modelcontextprotocol/server-postgres package is archived."
+  ],
+  "license": "MIT",
+  "registry_name": "io.github.bytebase/dbhub",
+  "docs_url": "https://github.com/bytebase/dbhub",
+  "status": "active",
+  "added": "2026-12-10"
+}

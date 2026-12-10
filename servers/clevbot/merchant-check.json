@@ -1,0 +1,19 @@
+{
+  "name": "x402 Merchant Check",
+  "repo": "https://github.com/clevbot/merchant-check-mcp-",
+  "summary_en": "Read pre-payment merchant trust checks for x402 agents on Base and Solana.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.gradientdecisions.com/mcp"
+  },
+  "registry_name": "com.gradientdecisions/merchant-check",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-19"
+}

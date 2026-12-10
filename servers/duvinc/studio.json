@@ -1,0 +1,20 @@
+{
+  "name": "Grid82 Studio",
+  "repo": "https://github.com/DuvInc/grid82-skills",
+  "summary_en": "Read build Grid82 business apps: databases, user roles, permission rules, pages and workflows.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://studio.grid82.com/mcp"
+  },
+  "registry_name": "com.grid82/studio",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-22"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "EuroScrape: Leads and companies",
+  "repo": "https://github.com/EuroScrape-eu/apify-data",
+  "summary_en": "Read french company data (SIRENE, BODACC), EU VAT checks, local leads without a website and tech stacks.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.apify.com/?tools=euroscrape/france-companies,euroscrape/google-maps-no-website-leads,euroscrape/no-website-leads,euroscrape/vat-validator,euroscrape/company-identity,euroscrape/website-intelligence,euroscrape/bodacc-scraper,euroscrape/france-company-signals"
+  },
+  "registry_name": "com.euroscrape/company-leads",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-01"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Document Tools",
+  "repo": "https://github.com/nguyenhieuec/agent-tools-plugins",
+  "summary_en": "Read count words, translate a web page you own, or make a calendar .ics or CSV file.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://docs.openkrill.app/mcp"
+  },
+  "registry_name": "app.openkrill/docs",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-21",
+  "subfolder": "plugins/office"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "CaptureBatch",
+  "repo": "https://github.com/capturebatch/website-screenshot-mcp-server",
+  "summary_en": "Read screenshot many web pages at once, repeat on a schedule and keep a dated history for 12 months.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "capturebatch-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "capturebatch-mcp"
+    ]
+  },
+  "registry_name": "com.capturebatch/capturebatch",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-28"
+}

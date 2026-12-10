@@ -1,0 +1,19 @@
+{
+  "name": "Contendeo",
+  "repo": "https://github.com/0xKaroshi/contendeo-mcp",
+  "summary_en": "Read video understanding for Claude: transcript plus what's on screen. YouTube, Instagram, TikTok, X.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://contendeo.app/mcp?ref=registry"
+  },
+  "registry_name": "app.contendeo/contendeo",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-09"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Evaboot",
+  "repo": "https://github.com/evaboot-team/evaboot-mcp",
+  "summary_en": "Extract LinkedIn Sales Navigator leads and find or validate their professional emails.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.evaboot.com/mcp"
+  },
+  "registry_name": "com.evaboot/evaboot",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-01"
+}

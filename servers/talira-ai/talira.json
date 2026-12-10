@@ -1,0 +1,20 @@
+{
+  "name": "Talira",
+  "repo": "https://github.com/talira-ai/talira-mcp",
+  "summary_en": "Search engine for software: find tools that already solve a problem before you build.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.talira.ai/mcp"
+  },
+  "registry_name": "ai.talira/talira",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-05"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "adamamer20-paper-search-mcp-openai",
+  "repo": "https://github.com/adamamer20/paper-search-mcp-openai",
+  "summary_en": "Search and download academic papers from arXiv, PubMed, bioRxiv, medRxiv, Google Scholar, Semantic….",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://server.smithery.ai/@adamamer20/paper-search-mcp-openai/mcp"
+  },
+  "registry_name": "ai.smithery/adamamer20-paper-search-mcp-openai",
+  "thin": true,
+  "status": "active",
+  "added": "2025-09-18"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "AurelianFlo: Sanctions Screening for Crypto Wallets and",
+  "repo": "https://github.com/kelm2021/aurelianflo-public",
+  "summary_en": "Read oFAC wallet and name screening, EDD memos, exposure reports, review queues, watchlists. Free to use.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.aurelianflo.com/mcp"
+  },
+  "registry_name": "com.aurelianflo/core",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-15",
+  "subfolder": "submission"
+}

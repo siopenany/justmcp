@@ -1,0 +1,19 @@
+{
+  "name": "Adanos",
+  "repo": "https://github.com/adanos-software/adanos-mcp",
+  "summary_en": "Read stock and ETF buzz and sentiment on Reddit, X, News and Polymarket, plus your watchlist.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://adanos.com/mcp"
+  },
+  "registry_name": "com.adanos/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-28"
+}

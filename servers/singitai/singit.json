@@ -1,0 +1,20 @@
+{
+  "name": "SingIt x402",
+  "repo": "https://github.com/SingItAi/singit-mcp",
+  "summary_en": "Read chat, web search, page reading and market data; owner-set daily and per-request key limits (USDC).",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.singitai.app/mcp"
+  },
+  "registry_name": "app.singitai/singit",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-10"
+}

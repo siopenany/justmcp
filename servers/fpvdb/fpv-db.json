@@ -1,0 +1,19 @@
+{
+  "name": "FPV-DB",
+  "repo": "https://github.com/fpvdb/fpv-db-mcp",
+  "summary_en": "Read specs of FPV drone parts and every Betaflight/INAV CLI setting by release; checks a pasted diff.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://fpv-db.com/mcp"
+  },
+  "registry_name": "com.fpv-db/fpv-db",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-08"
+}

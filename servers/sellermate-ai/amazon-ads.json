@@ -1,0 +1,19 @@
+{
+  "name": "amazon-ads",
+  "repo": "https://github.com/SellerMate-AI/amazon-ads-mcp",
+  "summary_en": "Read ask your Amazon Ads account anything and act with guardrails. Remote MCP, OAuth, free to connect.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.sellermate.ai/mcp/sse"
+  },
+  "registry_name": "ai.sellermate/amazon-ads",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-03"
+}

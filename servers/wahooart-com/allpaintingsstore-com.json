@@ -1,0 +1,20 @@
+{
+  "name": "AllPaintingsStore Trade Art Catalog",
+  "repo": "https://github.com/WahooArt-com/art-search-mcp",
+  "summary_en": "Read wholesale art for hotels and trade: search paintings, check stock, price any size at volume.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://direct.allpaintingsstore.com/mcp/"
+  },
+  "registry_name": "com.allpaintingsstore/art-search",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-10",
+  "subfolder": "servers/allpaintingsstore.com"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "file2markdown",
+  "repo": "https://github.com/Robinhill85/file2markdown-mcp",
+  "summary_en": "Convert docs and web pages to clean Markdown: PDF, DOCX, XLSX, EPUB, scans, URLs. Batch of 10.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.file2markdown.ai/mcp"
+  },
+  "registry_name": "ai.file2markdown/file2markdown",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-12"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "WeatherRadar.ca Canada Weather & Water Intelligence",
+  "repo": "https://github.com/browoz/weatherradar-mcp",
+  "summary_en": "Read live Canada radar, alerts, AQHI, Bill 118 logs, 2,627 river gauges, AAFC drought & Ontario aquifers.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://weatherradar.ca/mcp"
+  },
+  "registry_name": "ca.weatherradar/canada-weather",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-02"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "FlightPlan",
+  "repo": "https://github.com/sledmonkey/getflightplan",
+  "summary_en": "Read agents file a plan before work, see what is in flight, and record what changed and why.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "getflightplan",
+    "command": "uvx",
+    "args": [
+      "getflightplan"
+    ],
+    "env": [
+      {
+        "name": "FLIGHTPLAN_API_KEY",
+        "secret": true,
+        "description": "Your FlightPlan credential. uvx getflightplan login creates one and stores it in ~/.config/flightplan/env."
+      }
+    ]
+  },
+  "registry_name": "com.getflightplan/flightplan",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-03"
+}

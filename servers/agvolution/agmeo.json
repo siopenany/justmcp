@@ -1,0 +1,19 @@
+{
+  "name": "agmeo",
+  "repo": "https://github.com/AGVOLUTION/agmeo-mcp-connector",
+  "summary_en": "Read farm data from agmeo: fields, operations, soil, satellite, weather, nitrogen planning and reports.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://agmeo.com/api/mcp"
+  },
+  "registry_name": "com.agmeo/agmeo",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-03"
+}

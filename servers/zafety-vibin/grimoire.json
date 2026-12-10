@@ -1,0 +1,20 @@
+{
+  "name": "Grimoire for Gamemasters",
+  "repo": "https://github.com/zafety-vibin/grimoire-mcp",
+  "summary_en": "Read d&D and TTRPG campaign manager for GMs: your AI reads and writes a live, typed campaign database.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.ttrpg.bot/mcp"
+  },
+  "registry_name": "bot.ttrpg/grimoire",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-05"
+}

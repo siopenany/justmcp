@@ -1,0 +1,52 @@
+{
+  "name": "App Store and Google Play",
+  "repo": "https://github.com/foreverworks/mcps",
+  "summary_en": "Read and answer App Store and Google Play reviews, and see TestFlight feedback and crash logs.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@foreverworks/mcp-app-stores",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@foreverworks/mcp-app-stores"
+    ],
+    "env": [
+      {
+        "name": "ASC_KEY_ID",
+        "secret": false,
+        "description": "For the App Store: the App Store Connect API key's id (10 characters)."
+      },
+      {
+        "name": "ASC_ISSUER_ID",
+        "secret": false,
+        "description": "For the App Store: the issuer id App Store Connect shows above your team keys."
+      },
+      {
+        "name": "ASC_PRIVATE_KEY_FILE",
+        "secret": false,
+        "description": "For the App Store: path of the .p8 key file App Store Connect let you download."
+      },
+      {
+        "name": "PLAY_SERVICE_ACCOUNT_FILE",
+        "secret": false,
+        "description": "For Google Play: path of the service account's JSON key."
+      },
+      {
+        "name": "PLAY_PACKAGES",
+        "secret": false,
+        "description": "For Google Play: the package names to answer for, comma-separated, e.g. com.example.app."
+      }
+    ]
+  },
+  "registry_name": "com.foreverworks/app-stores",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-28",
+  "subfolder": "servers/app-stores"
+}

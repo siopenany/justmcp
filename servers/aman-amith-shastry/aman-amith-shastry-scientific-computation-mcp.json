@@ -1,0 +1,19 @@
+{
+  "name": "aman-amith-shastry-scientific-computation-mcp",
+  "repo": "https://github.com/Aman-Amith-Shastry/scientific_computation_mcp",
+  "summary_en": "Read this MCP server enables users to perform scientific computations regarding linear algebra and vect….",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://server.smithery.ai/@Aman-Amith-Shastry/scientific_computation_mcp/mcp"
+  },
+  "registry_name": "ai.smithery/Aman-Amith-Shastry-scientific_computation_mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2025-09-12"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Buzzfy",
+  "repo": "https://github.com/Buzzfy/buzzfy",
+  "summary_en": "Read manage your Instagram in chat: stats, comments, DMs, publishing and scheduling after you approve.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.buzzfy.co/mcp"
+  },
+  "registry_name": "co.buzzfy/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-21"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Playwright MCP",
+  "repo": "https://github.com/microsoft/playwright-mcp",
+  "summary_en": "Open a page in a local browser, snapshot it, and click or type with Playwright.",
+  "description_en": "The README says this server lets a client drive a browser through Playwright accessibility snapshots. The standard install is npx @playwright/mcp@latest and does not list an API key. Documented tools include browser_navigate, browser_snapshot, browser_click, and browser_type. This directory has not called the server.",
+  "categories": ["browser-automation"],
+  "tasks": ["browser automation"],
+  "transport": "stdio",
+  "install": {
+    "npm": "@playwright/mcp",
+    "command": "npx",
+    "args": ["-y", "@playwright/mcp@latest"]
+  },
+  "tools": [
+    {
+      "name": "browser_navigate",
+      "description": "Navigate to a URL. Title and description from the README tool list."
+    },
+    {
+      "name": "browser_snapshot",
+      "description": "Capture an accessibility snapshot of the current page."
+    },
+    {
+      "name": "browser_click",
+      "description": "Click an element using a reference from the page snapshot."
+    },
+    {
+      "name": "browser_type",
+      "description": "Type into an element. Named in the README tool list."
+    }
+  ],
+  "limits_en": [
+    "The standard config starts a local browser. It does not document a cloud browser.",
+    "The README lists many more browser tools than the four named here."
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.microsoft/playwright-mcp",
+  "docs_url": "https://github.com/microsoft/playwright-mcp",
+  "status": "active",
+  "added": "2026-12-10"
+}

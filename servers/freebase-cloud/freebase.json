@@ -1,0 +1,20 @@
+{
+  "name": "freebase.cloud",
+  "repo": "https://github.com/freebase-cloud/free-database-mcp-server",
+  "summary_en": "Read free cloud databases over MCP: query, store, list and annotate across 15 engines.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://freebase.cloud/api/mcp/%7Btoken%7D"
+  },
+  "registry_name": "cloud.freebase/freebase",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-18"
+}

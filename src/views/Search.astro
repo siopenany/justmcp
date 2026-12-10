@@ -67,6 +67,7 @@ const payload = JSON.stringify(directory).replace(/</g, "\\u003c");
         article.className = "result";
         const link = document.createElement("a");
         link.href = item.href;
+        link.className = "arrow";
         link.textContent = item.name;
         const paragraph = document.createElement("p");
         paragraph.textContent = item.summary;
@@ -85,7 +86,7 @@ const payload = JSON.stringify(directory).replace(/</g, "\\u003c");
         if (!search?.results?.length) return false;
         const loaded = await Promise.all(search.results.slice(0, 20).map((result: { data: () => Promise<{ url: string; meta: { title: string }; excerpt: string }> }) => result.data()));
         results.innerHTML = loaded
-          .map((item) => `<article class="result"><a href="${item.url}">${item.meta.title}</a><p>${item.excerpt}</p></article>`)
+          .map((item) => `<article class="result"><a class="arrow" href="${item.url}">${item.meta.title}</a><p>${item.excerpt}</p></article>`)
           .join("");
         return true;
       } catch {

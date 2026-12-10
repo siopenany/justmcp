@@ -1,0 +1,19 @@
+{
+  "name": "SavedThat",
+  "repo": "https://github.com/limerentt/savedthat-claude-plugin",
+  "summary_en": "Search your saved Reels, TikToks and YouTube videos and creator libraries by what was said.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://savedthat.app/api/mcp/me"
+  },
+  "registry_name": "app.savedthat/library",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-09"
+}

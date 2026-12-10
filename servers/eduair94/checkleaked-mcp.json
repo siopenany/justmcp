@@ -1,0 +1,32 @@
+{
+  "name": "CheckLeaked",
+  "repo": "https://github.com/eduair94/CheckLeakedCC",
+  "summary_en": "Search breach databases, crack hashes, run OSINT lookups, and monitor accounts via CheckLeaked.cc.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "checkleakedcc",
+    "command": "npx",
+    "args": [
+      "-y",
+      "checkleakedcc"
+    ],
+    "env": [
+      {
+        "name": "CHECKLEAKED_API_KEY",
+        "secret": true,
+        "description": "CheckLeaked API key (bot token) from Optional: the free tools (breach registry, k-anonymity checks) work without it."
+      }
+    ]
+  },
+  "registry_name": "cc.checkleaked/checkleaked-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-06"
+}

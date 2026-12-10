@@ -1,0 +1,19 @@
+{
+  "name": "Sous Chef",
+  "repo": "https://github.com/mysouschef/sous-chef-mcp",
+  "summary_en": "Read save, import and edit recipes as interactive cards in ChatGPT and Claude, synced to your iPhone.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.mysouschef.app/mcp"
+  },
+  "registry_name": "app.mysouschef/sous-chef",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-04"
+}

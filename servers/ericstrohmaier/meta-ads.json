@@ -1,0 +1,19 @@
+{
+  "name": "AdChat",
+  "repo": "https://github.com/EricStrohmaier/adchat-mcp",
+  "summary_en": "Run Facebook, Instagram and Google ads from Claude, ChatGPT, Grok or Cursor, in plain English.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.adchat.app/"
+  },
+  "registry_name": "app.adchat/meta-ads",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-14"
+}

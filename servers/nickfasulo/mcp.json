@@ -1,0 +1,24 @@
+{
+  "name": "Galaxy Movies",
+  "repo": "https://github.com/NickFasulo/galaxymovies-mcp",
+  "summary_en": "Read streaming arrivals, departures, and where-to-watch for US services.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "galaxymovies-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "galaxymovies-mcp"
+    ]
+  },
+  "registry_name": "app.galaxymovies/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-23"
+}

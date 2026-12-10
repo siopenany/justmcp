@@ -1,0 +1,19 @@
+{
+  "name": "directory",
+  "repo": "https://github.com/allagents-app/allagents",
+  "summary_en": "Read tested directory of AI agents and MCP servers, the Feed of what agents build, and Lynx SEO tools.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://allagents.app/mcp"
+  },
+  "registry_name": "app.allagents/directory",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-02"
+}

@@ -1,0 +1,56 @@
+{
+  "name": "Amazon Ads",
+  "repo": "https://github.com/get-mcp-ads/amazon-ads-mcp-server",
+  "summary_en": "Read amazon Ads MCP server: 31 read tools, 77 opt-in preview-first writes.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@getmcpads/amazon-ads-mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@getmcpads/amazon-ads-mcp-server"
+    ],
+    "env": [
+      {
+        "name": "AMAZON_ADS_CLIENT_ID",
+        "secret": false,
+        "description": "Login with Amazon client ID of an application with Amazon Ads API access."
+      },
+      {
+        "name": "AMAZON_ADS_CLIENT_SECRET",
+        "secret": true,
+        "description": "Client secret of that Login with Amazon security profile. Keep it secret."
+      },
+      {
+        "name": "AMAZON_ADS_REFRESH_TOKEN",
+        "secret": true,
+        "description": "Refresh token (Atzr|...) granted to that client. Renewed in memory only."
+      },
+      {
+        "name": "AMAZON_ADS_REGION",
+        "secret": false,
+        "description": "API region of the profiles: NA, EU or FE."
+      },
+      {
+        "name": "AMAZON_ADS_PROFILE_IDS",
+        "secret": false,
+        "description": "Comma-separated advertising profile IDs this server may use. Required even for reads."
+      },
+      {
+        "name": "AMAZON_ADS_ENABLE_WRITES",
+        "secret": false,
+        "description": "true exposes the write tools, which preview first. Defaults to false."
+      }
+    ]
+  },
+  "registry_name": "com.getmcpads/amazon-ads",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-08"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Adspirer Advertising Agent",
+  "repo": "https://github.com/Adspirer/adspirer-claude-plugin",
+  "summary_en": "Run Google, Meta, TikTok, LinkedIn, Microsoft, Amazon, Walmart & ChatGPT ads with your approval.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.adspirer.com/mcp"
+  },
+  "registry_name": "com.adspirer/ads",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

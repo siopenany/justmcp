@@ -1,0 +1,20 @@
+{
+  "name": "Slackline",
+  "repo": "https://github.com/wakeshift/apps",
+  "summary_en": "Read chat with your AI agents from Slack: each gets a thread in your DM, and your replies there wake it.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://slackline.wakeshift.ai/mcp"
+  },
+  "registry_name": "ai.wakeshift/slackline",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-04",
+  "subfolder": "slackline"
+}

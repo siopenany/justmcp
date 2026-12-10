@@ -1,0 +1,19 @@
+{
+  "name": "DolarVivo LATAM FX & Crypto Rates",
+  "repo": "https://github.com/mayonero/dolarvivo-mcp",
+  "summary_en": "Read live LATAM exchange rates (Blue, MEP, Pix, Crypto, Chile, UY, PY, BO, PE, CO, MX) & EUR/USD.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://dolarvivo.com/mcp"
+  },
+  "registry_name": "com.dolarvivo/fx-latam",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-09"
+}

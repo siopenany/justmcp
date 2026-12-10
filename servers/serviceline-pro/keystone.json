@@ -1,0 +1,19 @@
+{
+  "name": "Keystone",
+  "repo": "https://github.com/ServiceLine-Pro/keystone-mcp",
+  "summary_en": "Read your AI does the work in your business apps: calls, Google Maps rankings, ads, reviews and websites.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://keystonecloud.ai/mcp"
+  },
+  "registry_name": "ai.keystonecloud/keystone",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-25"
+}

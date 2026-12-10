@@ -1,0 +1,24 @@
+{
+  "name": "DidYouSEO",
+  "repo": "https://github.com/Sathish27/didyouseo-mcp",
+  "summary_en": "Read sEO audits, Search Console, GA4, keyword and backlink data for Claude, ChatGPT and Cursor.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@didyouseo/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@didyouseo/mcp"
+    ]
+  },
+  "registry_name": "com.didyouseo/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-20"
+}

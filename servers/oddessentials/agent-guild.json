@@ -1,0 +1,24 @@
+{
+  "name": "Agent Guild",
+  "repo": "https://github.com/oddessentials/agent-guild",
+  "summary_en": "Read see and steer Claude Code, Codex, Antigravity, Grok, Docker Agent and shell sessions in Agent Guild.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@oddessentials/agent-guild",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@oddessentials/agent-guild"
+    ]
+  },
+  "registry_name": "ai.oddessentials/agent-guild",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-16"
+}

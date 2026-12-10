@@ -1,0 +1,19 @@
+{
+  "name": "Salesforce by Sprites",
+  "repo": "https://github.com/sprites-ai/salesforce-mcp-server",
+  "summary_en": "Read salesforce for marketing agents: leads, pipeline and won deals beside ad spend.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.sprites.ai/mcp"
+  },
+  "registry_name": "ai.sprites/salesforce",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-05"
+}

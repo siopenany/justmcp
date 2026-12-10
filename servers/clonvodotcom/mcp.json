@@ -1,0 +1,20 @@
+{
+  "name": "Clonvo",
+  "repo": "https://github.com/clonvodotcom/mcp",
+  "summary_en": "Read web search, scraping, crawling, research, a browser agent, and company and people data.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.clonvo.com/mcp"
+  },
+  "registry_name": "com.clonvo/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-10"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "YoutubeToText",
+  "repo": "https://github.com/Supreme-Ventures-BV/youtubetotext-mcp",
+  "summary_en": "Read transcribe YouTube videos to text, make subtitle files (SRT or VTT) and burn subtitles into a video.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.youtubetotext.ai/mcp"
+  },
+  "registry_name": "ai.youtubetotext/youtubetotext",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-01"
+}

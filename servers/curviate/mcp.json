@@ -1,0 +1,19 @@
+{
+  "name": "mcp",
+  "repo": "https://github.com/Curviate/curviate-mcp",
+  "summary_en": "Read linkedIn actions for AI agents: search, messaging, posts and invites, as hosted MCP tools.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.curviate.com/mcp"
+  },
+  "registry_name": "com.curviate/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-16"
+}

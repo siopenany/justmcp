@@ -1,0 +1,19 @@
+{
+  "name": "DenkOps",
+  "repo": "https://github.com/DenkOpsAI/denkops-mcp",
+  "summary_en": "Read deploy APIs, MCP servers and scheduled jobs on managed EU hosting. Sign in with Google or GitHub.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://denkops.com/mcp"
+  },
+  "registry_name": "com.denkops/denkops",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-09"
+}

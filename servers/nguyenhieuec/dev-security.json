@@ -1,0 +1,21 @@
+{
+  "name": "DESIGN.md Linter & Extractor",
+  "repo": "https://github.com/nguyenhieuec/agent-tools-plugins",
+  "summary_en": "Read lint and diff DESIGN.md files with the official Google linter, or write one from a web page.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://designmd.openkrill.app/mcp"
+  },
+  "registry_name": "app.openkrill/design-md",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-16",
+  "subfolder": "plugins/dev-security"
+}

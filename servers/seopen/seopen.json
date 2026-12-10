@@ -1,0 +1,19 @@
+{
+  "name": "SEOpen",
+  "repo": "https://github.com/SEOpen/seopen-agent",
+  "summary_en": "Read sEO data for agents: Search Console, rankings, site audits, AI visibility, backlinks and fixes.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.getseopen.com/api/mcp"
+  },
+  "registry_name": "com.getseopen/seopen",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-25"
+}

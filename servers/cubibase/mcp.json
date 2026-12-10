@@ -1,0 +1,53 @@
+{
+  "name": "CubiBase",
+  "repo": "https://github.com/cubibase/cubibase-agent",
+  "summary_en": "Read operate CubiBase PostgreSQL backends: projects, schema, rows, SQL, storage, functions, logs, docs.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@cubibasehq/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@cubibasehq/mcp"
+    ],
+    "env": [
+      {
+        "name": "CUBIBASE_TOKEN",
+        "secret": true,
+        "description": "Personal access token (cbpat...) from Console → Account → Access tokens. Scopes: read, write, admin."
+      },
+      {
+        "name": "CUBIBASE_SERVICE_KEY",
+        "secret": true,
+        "description": "Optional project secret key (cbsec...) enabling Data API and messaging send/read tools as the service actor. RLS still applies."
+      },
+      {
+        "name": "CUBIBASE_API_URL",
+        "secret": false,
+        "description": "Control plane base URL. Defaults to"
+      },
+      {
+        "name": "CUBIBASE_READ_ONLY",
+        "secret": false,
+        "description": "Set to 1 to hide every mutating tool (safe exploration mode)."
+      },
+      {
+        "name": "CUBIBASE_FEATURES",
+        "secret": false,
+        "description": "Comma-separated tool groups: projects,database,storage,functions,messaging,data,observability,docs. Defaults to all."
+      }
+    ]
+  },
+  "registry_name": "com.cubibase/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-08",
+  "subfolder": "packages/mcp"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "OpenSEO",
+  "repo": "https://github.com/every-app/open-seo",
+  "summary_en": "Read keyword research, site audits, rank tracking and AI visibility for your AI agent.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.openseo.so/mcp"
+  },
+  "registry_name": "com.everyapp/openseo",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-13"
+}

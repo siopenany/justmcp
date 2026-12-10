@@ -1,0 +1,20 @@
+{
+  "name": "Suprsonic",
+  "repo": "https://github.com/O-mega-Enterprise/suprsonic-mcp",
+  "summary_en": "Read 25+ unified agent tools: search, web scraping, screenshots, email & company enrichment, via OAuth.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://suprsonic.ai/v1/mcp"
+  },
+  "registry_name": "ai.suprsonic/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-04"
+}

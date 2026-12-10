@@ -1,0 +1,19 @@
+{
+  "name": "YouTube Transcript + YouTube Search MCP",
+  "repo": "https://github.com/tubeagentkit/youtube-mcp",
+  "summary_en": "Read youTube transcripts, search, channel browsing, and playlists for AI agents via MCP.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://getyoutubetranscript.com/api/mcp"
+  },
+  "registry_name": "com.getyoutubetranscript/youtube-transcript-and-youtube-search",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-02"
+}

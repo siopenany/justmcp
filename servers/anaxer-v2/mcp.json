@@ -1,0 +1,41 @@
+{
+  "name": "Anaxer",
+  "repo": "https://github.com/Anaxer-v2/anaxer-mcp",
+  "summary_en": "Read solana DEX data: trades, transfers, prices, metadata, launches, wallet history, live tails.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@anaxer/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@anaxer/mcp"
+    ],
+    "env": [
+      {
+        "name": "ANAXER_API_KEY",
+        "secret": true,
+        "description": "Anaxer API key (Bearer). Set in the MCP host config — never pass as a tool argument."
+      },
+      {
+        "name": "ANAXER_BASE_URL",
+        "secret": false,
+        "description": "REST API base URL. Defaults to (local gateway:"
+      },
+      {
+        "name": "ANAXER_WS_URL",
+        "secret": false,
+        "description": "WebSocket URL override. Defaults to derived from ANAXERBASEURL → …/v1/stream."
+      }
+    ]
+  },
+  "registry_name": "com.anaxer/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-11"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Domain Mail Check",
+  "repo": "https://github.com/nguyenhieuec/agent-tools-plugins",
+  "summary_en": "Check a domain's email DNS, whether Gmail and Outlook accept its mail, and its registration.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mailcheck.openkrill.app/mcp"
+  },
+  "registry_name": "app.openkrill/mailcheck",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-21",
+  "subfolder": "plugins/web-email"
+}

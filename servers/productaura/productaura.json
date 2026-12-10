@@ -1,0 +1,31 @@
+{
+  "name": "Product Aura",
+  "repo": "https://github.com/productaura/productaura",
+  "summary_en": "Read listing and ad images for Amazon, Etsy, Shopify, TikTok Shop and social ads, from one product photo.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "productaura",
+    "command": "npx",
+    "args": [
+      "-y",
+      "productaura"
+    ],
+    "env": [
+      {
+        "name": "PRODUCTAURA_API_KEY",
+        "secret": true,
+        "description": "Product Aura API key (Settings → API keys). Needed for every tool except listpacks."
+      }
+    ]
+  },
+  "registry_name": "co.productaura/productaura",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-07"
+}

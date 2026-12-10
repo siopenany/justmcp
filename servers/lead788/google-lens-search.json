@@ -1,0 +1,21 @@
+{
+  "name": "APICK 구글 렌즈 검색(이미지로 검색)",
+  "repo": "https://github.com/lead788/apick-mcp-servers",
+  "summary_en": "Read reverse image search: upload an image and get visually matching web pages and labels.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://apick.app/mcp/google-lens-search"
+  },
+  "registry_name": "app.apick/google-lens-search",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07",
+  "subfolder": "features/google-lens-search"
+}

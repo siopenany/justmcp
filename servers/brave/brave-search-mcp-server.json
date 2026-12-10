@@ -1,0 +1,45 @@
+{
+  "name": "Brave Search MCP Server",
+  "repo": "https://github.com/brave/brave-search-mcp-server",
+  "summary_en": "Search the web, images, videos, and local places with the Brave Search MCP server.",
+  "description_en": "The README's stdio install is npx -y @brave/brave-search-mcp-server --transport stdio with BRAVE_API_KEY. Documented tools include brave_web_search, brave_local_search, and brave_video_search. The README says full local-search results need a Pro plan and otherwise fall back to web search. This directory has not called the server.",
+  "categories": ["search-scraping"],
+  "tasks": ["web search", "local search"],
+  "transport": "stdio",
+  "install": {
+    "npm": "@brave/brave-search-mcp-server",
+    "command": "npx",
+    "args": ["-y", "@brave/brave-search-mcp-server", "--transport", "stdio"],
+    "env": [
+      {
+        "name": "BRAVE_API_KEY",
+        "secret": true,
+        "required_for": "search tools",
+        "description": "Brave Search API key. The README says BRAVE_API_KEY_FILE can be used instead."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "brave_web_search",
+      "description": "Web search with the filters documented in the README, including country, language, count, and freshness."
+    },
+    {
+      "name": "brave_local_search",
+      "description": "Local business and place search. The README says full results need a Pro plan."
+    },
+    {
+      "name": "brave_video_search",
+      "description": "Video search. Named in the README tool list."
+    }
+  ],
+  "limits_en": [
+    "Needs BRAVE_API_KEY or BRAVE_API_KEY_FILE.",
+    "The README says full local-search results require a Pro plan and otherwise fall back to web search."
+  ],
+  "license": "MIT",
+  "registry_name": "io.github.brave/brave-search-mcp-server",
+  "docs_url": "https://github.com/brave/brave-search-mcp-server",
+  "status": "active",
+  "added": "2026-12-10"
+}

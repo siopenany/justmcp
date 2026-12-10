@@ -1,0 +1,19 @@
+{
+  "name": "CRMSynQ",
+  "repo": "https://github.com/yy-lpm/crmsynq-mcp",
+  "summary_en": "Read keep HubSpot, Pipedrive, Zoho CRM, Bigin and Recruit contacts up to date from LinkedIn profiles.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.crmsynq.com/api/mcp"
+  },
+  "registry_name": "com.crmsynq/crmsynq",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-26"
+}

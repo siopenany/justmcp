@@ -1,0 +1,19 @@
+{
+  "name": "CreatorsCompanion",
+  "repo": "https://github.com/Amine-Mhiri/creatorscompanion-plugin",
+  "summary_en": "Read write Reels, TikTok, LinkedIn, X, YouTube and newsletter content in your own voice.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.creatorscompanion.app/mcp"
+  },
+  "registry_name": "app.creatorscompanion/creatorscompanion",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-17"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "OctoTrip Flights",
+  "repo": "https://github.com/octotrip/flights",
+  "summary_en": "Read free, no-login flight search with real-time pricing from multiple airlines.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.octotrip.app/flights/mcp"
+  },
+  "registry_name": "app.octotrip/flights",
+  "thin": true,
+  "status": "active",
+  "added": "2026-06-28"
+}

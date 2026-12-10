@@ -1,0 +1,31 @@
+{
+  "name": "HasData Google Flights",
+  "repo": "https://github.com/HasData/google-flights-mcp",
+  "summary_en": "Read google Flights itineraries with fares, legs, carbon emissions and price history, as JSON.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@hasdata/google-flights-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@hasdata/google-flights-mcp"
+    ],
+    "env": [
+      {
+        "name": "HASDATA_API_KEY",
+        "secret": true,
+        "description": "HasData API key, created at app.hasdata.com. 1,000 free credits every month, no card."
+      }
+    ]
+  },
+  "registry_name": "com.hasdata/google-flights",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-24"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "cp0x public data",
+  "repo": "https://github.com/cp0x-org/cp0x-mcp",
+  "summary_en": "Read-only cp0x data: referral deals and races, DeFi geo-restrictions, and x402 catalogs.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.cp0x.com/mcp"
+  },
+  "registry_name": "com.cp0x/public-data",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-26"
+}

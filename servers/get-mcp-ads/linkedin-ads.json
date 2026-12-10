@@ -1,0 +1,71 @@
+{
+  "name": "LinkedIn Ads",
+  "repo": "https://github.com/get-mcp-ads/linkedin-ads-mcp-server",
+  "summary_en": "Read linkedIn Ads MCP server: 18 read tools, 15 opt-in preview-first writes.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@getmcpads/linkedin-ads-mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@getmcpads/linkedin-ads-mcp-server"
+    ],
+    "env": [
+      {
+        "name": "LINKEDIN_ADS_ACCESS_TOKEN",
+        "secret": true,
+        "description": "Member access token from your own LinkedIn app, with rads and radsreporting. Keep it secret."
+      },
+      {
+        "name": "LINKEDIN_ADS_REFRESH_TOKEN",
+        "secret": true,
+        "description": "Programmatic refresh token. With the client ID and secret, the token is renewed in memory."
+      },
+      {
+        "name": "LINKEDIN_ADS_CLIENT_ID",
+        "secret": false,
+        "description": "Client ID of your LinkedIn app, needed for refresh."
+      },
+      {
+        "name": "LINKEDIN_ADS_CLIENT_SECRET",
+        "secret": true,
+        "description": "Client secret of your LinkedIn app, needed for refresh."
+      },
+      {
+        "name": "LINKEDIN_ADS_ACCOUNT_IDS",
+        "secret": false,
+        "description": "Comma-separated numeric ad account IDs this server may access, 1 to 100. Required even for reads."
+      },
+      {
+        "name": "LINKEDIN_ADS_SCOPES",
+        "secret": false,
+        "description": "Scopes actually granted to the token. When set, writes require rwads."
+      },
+      {
+        "name": "LINKEDIN_ADS_ENABLE_WRITES",
+        "secret": false,
+        "description": "true exposes the 15 write tools. Defaults to false."
+      },
+      {
+        "name": "LINKEDIN_ADS_API_VERSION",
+        "secret": false,
+        "description": "LinkedIn-Version header as YYYYMM. Defaults to 202608."
+      },
+      {
+        "name": "LINKEDIN_ADS_LOG_LEVEL",
+        "secret": false,
+        "description": "debug, info, warn or error. Logs go to stderr. Defaults to info."
+      }
+    ]
+  },
+  "registry_name": "com.getmcpads/linkedin-ads",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-08"
+}

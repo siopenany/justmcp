@@ -1,0 +1,19 @@
+{
+  "name": "Greenlit Books",
+  "repo": "https://github.com/greenlitbooks/mcp",
+  "summary_en": "Search the Greenlit AI books, read any chapter one free, and look up the terms they define.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://greenlitbooks.com/api/mcp"
+  },
+  "registry_name": "com.greenlitbooks/catalog",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-22"
+}

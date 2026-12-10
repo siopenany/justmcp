@@ -1,0 +1,19 @@
+{
+  "name": "Limonene",
+  "repo": "https://github.com/M-Abozaid/limonene-mcp",
+  "summary_en": "Read-only Amazon seller analytics: sales, Buy Box, FBA inventory, alerts, revenue and fees.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://limonene.app/api/mcp"
+  },
+  "registry_name": "app.limonene/limonene",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-17"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Preferly",
+  "repo": "https://github.com/preferly-ai/preferly-mcp",
+  "summary_en": "Read free AI visibility checks for any website: AI crawler access, llms.txt, schema, business info.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.preferly.ai/mcp"
+  },
+  "registry_name": "ai.preferly/preferly",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-14"
+}

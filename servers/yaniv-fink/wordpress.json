@@ -1,0 +1,19 @@
+{
+  "name": "WP Agent - WordPress publishing & management with Claude",
+  "repo": "https://github.com/yaniv-fink/wp-agent-mcp",
+  "summary_en": "Read wordPress MCP server: publish posts, AI images, SEO and full site management, self-hosted.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.getwpagent.com/mcp"
+  },
+  "registry_name": "com.getwpagent/wordpress",
+  "thin": true,
+  "status": "active",
+  "added": "2026-07-03"
+}

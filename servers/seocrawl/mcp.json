@@ -1,0 +1,20 @@
+{
+  "name": "SEOcrawl AI",
+  "repo": "https://github.com/SEOcrawl/seocrawl-mcp",
+  "summary_en": "Read sEO MCP server: Search Console, GA4, Crawler and AI visibility across 6 AI engines.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.seocrawl.ai/"
+  },
+  "registry_name": "ai.seocrawl/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-19"
+}

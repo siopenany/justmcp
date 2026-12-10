@@ -1,0 +1,20 @@
+{
+  "name": "Nimrod",
+  "repo": "https://github.com/mixelpixx/Nimrod",
+  "summary_en": "Read web search with quality scores; web pages are read on your computer by the local server.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://nimrod.orchis.ai/mcp"
+  },
+  "registry_name": "ai.orchis/nimrod",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-15"
+}

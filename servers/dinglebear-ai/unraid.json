@@ -1,0 +1,56 @@
+{
+  "name": "Unraid RMCP",
+  "repo": "https://github.com/dinglebear-ai/unraid",
+  "summary_en": "Read rust MCP server and CLI for Unraid GraphQL operations across NAS, Docker, VM, and storage workflows.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@dinglebear/unraid",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@dinglebear/unraid"
+    ],
+    "env": [
+      {
+        "name": "UNRAID_API_URL",
+        "secret": false,
+        "description": "Full Unraid GraphQL endpoint URL."
+      },
+      {
+        "name": "UNRAID_API_KEY",
+        "secret": true,
+        "description": "Unraid API key."
+      },
+      {
+        "name": "UNRAID_RMCP_VERSION",
+        "secret": false,
+        "description": "Optional GitHub release tag override for the downloaded Unraid RMCP binary."
+      },
+      {
+        "name": "UNRAID_RMCP_REPO",
+        "secret": false,
+        "description": "Optional GitHub owner/repo override for release asset downloads."
+      },
+      {
+        "name": "UNRAID_RMCP_RELEASE_BASE_URL",
+        "secret": false,
+        "description": "Optional release download base URL override."
+      },
+      {
+        "name": "RUST_LOG",
+        "secret": false,
+        "description": "Tracing filter for Unraid RMCP logs."
+      }
+    ]
+  },
+  "registry_name": "ai.dinglebear/unraid",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-24"
+}

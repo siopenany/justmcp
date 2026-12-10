@@ -1,0 +1,20 @@
+{
+  "name": "Store Catalog",
+  "repo": "https://github.com/agenttoolworks/mcp-servers",
+  "summary_en": "Read shopify and WooCommerce product catalogs for agents: list, search, full product with barcodes.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://storecatalog.agenttoolworks.com/mcp"
+  },
+  "registry_name": "com.agenttoolworks/storecatalog",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-01",
+  "subfolder": "storecatalog"
+}

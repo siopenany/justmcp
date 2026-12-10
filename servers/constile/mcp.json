@@ -1,0 +1,37 @@
+{
+  "name": "Constile",
+  "repo": "https://github.com/Constile/constile-mcp",
+  "summary_en": "Read reads web pages for an assistant and handles Constile ads the way the person chose.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "constile-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "constile-mcp"
+    ],
+    "env": [
+      {
+        "name": "CONSTILE_PREFS",
+        "secret": false,
+        "description": "Where the person's choice is saved. Default: ~/.config/constile/preferences.json"
+      },
+      {
+        "name": "CONSTILE_UA",
+        "secret": false,
+        "description": "The user agent the tool fetches pages with."
+      }
+    ]
+  },
+  "registry_name": "app.constile/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-22"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Arbitron",
+  "repo": "https://github.com/arbitron-team/arbitron-api",
+  "summary_en": "Read crypto perp funding, spreads and listings, plus your own Arbitron cards, trades, PnL and docs.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://arbitron.app/mcp"
+  },
+  "registry_name": "app.arbitron/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-24"
+}

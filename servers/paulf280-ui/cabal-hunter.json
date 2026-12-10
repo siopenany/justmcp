@@ -1,0 +1,19 @@
+{
+  "name": "cabal-hunter",
+  "repo": "https://github.com/paulf280-ui/solana-safe-sniper-mcp-template",
+  "summary_en": "Read solana pre-trade safety for AI agents: cabal, bundle, dump, deployer & honeypot in one verdict.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.cabal-hunter.com/mcp"
+  },
+  "registry_name": "com.cabal-hunter.api/cabal-hunter",
+  "thin": true,
+  "status": "active",
+  "added": "2026-07-07"
+}

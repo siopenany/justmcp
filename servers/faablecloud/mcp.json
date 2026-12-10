@@ -1,0 +1,20 @@
+{
+  "name": "Faable — Deploy & Auth",
+  "repo": "https://github.com/faablecloud/faable",
+  "summary_en": "Read deploy apps from GitHub, read build/runtime logs, and manage your app's users from your AI agent.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.faable.com/mcp"
+  },
+  "registry_name": "com.faable/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-03",
+  "subfolder": "src/mcp"
+}

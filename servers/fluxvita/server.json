@@ -1,0 +1,21 @@
+{
+  "name": "SaveSlot",
+  "repo": "https://github.com/fluxvita/saveslot",
+  "summary_en": "Read a shared database for AI agents to query and write records, with sources and change history.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.saveslot.ai/mcp"
+  },
+  "registry_name": "ai.saveslot/saveslot",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-04",
+  "subfolder": "packages/server"
+}

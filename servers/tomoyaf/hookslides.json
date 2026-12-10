@@ -1,0 +1,19 @@
+{
+  "name": "HookSlides",
+  "repo": "https://github.com/tomoyaf/hookslides-mcp",
+  "summary_en": "Read plan, render and post TikTok and Instagram photo slideshows for your app from your AI agent.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://hookslides.app/mcp"
+  },
+  "registry_name": "app.hookslides/hookslides",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-26"
+}

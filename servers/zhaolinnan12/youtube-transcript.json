@@ -1,0 +1,19 @@
+{
+  "name": "CleanTranscript YouTube Transcript MCP",
+  "repo": "https://github.com/zhaolinnan12/youtube-transcript-toolkit",
+  "summary_en": "Read free stateless Remote MCP server for clean, timestamp-free YouTube & Shorts transcripts.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://cleantranscript.com/mcp"
+  },
+  "registry_name": "com.cleantranscript/youtube-transcript",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-09"
+}

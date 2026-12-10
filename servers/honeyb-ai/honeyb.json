@@ -1,0 +1,19 @@
+{
+  "name": "Honeyb",
+  "repo": "https://github.com/Honeyb-AI/honeyb-mcp",
+  "summary_en": "Read real answers from 12 live AI apps, not model APIs: which brands they name and cite. Plus SEO data.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://platform.honeyb.ai/mcp"
+  },
+  "registry_name": "ai.honeyb/honeyb",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-04"
+}

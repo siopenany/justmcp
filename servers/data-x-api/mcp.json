@@ -1,0 +1,31 @@
+{
+  "name": "DataXAPI",
+  "repo": "https://github.com/data-x-api/dataxapi-mcp",
+  "summary_en": "Read market data for AI agents: WeChat, Xiaohongshu, Douyin, TikTok, X and 16 more. Pay per call.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@dataxapi/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@dataxapi/mcp"
+    ],
+    "env": [
+      {
+        "name": "DATAXAPI_API_KEY",
+        "secret": true,
+        "description": "Your DataXAPI key (dx...); find, describe and account status work without one"
+      }
+    ]
+  },
+  "registry_name": "com.dataxapi/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-27"
+}

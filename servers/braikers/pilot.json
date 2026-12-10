@@ -1,0 +1,19 @@
+{
+  "name": "Pilot by Braike",
+  "repo": "https://github.com/BRAIKERS/pilot-mcp",
+  "summary_en": "Read google Ads, Meta, TikTok, LinkedIn, GA4 and Search Console in your AI assistant, with analyses.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.pilot.braike.com/mcp"
+  },
+  "registry_name": "com.braike/pilot",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-19"
+}

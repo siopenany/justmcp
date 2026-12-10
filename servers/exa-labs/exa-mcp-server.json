@@ -1,0 +1,32 @@
+{
+  "name": "Exa MCP Server",
+  "repo": "https://github.com/exa-labs/exa-mcp-server",
+  "summary_en": "Search the web and read a page as markdown through the Exa MCP server.",
+  "description_en": "The README's default install is the hosted Exa MCP endpoint recorded in install.url. Default tools are web_search_exa and web_fetch_exa. Optional tools, including agent_run, are enabled with a tools query parameter, and the README says Exa Agent requires OAuth or an API key. This directory has not called the server.",
+  "categories": ["search-scraping"],
+  "tasks": ["web search", "page extraction"],
+  "transport": "streamable-http",
+  "install": {
+    "npm": "exa-mcp-server",
+    "url": "https://mcp.exa.ai/mcp"
+  },
+  "tools": [
+    {
+      "name": "web_search_exa",
+      "description": "Search the web and return page content. Listed as a default tool in the README."
+    },
+    {
+      "name": "web_fetch_exa",
+      "description": "Read a webpage as markdown from one or more URLs. Listed as a default tool in the README."
+    }
+  ],
+  "limits_en": [
+    "agent_run is optional and the README says it requires OAuth or an API key.",
+    "Appending a tools query parameter replaces the default tool list."
+  ],
+  "license": "MIT",
+  "registry_name": "ai.exa/exa",
+  "docs_url": "https://github.com/exa-labs/exa-mcp-server",
+  "status": "active",
+  "added": "2026-12-10"
+}

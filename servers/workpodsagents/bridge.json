@@ -1,0 +1,26 @@
+{
+  "name": "Agent Ready by WorkPods",
+  "repo": "https://github.com/WorkPodsAgents/agent-ready",
+  "summary_en": "Check any page or site for search engines, AI answers (GEO) and AI agents (AXO).",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@workpods/agent-ready",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@workpods/agent-ready"
+    ]
+  },
+  "registry_name": "ai.workpods/agent-ready",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-06",
+  "subfolder": "bridge"
+}

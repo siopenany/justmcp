@@ -1,0 +1,19 @@
+{
+  "name": "GetVidFB Downloader",
+  "repo": "https://github.com/huuhuybn/getvidfb-mcp",
+  "summary_en": "Read download links for public Facebook, TikTok and Pinterest videos, reels, images and GIFs.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.getvidfb.com/mcp"
+  },
+  "registry_name": "com.getvidfb/downloader",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-04"
+}

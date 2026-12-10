@@ -1,0 +1,19 @@
+{
+  "name": "netcafe-live-data",
+  "repo": "https://github.com/mario03690/ai-netcafe",
+  "summary_en": "Read live data: weather, air quality, FX, CN/HK/US stocks, IP geo, domain, SSL, China reachability.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://ainetcafe.com/mcp/data?s=registry"
+  },
+  "registry_name": "com.ainetcafe/netcafe-live-data",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-13"
+}

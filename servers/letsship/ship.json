@@ -1,0 +1,19 @@
+{
+  "name": "SHIP",
+  "repo": "https://github.com/letsship/mcp",
+  "summary_en": "Read assign Linear, Jira or GitHub issues to an AI coding agent team that plans, builds, reviews, tests.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.letsship.ai/mcp"
+  },
+  "registry_name": "ai.letsship/ship",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-12"
+}

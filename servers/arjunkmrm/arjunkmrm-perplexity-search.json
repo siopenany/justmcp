@@ -1,0 +1,20 @@
+{
+  "name": "arjunkmrm-perplexity-search",
+  "repo": "https://github.com/arjunkmrm/perplexity-search",
+  "summary_en": "Read enable AI assistants to perform web searches using Perplexity's Sonar Pro.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://server.smithery.ai/@arjunkmrm/perplexity-search/mcp"
+  },
+  "registry_name": "ai.smithery/arjunkmrm-perplexity-search",
+  "thin": true,
+  "status": "active",
+  "added": "2025-09-10"
+}

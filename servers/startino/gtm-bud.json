@@ -1,0 +1,19 @@
+{
+  "name": "GTM Bud",
+  "repo": "https://github.com/startino/gtmbud-mcp",
+  "summary_en": "Read build, launch and monitor GTM Bud LinkedIn outbound campaigns and answer lead replies.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://gtmbud.com/mcp"
+  },
+  "registry_name": "com.gtmbud/gtm-bud",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-15"
+}

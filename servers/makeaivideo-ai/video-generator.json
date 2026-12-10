@@ -1,0 +1,31 @@
+{
+  "name": "MakeAIVideo",
+  "repo": "https://github.com/makeaivideo-ai/mcp",
+  "summary_en": "Read aI video generator: make TikTok, Reels and Shorts videos with voiceover and captions, and post them.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@makeaivideo/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@makeaivideo/mcp"
+    ],
+    "env": [
+      {
+        "name": "MAKEAIVIDEO_API_KEY",
+        "secret": true,
+        "description": "Your MakeAIVideo API key (mav...), from"
+      }
+    ]
+  },
+  "registry_name": "ai.makeaivideo/video-generator",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-23"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "SAP MCP Server",
+  "repo": "https://github.com/OOBE-PROTOCOL/sap-mcp",
+  "summary_en": "Read solana-native MCP gateway for SAP, DeFi tools, SNS identity, and x402 payments.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@oobe-protocol-labs/sap-mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@oobe-protocol-labs/sap-mcp-server"
+    ],
+    "env": [
+      {
+        "name": "SAP_MCP_ALLOW_ENV_CONFIG_OVERRIDE",
+        "secret": false,
+        "description": "Keep SAP MCP pointed at the active profile manager instead of stale client env overrides."
+      },
+      {
+        "name": "SAP_LOG_LEVEL",
+        "secret": false,
+        "description": "Runtime log level for local SAP MCP stdio sessions."
+      }
+    ]
+  },
+  "registry_name": "ai.oobeprotocol.sap.mcp/sap-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-07-13"
+}

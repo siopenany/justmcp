@@ -212,6 +212,16 @@ function toEntry(server, meta) {
   return { owner, slug, entry };
 }
 
+async function fetchTimed(url, options = {}, ms = 15_000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ms);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function verifyPublicRepo(repoUrl) {
   const parts = repoParts(repoUrl);
   if (!parts) return "skip";
@@ -222,6 +232,7 @@ async function verifyPublicRepo(repoUrl) {
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
   if (token) headers.authorization = `Bearer ${token}`;
   const repo = await fetchGithubRepo(parts.owner, parts.name, headers);
+  if (repo.kind === "timeout") return "timeout";
   if (repo.kind === "rate_limit" || repo.kind === "network" || repo.kind === "transient") {
     console.error(
       `\nGitHub ${repo.kind}${repo.status ? ` (${repo.status})` : ""} while checking ${parts.owner}/${parts.name}. Stopped so unverified listings are not written.`,
@@ -230,6 +241,7 @@ async function verifyPublicRepo(repoUrl) {
   }
   if (repo.kind !== "ok" || repo.body?.private || repo.body?.archived) return "skip";
   const readme = await fetchGithubReadme(parts.owner, parts.name, headers);
+  if (readme.kind === "timeout") return "timeout";
   if (readme.kind === "rate_limit" || readme.kind === "network" || readme.kind === "transient") {
     console.error(
       `\nGitHub README check ${readme.kind}${readme.status ? ` (${readme.status})` : ""} for ${parts.owner}/${parts.name}. Stopped.`,
@@ -246,15 +258,15 @@ async function reachable(entry) {
   const url = entry.install.url;
   try {
     if (npm) {
-      const response = await fetch(`https://registry.npmjs.org/${npm.replace("/", "%2F")}`);
+      const response = await fetchTimed(`https://registry.npmjs.org/${npm.replace("/", "%2F")}`);
       return response.ok;
     }
     if (pypi) {
-      const response = await fetch(`https://pypi.org/pypi/${encodeURIComponent(pypi)}/json`);
+      const response = await fetchTimed(`https://pypi.org/pypi/${encodeURIComponent(pypi)}/json`);
       return response.ok;
     }
     if (url) {
-      const response = await fetch(url, { method: "HEAD", redirect: "follow" });
+      const response = await fetchTimed(url, { method: "HEAD", redirect: "follow" });
       return [200, 201, 204, 301, 302, 401, 403, 405].includes(response.status);
     }
   } catch {
@@ -278,13 +290,20 @@ let pages = 0;
 let written = 0;
 let seen = 0;
 let stopped = false;
+let timeouts = 0;
 
 while (pages < maxPages && written < limit && !stopped) {
   const url = new URL("https://registry.modelcontextprotocol.io/v0/servers");
   url.searchParams.set("version", "latest");
   url.searchParams.set("limit", "100");
   if (cursor) url.searchParams.set("cursor", cursor);
-  const response = await fetch(url);
+  let response;
+  try {
+    response = await fetchTimed(url, {}, 30_000);
+  } catch (error) {
+    console.error(`Registry request failed: ${error instanceof Error ? error.message : error}`);
+    process.exit(1);
+  }
   if (!response.ok) {
     console.error(`Registry request failed: ${response.status}`);
     process.exit(1);
@@ -308,6 +327,17 @@ while (pages < maxPages && written < limit && !stopped) {
       stopped = true;
       break;
     }
+    if (repoCheck === "timeout") {
+      timeouts += 1;
+      console.error(`\nGitHub timed out for ${built.entry.repo}. Skipped.`);
+      if (timeouts >= 5) {
+        console.error("Five GitHub timeouts in a row. Stopped.");
+        stopped = true;
+        break;
+      }
+      continue;
+    }
+    timeouts = 0;
     if (repoCheck !== "ok") continue;
     if (!(await reachable(built.entry))) continue;
     const dir = path.join(SERVERS_DIR, built.owner);
@@ -323,7 +353,7 @@ while (pages < maxPages && written < limit && !stopped) {
   cursor = body.metadata?.nextCursor || "";
   pages += 1;
   if (!cursor || servers.length === 0) break;
-  process.stdout.write(`\rscanned ${seen} registry rows, wrote ${written}`);
+  fs.writeSync(1, `scanned ${seen} registry rows, wrote ${written}\n`);
 }
 
 console.log(`\nImported ${written} thin listings after scanning ${seen} registry rows (${pages} pages).`);

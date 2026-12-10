@@ -1,0 +1,19 @@
+{
+  "name": "Brandye",
+  "repo": "https://github.com/brandye-fr/mcp",
+  "summary_en": "Read aI product quizzes, shopping assistant and product Q&A for Shopify, set up from your AI agent.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.brandye.com/mcp"
+  },
+  "registry_name": "com.brandye/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-29"
+}

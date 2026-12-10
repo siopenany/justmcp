@@ -1,0 +1,19 @@
+{
+  "name": "Shopify (Sprites)",
+  "repo": "https://github.com/sprites-ai/shopify-mcp-server",
+  "summary_en": "Read Shopify orders by channel and manage products, pages and blog posts, with approvals.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.sprites.ai/mcp"
+  },
+  "registry_name": "ai.sprites/shopify",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-05"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Geekflare",
+  "repo": "https://github.com/geekflare/geekflare-api-mcp",
+  "summary_en": "Read web scraping, search, screenshots and website checks for AI agents. Hosted, sign-in or API key.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@geekflare/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@geekflare/mcp"
+    ],
+    "env": [
+      {
+        "name": "API_KEY",
+        "secret": true,
+        "description": "Your Geekflare API key"
+      }
+    ]
+  },
+  "registry_name": "com.geekflare/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-27"
+}

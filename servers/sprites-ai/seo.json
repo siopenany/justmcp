@@ -1,0 +1,19 @@
+{
+  "name": "SEO by Sprites",
+  "repo": "https://github.com/sprites-ai/seo-mcp-server",
+  "summary_en": "Read sEO for AI agents: keyword research, posts written into your CMS, page edits with approval.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.sprites.ai/mcp"
+  },
+  "registry_name": "ai.sprites/seo",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-05"
+}

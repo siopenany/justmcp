@@ -1,0 +1,46 @@
+{
+  "name": "ZendIQ",
+  "repo": "https://github.com/ZendIQ/ZendIQ-Agent-API",
+  "summary_en": "Read solana swap safety for agents: free token screen, $0.01 swap verdict, $0.02 built swap via x402.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@zendiq/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@zendiq/mcp"
+    ],
+    "env": [
+      {
+        "name": "ZENDIQ_AGENT_NETWORK",
+        "secret": false,
+        "description": "Payment network: mainnet (default) or devnet. The free screen tool needs no payment."
+      },
+      {
+        "name": "AGENT_STATE_DIR",
+        "secret": false,
+        "description": "Folder holding payer-mainnet.key.json (any file solana-keygen writes) and the budget ledger. Defaults to ~/.zendiq. Never inside the npm cache."
+      },
+      {
+        "name": "ZENDIQ_AGENT_BUDGET_FILE",
+        "secret": false,
+        "description": "Spend-ceiling ledger every payment is reserved against. Defaults to <state dir/budget-<network.json, created by: npx -y @zendiq/mcp budget init 1.00"
+      },
+      {
+        "name": "ZENDIQ_AGENT_KEYPAIR",
+        "secret": true,
+        "description": "Devnet only: path to a Solana keypair JSON file holding devnet USDC."
+      }
+    ]
+  },
+  "registry_name": "ai.zendiq/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-09"
+}

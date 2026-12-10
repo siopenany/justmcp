@@ -1,0 +1,19 @@
+{
+  "name": "Sendcove",
+  "repo": "https://github.com/1forh/sendcove-agent-plugins",
+  "summary_en": "Read draft and schedule posts for X, Instagram, TikTok, Threads, Bluesky, YouTube, Facebook and LinkedIn.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.sendcove.app/api/mcp"
+  },
+  "registry_name": "app.sendcove/sendcove",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-06"
+}

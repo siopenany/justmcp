@@ -1,0 +1,31 @@
+{
+  "name": "Caelario",
+  "repo": "https://github.com/caelario/caelario-mcp",
+  "summary_en": "Read social media research & insights on Instagram, TikTok, YouTube, X and Facebook.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "caelario-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "caelario-mcp"
+    ],
+    "env": [
+      {
+        "name": "CAELARIO_API_KEY",
+        "secret": true,
+        "description": "Get your Caelario account and connection key at The browser setup guides you through registration and connection."
+      }
+    ]
+  },
+  "registry_name": "com.caelario/caelario",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-01"
+}

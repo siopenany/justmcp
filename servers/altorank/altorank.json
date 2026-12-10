@@ -1,0 +1,19 @@
+{
+  "name": "AltoRank",
+  "repo": "https://github.com/AltoRank/altorank",
+  "summary_en": "Read readiness audits, Search Console, keyword research, and SEO drafts into a review queue.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.altorank.co/api/mcp"
+  },
+  "registry_name": "co.altorank/altorank",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-07"
+}

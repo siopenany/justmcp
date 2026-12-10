@@ -1,0 +1,20 @@
+{
+  "name": "APICK 유튜브 검색",
+  "repo": "https://github.com/lead788/apick-mcp-servers",
+  "summary_en": "Search YouTube by keyword and list videos, shorts, channels or playlists with title, channel,..",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://apick.app/mcp/youtube-search"
+  },
+  "registry_name": "app.apick/youtube-search",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07",
+  "subfolder": "features/youtube-search"
+}

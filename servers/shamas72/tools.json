@@ -1,0 +1,19 @@
+{
+  "name": "GlanceDesk",
+  "repo": "https://github.com/shamas72/glancedesk-mcp",
+  "summary_en": "Read checked calculators for money, tax, crypto, engineering and compliance, each with formula and source.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://glancedesk.com/mcp"
+  },
+  "registry_name": "com.glancedesk/tools",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-22"
+}

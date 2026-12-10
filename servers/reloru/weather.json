@@ -1,0 +1,19 @@
+{
+  "name": "Crosby, TX Weather",
+  "repo": "https://github.com/reloru/new-relo",
+  "summary_en": "Read crosby, TX weather, air, tropics, floods, fishing, pollen, roads, burn bans, radar, news & schools.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://crosbynews.com/mcp"
+  },
+  "registry_name": "com.crosbynews/weather",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-18"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Journalit",
+  "repo": "https://github.com/Cursivez/journalit",
+  "summary_en": "Read trading journal in Obsidian. Ask Claude or ChatGPT about your trades; edits are previewed first.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.journalit.co/mcp"
+  },
+  "registry_name": "co.journalit/journalit",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-08"
+}

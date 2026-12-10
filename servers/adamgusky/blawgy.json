@@ -1,0 +1,19 @@
+{
+  "name": "Blawgy",
+  "repo": "https://github.com/adamgusky/blawgy-mcp",
+  "summary_en": "Research keywords, plan, write, update and publish SEO blog posts on your site from any agent.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.blawgy.com/mcp"
+  },
+  "registry_name": "com.blawgy/blawgy",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-11"
+}

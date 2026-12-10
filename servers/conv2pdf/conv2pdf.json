@@ -1,0 +1,32 @@
+{
+  "name": "Conv2pdf",
+  "repo": "https://github.com/conv2pdf/mcp",
+  "summary_en": "Convert Office files, images, e-books and web pages to PDF; merge, split, compress or protect PDFs.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "conv2pdf-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "conv2pdf-mcp"
+    ],
+    "env": [
+      {
+        "name": "CONV2PDF_API_KEY",
+        "secret": true,
+        "description": "Conv2pdf API key, created in the Developer tab of the Conv2pdf dashboard"
+      }
+    ]
+  },
+  "registry_name": "com.conv2pdf/conv2pdf",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Adspirer Social Ads",
+  "repo": "https://github.com/Adspirer/adspirer-social-ads-claude-plugin",
+  "summary_en": "Read meta (Facebook & Instagram) and TikTok ads: reporting, creative fatigue, audiences, new campaigns.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.adspirer.com/social-ads"
+  },
+  "registry_name": "com.adspirer/social-ads",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "WordPress by Sprites",
+  "repo": "https://github.com/sprites-ai/wordpress-mcp-server",
+  "summary_en": "Read wordPress for AI agents: researched posts, page edits and SEO fields as drafts you approve.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.sprites.ai/mcp"
+  },
+  "registry_name": "ai.sprites/wordpress",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-05"
+}

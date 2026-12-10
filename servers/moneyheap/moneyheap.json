@@ -1,0 +1,19 @@
+{
+  "name": "moneyheap",
+  "repo": "https://github.com/moneyheap/moneyheap-mcp",
+  "summary_en": "Read stock market research: the day's standout stocks, market news, and sentiment for stocks you follow.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://moneyheap.ai/mcp"
+  },
+  "registry_name": "ai.moneyheap/moneyheap",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-11"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "zwldarren-akshare-one-mcp",
+  "repo": "https://github.com/zwldarren/akshare-one-mcp",
+  "summary_en": "Read provide access to Chinese stock market data including historical prices, real-time data, news, and….",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://server.smithery.ai/@zwldarren/akshare-one-mcp/mcp"
+  },
+  "registry_name": "ai.smithery/zwldarren-akshare-one-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2025-09-11"
+}

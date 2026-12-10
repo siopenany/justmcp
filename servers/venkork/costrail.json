@@ -1,0 +1,19 @@
+{
+  "name": "CostRail Food Cost Calculator",
+  "repo": "https://github.com/venkork/costrail-mcp",
+  "summary_en": "Read recipe food cost, butcher trim yield, and beverage pour cost calculations via Remote MCP.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.food-cost-calculator.com/api/mcp"
+  },
+  "registry_name": "com.food-cost-calculator/costrail",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-16"
+}

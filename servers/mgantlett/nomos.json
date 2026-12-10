@@ -1,0 +1,19 @@
+{
+  "name": "SophiaLabs Nomos (Apache 2.0) - Git Worktree & 42-Gate AST",
+  "repo": "https://github.com/mgantlett/nomos",
+  "summary_en": "Read sophiaLabs Go CLI & MCP: GitHub repo AST X-Ray, 42 coding-agent DoD gates, worktree & CI guards.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://sophialabs.ca/mcp"
+  },
+  "registry_name": "ca.sophialabs/nomos",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-08"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "VulX Watch",
+  "repo": "https://github.com/NgoTomek/vulx-watch-cursor",
+  "summary_en": "Read independent security review for AI-built apps. Watch a GitHub repo. Never a patch.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.vulx.ai/mcp"
+  },
+  "registry_name": "ai.vulx/watch",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-01"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Canopy API",
+  "repo": "https://github.com/canopy-api/canopy-api-mcp",
+  "summary_en": "Read amazon product API & MCP server: search, prices, ratings, sellers, deals, and ASIN lookup by Canopy.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.canopyapi.co/mcp"
+  },
+  "registry_name": "co.canopyapi/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-08"
+}

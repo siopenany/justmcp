@@ -1,0 +1,19 @@
+{
+  "name": "Bitculator",
+  "repo": "https://github.com/Bitculator/bitculator-mcp",
+  "summary_en": "Read crypto market data for AI agents: live prices, OHLCV, sentiment, indicators and exchanges.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://bitculator.com/mcp"
+  },
+  "registry_name": "com.bitculator/market-data",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-09"
+}

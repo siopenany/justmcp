@@ -1,0 +1,25 @@
+{
+  "name": "Sato Kit",
+  "repo": "https://github.com/satohubai/sato-hub-integrations",
+  "summary_en": "Read prepare - execute for onchain agent actions: policy pre-flight, simulation, receipt log.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@satohub/kit",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@satohub/kit"
+    ]
+  },
+  "registry_name": "ai.satohub/kit",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-29",
+  "subfolder": "packages/kit"
+}

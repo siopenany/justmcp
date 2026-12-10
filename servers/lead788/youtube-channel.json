@@ -1,0 +1,20 @@
+{
+  "name": "APICK 유튜브 채널 조회",
+  "repo": "https://github.com/lead788/apick-mcp-servers",
+  "summary_en": "Look up a YouTube channel (name, handle, subscribers, description) and list items of its videos,..",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://apick.app/mcp/youtube-channel"
+  },
+  "registry_name": "app.apick/youtube-channel",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07",
+  "subfolder": "features/youtube-channel"
+}

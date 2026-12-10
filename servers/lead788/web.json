@@ -1,0 +1,19 @@
+{
+  "name": "APICK Web",
+  "repo": "https://github.com/lead788/apick-mcp",
+  "summary_en": "Read domain/IP, web capture, Google, YouTube, Instagram, X, Amazon, Coupang and LinkedIn.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://apick.app/mcp/web"
+  },
+  "registry_name": "app.apick/web",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-11"
+}

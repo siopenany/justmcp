@@ -1,0 +1,45 @@
+{
+  "name": "Firecrawl MCP Server",
+  "repo": "https://github.com/firecrawl/firecrawl-mcp-server",
+  "summary_en": "Scrape a page, search the web, or parse page content with the Firecrawl MCP server.",
+  "description_en": "The README documents a local stdio server started with npx firecrawl-mcp. Data calls use FIRECRAWL_API_KEY. The same README says the hosted keyless endpoint exposes only firecrawl_scrape, firecrawl_search, and firecrawl_parse, and that a full profile registers more tools. This directory has not called the server.",
+  "categories": ["search-scraping"],
+  "tasks": ["web scraping", "page extraction"],
+  "transport": "stdio",
+  "install": {
+    "npm": "firecrawl-mcp",
+    "command": "npx",
+    "args": ["-y", "firecrawl-mcp"],
+    "env": [
+      {
+        "name": "FIRECRAWL_API_KEY",
+        "secret": true,
+        "required_for": "cloud data tools",
+        "description": "Firecrawl API key for cloud tools. The README says a self-hosted FIRECRAWL_API_URL can be used instead."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "firecrawl_scrape",
+      "description": "Scrape one page. Named by the README as one of the three keyless hosted tools."
+    },
+    {
+      "name": "firecrawl_search",
+      "description": "Search the web. Named by the README as one of the three keyless hosted tools."
+    },
+    {
+      "name": "firecrawl_parse",
+      "description": "Parse page content. Named by the README as one of the three keyless hosted tools."
+    }
+  ],
+  "limits_en": [
+    "The README says the hosted keyless endpoint exposes only firecrawl_scrape, firecrawl_search, and firecrawl_parse.",
+    "A full local profile needs FIRECRAWL_API_KEY or a self-hosted FIRECRAWL_API_URL."
+  ],
+  "license": "MIT",
+  "registry_name": "io.github.firecrawl/firecrawl-mcp-server",
+  "docs_url": "https://github.com/firecrawl/firecrawl-mcp-server",
+  "status": "active",
+  "added": "2026-12-10"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "DropInBlog",
+  "repo": "https://github.com/DropInBlog/dropinblog-mcp",
+  "summary_en": "Read write, edit, schedule and publish blog posts, and manage authors, categories and SEO in DropInBlog.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.dropinblog.com/mcp"
+  },
+  "registry_name": "com.dropinblog/dropinblog",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-02"
+}

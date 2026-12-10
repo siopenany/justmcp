@@ -1,0 +1,19 @@
+{
+  "name": "LiveCRM",
+  "repo": "https://github.com/Livecrm/livecrm-mcp",
+  "summary_en": "Read salesforce, HubSpot, Dynamics 365: dedupe, normalize, enrich, assign, job change, list import.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.livecrm.ai/mcp"
+  },
+  "registry_name": "ai.livecrm/livecrm",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-05"
+}

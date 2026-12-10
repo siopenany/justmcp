@@ -1,0 +1,19 @@
+{
+  "name": "LinkedIn Content Planner",
+  "repo": "https://github.com/theonaai/linkedin-content-planner-mcp",
+  "summary_en": "Read draft, revise and review LinkedIn posts; a human approves each one before it goes live.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://linkedin-mcp.theona.app/mcp"
+  },
+  "registry_name": "app.theona/linkedin-content-planner",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-28"
+}

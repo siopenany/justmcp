@@ -1,0 +1,21 @@
+{
+  "name": "AISeeWhy",
+  "repo": "https://github.com/aiseewhy/check-action",
+  "summary_en": "Read can ChatGPT, Claude and Perplexity crawlers read your page? Audit, fixes, compare, monitoring.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.aiseewhy.com/mcp"
+  },
+  "registry_name": "com.aiseewhy/aiseewhy",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-21",
+  "subfolder": "mcp"
+}

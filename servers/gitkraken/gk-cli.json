@@ -1,0 +1,24 @@
+{
+  "name": "gk-cli",
+  "repo": "https://github.com/gitkraken/gk-cli",
+  "summary_en": "Read the GitKraken MCP Server for managing repos, PRs, issues across GitHub, GitLab, Bitbucket and more.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@gitkraken/gk",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@gitkraken/gk"
+    ]
+  },
+  "registry_name": "com.gitkraken/gk-cli",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-14"
+}

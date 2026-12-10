@@ -1,0 +1,19 @@
+{
+  "name": "Elsinore: US TikTok Shop Competitor Price & New-Product",
+  "repo": "https://github.com/yeongjunyoo/elsinore-tiktok-shop-alerts",
+  "summary_en": "Read live US TikTok Shop competitor price drops, promo swaps, and new SKU alerts with TikTok links.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.elsinore.app/mcp"
+  },
+  "registry_name": "app.elsinore/tiktok-shop-alerts",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07"
+}

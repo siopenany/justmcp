@@ -1,0 +1,19 @@
+{
+  "name": "Search Scope AI Visibility Auditor",
+  "repo": "https://github.com/InovArcAi/searchscope-ai-visibility-mcp",
+  "summary_en": "Read free AI search visibility audit for any website, by Search Scope, an SEO consultancy in Perth.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.searchscope.com.au/mcp"
+  },
+  "registry_name": "au.com.searchscope/ai-visibility-auditor",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-14"
+}

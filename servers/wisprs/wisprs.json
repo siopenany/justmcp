@@ -1,0 +1,19 @@
+{
+  "name": "Wisprs",
+  "repo": "https://github.com/Wisprs/wisprs-ai-connectors",
+  "summary_en": "Read transcribe audio, video and YouTube links, then search, summarize and export your transcripts.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://wisprs.co/api/mcp"
+  },
+  "registry_name": "co.wisprs/wisprs",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-01"
+}

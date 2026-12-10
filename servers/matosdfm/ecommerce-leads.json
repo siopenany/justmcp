@@ -1,0 +1,19 @@
+{
+  "name": "Ecommerce Leads",
+  "repo": "https://github.com/matosdfm/ecommerce-leads-mcp",
+  "summary_en": "Read ecommerce store metrics by domain: revenue, ad spend, traffic. Log in to search 600k+ stores.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://getecommerceleads.com/api/mcp"
+  },
+  "registry_name": "com.getecommerceleads/ecommerce-leads",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-04"
+}

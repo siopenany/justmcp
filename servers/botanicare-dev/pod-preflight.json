@@ -1,0 +1,19 @@
+{
+  "name": "POD Preflight",
+  "repo": "https://github.com/Botanicare-Dev/pod-preflight",
+  "summary_en": "Read checks print-on-demand artwork and listings for Merch, Redbubble, Printful, TeePublic and Etsy.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://pod-preflight.vercel.app/mcp"
+  },
+  "registry_name": "app.vercel.pod-preflight/pod-preflight",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-08"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "mcp",
+  "repo": "https://github.com/maniprabhamca-star/DailyDesk",
+  "summary_en": "Convert Office files and PDFs, OCR a scan, or capture a web page — from your assistant.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "diemdesk-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "diemdesk-mcp"
+    ],
+    "env": [
+      {
+        "name": "DIEMDESK_TOKEN",
+        "secret": true,
+        "description": "Optional. A DiemDesk Pro API token, which lifts the daily cap on server-side conversions. The tools work without it at the free allowance."
+      }
+    ]
+  },
+  "registry_name": "com.diemdesk/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-30",
+  "subfolder": "mcp"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "BibiGPT YouTube Video Summarizer",
+  "repo": "https://github.com/JimmyLv/bibigpt-skill",
+  "summary_en": "Read aI video summarizer: summarize and transcribe YouTube, Bilibili, TikTok and podcast videos.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://bibigpt.co/api/mcp"
+  },
+  "registry_name": "co.bibigpt/youtube-video-summarizer",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-28"
+}

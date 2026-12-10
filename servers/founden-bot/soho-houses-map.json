@@ -1,0 +1,19 @@
+{
+  "name": "Soho Houses Map",
+  "repo": "https://github.com/founden-bot/soho-houses-locations",
+  "summary_en": "Read all 58 Soho Houses worldwide: coordinates, 2027 pricing, pools, nearby 5-star hotels and transfers.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://sohomap.cc/api/mcp"
+  },
+  "registry_name": "cc.sohomap/soho-houses-map",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-09"
+}

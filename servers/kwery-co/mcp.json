@@ -1,0 +1,19 @@
+{
+  "name": "kwery – Live Price Data",
+  "repo": "https://github.com/kwery-co/kwery-mcp",
+  "summary_en": "Read live prices, offers and sellers by EAN/GTIN from Amazon, idealo, Google Shopping and 13 more.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.kwery.co/mcp?ref=registry"
+  },
+  "registry_name": "co.kwery/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-13"
+}

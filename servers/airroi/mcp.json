@@ -1,0 +1,19 @@
+{
+  "name": "AirROI Airbnb MCP Server",
+  "repo": "https://github.com/airroi/airroi-mcp",
+  "summary_en": "Read airbnb MCP server for short-term rental data: occupancy, ADR, RevPAR, revenue, comps, live rates.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.airroi.com/"
+  },
+  "registry_name": "com.airroi/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-25"
+}

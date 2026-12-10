@@ -1,0 +1,19 @@
+{
+  "name": "BACKLNK",
+  "repo": "https://github.com/BACKLNK/backlnk-mcp",
+  "summary_en": "Read free technical SEO, AEO, LLMO and GEO checks for AI agents: check a page, fix it, verify the fix.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://backlnk.com/mcp"
+  },
+  "registry_name": "com.backlnk/backlnk",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-08"
+}

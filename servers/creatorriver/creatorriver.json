@@ -1,0 +1,19 @@
+{
+  "name": "Creator River",
+  "repo": "https://github.com/creatorriver/skills",
+  "summary_en": "Find 10M+ YouTube, TikTok, Instagram & X creators with emails and run outreach from your AI agent.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.creatorriver.com/api/mcp"
+  },
+  "registry_name": "com.creatorriver/creatorriver",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-03"
+}

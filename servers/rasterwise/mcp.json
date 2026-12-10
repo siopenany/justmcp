@@ -1,0 +1,32 @@
+{
+  "name": "GetScreenshot",
+  "repo": "https://github.com/rasterwise/getscreenshot-mcp",
+  "summary_en": "Read screenshot web pages, render HTML and diff captures, with images sized for vision models.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "getscreenshot-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "getscreenshot-mcp"
+    ],
+    "env": [
+      {
+        "name": "GETSCREENSHOT_API_KEY",
+        "secret": true,
+        "description": "GetScreenshot API key. Get one at"
+      }
+    ]
+  },
+  "registry_name": "com.getscreenshotapi/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-21"
+}

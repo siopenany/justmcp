@@ -1,0 +1,19 @@
+{
+  "name": "SocialMCP",
+  "repo": "https://github.com/mshahbazm/socialmcp",
+  "summary_en": "Read let your AI agent schedule and publish posts to X and LinkedIn, on one social media calendar.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://getsocialmcp.com/mcp"
+  },
+  "registry_name": "com.getsocialmcp/socialmcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-26"
+}

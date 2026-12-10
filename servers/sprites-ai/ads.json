@@ -1,0 +1,19 @@
+{
+  "name": "Sprites Ads",
+  "repo": "https://github.com/sprites-ai/ads-mcp-servers",
+  "summary_en": "Read one hosted MCP for Google, Meta, LinkedIn, TikTok, Reddit, Microsoft and Apple ads, with approvals.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.sprites.ai/mcp"
+  },
+  "registry_name": "ai.sprites/ads",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-05"
+}

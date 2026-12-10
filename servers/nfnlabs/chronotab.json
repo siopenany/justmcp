@@ -1,0 +1,19 @@
+{
+  "name": "ChronoTab",
+  "repo": "https://github.com/nfnlabs/chronotab-cursor-plugin",
+  "summary_en": "Read log time on GitHub issues and pull requests: timers, entries, missing days, client hours.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.chronotab.com/v1/mcp"
+  },
+  "registry_name": "com.chronotab/chronotab",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-10"
+}

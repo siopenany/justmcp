@@ -1,0 +1,19 @@
+{
+  "name": "HList AI Tools",
+  "repo": "https://github.com/hlist0001/hlist",
+  "summary_en": "Search 386+ AI tools with China-access data, live GitHub stats, 4-language metadata. No key needed.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://hlist.cc/api/mcp"
+  },
+  "registry_name": "cc.hlist/hlist-ai-tools",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-18"
+}

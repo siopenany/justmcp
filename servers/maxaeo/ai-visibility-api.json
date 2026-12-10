@@ -1,0 +1,20 @@
+{
+  "name": "MaxAEO AI Visibility API (hosted MCP)",
+  "repo": "https://github.com/maxaeo/maxaeo-ai-visibility-mcp",
+  "summary_en": "Track how ChatGPT, Gemini, Perplexity and other AI search engines mention and cite a brand.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://maxaeo.ai/geoapi/geodata/developer/mcp"
+  },
+  "registry_name": "ai.maxaeo/ai-visibility-api",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-24"
+}

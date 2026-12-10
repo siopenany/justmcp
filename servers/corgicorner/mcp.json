@@ -1,0 +1,51 @@
+{
+  "name": "bisibility",
+  "repo": "https://github.com/CorgiCorner/bisibility-mcp",
+  "summary_en": "Track keyword rankings, research SEO opportunities, and manage bisibility projects with AI agents.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@bisibility/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@bisibility/mcp"
+    ],
+    "env": [
+      {
+        "name": "BISIBILITY_API_KEY",
+        "secret": true,
+        "description": "A bisibility project API key or personal access token."
+      },
+      {
+        "name": "BISIBILITY_BASE_URL",
+        "secret": false,
+        "description": "The bisibility API v1 root. Change this for a self-hosted instance."
+      },
+      {
+        "name": "BISIBILITY_PROJECT_ID",
+        "secret": false,
+        "description": "An optional default public project ID for personal access tokens."
+      },
+      {
+        "name": "BISIBILITY_MCP_READ_ONLY",
+        "secret": false,
+        "description": "Register only read-only tools."
+      },
+      {
+        "name": "BISIBILITY_MCP_TOOLSETS",
+        "secret": false,
+        "description": "An optional comma-separated allowlist of bisibility toolsets."
+      }
+    ]
+  },
+  "registry_name": "com.bisibility/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-06"
+}

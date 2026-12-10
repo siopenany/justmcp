@@ -1,0 +1,21 @@
+{
+  "name": "APICK URL을 Markdown·JSON으로 변환",
+  "repo": "https://github.com/lead788/apick-mcp-servers",
+  "summary_en": "Return the main content of a web page as clean Markdown and structured JSON (headings, links,..",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://apick.app/mcp/url-to-markdown"
+  },
+  "registry_name": "app.apick/url-to-markdown",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07",
+  "subfolder": "features/url-to-markdown"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Google Business Profile & Local SEO Checker",
+  "repo": "https://github.com/itsbenraymond/gbp-local-seo-mcp",
+  "summary_en": "Read free Google Business Profile and local SEO checks: names, posts, reviews, suspensions, websites.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.kangaroogrowth.com.au/mcp"
+  },
+  "registry_name": "au.com.kangaroogrowth/gbp-local-seo",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-17"
+}

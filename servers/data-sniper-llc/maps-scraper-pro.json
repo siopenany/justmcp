@@ -1,0 +1,20 @@
+{
+  "name": "maps-scraper-pro",
+  "repo": "https://github.com/data-sniper-llc/data-sniper-mcp",
+  "summary_en": "Read mCP server for Maps Scraper Pro: scrape Google, Apple, Bing & Yandex Maps leads into AI agents.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "sse",
+  "install": {
+    "url": "https://app.data-sniper.com/api/v2/mcp/%7Btoken%7D"
+  },
+  "registry_name": "com.data-sniper/maps-scraper-pro",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-08"
+}

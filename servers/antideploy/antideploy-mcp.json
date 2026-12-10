@@ -1,0 +1,36 @@
+{
+  "name": "Antideploy",
+  "repo": "https://github.com/antideploy/antideploy-mcp",
+  "summary_en": "Read deploy and run apps from your coding agent. Sign in with one link; no dashboard or Dockerfile.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "antideploy-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "antideploy-mcp"
+    ],
+    "env": [
+      {
+        "name": "ANTIDEPLOY_API_KEY",
+        "secret": true,
+        "description": "Optional. A project key for one application, from the console, starting with ad. Leave it out and use the login tool instead."
+      },
+      {
+        "name": "ANTIDEPLOY_URL",
+        "secret": false,
+        "description": "Base URL of the Antideploy instance. Defaults to Only set for a self-hosted or staging instance."
+      }
+    ]
+  },
+  "registry_name": "com.antideploy/antideploy-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-20"
+}

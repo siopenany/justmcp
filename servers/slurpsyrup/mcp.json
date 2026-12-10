@@ -1,0 +1,31 @@
+{
+  "name": "Fetchproof",
+  "repo": "https://github.com/slurpsyrup/fetchproof-mcp",
+  "summary_en": "Read fetchproof MCP server for public TikTok, Instagram, Facebook, YouTube, and race-results data.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@fetchproof/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@fetchproof/mcp"
+    ],
+    "env": [
+      {
+        "name": "FETCHPROOF_API_KEY",
+        "secret": true,
+        "description": "API key from Needed for tools/call; initialize and tools/list work without it."
+      }
+    ]
+  },
+  "registry_name": "com.fetchproof/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-23"
+}

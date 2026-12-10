@@ -1,0 +1,20 @@
+{
+  "name": "APICK 유튜브 영상 정보 조회",
+  "repo": "https://github.com/lead788/apick-mcp-servers",
+  "summary_en": "Look up metadata of a public YouTube video: title, channel, duration, views, likes, upload date,..",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://apick.app/mcp/youtube-metadata"
+  },
+  "registry_name": "app.apick/youtube-metadata",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07",
+  "subfolder": "features/youtube-metadata"
+}

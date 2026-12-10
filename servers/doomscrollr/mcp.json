@@ -1,0 +1,31 @@
+{
+  "name": "DOOMSCROLLR",
+  "repo": "https://github.com/DOOMSCROLLR/mcp",
+  "summary_en": "Read build owned-audience websites: pages, posts, products, subscribers, ShopMy/Shopify imports.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@doomscrollr/mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@doomscrollr/mcp-server"
+    ],
+    "env": [
+      {
+        "name": "DOOMSCROLLR_API_KEY",
+        "secret": true,
+        "description": "Your DOOMSCROLLR API key (Dashboard → Settings → API keys at doomscrollr.com)."
+      }
+    ]
+  },
+  "registry_name": "com.doomscrollr/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-05-14"
+}

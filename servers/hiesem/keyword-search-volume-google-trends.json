@@ -1,0 +1,20 @@
+{
+  "name": "SEO and Keyword Data API",
+  "repo": "https://github.com/hiesem/x402-seo-keyword-data",
+  "summary_en": "Read sEO data: keyword volume, CPC, Trends, backlinks, domains, SERP, Maps, audits. Pay per call (x402).",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://keywords.duoleads.com/mcp"
+  },
+  "registry_name": "com.duoleads.keywords/keyword-search-volume-google-trends",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-09"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "FlightMapWorld",
+  "repo": "https://github.com/nocodeno/flightmapworld-mcp",
+  "summary_en": "Read flight routes worldwide: nonstop destinations, airlines, flight times and the lowest fares.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://flightmapworld.com/mcp"
+  },
+  "registry_name": "com.flightmapworld/flights",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-24"
+}

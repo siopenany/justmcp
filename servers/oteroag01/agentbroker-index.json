@@ -1,0 +1,19 @@
+{
+  "name": "AgentBroker Index",
+  "repo": "https://github.com/oteroag01/agentbroker-index-data",
+  "summary_en": "Read-only, sourced data on which brokers, banks and crypto exchanges AI agents can use (EU/Spain).",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.agentbrokerindex.com/mcp"
+  },
+  "registry_name": "com.agentbrokerindex/agentbroker-index",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-30"
+}

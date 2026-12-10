@@ -1,0 +1,20 @@
+{
+  "name": "Post Stats",
+  "repo": "https://github.com/nguyenhieuec/agent-tools-plugins",
+  "summary_en": "Read public views, likes and comments of YouTube, TikTok and X posts, each with its source and read time.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://poststats.openkrill.app/mcp"
+  },
+  "registry_name": "app.openkrill/post-stats",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-16",
+  "subfolder": "plugins/content-media"
+}

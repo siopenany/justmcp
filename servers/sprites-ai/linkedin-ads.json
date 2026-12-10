@@ -1,0 +1,19 @@
+{
+  "name": "LinkedIn Ads (Sprites)",
+  "repo": "https://github.com/sprites-ai/linkedin-ads-mcp-server",
+  "summary_en": "Run LinkedIn Ads: campaigns, ABM audiences and cost forecasts. Changes wait for approval.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.sprites.ai/mcp"
+  },
+  "registry_name": "ai.sprites/linkedin-ads",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-05"
+}

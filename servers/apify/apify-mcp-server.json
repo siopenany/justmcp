@@ -1,0 +1,20 @@
+{
+  "name": "Apify",
+  "repo": "https://github.com/apify/apify-mcp-server",
+  "summary_en": "Extract data from any website with thousands of scrapers, crawlers, and automations on Apify Store ⚡.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.apify.com/"
+  },
+  "registry_name": "com.apify/apify-mcp-server",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07"
+}

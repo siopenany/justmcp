@@ -1,0 +1,19 @@
+{
+  "name": "Wannalead",
+  "repo": "https://github.com/ThomasMarcelin754/wannalead-plugin",
+  "summary_en": "Read linkedIn, X, Instagram and Facebook for AI agents: find prospects and send approved messages.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://wannalead.co/mcp"
+  },
+  "registry_name": "co.wannalead/wannalead",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-05"
+}

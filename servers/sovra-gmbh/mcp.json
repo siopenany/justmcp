@@ -1,0 +1,19 @@
+{
+  "name": "Zeusi",
+  "repo": "https://github.com/Sovra-GmbH/zeusi-public",
+  "summary_en": "Read shared memory for AI assistants: cited rules, locks, decisions and notes. Sign in with GitHub.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.zeusi.dev/mcp"
+  },
+  "registry_name": "ai.zeusi/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-03"
+}

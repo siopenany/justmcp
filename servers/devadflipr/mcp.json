@@ -1,0 +1,19 @@
+{
+  "name": "Adflipr",
+  "repo": "https://github.com/devadflipr/cursor-plugin",
+  "summary_en": "Read ecommerce email MCP for Shopify/Woo — campaigns, automations, popups, analytics. OAuth.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.adflipr.com/mcp"
+  },
+  "registry_name": "com.adflipr/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-19"
+}

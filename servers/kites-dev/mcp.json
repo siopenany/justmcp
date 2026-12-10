@@ -1,0 +1,20 @@
+{
+  "name": "kites.cloud",
+  "repo": "https://github.com/kites-dev/kites-cloud-mcp",
+  "summary_en": "Read deploy web apps, run security scans, and manage databases & domains on kites.cloud.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.kites.cloud/mcp"
+  },
+  "registry_name": "cloud.kites/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07"
+}

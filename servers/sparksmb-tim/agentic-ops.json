@@ -1,0 +1,19 @@
+{
+  "name": "agentic-ops",
+  "repo": "https://github.com/SparkSMB-Tim/buildforce-mcp",
+  "summary_en": "Read wrenk — managed Salesforce, ServiceNow & HubSpot operations from your own AI.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.buildforce.io/mcp"
+  },
+  "registry_name": "ai.wrenk/agentic-ops",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-25"
+}

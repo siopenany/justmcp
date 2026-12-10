@@ -1,0 +1,19 @@
+{
+  "name": "mcp",
+  "repo": "https://github.com/JamieFrame/gavel-mcp",
+  "summary_en": "Read the Bitcoin credit markets, measured. Cross-venue rates, venue criteria, chain indicators.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.bitcoincreditstack.com/mcp"
+  },
+  "registry_name": "com.bitcoincreditstack/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-29"
+}

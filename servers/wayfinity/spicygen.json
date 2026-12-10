@@ -1,0 +1,19 @@
+{
+  "name": "SpicyGen",
+  "repo": "https://github.com/Wayfinity/spicygen-skills",
+  "summary_en": "Read aI adult image, character and movie generator (18+). Characters, images, videos, movies, credits.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.spicygen.ai/api/mcp"
+  },
+  "registry_name": "ai.spicygen/spicygen",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-29"
+}

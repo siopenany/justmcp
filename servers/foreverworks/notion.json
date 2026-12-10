@@ -1,0 +1,33 @@
+{
+  "name": "Notion",
+  "repo": "https://github.com/foreverworks/mcps",
+  "summary_en": "Search, read and write your Notion workspaces, with pages as Markdown and typed database queries.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@foreverworks/mcp-notion",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@foreverworks/mcp-notion"
+    ],
+    "env": [
+      {
+        "name": "NOTION_TOKENS_DIR",
+        "secret": false,
+        "description": "A folder holding one file per workspace, notion-<label, each with that workspace's integration token or personal access token."
+      }
+    ]
+  },
+  "registry_name": "com.foreverworks/notion",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-05",
+  "subfolder": "servers/notion"
+}

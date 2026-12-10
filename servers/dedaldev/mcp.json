@@ -1,0 +1,19 @@
+{
+  "name": "AppRankHero",
+  "repo": "https://github.com/DedalDev/apprankhero-mcp",
+  "summary_en": "Read app Store and Google Play keyword ranks, keyword research and competitors for your apps.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://apprankhero.com/mcp"
+  },
+  "registry_name": "com.apprankhero/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-14"
+}

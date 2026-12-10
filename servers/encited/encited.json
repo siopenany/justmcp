@@ -1,0 +1,19 @@
+{
+  "name": "Encited - Complete SEO & AEO MCP",
+  "repo": "https://github.com/Encited/seo-mcp-plugin",
+  "summary_en": "Read complete SEO and AI Search stack for your AI agents.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://encited.com/api/mcp"
+  },
+  "registry_name": "com.encited/encited",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-11"
+}

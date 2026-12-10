@@ -1,0 +1,20 @@
+{
+  "name": "APICK Market Rates",
+  "repo": "https://github.com/lead788/apick-mcp-servers",
+  "summary_en": "Read crypto market prices, exchange rates and Korean and international interest rates.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://apick.app/mcp/market-rates"
+  },
+  "registry_name": "app.apick/market-rates",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07",
+  "subfolder": "features/market-rates"
+}

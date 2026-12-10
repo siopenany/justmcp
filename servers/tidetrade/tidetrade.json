@@ -1,0 +1,19 @@
+{
+  "name": "TideTrade",
+  "repo": "https://github.com/Tidetrade/tidetrade-mcp",
+  "summary_en": "Read one crypto trend rule on 140 assets: states, flips, the record, holdings against their lines. Free.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://tidetrade.app/mcp"
+  },
+  "registry_name": "app.tidetrade/tidetrade",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-09"
+}

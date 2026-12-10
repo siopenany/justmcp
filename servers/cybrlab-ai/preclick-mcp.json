@@ -1,0 +1,19 @@
+{
+  "name": "PreClick — An MCP-native URL preflight scanning service for",
+  "repo": "https://github.com/cybrlab-ai/preclick-mcp",
+  "summary_en": "Read preClick scans links for threats and confirms intent match with high accuracy before agents click.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://preclick.ai/mcp"
+  },
+  "registry_name": "ai.preclick/preclick-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-04-03"
+}

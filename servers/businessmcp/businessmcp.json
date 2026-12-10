@@ -1,0 +1,19 @@
+{
+  "name": "businessmcp",
+  "repo": "https://github.com/businessmcp/mcp-gateway",
+  "summary_en": "Read your whole business as one MCP server: analytics, CRM, SEO, ads, revenue. Scoped per data class.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://businessmcp.com/api/mcp"
+  },
+  "registry_name": "com.businessmcp/businessmcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-18"
+}

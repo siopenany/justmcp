@@ -1,0 +1,19 @@
+{
+  "name": "Achriom",
+  "repo": "https://github.com/achriom/achriom-mcp",
+  "summary_en": "Read media memory for AI agents: books, movies, music, shows, anime, podcasts, games, manga.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.achriom.com/mcp"
+  },
+  "registry_name": "com.achriom/achriom",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-23"
+}

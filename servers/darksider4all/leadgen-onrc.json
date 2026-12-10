@@ -1,0 +1,19 @@
+{
+  "name": "Leadgen ONRC Romania",
+  "repo": "https://github.com/darksider4all/leadgen-mcp",
+  "summary_en": "Read romanian company data for agents: 4.2M ONRC firms, ANAF status, financials 2008–2025. Free key.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://leadgen-mcp.adrianhomelab.com/mcp?src=mcp-registry"
+  },
+  "registry_name": "com.adrianhomelab/leadgen-onrc",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-26"
+}

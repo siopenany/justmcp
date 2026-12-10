@@ -1,0 +1,36 @@
+{
+  "name": "Instagram MCP Server",
+  "repo": "https://github.com/Breakreach/instagram-mcp",
+  "summary_en": "Read instagram MCP server: post and schedule Reels and carousels, reply to comments, read insights.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@breakreach/instagram-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@breakreach/instagram-mcp"
+    ],
+    "env": [
+      {
+        "name": "BREAKREACH_API_KEY",
+        "secret": true,
+        "description": "Breakreach API key (Settings → API & MCP), which holds the connected account"
+      },
+      {
+        "name": "BREAKREACH_WORKSPACE",
+        "secret": false,
+        "description": "Workspace slug, when the account has several"
+      }
+    ]
+  },
+  "registry_name": "com.breakreach/instagram-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-03"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "GoodWatch",
+  "repo": "https://github.com/alp82/goodwatch-monorepo",
+  "summary_en": "Find movies and TV shows, track watches, and get suggestions based on your taste.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://goodwatch.app/mcp"
+  },
+  "registry_name": "app.goodwatch/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-20",
+  "subfolder": "goodwatch-webapp"
+}
