@@ -90,7 +90,7 @@ Expected binding:
 ]
 ```
 
-The committed `database_id` is a placeholder (`00000000-0000-0000-0000-000000000000`). Deploy fails until it is replaced. Do not bind `alephant_*`, `comunion-dev`, or `image-versions`.
+`database_id` is `b387ff64-7fc3-4b5e-9c8a-bb233fab2c1a` (`justmcp-views`). The `listing_views` table is already created. Do not bind `alephant_*`, `comunion-dev`, or `image-versions`.
 
 Do this once, as the account owner:
 

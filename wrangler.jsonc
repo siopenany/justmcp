@@ -16,7 +16,7 @@
     {
       "binding": "VIEWS_DB",
       "database_name": "justmcp-views",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "b387ff64-7fc3-4b5e-9c8a-bb233fab2c1a",
       "migrations_dir": "migrations"
     }
   ]
