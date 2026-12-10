@@ -19,6 +19,14 @@ export function collectionPath(locale: Locale, slug: string): string {
   return withLocale(locale, `/best/${slug}/`);
 }
 
+export function skillPath(locale: Locale): string {
+  return withLocale(locale, "/skills/");
+}
+
+export function connectPath(locale: Locale): string {
+  return withLocale(locale, "/connect/");
+}
+
 export function guidePath(locale: Locale, slug: string): string {
   return withLocale(locale, `/use-with/${slug}/`);
 }

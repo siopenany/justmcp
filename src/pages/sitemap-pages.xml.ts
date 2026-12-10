@@ -31,6 +31,8 @@ export const GET: APIRoute = () => {
   const blocks = [
     urls("/", true),
     urls("/collections/", true),
+    urls("/skills/", true),
+    urls("/connect/", true),
     urls("/submit/", true),
     urls("/about/", true),
     urls("/what-is-mcp/", true),

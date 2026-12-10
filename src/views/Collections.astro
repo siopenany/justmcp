@@ -14,10 +14,10 @@ interface Props {
 const { locale } = Astro.props;
 const zh = locale === "zh";
 const path = "/collections/";
-const title = zh ? "合集 — JustMCP" : "Collections — JustMCP";
+const title = zh ? "按任务查找 MCP 服务器 — JustMCP" : "MCP servers by task — JustMCP";
 const description = zh
-  ? "合集把做同一件事的 MCP 放在一起，例如关键词研究、小红书、邮箱查找或代币价格。点开一张卡片查看这一组服务器。"
-  : "Collections group MCP servers for one task, such as keyword research, Xiaohongshu, email lookup, or token prices. Open a card to see that group.";
+  ? "按任务把做同一件事的 MCP 放在一起，例如关键词研究、小红书、邮箱查找或代币价格。点开一张卡片查看这一组服务器。"
+  : "MCP servers grouped by the task, such as keyword research, Xiaohongshu, email lookup, or token prices. Open a card to see that group.";
 
 function examples(members: { id: string }[]): string[] {
   return members.slice(0, 3).map((member) => {
@@ -30,7 +30,7 @@ function examples(members: { id: string }[]): string[] {
 
 const jsonLd = compactJsonLd([
   itemListJsonLd(
-    zh ? "JustMCP 合集" : "JustMCP collections",
+    zh ? "按任务查找的 MCP 服务器" : "MCP servers by task",
     COLLECTIONS.map((collection) => ({
       name: zh ? collection.title_zh : collection.title_en,
       url: absolute(collectionPath(locale, collection.slug)),
@@ -51,10 +51,10 @@ const jsonLd = compactJsonLd([
   jsonLd={jsonLd}
   crumbs={[
     { name: "JustMCP", href: zh ? "/zh/" : "/" },
-    { name: zh ? "合集" : "Collections", href: withLocale(locale, "/collections/") },
+    { name: zh ? "按任务" : "By Task", href: withLocale(locale, "/collections/") },
   ]}
 >
-  <h1>{zh ? "合集" : "Collections"}</h1>
+  <h1>{zh ? "按任务" : "By Task"}</h1>
   <p class="lede">{description}</p>
   <div class="grid dir-cards">
     {COLLECTIONS.map((collection) => (

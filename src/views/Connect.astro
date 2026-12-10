@@ -1,0 +1,177 @@
+---
+import Base from "../layouts/Base.astro";
+import { compactJsonLd, faqJsonLd, howToJsonLd } from "../lib/jsonld.ts";
+import { guidePath, withLocale } from "../lib/paths.ts";
+import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import { site, type Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const zh = locale === "zh";
+const path = "/connect/";
+const title = zh ? "把 Agent 接到 JustMCP" : "Connect your agent to JustMCP";
+const description = zh
+  ? "让 Agent 读取 JustMCP 的目录文件，按页面上的片段安装 MCP 服务器，并通过 OpenAny 的 MCP 端点使用已列出的工具。"
+  : "Point an agent at the JustMCP directory files, install a listed MCP server from its page, and reach listed tools through the OpenAny MCP endpoint.";
+const llms = `${site.url}/llms.txt`;
+const llmsFull = `${site.url}/llms-full.txt`;
+const listings = `${site.url}/listings.json`;
+const openanyMcp = "https://mcp.openany.si/";
+const openanyMcpGuide = "https://openany.si/mcp/";
+const remoteConfig = `{
+  "mcpServers": {
+    "openany": {
+      "url": "https://mcp.openany.si/"
+    }
+  }
+}`;
+const envRef = "$" + "{env:OPENANY_API_KEY}";
+const authConfig = `{
+  "mcpServers": {
+    "openany": {
+      "url": "https://mcp.openany.si/",
+      "headers": {
+        "Authorization": "Bearer \${env:OPENANY_API_KEY}"
+      }
+    }
+  }
+}`;
+const prompt = zh
+  ? `把这个 Agent 接到 JustMCP。
+
+1. 阅读 ${llms} 和 ${llmsFull}。
+2. 获取 ${listings}，用它作为服务器索引。
+3. 任务对上某个已列出的服务器时，打开该页面，按安装片段接入。
+4. 要通过 OpenAny（The B2A Gateway）使用已列出的工具，把远程 MCP 服务器 ${openanyMcp} 加为 Streamable HTTP。一个 Key、一个余额：${site.openany} 密钥放在客户端里，不要贴到对话中。配置说明：${openanyMcpGuide}`
+  : `Connect this agent to JustMCP.
+
+1. Read ${llms} and ${llmsFull}.
+2. Fetch ${listings} and use it as the server index.
+3. When a task matches a listed server, open that page and install it from the snippet there.
+4. To use listed tools through OpenAny, The B2A Gateway, add the remote MCP server ${openanyMcp} as Streamable HTTP. One key and one balance: ${site.openany} Keep the key in the client, not in the chat. Setup: ${openanyMcpGuide}`;
+const steps = zh
+  ? [
+      { name: "阅读目录说明", text: `阅读 ${llms}，需要每条摘要时再读 ${llmsFull}。`, url: llms },
+      { name: "获取结构化索引", text: `获取 ${listings}。每条记录有名称、摘要、任务、分类、页面和仓库。`, url: listings },
+      { name: "安装列出的服务器", text: "打开服务器页面，把该页的安装片段合并进客户端。密钥只留在本机。", url: `${site.url}/use-with/cursor/` },
+      { name: "接入 OpenAny MCP", text: `把 ${openanyMcp} 加为 Streamable HTTP 远程服务器。发现工具不需要密钥；执行调用需要 OpenAny API Key，并放在客户端的安全设置里。`, url: openanyMcpGuide },
+    ]
+  : [
+      { name: "Read the directory", text: `Read ${llms}. Read ${llmsFull} when you need each listing summary.`, url: llms },
+      { name: "Fetch the index", text: `Fetch ${listings}. Each record has a name, summaries, tasks, categories, page URL, and repository.`, url: listings },
+      { name: "Install a listed server", text: "Open the server page and merge that page's install snippet into the client. Keep secrets on the machine.", url: `${site.url}/use-with/cursor/` },
+      { name: "Add the OpenAny MCP server", text: `Add ${openanyMcp} as a Streamable HTTP remote server. Discovery does not need a key. Execution needs an OpenAny API key in the client's secure settings.`, url: openanyMcpGuide },
+    ];
+const faqs = zh
+  ? [
+      { q: "发现工具需要 API Key 吗？", a: "不需要。https://mcp.openany.si/ 上的目录浏览和价格查看不需要密钥。执行调用需要 OpenAny API Key 和可用余额。" },
+      { q: "密钥放在哪里？", a: "放在客户端的安全设置里，例如请求头 Authorization: Bearer。不要把密钥写进对话、网址或仓库。" },
+      { q: "JustMCP 会替我调用这些服务器吗？", a: "不会。JustMCP 是目录。安装和调用发生在你的客户端里。" },
+    ]
+  : [
+      { q: "Does discovery need an API key?", a: "No. Catalog browsing and price checks on https://mcp.openany.si/ do not need a key. Execution needs an OpenAny API key and available balance." },
+      { q: "Where does the key go?", a: "In the client's secure settings, for example an Authorization: Bearer header. Do not put the key in chat, a URL, or a repository." },
+      { q: "Does JustMCP call the servers?", a: "No. JustMCP is a directory. Install and calls happen in your client." },
+    ];
+const jsonLd = compactJsonLd([
+  howToJsonLd({ name: title, description, steps }),
+  faqJsonLd(faqs),
+]);
+---
+
+<Base
+  locale={locale}
+  title={`${title} — JustMCP`}
+  description={description}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, true)}
+  alternateHref={switchHref(locale, path, true)}
+  indexable={true}
+  jsonLd={jsonLd}
+  crumbs={[
+    { name: "JustMCP", href: zh ? "/zh/" : "/" },
+    { name: zh ? "接入 Agent" : "Connect your agent", href: withLocale(locale, path) },
+  ]}
+>
+  <h1>{title}</h1>
+  <p class="lede">{description}</p>
+
+  <h2>{zh ? "贴给 Agent 的提示" : "Prompt to paste into your agent"}</h2>
+  <pre><code>{prompt}</code></pre>
+
+  <h2>{zh ? "目录文件" : "Directory files"}</h2>
+  <ul class="list">
+    <li><a href="/llms.txt">llms.txt</a> — {zh ? "目录怎么用，以及主要页面。" : "How to use the directory, and the main pages."}</li>
+    <li><a href="/llms-full.txt">llms-full.txt</a> — {zh ? "上面的内容，加上每条摘要。" : "The same file plus each listing summary."}</li>
+    <li><a href="/listings.json">listings.json</a> — {zh ? "每台服务器一条结构化记录。" : "One structured record per server."}</li>
+  </ul>
+
+  <h2>{zh ? "安装列出的服务器" : "Install a listed server"}</h2>
+  <p>
+    {zh
+      ? "每个服务器页面都有自己的安装片段。按客户端的说明合并，不要把密钥提交到仓库。"
+      : "Each server page has its own install snippet. Merge it the way that client expects, and do not commit secrets."}
+  </p>
+  <ul class="list">
+    <li><a href={guidePath(locale, "claude")}>Claude Desktop</a></li>
+    <li><a href={guidePath(locale, "cursor")}>Cursor</a></li>
+    <li><a href={guidePath(locale, "codex")}>Codex</a></li>
+  </ul>
+
+  <h2>OpenAny</h2>
+  <p>
+    {zh
+      ? "OpenAny 是 B2A（Business-to-Agent）网关：一个 Key、一个共享余额，通过 MCP 或 REST 接入。已列出的工具可以通过这个远程 MCP 服务器使用。端点是 "
+      : "OpenAny is the B2A (Business-to-Agent) Gateway: one key and one shared balance, over MCP or REST. Listed tools can be used through this remote MCP server. The endpoint is "}
+    <a href={openanyMcp}>{openanyMcp}</a>
+    {zh ? "（Streamable HTTP）。说明在 " : " (Streamable HTTP). The setup page is "}
+    <a href={openanyMcpGuide}>{openanyMcpGuide}</a>.
+  </p>
+  <p>
+    <a href={`${site.openany}?utm_source=justmcp`}>openany.si</a>
+    {" · "}
+    <a href={`${site.openanyKeys}&utm_source=justmcp`}>{zh ? "创建 API Key" : "Create an API key"}</a>
+  </p>
+
+  <h3>Claude Desktop</h3>
+  <p>
+    {zh
+      ? "打开 Settings → Developer → Edit Config，把下面的条目合并进 mcpServers，然后重启。这是 OpenAny 公布的远程服务器地址；Claude Desktop 用同一份 mcpServers 文件保存它。"
+      : "Open Settings → Developer → Edit Config, merge this entry into mcpServers, then restart. This is the remote server URL OpenAny publishes; Claude Desktop keeps it in the same mcpServers file."}
+  </p>
+  <pre><code>{remoteConfig}</code></pre>
+
+  <h3>Cursor</h3>
+  <p>
+    {zh
+      ? "合并到 ~/.cursor/mcp.json。项目级配置用 .cursor/mcp.json。保留已经添加的服务器。默认这份不需要密钥。"
+      : "Merge this into ~/.cursor/mcp.json. For a project, use .cursor/mcp.json. Keep servers you already added. This default entry needs no key."}
+  </p>
+  <pre><code>{remoteConfig}</code></pre>
+
+  <h3>Codex</h3>
+  <p>
+    {zh
+      ? "远程地址不要用 stdio 的 codex mcp add。在客户端的 HTTP MCP 设置里加入同一个地址。"
+      : "Do not register this remote URL with the stdio codex mcp add command. Add the same URL in the client's HTTP MCP settings."}
+  </p>
+  <pre><code>{remoteConfig}</code></pre>
+
+  <h3>{zh ? "需要密钥时" : "When a call needs a key"}</h3>
+  <p>
+    {zh
+      ? `执行调用才需要密钥。Cursor 从进程环境读取 ${envRef}。不要把密钥写进仓库。`
+      : `Only execution needs a key. Cursor reads ${envRef} from its process environment. Do not commit the key.`}
+  </p>
+  <pre><code>{authConfig}</code></pre>
+
+  <h2>{zh ? "常见问题" : "Questions"}</h2>
+  {faqs.map((item) => (
+    <div>
+      <h3>{item.q}</h3>
+      <p>{item.a}</p>
+    </div>
+  ))}
+</Base>

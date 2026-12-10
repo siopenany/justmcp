@@ -161,7 +161,7 @@ const jsonLd = compactJsonLd([
   </section>
 
   <section class="home-links" id="categories" aria-labelledby="categories-heading">
-    <h2 id="categories-heading">{zh ? "分类" : "Categories"}</h2>
+    <h2 id="categories-heading">MCP</h2>
     <nav>
       {CATEGORIES.map((category) => (
         <a href={categoryPath(locale, category.slug)}>{zh ? category.name_zh : category.name_en}</a>
@@ -169,7 +169,7 @@ const jsonLd = compactJsonLd([
     </nav>
   </section>
   <section class="home-links" id="collections" aria-labelledby="collections-heading">
-    <h2 id="collections-heading">{zh ? "合集" : "Collections"}</h2>
+    <h2 id="collections-heading">{zh ? "按任务" : "By Task"}</h2>
     <nav>
       {COLLECTIONS.map((collection) => {
         const short = collectionShort[collection.slug];
