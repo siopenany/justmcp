@@ -1,0 +1,120 @@
+{
+  "name": "Game Critic Research MCP",
+  "name_zh": "游戏资料、区域价格与专业媒体评测调研 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/game-critic-research-mcp",
+  "summary_en": "Research game metadata, regional prices and professional critic reviews.",
+  "summary_zh": "查询游戏资料、区域价格与专业媒体评测调研。",
+  "description_en": "Research game metadata, regional prices and professional critic reviews. Use it for Get steam app to verify store metadata for an exact game; Get critic scores to read critic-score context; Get professional reviews to trace review observations to professional sources.",
+  "description_zh": "查询游戏资料、区域价格与专业媒体评测调研。适合：读取 Steam 应用资料，用于核对精确游戏商店资料；读取媒体评分，用于读取媒体评分背景；读取专业评测记录，用于将评测观察追溯到专业来源。",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "steam",
+    "game research",
+    "critic reviews",
+    "game reviews",
+    "regional pricing"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/game-critic-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/game-critic-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_steam_app",
+      "description": "Get steam app"
+    },
+    {
+      "name": "get_critic_scores",
+      "description": "Get critic scores"
+    },
+    {
+      "name": "get_professional_reviews",
+      "description": "Get professional reviews"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Compare a game's store metadata with professional review records.",
+    "Inspect the game IDs I supply and separate store facts, critic scores and review sources.",
+    "Do not reproduce full copyrighted reviews or imply player-opinion coverage.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "比较游戏商店元数据和专业评测记录。",
+    "查看我提供的游戏 ID，分别记录商店事实、媒体评分和评测来源。",
+    "不复刻完整受版权保护评测，也不暗示覆盖玩家意见。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "getsteamapp requires request; getcriticscores requires a deliberate choice of the supported inputs; getprofessionalreviews requires a deliberate choice of the supported inputs. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "getsteamapp 需要 request；getcriticscores 需要 按具体任务选择已支持的输入；getprofessionalreviews 需要 按具体任务选择已支持的输入。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Game / platform ID; Release; Review source / date before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐游戏 / 平台 ID、发行版、评测来源 / 日期。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Steam application details, OpenCritic scores and professional reviews use separate platform IDs. Match title, release, platform and critic date before comparisons. Critic reviews are not player comments, full review text or permission to reproduce copyrighted content.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "当前不提供玩家评论；专业评分、价格地区和记录时间分别标注，不推断市场销量。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/game-critic-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/game-critic-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

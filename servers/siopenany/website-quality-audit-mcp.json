@@ -1,0 +1,120 @@
+{
+  "name": "Website Quality Audit MCP",
+  "name_zh": "网站质量与性能审计 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/website-quality-audit-mcp",
+  "summary_en": "Discover sitemap URLs and inspect individual pages with technical and Lighthouse audit data.",
+  "summary_zh": "查询网站质量与性能审计。",
+  "description_en": "Discover sitemap URLs and inspect individual pages with technical and Lighthouse audit data. Use it for Discover sitemap URLs to select a real HTML page before spending on an audit; Inspect one page to inspect page-specific technical evidence; Run one Lighthouse audit to compare laboratory performance within explicit device context.",
+  "description_zh": "查询网站质量与性能审计。适合：发现站点 URL，用于付费审计前选择真实 HTML 页面；检查单个页面，用于检查页面专属技术证据；执行单页 Lighthouse 审计，用于在明确设备背景下比较实验室性能。",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "website audit",
+    "lighthouse",
+    "technical seo",
+    "sitemap",
+    "web performance"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/website-quality-audit-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/website-quality-audit-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "list_sitemap_urls",
+      "description": "Discover sitemap URLs"
+    },
+    {
+      "name": "inspect_page",
+      "description": "Inspect one page"
+    },
+    {
+      "name": "run_lighthouse",
+      "description": "Run one Lighthouse audit"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Inspect selected website pages and compare technical checks with Lighthouse observations.",
+    "Discover links for my website, select one HTML page, and compare its technical checks with a desktop Lighthouse audit.",
+    "Keep laboratory Lighthouse results separate from field Core Web Vitals and whole-site coverage.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "检查选定网页，对照技术检查与 Lighthouse 观察。",
+    "发现网站链接，选择一个 HTML 页面，将技术检查与桌面 Lighthouse 审计对照。",
+    "区分 Lighthouse 实验室结果、真实用户 Core Web Vitals 和全站覆盖。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Should I run all three tools for every page?",
+      "a": "No. Use listsitemapurls for URL discovery, inspectpage for one-page technical checks, or runlighthouse for a chosen lab audit. Inspect the selected tool and collect only what the question needs.",
+      "q_zh": "每个页面都应调用三个工具吗？",
+      "a_zh": "不应。listsitemapurls 用于发现 URL，inspectpage 检查单页技术信息，runlighthouse 执行选定实验室审计；检查所选工具后仅采集问题所需内容。"
+    },
+    {
+      "q": "Can a Lighthouse score confirm indexing or field performance?",
+      "a": "No. It describes a captured lab run. Check the environment and page state for comparisons; search indexing and real-user performance require their own evidence.",
+      "q_zh": "Lighthouse 分数能确认收录或真实用户性能吗？",
+      "a_zh": "不能。它描述一次实验室运行；比较时要核对环境与页面状态，搜索收录和真实用户性能需要各自证据。"
+    },
+    {
+      "q": "Do I need platform login or cookies?",
+      "a": "Data requests use OPENANYAPIKEY; the MCP does not take personal platform login or browser cookies. Access remains limited to the exposed read-only operations.",
+      "q_zh": "需要平台登录或 Cookie 吗？",
+      "a_zh": "数据请求使用 OPENANYAPIKEY，MCP 不接收个人平台登录或浏览器 Cookie；访问仍限于已开放的只读操作。"
+    },
+    {
+      "q": "What costs apply, and which tools are keyless?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. The 3 utilities are free and keyless; the 3 data tools follow current OpenAny pricing via gettoolinfo. Your client model is billed separately.",
+      "q_zh": "有哪些费用，哪些工具免 Key？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费；3 个辅助工具免费免 Key，3 个数据工具通过 gettoolinfo 查看当前 OpenAny 价格，客户端模型另行计费。"
+    },
+    {
+      "q": "How do I connect a client and export a brief?",
+      "a": "Use local stdio; the JSON example is for hosts using mcpServers. getworkflow supports language: \"en\". Analysis and available Markdown/CSV export use your client; missing facts remain unknown.",
+      "q_zh": "如何接入客户端和导出简报？",
+      "a_zh": "使用本地 stdio；JSON 示例适用于 mcpServers 宿主。英文 getworkflow 指南传 language: \"en\"。分析和可用的 Markdown / CSV 导出由客户端完成，缺失事实保持未知。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/website-quality-audit-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/website-quality-audit-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

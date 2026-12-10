@@ -1,0 +1,134 @@
+{
+  "name": "Bilibili Creator, Video & Audience Feedback Research MCP",
+  "name_zh": "哔哩哔哩 UP 主、视频与观众反馈研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/bilibili-creator-research-mcp",
+  "summary_en": "Read Bilibili creator profiles, relation stats, upload pages, video details, and comments.",
+  "summary_zh": "查询哔哩哔哩 UP 主、视频与观众反馈研究。",
+  "description_en": "Bilibili creator profiles, relation stats, upload pages, video details, and comments. Use it for Known-UID creator snapshots and published-video samples; Selected-BVID comparisons and AID-based audience-comment research; Source-backed content planning in Claude or Cursor without Bilibili cookies.",
+  "description_zh": "查询哔哩哔哩 UP 主、视频与观众反馈研究。适合：查看已知 UID 创作者快照和已发布视频样本；比较指定 BVID 视频，并按 AID 研究观众评论；无需哔哩哔哩 Cookie，在 Claude 或 Cursor 中开展有来源的内容策划。",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "bilibili",
+    "bilibili api",
+    "creator research",
+    "video analysis",
+    "comment analysis"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/bilibili-creator-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/bilibili-creator-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_creator_profile",
+      "description": "Reads a creator's public profile"
+    },
+    {
+      "name": "get_creator_stats",
+      "description": "Reads current account relation statistics"
+    },
+    {
+      "name": "list_creator_videos",
+      "description": "Reads one page of published videos; pass returned param unchanged for the next page"
+    },
+    {
+      "name": "get_video",
+      "description": "Reads one video's available details"
+    },
+    {
+      "name": "get_video_comments",
+      "description": "Reads one page of video comments; pass returned cursor unchanged for the next page"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Returns the current input schema, pricing, and limits for a data tool."
+    },
+    {
+      "name": "get_workflow",
+      "description": "Loads a bilingual task guide and output template"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Discovers related OpenAny APIs and models (does not search Bilibili accounts)"
+    }
+  ],
+  "example_prompts": [
+    "Compare creators <UIDA and <UIDB using one upload page each. Explain differences in sampled topics and available metrics.",
+    "Compare the available metadata for these BVIDs: <BVIDA and <BVIDB. Keep missing values visible and account for different publication dates.",
+    "For video AID <VIDEOAID, read one comment page and group viewer questions into a source-linked brief.",
+    "Separate audience observations from your original topic suggestions and export the findings to CSV.",
+    "Use only the saved responses I supplied to draft a Markdown creator report; make no new data calls."
+  ],
+  "example_prompts_zh": [
+    "比较创作者 <UIDA 和 <UIDB，每人使用一页投稿样本。解释样本主题和可用指标的差异。",
+    "比较这些 BVID 的可用元数据：<BVIDA 和 <BVIDB。保留缺失值标记，并考虑发布时间差异。",
+    "针对视频 AID <VIDEOAID，读取一页评论，将观众问题分组并整理为附来源链接的简报。",
+    "区分观众反馈观察与原创选题建议，并将研究结果导出为 CSV。",
+    "仅使用我提供的已保存响应，撰写 Markdown 创作者报告，不发起新的数据调用。"
+  ],
+  "limits_en": [
+    "Keyword-based creator discovery or complete upload/comment histories.",
+    "Uploading videos, liking, following, or sending messages.",
+    "Video transcription, danmaku analysis, or historical growth and revenue estimates."
+  ],
+  "limits_zh": [
+    "按关键词发现创作者，或获取完整投稿/评论历史。",
+    "上传视频、点赞、关注或发送消息。",
+    "视频转录、弹幕分析、历史增长或收入估算。"
+  ],
+  "faq": [
+    {
+      "q": "How much does bilibili-creator-research-mcp cost?",
+      "a": "The open-source MCP package is free to use, with no MCP subscription fee. Its 3 utility tools are free and require no API key; its 5 data tools use the selected OpenAny API's current pricing and billing units. Inspect gettoolinfo before data calls; charges can depend on the API and quantity. Your client's LLM usage is separate.",
+      "q_zh": "bilibili-creator-research-mcp 如何收费？",
+      "a_zh": "开源 MCP 包免费使用，无需支付 MCP 订阅费。3 个辅助工具免费且无需 API Key；5 个数据工具按所选 OpenAny API 的当前价格和计费单位收费。调用前通过 gettoolinfo 查看价格；费用可能取决于 API 和数量。客户端自身的 LLM 用量另计。"
+    },
+    {
+      "q": "Can it publish videos or analyze full video audio and danmaku?",
+      "a": "No. The exposed tools read profile, video metadata, and comment samples; they do not publish, transcribe video audio, or read danmaku.",
+      "q_zh": "能发布视频或分析完整视频音频和弹幕吗？",
+      "a_zh": "不能。公开工具读取资料、视频元数据和评论样本，不发布视频、不转录视频音频，也不读取弹幕。"
+    },
+    {
+      "q": "Does it work with Cursor, Claude Desktop, and Claude Code?",
+      "a": "Yes. It uses standard local stdio MCP. Clients using mcpServers can use the configuration above; other hosts can register the same npx command, arguments, and OPENANYAPIKEY through their MCP settings or CLI.",
+      "q_zh": "支持 Cursor、Claude Desktop 和 Claude Code 吗？",
+      "a_zh": "支持。本服务采用标准本地 stdio MCP。采用 mcpServers 格式的客户端可使用上方配置；其他宿主可通过各自的 MCP 设置或 CLI 注册相同的 npx 命令、参数及 OPENANYAPIKEY。"
+    },
+    {
+      "q": "Do I need Bilibili cookies or account login?",
+      "a": "No. Data requests authenticate with OPENANYAPIKEY only—no Bilibili login or browser cookies are required.",
+      "q_zh": "需要哔哩哔哩 Cookie 或账号登录吗？",
+      "a_zh": "不需要。数据请求仅使用 OPENANYAPIKEY 鉴权，无需哔哩哔哩登录或浏览器 Cookie。"
+    },
+    {
+      "q": "Can I search Bilibili creators by keyword, or do I need a UID/BVID/AID?",
+      "a": "Start with a known creator uid, video bvid, or video aid. Note that getvideocomments requires a decimal aid rather than a bvid, and searchopenanycapabilities searches the OpenAny catalog rather than Bilibili accounts.",
+      "q_zh": "能按关键词搜索哔哩哔哩创作者，还是必须提供 UID/BVID/AID？",
+      "a_zh": "需要从已知创作者 uid、视频 bvid 或视频 aid 开始。请注意，getvideocomments 需要十进制 aid，不能传 bvid；searchopenanycapabilities 搜索的是 OpenAny 目录，而非哔哩哔哩账号。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/bilibili-creator-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/bilibili-creator-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

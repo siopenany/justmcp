@@ -1,0 +1,19 @@
+{
+  "name": "Crowl by NFW Web Studio",
+  "repo": "https://github.com/nfw-run/crowl-mcp",
+  "summary_en": "Read free website audit (Lighthouse, AI Crawlability Score, SEO checks) and State of the Web data.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.crowl.ai/"
+  },
+  "registry_name": "ai.crowl/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-08"
+}

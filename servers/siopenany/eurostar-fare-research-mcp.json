@@ -1,0 +1,112 @@
+{
+  "name": "Eurostar Fare Research MCP",
+  "name_zh": "Eurostar 指定行程的列车与可用票价调研 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/eurostar-fare-research-mcp",
+  "summary_en": "Research Eurostar journeys and available fare quotes for supplied travel criteria.",
+  "summary_zh": "查询 Eurostar 指定行程的列车与可用票价调研。",
+  "description_en": "Research Eurostar journeys and available fare quotes for supplied travel criteria. Use it for Comparing train journeys for a resolved from/to pair; Keeping class and passenger-age assumptions visible beside each fare; Investigating direct versus connecting rail options before a purchase.",
+  "description_zh": "查询 Eurostar 指定行程的列车与可用票价调研。适合：比较已确认 from/to 对应线路的列车行程；为每条票价保留等级及乘客年龄条件；购票前研究直达与换乘方案。",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "eurostar",
+    "train travel",
+    "rail fares",
+    "journey research",
+    "train research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/eurostar-fare-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/eurostar-fare-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_trains",
+      "description": "Search trains"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Compare Eurostar fare observations for a supplied route.",
+    "Research my departure and arrival stations using the trip dates I supply.",
+    "Do not present observed fares as booked tickets or guaranteed seats.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "比较指定路线的 Eurostar 票价观察。",
+    "按我提供的日期研究指定出发和到达站。",
+    "不把观察票价当作已预订车票或座位保证。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations and filters absent from Tools Reference; coverage limits are stated below."
+  ],
+  "limits_zh": [
+    "工具参考未开放的操作和筛选；覆盖限制见下文。"
+  ],
+  "faq": [
+    {
+      "q": "Is lowestprice the price for every class?",
+      "a": "No. Preserve lowestclass and inspect the available fares; the lowest observation does not confirm refund terms, seat availability or the price for another class.",
+      "q_zh": "lowestprice 代表所有等级的价格吗？",
+      "a_zh": "不代表。保留 lowestclass 并检查可用票价；最低观察价不能证明退改条件、余票或其他等级的价格。"
+    },
+    {
+      "q": "Can I omit the travel date?",
+      "a": "The tool accepts date or supported relative-date controls. Confirm the resolved date in the response before comparison; from and to remain required.",
+      "q_zh": "可以不传出行日期吗？",
+      "a_zh": "工具接受 date 或已支持的相对日期条件。比较前检查响应实际解析的日期；from 与 to 仍为必填。"
+    },
+    {
+      "q": "Do I need a platform account or cookies?",
+      "a": "This MCP uses OPENANYAPIKEY for data requests and does not take your personal platform login or browser cookies. Its exposed read-only scope still applies.",
+      "q_zh": "需要平台账号或 Cookie 吗？",
+      "a_zh": "本 MCP 的数据请求使用 OPENANYAPIKEY，不接收个人平台登录或浏览器 Cookie；工具已开放的只读范围仍然适用。"
+    },
+    {
+      "q": "What is charged, and how can I start without a key?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. The 3 utilities are free and keyless; 1 data tool follows current OpenAny pricing via gettoolinfo. Client model costs are separate.",
+      "q_zh": "哪些操作收费，无 Key 如何开始？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费，3 个辅助工具免费免 Key；1 个数据工具通过 gettoolinfo 查看当前 OpenAny 价格，客户端模型费用另计。"
+    },
+    {
+      "q": "Which client and export setup should I use?",
+      "a": "Use a local stdio MCP client; the JSON example is for mcpServers hosts. Load getworkflow with language: \"en\" for English. Your client handles analysis and available Markdown/CSV export; keep missing fields unknown.",
+      "q_zh": "客户端和文件导出如何配置？",
+      "a_zh": "使用本地 stdio MCP 客户端；示例 JSON 适用于 mcpServers 宿主。英文指南通过 getworkflow 传 language: \"en\"。客户端负责分析和可用的 Markdown / CSV 导出，缺失字段保留未知。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/eurostar-fare-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/eurostar-fare-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

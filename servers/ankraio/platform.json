@@ -1,0 +1,19 @@
+{
+  "name": "Ankra",
+  "repo": "https://github.com/ankraio/cursor-plugin",
+  "summary_en": "Read deploy and operate Kubernetes: clusters, stacks, apps, logs, metrics and security, with OAuth.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://platform.ankra.app/api/v1/mcp"
+  },
+  "registry_name": "ai.ankra/platform",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-06"
+}

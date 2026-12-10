@@ -1,0 +1,19 @@
+{
+  "name": "Adrails",
+  "repo": "https://github.com/devthomy/adrails-mcp",
+  "summary_en": "Read aI agent that runs Meta Ads and Google Ads for Shopify stores, with store revenue next to ad spend.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://adrails.ai/api/mcp"
+  },
+  "registry_name": "ai.adrails/adrails",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-03"
+}

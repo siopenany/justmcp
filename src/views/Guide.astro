@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import { GUIDES, type GuideDef } from "../content/guides.ts";
+import { collectionPath, guidePath } from "../lib/paths.ts";
+import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+  guide: GuideDef;
+}
+const { locale, guide } = Astro.props;
+const zh = locale === "zh";
+const path = guidePath("en", guide.slug);
+const title = zh ? guide.title_zh : guide.title_en;
+const lede = zh ? guide.lede_zh : guide.lede_en;
+const steps = zh ? guide.steps_zh : guide.steps_en;
+const faqs = zh ? guide.faq_zh : guide.faq_en;
+---
+
+<Base
+  locale={locale}
+  title={`${title} — JustMCP`}
+  description={lede}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, true)}
+  alternateHref={switchHref(locale, path, true)}
+  indexable={true}
+  crumbs={[
+    { name: "JustMCP", href: zh ? "/zh/" : "/" },
+    { name: title, href: guidePath(locale, guide.slug) },
+  ]}
+>
+  <h1>{title}</h1>
+  <p class="lede">{lede}</p>
+  <ol class="list">
+    {steps.map((step) => <li>{step}</li>)}
+  </ol>
+  <h2>{zh ? "配置片段" : "Config"}</h2>
+  <pre><code>{guide.config}</code></pre>
+  {guide.cli && <pre><code>{guide.cli}</code></pre>}
+  <h2>{zh ? "验证" : "Check"}</h2>
+  <p>{zh ? guide.verify_zh : guide.verify_en}</p>
+  <h2>{zh ? "常见问题" : "Questions"}</h2>
+  {faqs.map((item) => (
+    <div>
+      <h3>{item.q}</h3>
+      <p>{item.a}</p>
+    </div>
+  ))}
+  <p>
+    {zh ? "下一步：" : "Next: "}
+    <a href={collectionPath(locale, "seo")}>{zh ? "看 SEO 合集" : "Browse the SEO collection"}</a>
+  </p>
+  <p class="muted">
+    {GUIDES.filter((item) => item.slug !== guide.slug).map((item) => (
+      <a href={guidePath(locale, item.slug)}>{zh ? item.title_zh : item.title_en}</a>
+    ))}
+  </p>
+</Base>

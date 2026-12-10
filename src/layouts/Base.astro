@@ -1,0 +1,114 @@
+---
+import "../styles/global.css";
+import { site, type Locale } from "../site.config.ts";
+
+interface Alternate {
+  hreflang: string;
+  href: string;
+}
+interface Crumb {
+  name: string;
+  href: string;
+}
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  canonical: string;
+  alternates: Alternate[];
+  indexable?: boolean;
+  alternateHref: string;
+  crumbs?: Crumb[];
+}
+const {
+  locale,
+  title,
+  description,
+  canonical,
+  alternates,
+  indexable = true,
+  alternateHref,
+  crumbs = [],
+} = Astro.props;
+const robots = site.noindex || !indexable ? "noindex, nofollow" : "index, follow";
+const home = locale === "zh" ? "/zh/" : "/";
+const prefix = locale === "zh" ? "/zh" : "";
+const nav = [
+  { href: `${home}#categories`, label: locale === "zh" ? "分类" : "Categories" },
+  { href: `${home}#collections`, label: locale === "zh" ? "合集" : "Collections" },
+  { href: `${prefix}/submit/`, label: locale === "zh" ? "提交" : "Submit" },
+  { href: `${prefix}/about/`, label: locale === "zh" ? "关于" : "About" },
+];
+const crumbLd =
+  crumbs.length > 0
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: crumbs.map((crumb, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: crumb.name,
+          item: new URL(crumb.href, site.url).toString(),
+        })),
+      }
+    : null;
+---
+
+<html lang={locale === "zh" ? "zh-Hans" : "en"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
+    {crumbLd && <script type="application/ld+json" set:html={JSON.stringify(crumbLd)} />}
+  </head>
+  <body data-pagefind-filter={`lang:${locale === "zh" ? "zh" : "en"}`}>
+    <header class="site-header" data-pagefind-ignore>
+      <div class="header-inner">
+        <a class="brand" href={home}>
+          <strong>JustMCP</strong>
+          <span>{locale === "zh" ? "MCP 目录" : "MCP directory"}</span>
+        </a>
+        <nav>
+          {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+          <a class="lang" href={alternateHref} hreflang={locale === "zh" ? "en" : "zh-Hans"}>
+            {locale === "zh" ? "EN" : "中文"}
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap" data-pagefind-body>
+      {crumbs.length > 0 && (
+        <nav class="crumbs" aria-label="Breadcrumb">
+          {crumbs.map((crumb, index) => (
+            <>
+              {index > 0 && " / "}
+              {index === crumbs.length - 1 ? crumb.name : <a href={crumb.href}>{crumb.name}</a>}
+            </>
+          ))}
+        </nav>
+      )}
+      <slot />
+    </main>
+    <footer class="site-footer" id="site-footer" data-pagefind-ignore>
+      <div class="footer-inner">
+        <p>
+          <a href={`${site.openany}?utm_source=justmcp`}>
+            {locale === "zh" ? "由 OpenAny 提供" : "Powered by OpenAny"}
+          </a>
+        </p>
+        <p>
+          <a href={`${prefix}/about/`}>{locale === "zh" ? "关于" : "About"}</a>
+          {" · "}
+          <a href={site.repo}>GitHub</a>
+          {" · "}
+          Apache-2.0
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

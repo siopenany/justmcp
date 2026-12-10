@@ -1,2 +1,104 @@
-# justmcp
-JustMCP — a neutral, open MCP server directory. Submit your MCP by pull request. Site: https://justmcp.openany.si
+# JustMCP
+
+JustMCP is a neutral, open directory of [MCP](https://modelcontextprotocol.io/) servers. The site is [https://justmcp.openany.si](https://justmcp.openany.si). English pages are at the root. Chinese pages are under `/zh/` and exist only when a listing has a Chinese summary.
+
+Listings are data, one JSON file per server under `servers/<owner>/<slug>.json`. Code and data in this repository are [Apache-2.0](LICENSE). Submitting a listing means that data file is Apache-2.0 as well.
+
+The site does not proxy MCP servers and does not call them. Third-party pages do not promote OpenAny. The header and footer link (“Powered by OpenAny” / “由 OpenAny 提供”) and the About page are the site-level mentions. Pages for servers published by OpenAny are labeled and can explain `OPENANY_API_KEY`. Ordering does not read that label.
+
+Star counts, user counts, and ratings are not invented. A star count appears only when a build has fetched it and it is at least 10. This MVP does not fetch stars, so the pages do not show them.
+
+## Submit a server
+
+Three ways, same review. Nothing merges automatically. Merges usually happen within 2 days. That is a target, not a guarantee.
+
+**Pull request.** Fork the repo, add `servers/<owner>/<slug>.json`, and open a pull request. `<owner>` is the GitHub owner of the source repository, in lowercase. The schema is [`schema/server.v1.json`](schema/server.v1.json). Use the pull request template checklist. Do not set `first_party`.
+
+**Issue.** If you cannot open a pull request, use the [Submit an MCP server](https://github.com/siopenany/justmcp/issues/new?choose) form. A workflow opens a pull request labeled `from-issue` and does not merge it.
+
+**Agent.** Give your agent this sentence:
+
+```
+把我这个仓库的 MCP 提交到 JustMCP，按 https://justmcp.openany.si/submit.md 的说明做。
+```
+
+[`submit.md`](submit.md) is also published at `/submit.md`. It tells the agent how to read the repo, write the JSON, and open the pull request with your `gh` login. A CLI named `@openany/justmcp` is planned for later and is not in this repository.
+
+Questions: [team@openany.si](mailto:team@openany.si) or [GitHub Issues](https://github.com/siopenany/justmcp/issues).
+
+## Local development
+
+Node.js 22 or newer.
+
+```sh
+npm install
+npm test
+npm run validate
+npm run build
+npm run preview
+```
+
+`npm run validate:online` also checks that each GitHub repository, npm or PyPI package, registry id, and remote URL exists. CI runs that check. It does not execute code from a pull request.
+
+The dev server is `npm run dev` (Astro). Search works from the directory data on the page. The Pagefind index is built by `npm run build`.
+
+### Data scripts
+
+```sh
+# Rewrite the 88 OpenAny listings from a local just-mcps checkout.
+JUST_MCPS_DIR=/path/to/just-mcps npm run seed:first-party
+
+# Import thin listings from the official MCP Registry.
+# Default cap is 3000 files per run. The sample in git used a smaller limit.
+node scripts/import-registry.mjs --limit 40 --max-pages 20
+```
+
+Imported listings set `"thin": true`. Those pages are `noindex` and stay out of the sitemap until someone completes the summary, tools, and prompts and removes `thin`. The site build also refuses to emit more than 3,000 detail pages.
+
+## Search engines before launch
+
+**Site-wide `noindex` is on by default.** Every HTML page gets a noindex meta tag, `robots.txt` disallows crawling, and the Worker `_headers` file sends `X-Robots-Tag: noindex`.
+
+To allow indexing at launch:
+
+1. In the GitHub repository, add an Actions variable named `SITE_NOINDEX` with the value `false` (Settings → Secrets and variables → Actions → Variables).
+2. Re-run the Deploy workflow.
+
+Leaving the variable unset, or setting any value other than `false`, keeps noindex on. Thin listings stay noindex either way. `/search/` and `/submit.md` stay noindex either way.
+
+## Deploy
+
+The site is a static build in `dist/`, deployed to the existing Cloudflare Worker named `justmcp` as [Workers static assets](https://developers.cloudflare.com/workers/static-assets/). `wrangler.jsonc` does not declare routes or a custom domain, so a scripts-only token is enough and DNS is left as it is. The custom domain `justmcp.openany.si` should stay attached to that Worker in the dashboard.
+
+Do this once, as the account owner:
+
+1. Create an API token on the Cloudflare account that owns the `justmcp` Worker.
+   - Permission: **Account → Workers Scripts → Edit**
+   - Scope: that account only
+   - Do not add zone DNS, Workers KV, or account-wide admin permissions
+2. In this GitHub repository, add Actions secrets:
+   - `CLOUDFLARE_API_TOKEN` — the token
+   - `CLOUDFLARE_ACCOUNT_ID` — the account id (Workers overview, or the dashboard URL)
+3. Push to `main`, or run the Deploy workflow.
+
+If either secret is missing, the workflow builds and then skips deploy with a log line. It does not fail the job for a missing token. The workflow never merges pull requests.
+
+Confirm after the first deploy that `justmcp.openany.si` still points at the Worker. A scripts-only token cannot repair DNS.
+
+## Layout
+
+| Path | Role |
+| --- | --- |
+| `servers/` | One JSON listing per server |
+| `schema/server.v1.json` | Listing schema, also served at `/schema/server.v1.json` |
+| `src/` | Astro pages, English at `/`, Chinese under `/zh/` |
+| `scripts/validate.mjs` | Schema, duplicates, copy rules, link rules; online checks with `--online` |
+| `.github/workflows/ci.yml` | Validate, test, and build |
+| `.github/workflows/pr-comment.yml` | Comment using the base branch's checker |
+| `.github/workflows/deploy.yml` | Build and `wrangler deploy` when the secrets exist |
+| `.github/workflows/issue-to-pr.yml` | Open a pull request from the submission form |
+| `.github/workflows/import-registry.yml` | Daily batch of thin registry imports, opened as a pull request |
+
+## License
+
+[Apache-2.0](LICENSE)

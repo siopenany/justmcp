@@ -1,0 +1,124 @@
+{
+  "name": "Us Market Catalyst Research MCP",
+  "name_zh": "美股评级变化、并购、FDA 事件与异动期权数据调研 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/us-market-catalyst-research-mcp",
+  "summary_en": "Research US stock analyst rating changes, M&A and FDA calendars, and unusual options activity.",
+  "summary_zh": "查询美股评级变化、并购、FDA 事件与异动期权数据调研。",
+  "description_en": "Research US stock analyst rating changes, M&A and FDA calendars, and unusual options activity. Use it for List fda events to keep regulatory-event timing and reported outcomes distinct; List merger events to check merger-specific event context; List options activity to inspect activity observations without inferring future returns.",
+  "description_zh": "查询美股评级变化、并购、FDA 事件与异动期权数据调研。适合：读取 FDA 事件，用于区分监管事件时间与已报告结果；读取并购事件，用于核对并购事件背景；读取期权活动，用于查看活动观察而不推断未来收益。",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "us stocks",
+    "market catalysts",
+    "analyst ratings",
+    "event research",
+    "options activity"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/us-market-catalyst-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/us-market-catalyst-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "list_fda_events",
+      "description": "List fda events"
+    },
+    {
+      "name": "list_merger_events",
+      "description": "List merger events"
+    },
+    {
+      "name": "list_options_activity",
+      "description": "List options activity"
+    },
+    {
+      "name": "list_rating_changes",
+      "description": "List rating changes"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Review separate US market-event samples for a supplied research watchlist.",
+    "Review only the event categories relevant to my watchlist and show which checks were skipped.",
+    "Compare event timing without combining unlike signals into a prediction score or trading recommendation.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "为指定研究观察清单核查不同类型的美国市场事件样本。",
+    "只查看与我清单相关的事件类型，说明哪些检查未执行。",
+    "比较事件时间，不将不同信号合成预测评分或交易建议。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "listfdaevents requires a deliberate choice of the supported inputs; listmergerevents requires a deliberate choice of the supported inputs; listoptionsactivity requires a deliberate choice of the supported inputs. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "listfdaevents 需要 按具体任务选择已支持的输入；listmergerevents 需要 按具体任务选择已支持的输入；listoptionsactivity 需要 按具体任务选择已支持的输入。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Event category; Ticker / entity; Scheduled / reported date before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐事件类别、Ticker / 主体、计划 / 报告日期。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "FDA events, merger records, unusual options observations and analyst-rating changes are separate data sets. Preserve ticker, event type, dates and update time. Report activity as an observation, leaving its causes and future returns unresolved.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "分别标注事件类型、标的、日期与更新时间；异动不等于内幕信息或投资收益保证。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 4 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；4 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/us-market-catalyst-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/us-market-catalyst-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

@@ -1,0 +1,119 @@
+{
+  "name": "Weibo Topic Research MCP",
+  "name_zh": "微博议题调研 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/weibo-topic-research-mcp",
+  "summary_en": "Research Weibo posts, topics and comment samples with preserved sources.",
+  "summary_zh": "查询微博议题调研。",
+  "description_en": "Research Weibo posts, topics and comment samples with preserved sources. Use it for Search Weibo posts within an explicit time window to bound the discussion to a chosen event window; Read a Weibo post to verify a post before quoting it; Read Weibo post comment samples to preserve reactions with their original context.",
+  "description_zh": "查询微博议题调研。适合：按明确时间窗口搜索微博，用于将讨论限定在选定事件窗口；读取指定帖子，用于引用前核对帖子；读取帖子评论样本，用于保留反应及其原始背景。",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "weibo",
+    "topic research",
+    "comment analysis",
+    "brand research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/weibo-topic-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/weibo-topic-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_posts",
+      "description": "Search Weibo posts within an explicit time window"
+    },
+    {
+      "name": "get_post",
+      "description": "Read a Weibo post"
+    },
+    {
+      "name": "get_post_comments",
+      "description": "Read Weibo post comment samples"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Research how a launch topic was discussed on Weibo during an explicit time window.",
+    "Search my launch keyword between the dates and hours I provide; inspect selected posts and a bounded comment sample.",
+    "Compare two supplied time windows with the same keyword and sorting; avoid calling the sample a platform-wide trend.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "研究明确时间窗口内微博对某次发布话题的讨论。",
+    "在我提供的起止日期和小时内搜索发布关键词，查看选中帖子及受控评论样本。",
+    "用相同关键词和排序对比两个指定窗口，不将样本称为全平台趋势。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchposts requires query, startdate, starthour, enddate, endhour; getpost requires id; getpostcomments requires id. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchposts 需要 query, startdate, starthour, enddate, endhour；getpost 需要 id；getpostcomments 需要 id。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Post ID / source; Search window / ordering; Source date before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐帖子 ID / 来源、搜索窗口 / 排序、来源日期。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Search requires explicit start/end dates and hours. Post IDs must come from actual results or supplied links; keyword samples are not platform-wide trending statistics.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "热搜榜与关键词热度分开；不自动长期监控。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/weibo-topic-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/weibo-topic-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

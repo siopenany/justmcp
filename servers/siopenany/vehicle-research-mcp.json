@@ -1,0 +1,128 @@
+{
+  "name": "Vehicle Research MCP",
+  "name_zh": "二手车挂牌比较、VIN 识别与配件目录查询 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/vehicle-research-mcp",
+  "summary_en": "Research used-car listings, decode VIN data and search auto-parts catalogues with separate evidence for each task.",
+  "summary_zh": "查询二手车挂牌比较、VIN 识别与配件目录查询。",
+  "description_en": "Research used-car listings, decode VIN data and search auto-parts catalogues with separate evidence for each task. Use it for Search vehicles to find listings within supplied criteria; Get vehicle to check an exact vehicle reference; Decode vin to read identity metadata without claiming vehicle-history certification.",
+  "description_zh": "查询二手车挂牌比较、VIN 识别与配件目录查询。适合：搜索车辆挂牌，用于按指定条件发现挂牌；读取车辆详情，用于核查精确车辆标识；解析 VIN 元数据，用于读取身份元数据而不声称历史认证。",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "vehicle research",
+    "used cars",
+    "car listings",
+    "vin",
+    "vin decoder"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/vehicle-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/vehicle-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_vehicles",
+      "description": "Search vehicles"
+    },
+    {
+      "name": "get_vehicle",
+      "description": "Get vehicle"
+    },
+    {
+      "name": "decode_vin",
+      "description": "Decode vin"
+    },
+    {
+      "name": "list_vehicle_models",
+      "description": "List vehicle models"
+    },
+    {
+      "name": "search_parts",
+      "description": "Search parts"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Compare vehicle listings and supplied VIN or parts references.",
+    "Search vehicles using my market and budget; inspect chosen listings before comparing a supplied VIN.",
+    "Do not treat parts-search matches as confirmed vehicle fitment.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "比较车辆挂牌与指定 VIN 或配件参考。",
+    "按市场和预算搜索车辆，查看选中挂牌后再比较指定 VIN。",
+    "不把配件搜索匹配当作车辆适配确认。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchvehicles requires a deliberate choice of the supported inputs; getvehicle requires a deliberate choice of the supported inputs; decodevin requires vin, format. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchvehicles 需要 按具体任务选择已支持的输入；getvehicle 需要 按具体任务选择已支持的输入；decodevin 需要 vin, format。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Listing / VIN; Market / model year / trim; Units before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐挂牌 / VIN、市场 / 年款 / 配置、单位。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Vehicle listing searches, an exact or explicitly latest vehicle listing, VIN decoding, model directories and parts searches are separate operations. Preserve market, model year, trim and units. VIN metadata is not ownership/accident verification, and confirm vehicle fitment independently of a parts search.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "挂牌、VIN 与配件搜索保持独立原子工具；未验证返回标识前不自动串联；不提供事故车史或 VIN 配件适配保证。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 5 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；5 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/vehicle-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/vehicle-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

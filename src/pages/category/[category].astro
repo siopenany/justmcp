@@ -1,0 +1,14 @@
+---
+import Category from "../../views/Category.astro";
+import { CATEGORIES } from "../../lib/load.ts";
+
+export function getStaticPaths() {
+  return CATEGORIES.map((category) => ({
+    params: { category: category.slug },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+---
+<Category locale="en" category={category} />

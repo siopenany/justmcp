@@ -1,0 +1,31 @@
+---
+import { installSnippets } from "../lib/install.ts";
+import type { Listing } from "../lib/load.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  server: Listing;
+  locale: Locale;
+}
+const { server, locale } = Astro.props;
+const snippets = installSnippets(server, locale);
+const ids = ["claude", "cursor", "claude-code", "codex"] as const;
+---
+
+<div class="tabs">
+  <input class="tab-input" type="radio" name="install" id="tab-claude" checked />
+  <input class="tab-input" type="radio" name="install" id="tab-cursor" />
+  <input class="tab-input" type="radio" name="install" id="tab-claude-code" />
+  <input class="tab-input" type="radio" name="install" id="tab-codex" />
+  <div class="tab-bar">
+    {snippets.map((snippet, index) => <label for={`tab-${ids[index]}`}>{snippet.label}</label>)}
+  </div>
+  <div class="panels">
+    {snippets.map((snippet, index) => (
+      <div class={`tab-panel panel-${ids[index]}`}>
+        <p class="muted">{snippet.note}</p>
+        <pre><code>{snippet.code}</code></pre>
+      </div>
+    ))}
+  </div>
+</div>

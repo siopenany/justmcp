@@ -1,0 +1,19 @@
+{
+  "name": "CalendarMCP",
+  "repo": "https://github.com/Full-Vibe/calendarmcp-public",
+  "summary_en": "Read hosted Google Calendar MCP server for AI agents. No self-hosting or Google Cloud setup.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://calendarmcp.ai/api/mcp"
+  },
+  "registry_name": "ai.calendarmcp/server",
+  "thin": true,
+  "status": "active",
+  "added": "2026-05-20"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Adako: ad ops for AI assistants",
+  "repo": "https://github.com/ruslan2027/adako-mcp",
+  "summary_en": "Read google, Meta, LinkedIn and ChatGPT Ads for AI assistants. Every change needs your approval.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://adako.ai/mcp"
+  },
+  "registry_name": "ai.adako/ads",
+  "thin": true,
+  "status": "active",
+  "added": "2026-09-28"
+}

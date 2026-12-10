@@ -1,0 +1,112 @@
+{
+  "name": "Airbnb Listing Research MCP",
+  "name_zh": "Airbnb 房源搜索与入住条件比较 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/airbnb-listing-research-mcp",
+  "summary_en": "Research available Airbnb search results for supplied travel criteria.",
+  "summary_zh": "查询 Airbnb 房源搜索与入住条件比较。",
+  "description_en": "Research available Airbnb search results for supplied travel criteria. Use it for Comparing stay samples under matching trip dates and guest counts; Keeping total-trip price qualifiers separate from nightly estimates; Recording which route and listing fields were actually returned.",
+  "description_zh": "查询 Airbnb 房源搜索与入住条件比较。适合：在一致日期和住客人数下比较住宿样本；区分整段住宿价格说明与每晚价格估算；记录实际返回的路由样本与房源字段。",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "airbnb",
+    "accommodation",
+    "listing research",
+    "stay research",
+    "accommodation comparison"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/airbnb-listing-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/airbnb-listing-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_stays",
+      "description": "Source-dependent; backup records may include id, title, url, latitude, longitude, personCapacity."
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Research Airbnb stay-listing samples for a supplied destination and trip context.",
+    "Search stays for my destination, dates and guest count; retain the request conditions with every listing.",
+    "Compare listings only under matching dates and guest counts; separate displayed rates from final booking totals.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "按指定目的地与出行背景研究 Airbnb 住宿列表样本。",
+    "按我的目的地、日期和人数搜索住宿，将请求条件与每条房源一起保留。",
+    "只在相同日期和人数下比较房源，区分展示房价与最终预订总额。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations and filters absent from Tools Reference; coverage limits are stated below."
+  ],
+  "limits_zh": [
+    "工具参考未开放的操作和筛选；覆盖限制见下文。"
+  ],
+  "faq": [
+    {
+      "q": "Is discountedPrice a nightly rate?",
+      "a": "Read price.qualifier first. The recorded example is for two nights; do not divide or add fees without confirming which components are included.",
+      "q_zh": "discountedPrice 是每晚价格吗？",
+      "a_zh": "先看 price.qualifier。已记录示例对应两晚；未确认所含费用前，不自行平摊或追加费用。"
+    },
+    {
+      "q": "Can primary and backup results be treated as the same page?",
+      "a": "No. Retain the source/sample context and the actual fields. Use only the continuation inputs exposed by the inspected tool and do not move cursors between routes.",
+      "q_zh": "主备结果能当作同一页吗？",
+      "a_zh": "不能。保留来源、样本背景和实际字段，仅使用所检查工具已开放的继续查询输入，不能跨路由混用游标。"
+    },
+    {
+      "q": "Do I need a platform account or cookies?",
+      "a": "This MCP uses OPENANYAPIKEY for data requests and does not take your personal platform login or browser cookies. Its exposed read-only scope still applies.",
+      "q_zh": "需要平台账号或 Cookie 吗？",
+      "a_zh": "本 MCP 的数据请求使用 OPENANYAPIKEY，不接收个人平台登录或浏览器 Cookie；工具已开放的只读范围仍然适用。"
+    },
+    {
+      "q": "What is charged, and how can I start without a key?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. The 3 utilities are free and keyless; 1 data tool follows current OpenAny pricing via gettoolinfo. Client model costs are separate.",
+      "q_zh": "哪些操作收费，无 Key 如何开始？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费，3 个辅助工具免费免 Key；1 个数据工具通过 gettoolinfo 查看当前 OpenAny 价格，客户端模型费用另计。"
+    },
+    {
+      "q": "Which client and export setup should I use?",
+      "a": "Use a local stdio MCP client; the JSON example is for mcpServers hosts. Load getworkflow with language: \"en\" for English. Your client handles analysis and available Markdown/CSV export; keep missing fields unknown.",
+      "q_zh": "客户端和文件导出如何配置？",
+      "a_zh": "使用本地 stdio MCP 客户端；示例 JSON 适用于 mcpServers 宿主。英文指南通过 getworkflow 传 language: \"en\"。客户端负责分析和可用的 Markdown / CSV 导出，缺失字段保留未知。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/airbnb-listing-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/airbnb-listing-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

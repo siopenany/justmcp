@@ -1,0 +1,130 @@
+{
+  "name": "GEO & AEO AI Search Visibility & Brand Citation MCP",
+  "name_zh": "GEO／AEO AI 搜索可见性与品牌引用 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/ai-search-visibility-mcp",
+  "summary_en": "Read Google AI Overview, Google AI Mode, and indexed Google/ChatGPT brand & domain mentions.",
+  "summary_zh": "查询 GEO／AEO AI 搜索可见性与品牌引用。",
+  "description_en": "Google AI Overview, Google AI Mode, and indexed Google/ChatGPT brand & domain mentions. Use it for Inspecting Google AI Overview and AI Mode answer samples for exact buyer questions; Researching indexed Google or ChatGPT brand/domain mentions with explicit filters; Source-linked GEO/AEO briefs and comparison tables in Claude or Cursor.",
+  "description_zh": "查询 GEO／AEO AI 搜索可见性与品牌引用。适合：针对明确的买家问题查看 Google AI Overview 和 AI Mode 回答样本；按明确筛选条件研究索引中的 Google 或 ChatGPT 品牌/域名提及；在 Claude 或 Cursor 中整理附来源的 GEO/AEO 简报和对照表。",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "geo",
+    "aeo",
+    "generative engine optimization",
+    "answer engine optimization",
+    "ai search"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/ai-search-visibility-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/ai-search-visibility-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_ai_overview",
+      "description": "Retrieves one live Google AI Overview response"
+    },
+    {
+      "name": "get_ai_mode",
+      "description": "Retrieves one live Google AI Mode response"
+    },
+    {
+      "name": "find_domain_mentions",
+      "description": "Searches indexed answers associated with a domain"
+    },
+    {
+      "name": "find_brand_mentions",
+      "description": "Searches indexed answers matching a brand name or phrase"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Returns the current input schema, pricing, and limits for a data tool."
+    },
+    {
+      "name": "get_workflow",
+      "description": "Loads a complete bilingual GEO/AEO task guide"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Finds related OpenAny APIs and models without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Compare Google AI Overview and Google AI Mode for the same buyer question. Inspect both prices and agree on the budget first.",
+    "Find up to five indexed Google answers mentioning example.com, then distinguish domain citations from search-result appearances.",
+    "Find indexed ChatGPT mentions of my brand keyword in English (location 2840). Preserve returned dates and unknown fields.",
+    "Compare my brand's visibility against two competitors across these five buyer questions and draft a sourced GEO/AEO brief.",
+    "Use only the answer snapshots I supplied to draft a competitor visibility brief; do not fetch new data."
+  ],
+  "example_prompts_zh": [
+    "针对同一个购买决策问题，比较 Google AI Overview 和 Google AI Mode。先查看两项价格并确认预算。",
+    "查找最多 5 条提及 example.com 的 Google 索引答案，再区分域名引用与搜索结果展示。",
+    "按英文查找我的品牌关键词在 ChatGPT 索引中的提及（地区代码 2840），保留返回日期和未知字段。",
+    "围绕这 5 个购买决策问题，比较我的品牌和两家竞品的可见性，撰写带来源的 GEO／AEO 简报。",
+    "只使用我提供的答案快照，撰写竞品可见性简报，不获取新数据。"
+  ],
+  "limits_en": [
+    "A full-web visibility score, representative share of voice, or guaranteed AI recommendations.",
+    "Automatically changing websites, publishing content, or improving rankings.",
+    "Assuming locale controls or pagination exist for every answer surface."
+  ],
+  "limits_zh": [
+    "计算全网可见性评分、具有代表性的声量份额或保证 AI 推荐。",
+    "自动修改网站、发布内容或提升排名。",
+    "假设每个回答渠道都支持地区控制或分页。"
+  ],
+  "faq": [
+    {
+      "q": "How much does ai-search-visibility-mcp cost?",
+      "a": "The open-source MCP package is free to use, with no MCP subscription fee. Its 3 utility tools are free and require no API key; its 4 data tools use the selected OpenAny API's current pricing and billing units. Inspect gettoolinfo before data calls; charges can depend on the API and quantity. Your client's LLM usage is separate.",
+      "q_zh": "ai-search-visibility-mcp 如何收费？",
+      "a_zh": "开源 MCP 包免费使用，无需支付 MCP 订阅费。3 个辅助工具免费且无需 API Key；4 个数据工具按所选 OpenAny API 的当前价格和计费单位收费。调用前通过 gettoolinfo 查看价格；费用可能取决于 API 和数量。客户端自身的 LLM 用量另计。"
+    },
+    {
+      "q": "Does it automatically improve AI search rankings?",
+      "a": "No. It retrieves answer and mention evidence for your agent to analyze; it does not edit content or guarantee citations, rankings, or recommendation frequency.",
+      "q_zh": "会自动提升 AI 搜索排名吗？",
+      "a_zh": "不会。它为 Agent 获取回答和提及证据，不修改内容，也不保证引用、排名或推荐频率。"
+    },
+    {
+      "q": "Does it work with Cursor, Claude Desktop, and Claude Code?",
+      "a": "Yes. It uses standard local stdio MCP. Clients using mcpServers can use the configuration above; other hosts can register the same npx command, arguments, and OPENANYAPIKEY through their MCP settings or CLI.",
+      "q_zh": "支持 Cursor、Claude Desktop 和 Claude Code 吗？",
+      "a_zh": "支持。本服务采用标准本地 stdio MCP。采用 mcpServers 格式的客户端可使用上方配置；其他宿主可通过各自的 MCP 设置或 CLI 注册相同的 npx 命令、参数及 OPENANYAPIKEY。"
+    },
+    {
+      "q": "What AI search surfaces does it cover for GEO and AEO?",
+      "a": "It retrieves live Google AI Overview and Google AI Mode answers by query, and searches indexed Google AI Overview (google) and ChatGPT (chatgpt) mentions by domain or brand keyword.",
+      "q_zh": "GEO 和 AEO 覆盖哪些 AI 搜索渠道？",
+      "a_zh": "按查询获取实时 Google AI Overview 与 Google AI Mode 答案；也可按域名或品牌关键词搜索 Google AI Overview（google）和 ChatGPT（chatgpt）的索引提及。"
+    },
+    {
+      "q": "Can I control per-request spend or try it without an API key?",
+      "a": "Yes. Omit env to inspect live pricing via gettoolinfo and load bilingual GEO/AEO guides via getworkflow. All four data tools also accept an optional maxcostusd cap per request.",
+      "q_zh": "可以控制单次费用，或免 API Key 试用吗？",
+      "a_zh": "可以。省略 env 即可通过 gettoolinfo 查看当前价格，并通过 getworkflow 加载双语 GEO／AEO 指南。4 个数据工具也都支持可选的单次 maxcostusd 上限。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/ai-search-visibility-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/ai-search-visibility-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

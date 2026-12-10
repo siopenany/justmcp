@@ -1,0 +1,120 @@
+{
+  "name": "Ev Charging Location MCP",
+  "name_zh": "充电站发现与站点资料比较 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/ev-charging-location-mcp",
+  "summary_en": "Research EV charging locations and available station information.",
+  "summary_zh": "查询充电站发现与站点资料比较。",
+  "description_en": "Research EV charging locations and available station information. Use it for Search nearby stations to find geographically relevant station candidates; Get station to verify a chosen station's available details; Search stations to use the alternate search operation within its exposed scope.",
+  "description_zh": "查询充电站发现与站点资料比较。适合：搜索附近充电站，用于发现地理相关的站点候选；读取充电站详情，用于核对指定站点的可用详情；搜索充电站记录，用于在开放范围内使用另一搜索操作。",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "ev charging",
+    "plugshare",
+    "charging stations",
+    "location search",
+    "location research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/ev-charging-location-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/ev-charging-location-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_nearby_stations",
+      "description": "Search nearby stations"
+    },
+    {
+      "name": "get_station",
+      "description": "Get station"
+    },
+    {
+      "name": "search_stations",
+      "description": "Search stations"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Find charging-station candidates around a supplied location.",
+    "Find stations near the coordinates I provide and list the returned station IDs before a detail lookup.",
+    "Compare supported connector and access fields; do not promise a free stall or successful charging session.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "寻找指定地点周边的充电站候选。",
+    "查找我提供坐标周边的站点，先列返回的站点 ID 再读取详情。",
+    "比较已支持的接口和使用条件，不承诺空闲车位或充电成功。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchnearbystations requires latitude, longitude; getstation requires id; searchstations requires query. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchnearbystations 需要 latitude, longitude；getstation 需要 id；searchstations 需要 query。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Station ID / source; Location; Connector / access before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐站点 ID / 来源、位置、接口 / 使用条件。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Search nearby or by text, then read a known charging location. Preserve coordinates, connector and power details; a reported status is not a guarantee that a charger will be available on arrival.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "状态和兼容性按返回核实；不保证到站可用。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/ev-charging-location-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/ev-charging-location-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "LinkedIn MCP Server",
+  "repo": "https://github.com/la-rebelion/hapimcp",
+  "summary_en": "Read linkedIn API as MCP tools to retrieve profile data and publish content. Powered by HAPI MCP.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://linkedin.run.mcp.com.ai/mcp"
+  },
+  "registry_name": "ai.com.mcp/linkedin",
+  "thin": true,
+  "status": "active",
+  "added": "2026-02-19"
+}

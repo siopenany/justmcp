@@ -1,0 +1,116 @@
+{
+  "name": "Remote Job Research MCP",
+  "name_zh": "远程岗位发现与求职清单整理 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/remote-job-research-mcp",
+  "summary_en": "Research public remote-job listings for supplied role and location criteria.",
+  "summary_zh": "查询远程岗位发现与求职清单整理。",
+  "description_en": "Research public remote-job listings for supplied role and location criteria. Use it for Search remoteok jobs to inspect one source's exposed job sample; Search weworkremotely jobs to cross-check another source without assuming identical filters; comparing collected records with their object, time and field-coverage context.",
+  "description_zh": "查询远程岗位发现与求职清单整理。适合：搜索 Remote OK 职位，用于查看一个来源开放的职位样本；搜索 We Work Remotely 职位，用于核对另一来源而不假设筛选相同；比较已收集记录的对象、时间和字段覆盖，明确缺失信息。",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "remote jobs",
+    "remoteok",
+    "job search",
+    "career research",
+    "job market research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/remote-job-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/remote-job-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_remoteok_jobs",
+      "description": "Search remoteok jobs"
+    },
+    {
+      "name": "search_weworkremotely_jobs",
+      "description": "Search weworkremotely jobs"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Compare remote-job listing samples for a supplied role or skill.",
+    "Research remote engineering roles using only the filters each source actually exposes.",
+    "Compare role requirements without treating repeated listings as additional vacancies or claiming automatic applications.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "比较指定职位或技能的远程招聘样本。",
+    "只使用每个来源实际开放的筛选研究远程工程师职位。",
+    "比较岗位要求，不把重复列表当作新增空缺，也不声称自动申请。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchremoteokjobs requires request; searchweworkremotelyjobs requires request. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchremoteokjobs 需要 request；searchweworkremotelyjobs 需要 request。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Job source / URL; Role; Eligibility / location before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐职位来源 / URL、岗位、资格 / 地区。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Two independent public job sources provide bounded listing samples. Keep source and application links, geography and publication date. Listings may have closed; no application or employer outreach is performed.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "与 B2B 招聘信号任务不同；不保证岗位仍开放，不投递。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；2 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/remote-job-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/remote-job-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

@@ -1,0 +1,116 @@
+{
+  "name": "Import Supply Chain Research MCP",
+  "name_zh": "进口供应链调研 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/import-supply-chain-research-mcp",
+  "summary_en": "Research ImportYeti company and shipment-related data for sourcing briefs.",
+  "summary_zh": "查询进口供应链调研。",
+  "description_en": "Research ImportYeti company and shipment-related data for sourcing briefs. Use it for Search import companies or suppliers to discover trade leads without assuming an exact name match; Read a known supplier profile to inspect a confirmed supplier rather than guessing a slug; comparing collected records with their object, time and field-coverage context.",
+  "description_zh": "查询进口供应链调研。适合：搜索进口公司或供应商，用于发现贸易线索而不假设名称完全匹配；读取已知供应商资料，用于查看已确认供应商而不猜测 slug；比较已收集记录的对象、时间和字段覆盖，明确缺失信息。",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "importyeti",
+    "supply chain",
+    "import research",
+    "supplier research",
+    "import export"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/import-supply-chain-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/import-supply-chain-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_trade_entities",
+      "description": "Search import companies or suppliers"
+    },
+    {
+      "name": "get_supplier",
+      "description": "Read a known supplier profile"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Find import-company or supplier leads for a specified product category.",
+    "Search supplier leads for my product keyword and show source identities before retrieving a chosen supplier profile.",
+    "Compare similarly named trade entities using their addresses and source records; mark uncertain matches.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "寻找指定产品类别的进口商或供应商线索。",
+    "按我的产品关键词寻找供应商线索，先展示来源身份再读取选定供应商资料。",
+    "用地址与来源记录对比同名贸易主体，标记不确定匹配。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchtradeentities requires query; getsupplier requires supplierslug. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchtradeentities 需要 query；getsupplier 需要 supplierslug。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Entity / supplier slug; Address; Source before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐主体 / 供应商 slug、地址、来源。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Search companies or suppliers; supplier details require a supplier slug. Customs-derived relationships can lag and do not prove a current commercial relationship.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "海关覆盖与时滞待验；关系线索不等于当前合作。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；2 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/import-supply-chain-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/import-supply-chain-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

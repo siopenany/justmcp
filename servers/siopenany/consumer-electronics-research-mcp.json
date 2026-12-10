@@ -1,0 +1,116 @@
+{
+  "name": "Consumer Electronics Research MCP",
+  "name_zh": "手机规格、型号与配置比较 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/consumer-electronics-research-mcp",
+  "summary_en": "Research phone specifications and available device comparison data.",
+  "summary_zh": "查询手机规格、型号与配置比较。",
+  "description_en": "Research phone specifications and available device comparison data. Use it for Search phones to find the intended model candidates; Get phone to check exact variant specifications before comparison; comparing collected records with their object, time and field-coverage context.",
+  "description_zh": "查询手机规格、型号与配置比较。适合：搜索手机型号，用于发现目标型号候选；读取手机规格，用于比较前核对精确版本规格；比较已收集记录的对象、时间和字段覆盖，明确缺失信息。",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "gsmarena",
+    "phone specs",
+    "device comparison",
+    "electronics",
+    "phone specifications"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/consumer-electronics-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/consumer-electronics-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_phones",
+      "description": "Search phones"
+    },
+    {
+      "name": "get_phone",
+      "description": "Get phone"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Compare phone model specifications and regional variants.",
+    "Find models matching my phone query and inspect the exact references I select.",
+    "Separate published specifications from laboratory measurements and stock availability.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "比较手机型号规格与地区版本。",
+    "查找匹配手机查询的型号，查看我选中的精确标识。",
+    "区分公开规格、实验室测量与库存可用性。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchphones requires a deliberate choice of the supported inputs; getphone requires a deliberate choice of the supported inputs. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchphones 需要 按具体任务选择已支持的输入；getphone 需要 按具体任务选择已支持的输入。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Model ID / URL; Regional variant; Specification / units before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐型号 ID / URL、地区版本、规格 / 单位。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Search phone models and read a supplied model ID/URL or explicit model query. Marketing names can cover regional variants; preserve version, dimensions, units and source date. Specifications are not lab measurements or purchase availability.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "规格数据不是本机评测；地区版本和发布时间须核对。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；2 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/consumer-electronics-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/consumer-electronics-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

@@ -1,0 +1,120 @@
+{
+  "name": "Course Catalog Research MCP",
+  "name_zh": "课程发现、课程资料与学习路径研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/course-catalog-research-mcp",
+  "summary_en": "Research public course catalogues and available course details.",
+  "summary_zh": "查询课程发现、课程资料与学习路径研究。",
+  "description_en": "Research public course catalogues and available course details. Use it for Search courses to find courses matching a learning question; Get coursera course to inspect an exact Coursera reference; Get udemy course to check Udemy details in its own identifier namespace.",
+  "description_zh": "查询课程发现、课程资料与学习路径研究。适合：搜索课程，用于发现匹配学习问题的课程；读取 Coursera 课程，用于核查精确 Coursera 课程；读取 Udemy 课程，用于按独立标识查看 Udemy 详情。",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "course search",
+    "udemy",
+    "coursera",
+    "learning research",
+    "course discovery"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/course-catalog-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/course-catalog-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_courses",
+      "description": "Search courses"
+    },
+    {
+      "name": "get_coursera_course",
+      "description": "Get coursera course"
+    },
+    {
+      "name": "get_udemy_course",
+      "description": "Get udemy course"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Compare course catalogue records for a supplied learning goal.",
+    "Find courses for my skill and language, then inspect only the course references I select.",
+    "Separate catalogue descriptions from current enrollment, accreditation or completion guarantees.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "为指定学习目标比较课程目录记录。",
+    "按我的技能目标与语言查找课程，再读取我选中的课程标识。",
+    "区分目录描述与当前可报名、认证或完成保证。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchcourses requires query; getcourseracourse requires a deliberate choice of the supported inputs; getudemycourse requires id. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchcourses 需要 query；getcourseracourse 需要 按具体任务选择已支持的输入；getudemycourse 需要 id。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Course / platform ID; Skill / level; Language before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐课程 / 平台 ID、技能 / 级别、语言。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Course discovery, a Coursera slug/URL and an independently supplied Udemy identifier are separate operations. Preserve provider, language, update date and price context; metadata is not enrollment, certificate access or redistribution permission.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "公开目录不等于课程内容访问权或学习效果。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/course-catalog-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/course-catalog-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

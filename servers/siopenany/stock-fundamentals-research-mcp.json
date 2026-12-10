@@ -1,0 +1,132 @@
+{
+  "name": "Stock Fundamentals Research MCP",
+  "name_zh": "股票基本面与持仓披露调研 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/stock-fundamentals-research-mcp",
+  "summary_en": "Research company facts, financial statements and disclosed institutional holdings for sourced stock research.",
+  "summary_zh": "查询股票基本面与持仓披露调研。",
+  "description_en": "Research company facts, financial statements and disclosed institutional holdings for sourced stock research. Use it for Read company facts for a ticker to establish the company and market context; Read income statements for a ticker and period to compare income records on matched periods; Read balance sheets for a ticker and period to check assets and liabilities without mixing reporting units.",
+  "description_zh": "查询股票基本面与持仓披露调研。适合：读取公司基本资料，用于确认公司与市场背景；读取利润表，用于按一致期间比较收入记录；读取资产负债表，用于核对资产负债而不混合报表单位。",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "stock research",
+    "financial statements",
+    "fundamentals",
+    "institutional holdings",
+    "13f"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/stock-fundamentals-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/stock-fundamentals-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_company_facts",
+      "description": "Read company facts for a ticker"
+    },
+    {
+      "name": "get_income_statements",
+      "description": "Read income statements for a ticker and period"
+    },
+    {
+      "name": "get_balance_sheets",
+      "description": "Read balance sheets for a ticker and period"
+    },
+    {
+      "name": "get_institutional_holdings",
+      "description": "Read disclosed institutional holdings for a ticker"
+    },
+    {
+      "name": "get_beneficial_ownership",
+      "description": "Read disclosed beneficial ownership for a ticker"
+    },
+    {
+      "name": "get_insider_ownership",
+      "description": "Read disclosed insider ownership for a ticker"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Compare a supplied company's financial statements and disclosed ownership records.",
+    "For my ticker, compare income and balance-sheet records for matching periods before summarizing disclosed ownership.",
+    "Compare two supplied reporting periods; distinguish statement changes from the timing of institutional or insider disclosures.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "比较指定公司的财务报表与披露持仓记录。",
+    "按我的 ticker 比较同期利润表和资产负债表，再单独归纳披露持仓。",
+    "比较两个指定报告期，区分报表变化与机构或内部人披露时间差。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "getcompanyfacts requires ticker; getincomestatements requires ticker, period; getbalancesheets requires ticker, period. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "getcompanyfacts 需要 ticker；getincomestatements 需要 ticker, period；getbalancesheets 需要 ticker, period。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Ticker / market; Statement or disclosure; Period / filing date before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐 Ticker / 市场、报表或披露、期间 / 披露日期。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Keep statement periods, currencies, markets, filing dates and disclosed holdings distinct. Ownership records are lagged disclosures, not live positions. These read-only tools do not provide investment recommendations or place trades.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "公司、报表期间与披露日期分别标注；13F 为滞后披露，不代表实时仓位或交易建议。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 6 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；6 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/stock-fundamentals-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/stock-fundamentals-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

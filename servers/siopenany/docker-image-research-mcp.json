@@ -1,0 +1,120 @@
+{
+  "name": "Docker Image Research MCP",
+  "name_zh": "容器镜像、标签与公开项目资料比较 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/docker-image-research-mcp",
+  "summary_en": "Research Docker Hub images, tags and available repository metadata.",
+  "summary_zh": "查询容器镜像、标签与公开项目资料比较。",
+  "description_en": "Research Docker Hub images, tags and available repository metadata. Use it for Search images to discover repository candidates; List image tags to check the actual tag sample; Get repository to confirm repository context before selecting an image reference.",
+  "description_zh": "查询容器镜像、标签与公开项目资料比较。适合：搜索镜像仓库，用于发现仓库候选；列出镜像标签，用于检查实际标签样本；读取仓库元数据，用于选择镜像参考前核对仓库背景。",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "docker",
+    "docker hub",
+    "container images",
+    "image research",
+    "image tags"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/docker-image-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/docker-image-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_images",
+      "description": "Search images"
+    },
+    {
+      "name": "list_image_tags",
+      "description": "List image tags"
+    },
+    {
+      "name": "get_repository",
+      "description": "Get repository"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Research container-image repositories and available tags before choosing a reference.",
+    "Find repositories for my image keyword and inspect tags only for the exact repositories I choose.",
+    "Compare metadata for supplied image references without claiming that images were pulled, scanned or executed.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "选择镜像参考前研究容器仓库与可用标签。",
+    "按我的镜像关键词发现仓库，仅查看我选择的精确仓库标签。",
+    "比较指定镜像参考的元数据，不声称已拉取、扫描或运行镜像。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchimages requires a deliberate choice of the supported inputs; listimagetags requires name; getrepository requires name. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchimages 需要 按具体任务选择已支持的输入；listimagetags 需要 name；getrepository 需要 name。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Namespace / repository; Tag; Available update date before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐命名空间 / 仓库、标签、可用更新日期。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Search image metadata, inspect repository details and list tags. No image is pulled, run or scanned; tags and download counts do not establish security or immutable reproducibility.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "不扫描或运行镜像；标签不代表安全与可复现。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/docker-image-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/docker-image-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

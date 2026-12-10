@@ -1,0 +1,19 @@
+{
+  "name": "ChiroFlow Clinic Growth",
+  "repo": "https://github.com/iamdannyveiga/chiroflow-clinic-growth-mcp",
+  "summary_en": "Read free read-only chiropractic SEO benchmarks, review math, ROI modeling, and AI visibility checks.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.chiroflow.ai/api/mcp"
+  },
+  "registry_name": "ai.chiroflow/clinic-growth",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-05"
+}

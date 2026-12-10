@@ -1,0 +1,24 @@
+{
+  "name": "ArsGuard",
+  "repo": "https://github.com/arsentev-ai/arsguard",
+  "summary_en": "Read detect prompt injections in emails, web pages and tool outputs before your agent acts (EN, ES, RU).",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "arsguard",
+    "command": "uvx",
+    "args": [
+      "arsguard"
+    ]
+  },
+  "registry_name": "ai.arsentev/arsguard",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-04"
+}

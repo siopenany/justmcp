@@ -1,0 +1,93 @@
+[
+  {
+    "slug": "search-scraping",
+    "name_en": "Search and web scraping",
+    "name_zh": "搜索与网页抓取",
+    "blurb_en": "MCP servers in this category search the web and extract content from pages.",
+    "blurb_zh": "这一类 MCP 能做：联网搜索、抓取网页并提取内容。"
+  },
+  {
+    "slug": "seo-keywords",
+    "name_en": "SEO and site quality",
+    "name_zh": "SEO 与网站质量",
+    "blurb_en": "MCP servers in this category research keywords, competitors, AI-search visibility, and site health.",
+    "blurb_zh": "这一类 MCP 能做：关键词研究、竞品分析、AI 搜索可见度、网站体检。"
+  },
+  {
+    "slug": "social-content",
+    "name_en": "Social and content research",
+    "name_zh": "社交媒体与内容研究",
+    "blurb_en": "MCP servers in this category research posts, videos, and comments on social platforms.",
+    "blurb_zh": "这一类 MCP 能做：小红书、抖音、B 站、X、Reddit 等平台的内容与评论研究。"
+  },
+  {
+    "slug": "ecommerce-sourcing",
+    "name_en": "Commerce and sourcing",
+    "name_zh": "电商与选品",
+    "blurb_en": "MCP servers in this category look up products, reviews, and suppliers on shopping platforms.",
+    "blurb_zh": "这一类 MCP 能做：淘宝、1688、亚马逊等平台的商品、评论和货源查询。"
+  },
+  {
+    "slug": "leads-companies-jobs",
+    "name_en": "Companies, leads, and jobs",
+    "name_zh": "公司、线索与招聘",
+    "blurb_en": "MCP servers in this category research companies, contacts, and hiring signals.",
+    "blurb_zh": "这一类 MCP 能做：公司研究、联系人与线索、招聘信号。"
+  },
+  {
+    "slug": "finance-crypto",
+    "name_en": "Finance and crypto",
+    "name_zh": "金融与加密货币",
+    "blurb_en": "MCP servers in this category read market data, filings context, token prices, and token-risk signals.",
+    "blurb_zh": "这一类 MCP 能做：股票基本面、宏观、代币价格与风险信号查询。"
+  },
+  {
+    "slug": "developer-tools",
+    "name_en": "Developer tools",
+    "name_zh": "开发者工具",
+    "blurb_en": "MCP servers in this category inspect repositories, packages, images, and technical Q&A.",
+    "blurb_zh": "这一类 MCP 能做：仓库、依赖、镜像、技术问答查询。"
+  },
+  {
+    "slug": "databases-analytics",
+    "name_en": "Databases and analytics",
+    "name_zh": "数据库与数据分析",
+    "blurb_en": "MCP servers in this category query and inspect PostgreSQL, MySQL, SQLite, and similar stores.",
+    "blurb_zh": "这一类 MCP 能做：查询和分析 PostgreSQL、MySQL、SQLite 等数据库。"
+  },
+  {
+    "slug": "browser-automation",
+    "name_en": "Browser automation",
+    "name_zh": "浏览器与自动化",
+    "blurb_en": "MCP servers in this category let an agent operate a browser and web pages.",
+    "blurb_zh": "这一类 MCP 能做：让 AI 操作浏览器与网页。"
+  },
+  {
+    "slug": "productivity",
+    "name_en": "Productivity and collaboration",
+    "name_zh": "办公与协作",
+    "blurb_en": "MCP servers in this category work with documents, calendars, mail, and project tools.",
+    "blurb_zh": "这一类 MCP 能做：文档、日历、邮件、项目管理。"
+  },
+  {
+    "slug": "research-knowledge",
+    "name_en": "Research and reference",
+    "name_zh": "学术与知识",
+    "blurb_en": "MCP servers in this category look up papers, datasets, encyclopedias, and news sources.",
+    "blurb_zh": "这一类 MCP 能做：论文、数据集、百科、新闻来源查询。"
+  },
+  {
+    "slug": "travel-maps-property",
+    "name_en": "Travel, maps, and property",
+    "name_zh": "地图、旅行与房产",
+    "blurb_en": "MCP servers in this category research trips, fares, listings, and local weather.",
+    "blurb_zh": "这一类 MCP 能做：行程、机票、房源、天气查询。"
+  },
+  {
+    "slug": "media-food-hobby",
+    "name_en": "Media, food, and hobbies",
+    "name_zh": "媒体、美食与兴趣",
+    "blurb_en": "MCP servers in this category look up games, film, music, recipes, and sports.",
+    "blurb_zh": "这一类 MCP 能做：游戏、影视、音乐、食谱、体育资料查询。"
+  }
+]

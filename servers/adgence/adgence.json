@@ -1,0 +1,19 @@
+{
+  "name": "Adgence",
+  "repo": "https://github.com/adgence/skills",
+  "summary_en": "Read competitor ads, customer comments, creators, products, and your own Meta, Google and TikTok ads.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://adgence.ai/mcp"
+  },
+  "registry_name": "ai.adgence/adgence",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-04"
+}

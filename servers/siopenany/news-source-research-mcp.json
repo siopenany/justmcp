@@ -1,0 +1,116 @@
+{
+  "name": "News Source Research MCP",
+  "name_zh": "新闻检索与来源对照研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/news-source-research-mcp",
+  "summary_en": "Research news search results and RSS sources for evidence-based briefs.",
+  "summary_zh": "查询新闻检索与来源对照研究。",
+  "description_en": "Research news search results and RSS sources for evidence-based briefs. Use it for Search news to discover source candidates within an explicit market; Read feed to inspect a supplied publication feed without pretending to retrieve full articles; comparing collected records with their object, time and field-coverage context.",
+  "description_zh": "查询新闻检索与来源对照研究。适合：搜索新闻样本，用于在明确市场内发现来源候选；读取 Feed 条目，用于读取指定发布源 Feed 而不冒充文章全文；比较已收集记录的对象、时间和字段覆盖，明确缺失信息。",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "news research",
+    "rss",
+    "news search",
+    "source verification",
+    "media research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/news-source-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/news-source-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_news",
+      "description": "Source-dependent; backup records may include title, url, source, snippet, createdUtc."
+    },
+    {
+      "name": "read_feed",
+      "description": "Read feed"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Compare news-search samples and RSS entries about a supplied industry event.",
+    "Search my event keyword in English for the United States, using exactly one task; compare it with the feed URL I provide.",
+    "Group repeated reports by source and event date; do not treat a search snippet as full article text.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "比较指定行业事件的新闻搜索样本与 RSS 条目。",
+    "用单个任务搜索我的事件关键词，语言为英语、地点为美国，再与我提供的 Feed URL 对照。",
+    "按来源与事件日期归并重复报道，不把搜索摘录当作全文。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchnews requires request; readfeed requires request. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchnews 需要 request；readfeed 需要 request。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Source URL; Publication / event date; Original or syndicated before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐来源 URL、发布 / 事件日期、原始或转载。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "News search returns search-result samples; feed reads return available feed entries. Publication date, event date, original reporting and syndicated copies must be distinguished. No complete article or copyright license is implied.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "摘要不是全文；转载需去重，发生时间与发布时间分开。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；2 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/news-source-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/news-source-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

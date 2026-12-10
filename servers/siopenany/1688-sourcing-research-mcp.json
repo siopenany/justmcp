@@ -1,0 +1,120 @@
+{
+  "name": "1688 Sourcing Research MCP",
+  "name_zh": "1688 采购调研 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/1688-sourcing-research-mcp",
+  "summary_en": "Research 1688 products, factory search results and product details for sourcing briefs.",
+  "summary_zh": "查询 1688 采购调研。",
+  "description_en": "Research 1688 products, factory search results and product details for sourcing briefs. Use it for Shortlisting wholesale products under specified MOQ and price conditions; Finding factory leads separately from product listings; Checking the variants and terms of confirmed item IDs.",
+  "description_zh": "查询 1688 采购调研。适合：按指定 MOQ 和价格条件初筛批发商品；独立寻找工厂线索，不与商品列表混为一谈；核查已确认商品 ID 的规格和报价条件。",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "1688",
+    "sourcing",
+    "product research",
+    "wholesale",
+    "supplier research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/1688-sourcing-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/1688-sourcing-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_products",
+      "description": "Search 1688 products"
+    },
+    {
+      "name": "search_factories",
+      "description": "Search 1688 factory listings"
+    },
+    {
+      "name": "get_product",
+      "description": "Read 1688 product details"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Build a 1688 shortlist for wholesale coffee accessories and factory leads.",
+    "Search coffee accessory products using my MOQ and price range; separately rank factory leads with repurchaserate.",
+    "Compare the selected item IDs' variants and price conditions; distinguish factory leads from certified suppliers.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "为批发咖啡配件建立 1688 商品与工厂线索清单。",
+    "按我的 MOQ 和价格范围搜索咖啡配件商品，另外使用 repurchaserate 排序工厂线索。",
+    "比较选中 itemid 的规格与报价条件，区分工厂线索和认证供应商。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Can products and factories share the same filters?",
+      "a": "No. Product search exposes moq, minprice and maxprice, with its own sorting values. Factory search separately supports sort=repurchaserate; inspect each tool.",
+      "q_zh": "商品和工厂能共用筛选吗？",
+      "a_zh": "不能。商品搜索提供 moq、minprice、maxprice 及自己的排序；工厂搜索单独支持 sort=repurchaserate，应分别检查工具。"
+    },
+    {
+      "q": "Does a factory match certify a supplier?",
+      "a": "No. It is a sourcing lead. Confirm qualifications, packaging, quantities and commercial terms with the supplier; this MCP does not order or contact sellers.",
+      "q_zh": "工厂命中代表供应商已认证吗？",
+      "a_zh": "不代表。它只是寻源线索，资质、包装、数量和商业条款需与供应商确认；本 MCP 不下单或联系卖家。"
+    },
+    {
+      "q": "Do I need platform login or cookies?",
+      "a": "Data requests use OPENANYAPIKEY; the MCP does not take personal platform login or browser cookies. Access remains limited to the exposed read-only operations.",
+      "q_zh": "需要平台登录或 Cookie 吗？",
+      "a_zh": "数据请求使用 OPENANYAPIKEY，MCP 不接收个人平台登录或浏览器 Cookie；访问仍限于已开放的只读操作。"
+    },
+    {
+      "q": "What costs apply, and which tools are keyless?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. The 3 utilities are free and keyless; the 3 data tools follow current OpenAny pricing via gettoolinfo. Your client model is billed separately.",
+      "q_zh": "有哪些费用，哪些工具免 Key？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费；3 个辅助工具免费免 Key，3 个数据工具通过 gettoolinfo 查看当前 OpenAny 价格，客户端模型另行计费。"
+    },
+    {
+      "q": "How do I connect a client and export a brief?",
+      "a": "Use local stdio; the JSON example is for hosts using mcpServers. getworkflow supports language: \"en\". Analysis and available Markdown/CSV export use your client; missing facts remain unknown.",
+      "q_zh": "如何接入客户端和导出简报？",
+      "a_zh": "使用本地 stdio；JSON 示例适用于 mcpServers 宿主。英文 getworkflow 指南传 language: \"en\"。分析和可用的 Markdown / CSV 导出由客户端完成，缺失事实保持未知。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/1688-sourcing-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/1688-sourcing-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

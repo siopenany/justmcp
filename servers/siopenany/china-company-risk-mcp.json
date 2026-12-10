@@ -1,0 +1,128 @@
+{
+  "name": "Chinese Company Due Diligence & Supplier Risk Screening MCP",
+  "name_zh": "中国企业尽调与供应商风险筛查 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/china-company-risk-mcp",
+  "summary_en": "Read Chinese company risk scans, business exceptions, administrative penalties, and case filings.",
+  "summary_zh": "查询中国企业尽调与供应商风险筛查。",
+  "description_en": "Chinese company risk scans, business exceptions, administrative penalties, and case filings. Use it for Chinese company and supplier screening using full registered names or credit codes; Reviewing risk scans, business exceptions, penalties, and role-aware case filings; Dated, factual due-diligence checklists in Claude or Cursor.",
+  "description_zh": "查询中国企业尽调与供应商风险筛查。适合：使用完整注册名称或信用代码筛查中国企业及供应商；查看风险扫描、经营异常、处罚和区分当事人角色的立案信息；在 Claude 或 Cursor 中整理带日期的事实性尽调清单。",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "china",
+    "company risk",
+    "due diligence",
+    "supplier verification",
+    "kyb"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/china-company-risk-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/china-company-risk-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "scan_company_risk",
+      "description": "Scans the company's risk dimensions and returned record counts"
+    },
+    {
+      "name": "get_business_exceptions",
+      "description": "Retrieves business exception records"
+    },
+    {
+      "name": "get_administrative_penalties",
+      "description": "Retrieves administrative penalties from a requested lower date bound"
+    },
+    {
+      "name": "get_case_filings",
+      "description": "Retrieves case filings for the requested year and party roles"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Returns live input schema (including accepted role values), pricing, and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Loads a bilingual due-diligence guide and output template"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Discovers related OpenAny APIs and models without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Review my supplier's business exceptions and administrative penalties since 2023-01-01. Preserve record dates and distinguish current vs. historical status.",
+    "Find case filings for this company in 2025. Preserve each party role and separate observed facts from follow-up due-diligence questions.",
+    "Compare these three supplied Chinese companies across the same risk dimensions and time scope. Mark failed or empty checks explicitly and export to CSV.",
+    "Using only the risk records I supplied, prepare an executive supplier-screening checklist without making new data calls."
+  ],
+  "example_prompts_zh": [
+    "审查我的供应商自 2023-01-01 起的经营异常和行政处罚。保留记录日期，并区分当前状态与历史状态。",
+    "查找这家企业在 2025 年的立案信息。保留每个当事人角色，区分观察到的事实与后续尽调问题。",
+    "以相同风险维度和时间范围比较提供的这三家中国企业。明确标记失败或空结果检查，并导出 CSV。",
+    "仅使用我提供的风险记录，准备管理层供应商筛查清单，不发起新的数据调用。"
+  ],
+  "limits_en": [
+    "Formal legal advice, compliance certification, or a guarantee of zero risk.",
+    "Searching companies by vague brand names or inferring identity from domains.",
+    "Exhaustive litigation discovery, automated risk scoring, or company-record changes."
+  ],
+  "limits_zh": [
+    "正式法律意见、合规认证或零风险保证。",
+    "用模糊品牌名搜索企业，或根据域名推断企业身份。",
+    "穷尽发现全部诉讼、自动风险评分或修改企业记录。"
+  ],
+  "faq": [
+    {
+      "q": "How much does china-company-risk-mcp cost?",
+      "a": "The open-source MCP package is free to use, with no MCP subscription fee. Its 3 utility tools are free and require no API key; its 4 data tools use the selected OpenAny API's current pricing and billing units. Inspect gettoolinfo before data calls; charges can depend on the API and quantity. Your client's LLM usage is separate.",
+      "q_zh": "china-company-risk-mcp 如何收费？",
+      "a_zh": "开源 MCP 包免费使用，无需支付 MCP 订阅费。3 个辅助工具免费且无需 API Key；4 个数据工具按所选 OpenAny API 的当前价格和计费单位收费。调用前通过 gettoolinfo 查看价格；费用可能取决于 API 和数量。客户端自身的 LLM 用量另计。"
+    },
+    {
+      "q": "Does a response with no records mean the company has no risk?",
+      "a": "No. Report the checked dimensions and any empty, missing, or failed results explicitly; a response cannot establish that all legal or operational risks are absent.",
+      "q_zh": "没有返回记录就代表企业无风险吗？",
+      "a_zh": "不代表。应明确报告检查维度及空结果、缺失或失败项；一次响应不能证明所有法律或经营风险均不存在。"
+    },
+    {
+      "q": "Does it work with Cursor, Claude Desktop, and Claude Code?",
+      "a": "Yes. It uses standard local stdio MCP. Clients using mcpServers can use the configuration above; other hosts can register the same npx command, arguments, and OPENANYAPIKEY through their MCP settings or CLI.",
+      "q_zh": "支持 Cursor、Claude Desktop 和 Claude Code 吗？",
+      "a_zh": "支持。本服务采用标准本地 stdio MCP。采用 mcpServers 格式的客户端可使用上方配置；其他宿主可通过各自的 MCP 设置或 CLI 注册相同的 npx 命令、参数及 OPENANYAPIKEY。"
+    },
+    {
+      "q": "What company identifier is required for due-diligence checks?",
+      "a": "All four data tools require searchKey set to the company's full registered Chinese name or Unified Social Credit Code—not a brand name, domain, or short name.",
+      "q_zh": "尽调检查需要什么企业标识？",
+      "a_zh": "四个数据工具均要求将 searchKey 设置为企业完整中文注册名称或统一社会信用代码，不能使用品牌名、域名或简称。"
+    },
+    {
+      "q": "What risk signals can it check for supplier screening?",
+      "a": "Company risk dimension scans (scancompanyrisk), business exceptions (getbusinessexceptions), administrative penalties (getadministrativepenalties), and case filings (getcasefilings).",
+      "q_zh": "供应商筛查可以检查哪些风险信号？",
+      "a_zh": "企业风险维度扫描（scancompanyrisk）、经营异常（getbusinessexceptions）、行政处罚（getadministrativepenalties）和立案信息（getcasefilings）。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/china-company-risk-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/china-company-risk-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

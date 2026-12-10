@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+---
+<Base
+  locale="en"
+  title="Not found — JustMCP"
+  description="This page is not in the JustMCP directory."
+  canonical={canonicalFor("en", "/404/")}
+  alternates={alternatesFor("/404/", false)}
+  alternateHref={switchHref("en", "/", false)}
+  indexable={false}
+>
+  <h1>Not found</h1>
+  <p>That page is not in the directory.</p>
+  <p><a href="/">Back to the home page</a> · <a href="/zh/">中文首页</a></p>
+</Base>

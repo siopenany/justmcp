@@ -1,0 +1,47 @@
+{
+  "name": "Cookwala",
+  "repo": "https://github.com/amado2k5/cookwala",
+  "summary_en": "Search Cookwala recipes by diet, allergen, method and language; dry-run them safely. Read-only.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@cookwala/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@cookwala/mcp"
+    ],
+    "env": [
+      {
+        "name": "COOKWALA_BASE_URL",
+        "secret": false,
+        "description": "Catalog origin or a local built-site directory"
+      },
+      {
+        "name": "COOKWALA_CACHE_DIR",
+        "secret": false,
+        "description": "Local cache directory"
+      },
+      {
+        "name": "COOKWALA_OFFLINE",
+        "secret": false,
+        "description": "Set to 1 to serve only from the cache"
+      },
+      {
+        "name": "COOKWALA_LANG",
+        "secret": false,
+        "description": "Default language for titles and text"
+      }
+    ]
+  },
+  "registry_name": "ai.cookwala/cookwala",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-09",
+  "subfolder": "sdk/mcp-js"
+}

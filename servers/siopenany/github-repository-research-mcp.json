@@ -1,0 +1,120 @@
+{
+  "name": "Github Repository Research MCP",
+  "name_zh": "公开仓库、趋势榜与用户仓库研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/github-repository-research-mcp",
+  "summary_en": "Research public GitHub repositories, trending lists and known-user repositories.",
+  "summary_zh": "查询公开仓库、趋势榜与用户仓库研究。",
+  "description_en": "Research public GitHub repositories, trending lists and known-user repositories. Use it for Get repository to confirm the exact repository; List trending repositories to discover a dated trend sample; List user repositories to inspect a known author's public repository set.",
+  "description_zh": "查询公开仓库、趋势榜与用户仓库研究。适合：读取仓库元数据，用于核实精确仓库；读取趋势仓库样本，用于发现带日期的趋势样本；列出用户仓库，用于查看已知作者的公开仓库集合。",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "github",
+    "repository research",
+    "open source",
+    "open source discovery",
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/github-repository-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/github-repository-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_repository",
+      "description": "Get repository"
+    },
+    {
+      "name": "list_trending_repositories",
+      "description": "List trending repositories"
+    },
+    {
+      "name": "list_user_repositories",
+      "description": "List user repositories"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Compare public GitHub repositories and their available activity metadata.",
+    "Compare the repository URLs I supply before consulting a separate trending sample.",
+    "Do not equate stars or activity with code quality, security or adoption.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "比较公开 GitHub 仓库及可用活动元数据。",
+    "先比较我提供的仓库 URL，再单独查看趋势样本。",
+    "不将星标或活动等同于代码质量、安全或实际采用。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "getrepository requires url; listtrendingrepositories requires a deliberate choice of the supported inputs; listuserrepositories requires handle. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "getrepository 需要 url；listtrendingrepositories 需要 按具体任务选择已支持的输入；listuserrepositories 需要 handle。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Repository URL; Owner; Observation date before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐仓库 URL、所属者、观察日期。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Read a known public repository, a dated trending sample or a user's repository page. Repository URLs, owners and pagination remain distinct. Stars and trending rank are not downloads, quality, security or adoption proof.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "官方 MCP 强势；限定只读研究，不做 PR 或仓库写入；当前目录未找到仓库搜索和 issue 读取。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/github-repository-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/github-repository-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

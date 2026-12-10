@@ -1,0 +1,121 @@
+name: Submit an MCP server
+description: List an MCP server without opening a pull request. A workflow opens the pull request for review.
+title: "Submit MCP: "
+labels: ["mcp-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        JustMCP opens a pull request from this issue. It does not merge it.
+        Merges usually happen within 2 days. That is a target, not a guarantee.
+        The data file is licensed Apache-2.0.
+  - type: input
+    id: repo
+    attributes:
+      label: Repository
+      description: Public GitHub repository URL.
+      placeholder: https://github.com/owner/name
+    validations:
+      required: true
+  - type: input
+    id: slug
+    attributes:
+      label: Slug
+      description: Lowercase file name, without .json.
+      placeholder: my-server
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Display name
+      description: 60 characters or fewer.
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: English summary
+      description: At most 160 characters. Lead with the deliverable. No URL. No "best", "#1", or "guaranteed".
+    validations:
+      required: true
+  - type: textarea
+    id: summary_zh
+    attributes:
+      label: Chinese summary
+      description: Optional. Leave empty if you do not have a Chinese description. A Chinese page is not generated without it.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - search-scraping
+        - seo-keywords
+        - social-content
+        - ecommerce-sourcing
+        - leads-companies-jobs
+        - finance-crypto
+        - developer-tools
+        - databases-analytics
+        - browser-automation
+        - productivity
+        - research-knowledge
+        - travel-maps-property
+        - media-food-hobby
+    validations:
+      required: true
+  - type: input
+    id: tasks
+    attributes:
+      label: Tasks
+      description: One to five short phrases, separated by commas.
+      placeholder: keyword research, backlink comparison
+    validations:
+      required: true
+  - type: dropdown
+    id: transport
+    attributes:
+      label: Transport
+      options:
+        - stdio
+        - streamable-http
+        - sse
+    validations:
+      required: true
+  - type: input
+    id: npm
+    attributes:
+      label: npm package
+      description: Optional. Example @scope/name
+  - type: input
+    id: pypi
+    attributes:
+      label: PyPI package
+  - type: input
+    id: url
+    attributes:
+      label: Remote HTTPS URL
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      placeholder: npx
+  - type: input
+    id: args
+    attributes:
+      label: Arguments
+      description: Space-separated. Example -y @scope/name
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment variable names
+      description: One NAME per line. Do not paste values.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: License
+      options:
+        - label: I agree that this data file is licensed Apache-2.0.
+          required: true
+        - label: I did not write star counts, user counts, or a promise of results.
+          required: true

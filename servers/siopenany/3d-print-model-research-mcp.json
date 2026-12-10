@@ -1,0 +1,120 @@
+{
+  "name": "3D Print Model Research MCP",
+  "name_zh": "3D 打印实物案例与已知模型元数据调研 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/3d-print-model-research-mcp",
+  "summary_en": "Research physical-print examples and available metadata for known 3D-print models.",
+  "summary_zh": "查询 3D 打印实物案例与已知模型元数据调研。",
+  "description_en": "Research physical-print examples and available metadata for known 3D-print models. Use it for Search print makes to find user-shared printed examples; Get makerworld model to inspect a known MakerWorld record; Get thingiverse model to keep Thingiverse model identity separate from a make.",
+  "description_zh": "查询 3D 打印实物案例与已知模型元数据调研。适合：搜索打印实物案例，用于发现用户分享的打印案例；读取 MakerWorld 模型，用于核查已知 MakerWorld 记录；读取 Thingiverse 模型，用于区分 Thingiverse 模型与实物案例身份。",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "3d printing",
+    "thingiverse",
+    "makerworld",
+    "print examples",
+    "model metadata"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/3d-print-model-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/3d-print-model-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_print_makes",
+      "description": "Search print makes"
+    },
+    {
+      "name": "get_makerworld_model",
+      "description": "Get makerworld model"
+    },
+    {
+      "name": "get_thingiverse_model",
+      "description": "Get thingiverse model"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Research printed examples and supplied 3D-model records.",
+    "Find print examples for my topic and inspect only the model IDs I supply or confirm.",
+    "Distinguish makes from model catalogues and do not assume file-download or reuse rights.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "研究打印实物案例与指定 3D 模型记录。",
+    "查找主题打印案例，只读取我提供或确认的模型 ID。",
+    "区分打印案例与模型目录，不假设文件下载或复用权限。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchprintmakes requires a deliberate choice of the supported inputs; getmakerworldmodel requires id; getthingiversemodel requires id. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchprintmakes 需要 按具体任务选择已支持的输入；getmakerworldmodel 需要 id；getthingiversemodel 需要 id。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Make / model ID; Platform; Creator before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐实物案例 / 模型 ID、平台、作者。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Thingiverse makes are user-shared printed examples, not a model catalogue. Known Thingiverse and MakerWorld model IDs are separate namespaces. Preserve authors, licenses, model links and print context; no file download, slicing or license assumption.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "Thingiverse Makes 为实物打印案例；模型详情需已知模型标识，不承诺完整模型文件搜索或商业许可。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/3d-print-model-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/3d-print-model-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

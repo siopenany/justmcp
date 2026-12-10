@@ -1,0 +1,20 @@
+{
+  "name": "DeepScout",
+  "repo": "https://github.com/deepscout-ai/deepscout-mcp",
+  "summary_en": "Read scrape any e-shop and match products across shops without EAN. API & MCP for AI agents.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.deepscout.ai/mcp"
+  },
+  "registry_name": "ai.deepscout/deepscout",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-26"
+}

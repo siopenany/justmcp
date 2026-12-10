@@ -1,0 +1,116 @@
+{
+  "name": "Weather Location Research MCP",
+  "name_zh": "指定地点天气与气象资料研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/weather-location-research-mcp",
+  "summary_en": "Retrieve location-based weather forecasts and available public weather data.",
+  "summary_zh": "查询指定地点天气与气象资料研究。",
+  "description_en": "Retrieve location-based weather forecasts and available public weather data. Use it for Get forecast to read forecasts for exact supplied coordinates; Get us hourly forecast to inspect US grid forecasts in their own identifier system; comparing collected records with their object, time and field-coverage context.",
+  "description_zh": "查询指定地点天气与气象资料研究。适合：读取经纬度预报，用于读取精确指定坐标的预报；读取美国网格小时预报，用于按独立标识系统查看美国网格预报；比较已收集记录的对象、时间和字段覆盖，明确缺失信息。",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "weather",
+    "open meteo",
+    "weather forecast",
+    "location data",
+    "weather data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/weather-location-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/weather-location-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_forecast",
+      "description": "Get forecast"
+    },
+    {
+      "name": "get_us_hourly_forecast",
+      "description": "Get us hourly forecast"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Research forecasts for a supplied location with explicit units and time context.",
+    "Read the forecast for my coordinates and retain the returned timezone and units.",
+    "Compare only matching locations and periods; do not invent office/grid conversion.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "在明确单位和时间背景下研究指定地点的天气预报。",
+    "读取我的坐标预报，保留返回的时区和单位。",
+    "只比较匹配地点和期间，不编造 office/grid 转换。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "getforecast requires latitude, longitude; getushourlyforecast requires grid, office. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "getforecast 需要 latitude, longitude；getushourlyforecast 需要 grid, office。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Coordinates or office/grid; Issue time; Forecast period before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐坐标或 office/grid、发布时间、预报期间。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Coordinate forecasts and US office/grid hourly forecasts are independent inputs. Preserve coordinates, timezone, units, forecast issue time and lead time. The coordinate endpoint is catalogued as a public-test service, not a production uptime guarantee.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "免费替代强；商业差异需验证，预报不是现场观测。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；2 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/weather-location-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/weather-location-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

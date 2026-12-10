@@ -1,0 +1,19 @@
+{
+  "name": "AnkiDecks",
+  "repo": "https://github.com/jjman2321/ankidecks-mcp",
+  "summary_en": "Read make Anki flashcards from lecture PDFs, slides, notes and YouTube videos, each with its source page.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://ankidecks.ai/mcp"
+  },
+  "registry_name": "ai.ankidecks/ankidecks",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-04"
+}

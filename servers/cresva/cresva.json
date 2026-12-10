@@ -1,0 +1,41 @@
+{
+  "name": "Cresva",
+  "repo": "https://github.com/cresva/mcp",
+  "summary_en": "Read ad campaigns, profit, forecasts and product catalogue for your ecommerce brands, for AI assistants.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "cresva-mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "cresva-mcp-server"
+    ],
+    "env": [
+      {
+        "name": "CRESVA_API_KEY",
+        "secret": true,
+        "description": "Bearer key from your Cresva dashboard. Needed by the ad performance tools."
+      },
+      {
+        "name": "CRESVA_TIMEOUT_MS",
+        "secret": false,
+        "description": "Per-request timeout in milliseconds."
+      },
+      {
+        "name": "CRESVA_API_URL",
+        "secret": false,
+        "description": "API base, only for self-hosting or staging."
+      }
+    ]
+  },
+  "registry_name": "ai.cresva/cresva",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-27"
+}

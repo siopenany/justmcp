@@ -1,0 +1,14 @@
+---
+import Collection from "../../views/Collection.astro";
+import { COLLECTIONS } from "../../content/collections.ts";
+
+export function getStaticPaths() {
+  return COLLECTIONS.map((collection) => ({
+    params: { scene: collection.slug },
+    props: { collection },
+  }));
+}
+
+const { collection } = Astro.props;
+---
+<Collection locale="en" collection={collection} />

@@ -1,0 +1,120 @@
+{
+  "name": "X Social Research MCP",
+  "name_zh": "X 社交内容调研 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/x-social-research-mcp",
+  "summary_en": "Research X posts and public profiles for sourced conversation analysis.",
+  "summary_zh": "查询 X 社交内容调研。",
+  "description_en": "Research X posts and public profiles for sourced conversation analysis. Use it for Search X posts to find public discussion candidates; Read an X public profile to check the speaker's available context; Read an X post thread to read the surrounding discussion before interpreting a claim.",
+  "description_zh": "查询 X 社交内容调研。适合：搜索 X 帖子，用于发现公开讨论候选；读取公开账号资料，用于核查发言者可用背景；读取指定讨论串，用于先读取讨论上下文再解读说法。",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "x twitter",
+    "twitter",
+    "social listening",
+    "x research",
+    "customer feedback"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/x-social-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/x-social-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_posts",
+      "description": "Search X posts"
+    },
+    {
+      "name": "get_profile",
+      "description": "Read an X public profile"
+    },
+    {
+      "name": "get_thread",
+      "description": "Read an X post thread"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Investigate public X discussions about an API product's onboarding experience.",
+    "Search X for my product keyword using Latest; show a small sample and let me choose thread URLs for closer reading.",
+    "Compare Top and Latest samples without interpreting their scores as population-wide demand.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "调查 X 上有关 API 产品接入体验的公开讨论。",
+    "用 Latest 搜索我的产品关键词，展示少量样本，再由我选择要进一步读取的讨论串 URL。",
+    "对比 Top 与 Latest 样本，不把分数解释为总体需求。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchposts requires query; getprofile requires handle; getthread requires url. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchposts 需要 query；getprofile 需要 handle；getthread 需要 url。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Post / thread URL; Query / ordering; Account context before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐帖子 / 讨论 URL、查询 / 排序、账号背景。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Search results, known public profiles and a supplied post thread are separate samples. Results do not represent complete social listening or historical archives.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "搜索范围与时间过滤待验；搜索样本不等于全网舆情。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/x-social-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/x-social-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

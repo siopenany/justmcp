@@ -1,0 +1,126 @@
+{
+  "name": "No-Cookie Xiaohongshu (RedNote) Note & Comment Research MCP",
+  "name_zh": "免 Cookie 的小红书（RedNote）笔记搜索与评论分析 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/xiaohongshu-research-mcp",
+  "summary_en": "Read No-cookie Xiaohongshu (RedNote) keyword note search, note details, and top comment samples with bilingual guides.",
+  "summary_zh": "查询免 Cookie 的小红书（RedNote）笔记搜索与评论分析。",
+  "description_en": "No-cookie Xiaohongshu (RedNote) keyword note search, note details, and top comment samples with bilingual guides. Use it for Keyword-based competitor and content research using public note samples; Comment analysis to identify recurring questions, pain points, and buying objections; Xiaohongshu research in Claude or Cursor without supplying Xiaohongshu cookies.",
+  "description_zh": "查询免 Cookie 的小红书（RedNote）笔记搜索与评论分析。适合：基于公开笔记样本的关键词竞品调研与内容研究；分析评论，识别反复出现的问题、痛点和购买顾虑；无需提供小红书 Cookie，即可在 Claude 或 Cursor 中开展小红书调研。",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "xiaohongshu",
+    "rednote",
+    "xhs",
+    "no cookie",
+    "xiaohongshu api"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/xiaohongshu-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/xiaohongshu-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_notes",
+      "description": "Runs a single keyword search for Xiaohongshu notes"
+    },
+    {
+      "name": "get_note",
+      "description": "Fetches available details for a single note ID"
+    },
+    {
+      "name": "get_comments",
+      "description": "By default reads visible top comments, typically around 5, and up to 3 reply previews each; a compatible backup returns a first-page sample; no pagination"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Returns current input schema, usage pricing, billing units, and known limits; for comments, includes both route quotes and fallback controls"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Loads a built-in bilingual task guide."
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Searches the OpenAny catalog for related APIs or models without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Research portable coffee gear on Xiaohongshu and break down the main content angles used in reference notes.",
+    "Read the visible top comments on these complete note links and categorize questions and buying objections within the sample.",
+    "Compare the positioning and title structures of these competitor notes, and include source links or IDs.",
+    "Combine these reference notes with my product brief to pitch five post ideas, then draft one full note.",
+    "Summarize recurring questions from the collected comments and export the results to CSV."
+  ],
+  "example_prompts_zh": [
+    "在小红书调研便携咖啡装备，拆解参考笔记使用的主要内容角度。",
+    "读取这些完整笔记链接的可见头部评论，对样本中的用户问题和购买顾虑分类。",
+    "比较这些竞品笔记的定位和标题结构，并附来源链接或 ID。",
+    "结合这些参考笔记和我的产品简报，提出五个笔记选题，再完整起草其中一篇。",
+    "总结采集到的评论中反复出现的问题，并将结果导出为 CSV。"
+  ],
+  "limits_en": [
+    "Automatically publishing posts, liking, bookmarking, or sending direct messages.",
+    "Platform-wide real-time rankings, keyword search-volume statistics, or exhaustive collection.",
+    "Bypassing login or access controls to retrieve private content."
+  ],
+  "limits_zh": [
+    "自动发帖、点赞、收藏或发送私信。",
+    "全平台实时排名、关键词搜索量统计或穷尽式采集。",
+    "绕过登录或访问控制获取私密内容。"
+  ],
+  "faq": [
+    {
+      "q": "How much does xiaohongshu-research-mcp cost?",
+      "a": "The open-source MCP package is free to use, with no MCP subscription fee. Its 3 utility tools are free and require no API key; its 3 data tools are billed per OpenAny API call at the selected API's current rate. Use gettoolinfo before calling a data tool to inspect live pricing and billing units. Your client's LLM usage is separate.",
+      "q_zh": "xiaohongshu-research-mcp 如何收费？",
+      "a_zh": "开源 MCP 包免费使用，无需支付 MCP 订阅费。3 个辅助工具免费且无需 API Key；3 个数据工具按所选 OpenAny API 的当前费率逐次调用计费。调用数据工具前，使用 gettoolinfo 查看实时价格和计费单位。客户端自身的 LLM 用量另计。"
+    },
+    {
+      "q": "How is this different from Playwright or cookie-based Xiaohongshu MCP servers?",
+      "a": "This server reads data through OpenAny APIs using an API key, without a local browser, Xiaohongshu login, or cookies. It provides read-only research tools; browser-based servers may also automate account actions. You avoid maintaining a personal browser session here, while data availability and request reliability still depend on the API and platform.",
+      "q_zh": "与 Playwright 或基于 Cookie 的小红书 MCP 有什么区别？",
+      "a_zh": "本服务使用 API Key 通过 OpenAny API 读取数据，无需本地浏览器、小红书登录或 Cookie。它提供只读调研工具；浏览器方案还可能自动执行账号操作。在这里无需维护个人浏览器会话，但数据可用性和请求可靠性仍取决于 API 及平台。"
+    },
+    {
+      "q": "Which clients work, and what can I try without an API key?",
+      "a": "Use any client supporting local stdio; the shown JSON is for mcpServers hosts. The 3 keyless utilities inspect tools, load bilingual guides and discover capabilities; use language: \"en\" for English. Data requests need an OpenAny key.",
+      "q_zh": "哪些客户端可用，无 Key 能试什么？",
+      "a_zh": "使用支持本地 stdio 的客户端；示例 JSON 适用于 mcpServers 宿主。3 个免 Key 辅助工具可查看工具信息、加载双语指南和发现能力，英文传 language: \"en\"；数据请求需要 OpenAny Key。"
+    },
+    {
+      "q": "Do I need to provide a Xiaohongshu cookie?",
+      "a": "No. All data requests authenticate via OPENANYAPIKEY. This MCP server neither requires nor accepts XHSCOOKIE, so you never have to sniff, export, or refresh cookies.",
+      "q_zh": "需要提供小红书 Cookie 吗？",
+      "a_zh": "不需要。所有数据请求均通过 OPENANYAPIKEY 鉴权。本 MCP 服务不要求也不接受 XHSCOOKIE，无需抓包、导出或刷新 Cookie。"
+    },
+    {
+      "q": "What does getcomments need, and can it read all comments?",
+      "a": "It needs either a complete token-bearing note URL or a matching noteid and xsectoken pair. The token belongs to the note link and is separate from your OpenAny API key. Reuse a search record's noteId and xsecToken when available. By default it returns a limited top-comment sample and reply previews. The compatible backup returns a first-page sample instead. Neither provides pagination or a guarantee of retrieving all comments.",
+      "q_zh": "getcomments 需要什么输入，能读取全部评论吗？",
+      "a_zh": "需要含 token 的完整笔记链接，或匹配的 noteid 与 xsectoken。token 来自笔记链接，与 OpenAny API Key 不同；可复用搜索记录中的 noteId 和 xsecToken。默认返回有限头部评论和回复预览；兼容备用接口改为第一页样本。两者均不支持分页，也不保证取得全部评论。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/xiaohongshu-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/xiaohongshu-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

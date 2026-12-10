@@ -1,0 +1,24 @@
+---
+import { displayName, displaySummary, type Listing } from "../lib/load.ts";
+import { serverPath } from "../lib/paths.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  server: Listing;
+  locale: Locale;
+}
+const { server, locale } = Astro.props;
+const href = server.hasZh || locale === "en" ? serverPath(locale === "zh" && server.hasZh ? "zh" : "en", server) : serverPath("en", server);
+const name = displayName(server, locale === "zh" && server.hasZh ? "zh" : "en");
+const summary = displaySummary(server, locale === "zh" && server.hasZh ? "zh" : "en");
+---
+
+<a class="card" href={href}>
+  <h3>{name}</h3>
+  <p>{summary}</p>
+  <p class="meta">
+    <span>{server.owner}</span>
+    {server.added && <span>{server.added}</span>}
+    {server.tier === "L0" && <span>{locale === "zh" ? "资料较少" : "Thin listing"}</span>}
+  </p>
+</a>

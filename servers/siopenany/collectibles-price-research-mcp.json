@@ -1,0 +1,120 @@
+{
+  "name": "Collectibles Price Research MCP",
+  "name_zh": "游戏收藏品和卡牌价格资料比较 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/collectibles-price-research-mcp",
+  "summary_en": "Research collectible and trading-card metadata with available price observations.",
+  "summary_zh": "查询游戏收藏品和卡牌价格资料比较。",
+  "description_en": "Research collectible and trading-card metadata with available price observations. Use it for Search collectibles to discover items in the intended category; Get collectible to inspect a chosen item and price context; Search cards to confirm card identity without inventing transaction data.",
+  "description_zh": "查询游戏收藏品和卡牌价格资料比较。适合：搜索收藏品，用于发现目标类别物品；读取收藏品资料，用于核查选中物品和价格背景；搜索卡牌元数据，用于确认卡牌身份而不编造成交数据。",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "collectibles",
+    "trading cards",
+    "pricecharting",
+    "price research",
+    "price observations"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/collectibles-price-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/collectibles-price-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_collectibles",
+      "description": "Search collectibles"
+    },
+    {
+      "name": "get_collectible",
+      "description": "Get collectible"
+    },
+    {
+      "name": "search_cards",
+      "description": "Search cards"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Compare collectible price observations and trading-card metadata.",
+    "Find candidates for my collectible query and compare only confirmed editions and regions.",
+    "Separate asking prices from recorded sales and guaranteed resale value.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "比较收藏品价格观察与卡牌元数据。",
+    "搜索收藏品候选，只比较已确认版次和地区。",
+    "区分挂牌价、记录成交和转售价值保证。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchcollectibles requires query; getcollectible requires a deliberate choice of the supported inputs; searchcards requires query. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchcollectibles 需要 query；getcollectible 需要 按具体任务选择已支持的输入；searchcards 需要 query。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Item / card ID; Edition / region; Condition before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐物品 / 卡牌 ID、版次 / 地区、品相。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Collectible price listings and trading-card metadata are different records. Match edition, set, region, condition and transaction type; asking prices are not realized sale prices or guaranteed resale value. No purchase or valuation certification.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "品相、版次与挂牌成交不同；不保证可出售价格。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/collectibles-price-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/collectibles-price-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

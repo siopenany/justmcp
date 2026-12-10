@@ -1,0 +1,120 @@
+{
+  "name": "App Store & Google Play Review Research MCP",
+  "name_zh": "应用商店评论调研 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/app-review-research-mcp",
+  "summary_en": "Discover Apple App Store apps and read separate App Store and Google Play review samples.",
+  "summary_zh": "查询应用商店评论调研。",
+  "description_en": "Discover Apple App Store apps and read separate App Store and Google Play review samples. Use it for Discovering Apple App Store candidates by topic or developer before confirming numeric app IDs; Investigating complaints or feature requests in separate App Store and Google Play samples; Comparing user-supplied apps while retaining storefront, filters and sample sizes.",
+  "description_zh": "查询应用商店评论调研。适合：按主题或开发者发现 Apple App Store 候选，再确认数字应用 ID；分别研究 App Store 与 Google Play 样本中的用户抱怨和功能诉求；比较用户提供的应用，保留商店、筛选条件和样本量。",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "app store",
+    "google play",
+    "app reviews",
+    "feature requests",
+    "apple app store"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/app-review-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/app-review-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_apps",
+      "description": "Search Apple App Store apps"
+    },
+    {
+      "name": "get_app_store_reviews",
+      "description": "Read Apple App Store review samples"
+    },
+    {
+      "name": "get_google_play_reviews",
+      "description": "Read Google Play review samples"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Investigate onboarding complaints and feature requests for the iOS and Android apps I identify.",
+    "Find up to three US iPhone habit-tracker apps. Show their returned IDs and store links before I choose one for a sample of up to 20 reviews.",
+    "For my Android package name, request a small sample of one-star English reviews mentioning sync or login. Explain the filters and sample limits before grouping complaints.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "调查我指定的 iOS 与 Android 应用的新手引导抱怨和功能诉求。",
+    "查找最多三个美国商店的 iPhone 习惯追踪应用，展示返回的 ID 和商店链接，等我选择后再采集最多 20 条评论。",
+    "按我提供的 Android 包名读取少量包含 sync 或 login 的一星英文评论，先说明筛选和样本边界，再归纳抱怨。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Can one appid identify both stores?",
+      "a": "No. Confirm the Apple numeric app ID separately from the Google Play package name. searchapps discovers Apple App Store candidates; it does not provide Google Play app details.",
+      "q_zh": "一个 appid 能对应两个商店吗？",
+      "a_zh": "不能。Apple 数字应用 ID 与 Google Play 包名需分别确认。searchapps 发现 Apple App Store 候选，不提供 Google Play 应用详情。"
+    },
+    {
+      "q": "What does an empty App Store sample mean?",
+      "a": "It means that request returned no review records. Retain the app, storefront and input conditions; it cannot establish that the app has no reviews in any market.",
+      "q_zh": "App Store 空样本代表什么？",
+      "a_zh": "代表该请求没有返回评论记录。保留应用、商店与输入条件，不能据此确定所有市场都没有评论。"
+    },
+    {
+      "q": "Do I need platform login or cookies?",
+      "a": "Data requests use OPENANYAPIKEY; the MCP does not take personal platform login or browser cookies. Access remains limited to the exposed read-only operations.",
+      "q_zh": "需要平台登录或 Cookie 吗？",
+      "a_zh": "数据请求使用 OPENANYAPIKEY，MCP 不接收个人平台登录或浏览器 Cookie；访问仍限于已开放的只读操作。"
+    },
+    {
+      "q": "What costs apply, and which tools are keyless?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. The 3 utilities are free and keyless; the 3 data tools follow current OpenAny pricing via gettoolinfo. Your client model is billed separately.",
+      "q_zh": "有哪些费用，哪些工具免 Key？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费；3 个辅助工具免费免 Key，3 个数据工具通过 gettoolinfo 查看当前 OpenAny 价格，客户端模型另行计费。"
+    },
+    {
+      "q": "How do I connect a client and export a brief?",
+      "a": "Use local stdio; the JSON example is for hosts using mcpServers. getworkflow supports language: \"en\". Analysis and available Markdown/CSV export use your client; missing facts remain unknown.",
+      "q_zh": "如何接入客户端和导出简报？",
+      "a_zh": "使用本地 stdio；JSON 示例适用于 mcpServers 宿主。英文 getworkflow 指南传 language: \"en\"。分析和可用的 Markdown / CSV 导出由客户端完成，缺失事实保持未知。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/app-review-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/app-review-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

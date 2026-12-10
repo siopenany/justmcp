@@ -1,0 +1,120 @@
+{
+  "name": "IP and Network Intelligence MCP",
+  "name_zh": "IP 与网络背景调研 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/ip-network-intelligence-mcp",
+  "summary_en": "Look up supplied public IP and ASN records and parse User-Agent strings.",
+  "summary_zh": "查询 IP 与网络背景调研。",
+  "description_en": "Look up supplied public IP and ASN records and parse User-Agent strings. Use it for Look up public IP to inspect the supplied IP's available context; Look up ASN to confirm an ASN instead of inferring an operator from location; Parse User-Agent to separate parsed declarations from verified device identity.",
+  "description_zh": "查询 IP 与网络背景调研。适合：查询公网 IP，用于查看指定 IP 的可用背景；查询 ASN，用于核对 ASN 而不从地区推断运营者；解析 User-Agent，用于区分解析声明与已核实设备身份。",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "ip intelligence",
+    "asn",
+    "network research",
+    "user agent",
+    "ip geolocation"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/ip-network-intelligence-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/ip-network-intelligence-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "lookup_ip",
+      "description": "Look up public IP"
+    },
+    {
+      "name": "lookup_asn",
+      "description": "Look up ASN"
+    },
+    {
+      "name": "parse_user_agent",
+      "description": "Parse User-Agent"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Research a supplied public IP, ASN and User-Agent context.",
+    "Look up my public IP and inspect the ASN actually returned for it before explaining network context.",
+    "Treat User-Agent parsing as a string description rather than device authentication.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "研究指定公网 IP、ASN 和 User-Agent 背景。",
+    "查询我提供的公网 IP，读取实际返回的 ASN 后再解释网络背景。",
+    "将 User-Agent 解析当作字符串描述，而不是设备身份认证。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "lookupip requires ip; lookupasn requires asn; parseuseragent requires useragent. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "lookupip 需要 ip；lookupasn 需要 asn；parseuseragent 需要 useragent。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Public IP / ASN; Query time; Network signal before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐公网 IP / ASN、查询时间、网络信号。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Supplied public IP, ASN and User-Agent queries are separate operations. Approximate network location is not a personal address. A parsed User-Agent describes a string, not a verified device. No scanning or account access is included.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "公网 IP、ASN 与 User-Agent 是独立查询。网络近似地区不是个人地址，User-Agent 解析描述字符串而非已验证设备；不扫描主机或访问账号。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/ip-network-intelligence-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/ip-network-intelligence-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

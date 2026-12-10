@@ -1,0 +1,19 @@
+{
+  "name": "Chadix Local SEO",
+  "repo": "https://github.com/iamdannyveiga/chadix-local-seo-mcp",
+  "summary_en": "Read google Maps 61-pin grid benchmarks, 4-engine AI visibility playbooks, and local SEO audits.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.chadix.ai/mcp"
+  },
+  "registry_name": "ai.chadix/local-seo",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-04"
+}

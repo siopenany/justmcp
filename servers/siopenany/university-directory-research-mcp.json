@@ -1,0 +1,116 @@
+{
+  "name": "University Directory Research MCP",
+  "name_zh": "大学目录与排名资料研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/university-directory-research-mcp",
+  "summary_en": "Research university directory records and available ranking information.",
+  "summary_zh": "查询大学目录与排名资料研究。",
+  "description_en": "Research university directory records and available ranking information. Use it for Search universities to find institutions by actual directory identity; Get rankings to compare ranking records in their own year and methodology; comparing collected records with their object, time and field-coverage context.",
+  "description_zh": "查询大学目录与排名资料研究。适合：搜索院校目录，用于按实际目录身份发现院校；读取排名资料，用于按年份和方法比较排名记录；比较已收集记录的对象、时间和字段覆盖，明确缺失信息。",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "university directory",
+    "universities",
+    "university research",
+    "education",
+    "education research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/university-directory-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/university-directory-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_universities",
+      "description": "Search universities"
+    },
+    {
+      "name": "get_rankings",
+      "description": "Get rankings"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Compare university directory and ranking records for a supplied country or institution.",
+    "Find universities in the country I specify and retain their actual domains and webpages.",
+    "Keep ranking observations separate from admission chances or program quality claims.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "比较指定国家或院校的目录与排名记录。",
+    "查找指定国家的大学，保留实际域名与网页。",
+    "区分排名观察、录取机会和专业质量说法。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchuniversities requires a deliberate choice of the supported inputs; getrankings requires a deliberate choice of the supported inputs. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchuniversities 需要 按具体任务选择已支持的输入；getrankings 需要 按具体任务选择已支持的输入。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Institution / country; Domain / webpage; Ranking source / year before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐院校 / 国家、域名 / 网页、排名来源 / 年份。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "University directory records and ranking tables are separate data sets. Preserve ranking edition, subject, location and methodology context; a ranking is not accreditation, admission probability or a universal quality measure.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "当前为大学目录和排名；不承诺专业、招生要求、学费或录取概率。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；2 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/university-directory-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/university-directory-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

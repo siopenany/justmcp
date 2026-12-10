@@ -1,0 +1,134 @@
+{
+  "name": "TikTok Shop Product, Review & Creator Showcase Research MCP",
+  "name_zh": "TikTok Shop 商品、评论与达人橱窗研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/tiktok-shop-research-mcp",
+  "summary_en": "Read TikTok Shop product search, details, buyer reviews, and public creator profiles/showcases.",
+  "summary_zh": "查询 TikTok Shop 商品、评论与达人橱窗研究。",
+  "description_en": "TikTok Shop product search, details, buyer reviews, and public creator profiles/showcases. Use it for TikTok Shop product comparisons and buyer-objection research in supported markets; Known-handle public profile and Shop-showcase snapshots; Original promotional script drafts in Claude or Cursor grounded in supplied product facts.",
+  "description_zh": "查询 TikTok Shop 商品、评论与达人橱窗研究。适合：在支持市场比较 TikTok Shop 商品并研究买家顾虑；查看已知账号的公开资料和 Shop 橱窗快照；依据真实产品事实，在 Claude 或 Cursor 中起草原创推广脚本。",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "tiktok",
+    "tiktok shop",
+    "tiktok shop api",
+    "ecommerce",
+    "social commerce"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/tiktok-shop-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/tiktok-shop-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_shop_products",
+      "description": "Searches TikTok Shop products by keyword (limit is honored on US searches)"
+    },
+    {
+      "name": "get_shop_product",
+      "description": "Reads available details for a single product URL"
+    },
+    {
+      "name": "get_shop_product_reviews",
+      "description": "Reads one 1-based page of product reviews"
+    },
+    {
+      "name": "get_creator_profile",
+      "description": "Reads public profile info and available counters for a known TikTok handle"
+    },
+    {
+      "name": "get_creator_showcase",
+      "description": "Reads one page of a known account's public Shop showcase"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Returns the current input schema, pricing, and limits for a data tool."
+    },
+    {
+      "name": "get_workflow",
+      "description": "Loads a built-in bilingual task guide."
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Searches the OpenAny catalog for related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Search US TikTok Shop for MagSafe phone cases and compare 3–5 relevant products in a sourced table.",
+    "Read these product URLs and summarize the differences in price, ratings, and seller details.",
+    "Read page 1 of reviews for this US product URL and group the main buyer objections with representative quotes.",
+    "Inspect these known TikTok handles and list the products currently displayed in their public US Shop showcases.",
+    "Using my product brief and the collected review themes, write three original video hooks and a 30-second script."
+  ],
+  "example_prompts_zh": [
+    "在美国 TikTok Shop 搜索 MagSafe 手机壳，比较 3–5 个相关商品，生成附来源的表格。",
+    "读取这些商品 URL，总结价格、评分和卖家详情的差异。",
+    "读取这个美国商品 URL 的第一页评论，对主要买家顾虑分组，并附代表性引文。",
+    "查看这些已知 TikTok 账号，列出其公开美国 Shop 橱窗当前展示的商品。",
+    "使用我的产品简报和采集到的评论主题，撰写三个原创视频开场和一份 30 秒脚本。"
+  ],
+  "limits_en": [
+    "7/30-day sales or creator-attributed GMV and commission analytics.",
+    "Category-based creator discovery, private contact databases, or seller-account operations.",
+    "Publishing videos, extracting video transcripts, or generating video files."
+  ],
+  "limits_zh": [
+    "7/30 天销量、达人归因 GMV 或佣金分析。",
+    "按类目发现达人、私密联系人数据库或卖家账号操作。",
+    "发布视频、提取视频转录或生成视频文件。"
+  ],
+  "faq": [
+    {
+      "q": "How much does tiktok-shop-research-mcp cost?",
+      "a": "The open-source MCP package is free to use, with no MCP subscription fee. Its 3 utility tools are free and require no API key; its 5 data tools use the selected OpenAny API's current pricing and billing units. Inspect gettoolinfo before data calls; charges can depend on the API and quantity. Your client's LLM usage is separate.",
+      "q_zh": "tiktok-shop-research-mcp 如何收费？",
+      "a_zh": "开源 MCP 包免费使用，无需支付 MCP 订阅费。3 个辅助工具免费且无需 API Key；5 个数据工具按所选 OpenAny API 的当前价格和计费单位收费。调用前通过 gettoolinfo 查看价格；费用可能取决于 API 和数量。客户端自身的 LLM 用量另计。"
+    },
+    {
+      "q": "How is this different from seller-account or video-automation tools?",
+      "a": "It reads public Shop and known-handle data through OpenAny APIs. Your client LLM drafts original script text; this MCP does not manage seller accounts, publish videos, extract transcripts or generate video files.",
+      "q_zh": "与卖家账号或视频自动化工具有什么区别？",
+      "a_zh": "本服务通过 OpenAny API 读取公开 Shop 和已知账号数据，由客户端 LLM 起草原创脚本文本；MCP 不管理卖家账号、不发布视频、不提取字幕，也不生成视频文件。"
+    },
+    {
+      "q": "Which clients work, and can I export Markdown or CSV?",
+      "a": "Use a standard local stdio MCP client. mcpServers hosts use the JSON above; other hosts register the same command, arguments and OPENANYAPIKEY. Your client can export Markdown/CSV with its file tools and permissions, or return formatted text in chat.",
+      "q_zh": "哪些客户端可用，能导出 Markdown 或 CSV 吗？",
+      "a_zh": "使用标准本地 stdio MCP 客户端。mcpServers 宿主采用上方 JSON，其他宿主注册相同命令、参数与 OPENANYAPIKEY。客户端具备文件工具和权限时可导出 Markdown / CSV，否则在聊天中返回格式化文本。"
+    },
+    {
+      "q": "Does it estimate 7-day or 30-day sales or GMV?",
+      "a": "No. There is no historical sales-window estimator. Returned sales counters are preserved with their original definitions rather than treated as recent sales, revenue, or creator-attributed GMV.",
+      "q_zh": "会估算 7 天或 30 天销量或 GMV 吗？",
+      "a_zh": "不会。没有历史销量窗口估算功能。返回的销售计数保留原始定义，不将其视为近期销量、收入或归因于达人的 GMV。"
+    },
+    {
+      "q": "Can I search creators by category or get creator contact info?",
+      "a": "No. getcreatorprofile and getcreatorshowcase require known TikTok handles and return public profile and showcase data only.",
+      "q_zh": "可以按类目搜索达人或获取达人联系方式吗？",
+      "a_zh": "不可以。getcreatorprofile 和 getcreatorshowcase 需要已知 TikTok 账号，只返回公开资料和橱窗数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/tiktok-shop-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/tiktok-shop-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}
