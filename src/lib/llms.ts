@@ -25,6 +25,7 @@ JustMCP lists MCP servers as one JSON file each. English pages are canonical. A 
 ${link("Home", `${site.url}/`, "Search by name, task, or author, or filter with the task chips.")}
 ${link("Chinese home", `${site.url}/zh/`, "The same directory in Chinese where a translation exists.")}
 ${link("Collections", absolute("/collections/"), "Task collections such as keyword research, Xiaohongshu, email lookup, and token prices.")}
+${link("What is an MCP server?", `${site.url}/what-is-mcp/`, "How a client and a server divide the work, and what a JustMCP listing is.")}
 ${link("Search", `${site.url}/search/`, "Keyword search. This URL is noindex; use it, do not cite it as a listing.")}
 
 ## Collections

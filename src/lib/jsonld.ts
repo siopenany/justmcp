@@ -14,10 +14,12 @@ export function websiteJsonLd(description: string): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${site.url}/#website`,
     name: site.name,
     url: `${site.url}/`,
     description,
     inLanguage: ["en", "zh-Hans"],
+    publisher: { "@id": `${site.url}/#organization` },
     potentialAction: {
       "@type": "SearchAction",
       target: {
@@ -33,10 +35,11 @@ export function organizationJsonLd(): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${site.url}/#organization`,
     name: site.name,
     url: `${site.url}/`,
     email: site.contact,
-    sameAs: [site.repo],
+    sameAs: [site.repo, site.openany],
   };
 }
 
