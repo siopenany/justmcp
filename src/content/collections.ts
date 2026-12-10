@@ -12,6 +12,9 @@ export interface CollectionDef {
   title_zh: string;
   lede_en: string;
   lede_zh: string;
+  /** Short homepage card text. Collection pages keep lede_en / lede_zh. */
+  card_en: string;
+  card_zh: string;
   updated: string;
   members: CollectionMember[];
   criteria_en: string[];
@@ -43,6 +46,8 @@ export const COLLECTIONS: CollectionDef[] = [
       "Use these servers to pull ranked-keyword samples, backlink summaries, AI-search mentions, or a page audit. They read data. They do not publish pages or raise rankings.",
     lede_zh:
       "这些服务器用来取排名关键词样本、外链概览、AI 搜索提及，或检查单个页面。它们只读取数据，不会发布页面，也不会提高排名。",
+    card_en: "Pull ranked-keyword samples, backlink summaries, AI mentions, or a single-page audit.",
+    card_zh: "取排名关键词样本、外链概览、AI 提及，或检查单个页面。",
     updated: "2026-12-10",
     members: [
       {
@@ -111,6 +116,8 @@ export const COLLECTIONS: CollectionDef[] = [
     lede_en:
       "A Xiaohongshu MCP should search public notes and read note or comment samples you can cite. It should not post, like, or message for you.",
     lede_zh: "小红书 MCP 应该能搜索公开笔记，并读取可引用的笔记或评论样本。它不应该替你发帖、点赞或发私信。",
+    card_en: "Search public notes and read one note or a short comment sample.",
+    card_zh: "搜索公开笔记，并读取一条笔记或一小段评论。",
     updated: "2026-12-10",
     members: [
       {
@@ -154,6 +161,8 @@ export const COLLECTIONS: CollectionDef[] = [
       "Use these servers to read market metadata, DEX pool data, a Solana token-risk report, or Hyperliquid perp candles and funding. They do not place trades.",
     lede_zh:
       "这些服务器用来读取行情元数据、DEX 池数据、Solana 代币风险报告，或 Hyperliquid 永续合约的 K 线和资金费率。它们不会下单。",
+    card_en: "Read token metadata, DEX pools, a Solana risk report, or perp funding.",
+    card_zh: "读取代币行情、DEX 池、Solana 风险报告或永续资金费率。",
     updated: "2026-12-10",
     members: [
       {
@@ -219,6 +228,8 @@ export const COLLECTIONS: CollectionDef[] = [
     lede_en:
       "Use one server for Douyin video search and comments, and a different server for international TikTok. They read public samples. They do not post or download video files.",
     lede_zh: "抖音和国际版 TikTok 是两个服务器。它们读取公开的视频和评论样本，不发帖，也不下载视频文件。",
+    card_en: "Search Douyin or international TikTok videos and read a comment sample.",
+    card_zh: "搜索抖音或 TikTok 国际版视频，并读取评论样本。",
     updated: "2026-12-10",
     members: [
       {
@@ -270,6 +281,8 @@ export const COLLECTIONS: CollectionDef[] = [
     lede_en:
       "One server looks up business email records for a domain or a named person. Another only checks an address you already have. Neither sends mail.",
     lede_zh: "一个服务器按域名或人名查找商务邮箱记录。另一个只核对你已经有的地址。它们都不发信。",
+    card_en: "Look up a domain or person email, or check an address you already have.",
+    card_zh: "按域名或人名查商务邮箱，或核对你已有的地址。",
     updated: "2026-12-10",
     members: [
       {
@@ -321,6 +334,8 @@ export const COLLECTIONS: CollectionDef[] = [
     lede_en:
       "Fetch reads one URL into markdown. Firecrawl's README adds scrape, search, and parse tools, with a key for the full local profile. Neither listing was run by this directory.",
     lede_zh: "Fetch 把一个 URL 读成 markdown。Firecrawl 的 README 还写了抓取、搜索和解析，完整本地模式需要密钥。本站没有实际调用它们。",
+    card_en: "Read one URL as markdown, or scrape and search with Firecrawl.",
+    card_zh: "把一个 URL 读成 markdown，或用 Firecrawl 抓取和搜索。",
     updated: "2026-12-10",
     members: [
       {
@@ -372,6 +387,8 @@ export const COLLECTIONS: CollectionDef[] = [
     lede_en:
       "Tavily, Exa, and Brave Search each document a web-search tool. Keys and plan limits differ. This directory has not called them.",
     lede_zh: "Tavily、Exa 和 Brave Search 的 README 都写了网页搜索工具。密钥和套餐限制不一样。本站没有调用它们。",
+    card_en: "Web search from Tavily, Exa, or Brave Search. Keys and plans differ.",
+    card_zh: "用 Tavily、Exa 或 Brave Search 做网页搜索。密钥和套餐各自不同。",
     updated: "2026-12-10",
     members: [
       {
@@ -424,6 +441,8 @@ export const COLLECTIONS: CollectionDef[] = [
     lede_en:
       "DBHub is the server whose README documents PostgreSQL, MySQL, and SQLite in one process. The older reference Postgres server is archived, so it is not listed.",
     lede_zh: "DBHub 的 README 写明一个进程可以连接 PostgreSQL、MySQL 和 SQLite。旧的参考 Postgres 服务器已归档，所以不收录。",
+    card_en: "Query PostgreSQL, MySQL, or SQLite through DBHub.",
+    card_zh: "通过 DBHub 查询 PostgreSQL、MySQL 或 SQLite。",
     updated: "2026-12-10",
     members: [
       {
@@ -466,6 +485,8 @@ export const COLLECTIONS: CollectionDef[] = [
     lede_en:
       "Playwright MCP drives a local browser with accessibility snapshots. The README's standard install does not use an API key. This directory has not run it.",
     lede_zh: "Playwright MCP 用无障碍快照驱动本机浏览器。README 的标准安装没有 API Key。本站没有运行它。",
+    card_en: "Open a URL in a local browser, read a snapshot, then click or type.",
+    card_zh: "在本机浏览器打开 URL，读取快照，然后点击或输入。",
     updated: "2026-12-10",
     members: [
       {
@@ -500,6 +521,8 @@ export const COLLECTIONS: CollectionDef[] = [
     lede_en:
       "These servers read product, review, or supplier samples from Taobao, 1688, Amazon, AliExpress, a known Shopify store, or TikTok Shop. They do not place orders.",
     lede_zh: "这些服务器读取淘宝、1688、亚马逊、AliExpress、已知 Shopify 店铺或 TikTok Shop 的商品、评论或供应商样本。它们不下单。",
+    card_en: "Read product, review, or supplier samples from Taobao, 1688, Amazon, and other shops.",
+    card_zh: "读取淘宝、1688、亚马逊等平台的商品、评论或供应商样本。",
     updated: "2026-12-10",
     members: [
       {
