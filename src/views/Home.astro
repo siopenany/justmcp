@@ -1,18 +1,20 @@
 ---
 import Base from "../layouts/Base.astro";
-import CategoryMark from "../components/CategoryMark.astro";
-import CollectionMark from "../components/CollectionMark.astro";
-import ServerCard from "../components/ServerCard.astro";
+import McpCard from "../components/McpCard.astro";
 import { COLLECTIONS } from "../content/collections.ts";
+import { applyDirectory, PAGE_SIZE, taskChipIds, taskLabel, type DirectoryEntry } from "../lib/directory.ts";
 import {
   allListings,
   CATEGORIES,
-  listingsInCategory,
+  categoryBySlug,
+  displayName,
+  displaySummary,
   recentListings,
 } from "../lib/load.ts";
-import { categoryPath, collectionPath, withLocale } from "../lib/paths.ts";
+import { categoryPath, collectionPath, serverPath, withLocale } from "../lib/paths.ts";
 import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
-import { site, type Locale } from "../site.config.ts";
+import { relativeTime } from "../lib/views.ts";
+import type { Locale } from "../site.config.ts";
 
 interface Props {
   locale: Locale;
@@ -20,11 +22,77 @@ interface Props {
 const { locale } = Astro.props;
 const zh = locale === "zh";
 const path = "/";
-const total = allListings().length;
+const home = zh ? "/zh/" : "/";
 const title = zh ? "JustMCP：按任务找 MCP 服务器" : "JustMCP — find an MCP server by task";
 const description = zh
   ? "按任务找 MCP：关键词研究、小红书、找邮箱、代币价格。"
   : "Find an MCP by the task: keyword research, Xiaohongshu, email lookup, token prices.";
+const detailsLabel = zh ? "详情" : "Details";
+const installLabel = zh ? "接入" : "Install";
+
+const collectionShort: Record<string, { en: string; zh: string }> = {
+  seo: { en: "SEO and keywords", zh: "SEO 与关键词" },
+  xiaohongshu: { en: "Xiaohongshu", zh: "小红书" },
+  crypto: { en: "Crypto prices and risk", zh: "加密货币行情与风险" },
+  "douyin-tiktok": { en: "Douyin and TikTok", zh: "抖音与 TikTok" },
+  email: { en: "Email lookup", zh: "邮箱查找" },
+  scraping: { en: "Web scraping", zh: "网页抓取" },
+  "web-search": { en: "Web search", zh: "联网搜索" },
+  databases: { en: "Databases", zh: "数据库" },
+  browser: { en: "Browser automation", zh: "浏览器自动化" },
+  sourcing: { en: "Commerce sourcing", zh: "电商选品" },
+};
+
+const collectionsById = new Map<string, string[]>();
+for (const collection of COLLECTIONS) {
+  for (const member of collection.members) {
+    const list = collectionsById.get(member.id) ?? [];
+    list.push(collection.slug);
+    collectionsById.set(member.id, list);
+  }
+}
+
+const entries: DirectoryEntry[] = allListings()
+  .filter((server) => server.status !== "deprecated")
+  .map((server) => {
+    const shown = locale === "zh" && server.hasZh ? "zh" : "en";
+    const name = displayName(server, shown);
+    const summary = displaySummary(server, shown);
+    const id = `${server.owner}/${server.slug}`;
+    const tasks = server.tasks ?? [];
+    const categories = server.categories ?? [];
+    const catNames = categories.flatMap((slug) => {
+      const category = categoryBySlug(slug);
+      return category ? [category.name_en, category.name_zh, category.slug] : [slug];
+    });
+    return {
+      id,
+      owner: server.owner,
+      slug: server.slug,
+      name,
+      summary,
+      href: serverPath(shown, server),
+      letter: (name.trim().charAt(0) || "?").toUpperCase(),
+      tasks,
+      categories,
+      collections: collectionsById.get(id) ?? [],
+      added: server.added || "",
+      thin: Boolean(server.thin),
+      haystack: [server.name, server.name_zh, server.summary_en, server.summary_zh, server.owner, server.slug, ...tasks, ...catNames]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase(),
+    };
+  });
+
+const chips = taskChipIds(entries.map((entry) => entry.tasks));
+const firstPage = applyDirectory(entries, { view: "", task: "", q: "" }).slice(0, PAGE_SIZE);
+const byId = new Map(entries.map((entry) => [entry.id, entry]));
+const recent = recentListings(8).flatMap((server) => {
+  const entry = byId.get(`${server.owner}/${server.slug}`);
+  return entry ? [entry] : [];
+});
+const payload = JSON.stringify(entries).replace(/</g, "\\u003c");
 ---
 
 <Base
@@ -35,67 +103,98 @@ const description = zh
   alternates={alternatesFor(path, true)}
   alternateHref={switchHref(locale, path, true)}
   indexable={true}
+  wide={true}
 >
-  <section class="hero">
-  <p class="eyebrow"><span class="dot" aria-hidden="true"></span>{zh ? "中立目录" : "A neutral directory"}</p>
-  <h1>
-    {zh ? (
-      <>按<span class="accent">任务</span>找 MCP</>
-    ) : (
-      <>Find an MCP <span class="accent">by the task</span></>
-    )}
-  </h1>
-  <p class="lede">{description}</p>
-  <p class="muted">{zh ? `当前收录 ${total} 个服务器。` : `${total} servers listed.`}</p>
-  <form class="search" action={withLocale(locale, "/search/")} method="get">
-    <input type="search" name="q" placeholder={zh ? "搜索名称、任务或作者" : "Search name, task, or author"} />
-    <button type="submit">{zh ? "搜索" : "Search"}</button>
-  </form>
-  </section>
-
-  <div class="home-body">
-  <div class="home-main">
-  <section class="section" id="categories">
-    <p class="section-label">{zh ? "任务" : "Tasks"}</p>
-    <h2>{zh ? "按任务分类" : "Browse by task"}</h2>
-    <div class="panel-group">
-    <div class="grid cats">
-      {CATEGORIES.map((category) => {
-        const count = listingsInCategory(category.slug).length;
-        return (
-          <a class="card cat-card" href={categoryPath(locale, category.slug)}>
-            <CategoryMark slug={category.slug} />
-            <h3>{zh ? category.name_zh : category.name_en}</h3>
-            <p class="count">{zh ? `${count} 个` : `${count}`}</p>
-          </a>
-        );
-      })}
-    </div>
+  <section class="hero hero-home">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>{zh ? "中立目录" : "A neutral directory"}</p>
+    <h1>
+      {zh ? (
+        <>按<span class="accent">任务</span>找 MCP</>
+      ) : (
+        <>Find an MCP <span class="accent">by the task</span></>
+      )}
+    </h1>
+    <form class="search" action={withLocale(locale, "/search/")} method="get" role="search">
+      <label class="visually-hidden" for="home-q">{zh ? "搜索" : "Search"}</label>
+      <input id="home-q" type="search" name="q" placeholder={zh ? "搜索名称、任务或作者" : "Search name, task, or author"} autocomplete="off" />
+      <button type="submit">{zh ? "搜索" : "Search"}</button>
+    </form>
+    <div class="task-row" role="toolbar" aria-label={zh ? "按任务筛选" : "Filter by task"}>
+      {chips.map((task) => (
+        <button type="button" class="task-chip" data-task={task} aria-pressed="false">{taskLabel(task, zh)}</button>
+      ))}
     </div>
   </section>
 
-  <section class="section" id="collections">
-    <p class="section-label">{zh ? "场景" : "Scenes"}</p>
-    <h2>{zh ? "场景合集" : "Collections"}</h2>
-    <div class="panel-group">
-    <div class="grid collection-grid">
-      {COLLECTIONS.map((collection) => {
-        const count = collection.members.length;
-        return (
-          <a class="card collection-card" href={collectionPath(locale, collection.slug)}>
-            <CollectionMark slug={collection.slug} />
-            <h3>{zh ? collection.title_zh : collection.title_en}</h3>
-            <p>{zh ? collection.card_zh : collection.card_en}</p>
-            <p class="collection-count">{zh ? `${count} 个服务器` : `${count} server${count === 1 ? "" : "s"}`}</p>
+  <section class="directory" id="directory" aria-label={zh ? "目录" : "Directory"}>
+    <div class="dir-side">
+      <nav class="dir-nav" aria-label={zh ? "按分类和合集浏览" : "Browse by category and collection"}>
+        <a href={home} data-view="" aria-current="true">{zh ? "全部" : "All"}</a>
+        <a href={`${home}?view=recent`} data-view="recent">{zh ? "最近收录" : "Recently added"}</a>
+        <span class="dir-group" id="categories">{zh ? "分类" : "Categories"}</span>
+        {CATEGORIES.map((category) => (
+          <a
+            href={categoryPath(locale, category.slug)}
+            data-view={`cat:${category.slug}`}
+            title={zh ? category.name_zh : category.name_en}
+          >
+            {zh ? category.name_zh : category.name_en}
           </a>
-        );
-      })}
+        ))}
+        <span class="dir-group" id="collections">{zh ? "合集" : "Collections"}</span>
+        {COLLECTIONS.map((collection) => {
+          const short = collectionShort[collection.slug];
+          const label = short ? (zh ? short.zh : short.en) : zh ? collection.title_zh : collection.title_en;
+          const full = zh ? collection.title_zh : collection.title_en;
+          return (
+            <a href={collectionPath(locale, collection.slug)} data-view={`col:${collection.slug}`} title={full}>
+              {label}
+            </a>
+          );
+        })}
+      </nav>
     </div>
+    <div class="dir-main">
+      <h2 class="visually-hidden" id="server-heading">{zh ? "MCP 服务器" : "MCP servers"}</h2>
+      <div id="server-grid" class="grid dir-cards" aria-labelledby="server-heading">
+        {firstPage.map((entry) => (
+          <McpCard
+            name={entry.name}
+            summary={entry.summary}
+            href={entry.href}
+            owner={entry.owner}
+            letter={entry.letter}
+            detailsLabel={detailsLabel}
+            installLabel={installLabel}
+          />
+        ))}
+      </div>
+      <p id="dir-empty" class="dir-empty" hidden>{zh ? "没有符合的服务器。" : "No servers match."}</p>
+      <button type="button" id="dir-more" class="button secondary" hidden>{zh ? "加载更多" : "Load more"}</button>
+      <p id="dir-status" class="visually-hidden" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="recent-strip" aria-labelledby="recent-heading">
+    <h2 id="recent-heading">{zh ? "最近收录" : "Recently added"}</h2>
+    <div class="recent-row">
+      {recent.map((entry) => (
+        <McpCard
+          name={entry.name}
+          summary={entry.summary}
+          href={entry.href}
+          owner={entry.owner}
+          letter={entry.letter}
+          added={entry.added}
+          when={entry.added ? relativeTime(entry.added, Date.now(), zh) : ""}
+          detailsLabel={detailsLabel}
+          installLabel={installLabel}
+        />
+      ))}
     </div>
   </section>
 
   <section class="section panel">
-    <p class="section-label">{zh ? "收录" : "Listings"}</p>
     <h2>{zh ? "收录你的服务器" : "List your server"}</h2>
     <p>
       {zh
@@ -104,14 +203,166 @@ const description = zh
     </p>
     <a class="arrow" href={withLocale(locale, "/submit/")}>{zh ? "如何提交" : "How to submit"}</a>
   </section>
-  </div>
-  <aside class="recent-rail" aria-label={zh ? "最近收录" : "Recently added"}>
-    <p class="section-label">{zh ? "最近收录" : "Recently added"}</p>
-    <ol class="rail-list">
-      {recentListings(12).map((server) => (
-        <li><ServerCard server={server} locale={locale} compact hideThin /></li>
-      ))}
-    </ol>
-  </aside>
-  </div>
+
+  <script id="home-directory" type="application/json" data-pagefind-ignore set:html={payload} />
+  <script>
+    import { applyDirectory, PAGE_SIZE, type DirectoryEntry } from "../lib/directory.ts";
+
+    const directory = JSON.parse(document.querySelector("#home-directory")?.textContent || "[]") as DirectoryEntry[];
+    const grid = document.querySelector<HTMLElement>("#server-grid");
+    const empty = document.querySelector<HTMLElement>("#dir-empty");
+    const more = document.querySelector<HTMLButtonElement>("#dir-more");
+    const status = document.querySelector<HTMLElement>("#dir-status");
+    const nav = document.querySelector<HTMLElement>(".dir-nav");
+    const chips = document.querySelector<HTMLElement>(".task-row");
+    const form = document.querySelector<HTMLFormElement>(".hero-home .search");
+    const input = document.querySelector<HTMLInputElement>("#home-q");
+    const detailsLabel = document.documentElement.lang.toLowerCase().startsWith("zh") ? "详情" : "Details";
+    const installLabel = document.documentElement.lang.toLowerCase().startsWith("zh") ? "接入" : "Install";
+    const emptyText = empty?.textContent || "";
+    const state = { view: "", task: "", q: "", shown: PAGE_SIZE };
+
+    function hue(owner: string) {
+      let sum = 0;
+      for (const char of owner) sum += char.charCodeAt(0);
+      return String(sum % 6);
+    }
+
+    function card(item: DirectoryEntry) {
+      const article = document.createElement("article");
+      article.className = "mcp-card";
+      const logo = document.createElement("span");
+      logo.className = "logo";
+      logo.dataset.hue = hue(item.owner);
+      const img = document.createElement("img");
+      img.src = `https://github.com/${item.owner}.png?size=64`;
+      img.alt = "";
+      img.width = 28;
+      img.height = 28;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.dataset.letter = item.letter;
+      logo.append(img);
+      const name = document.createElement("a");
+      name.className = "mcp-card-name";
+      name.href = item.href;
+      name.title = item.name;
+      name.textContent = item.name;
+      const summary = document.createElement("p");
+      summary.className = "mcp-card-summary";
+      summary.title = item.summary;
+      summary.textContent = item.summary;
+      const meta = document.createElement("p");
+      meta.className = "mcp-card-meta";
+      const owner = document.createElement("span");
+      owner.className = "mcp-card-owner";
+      owner.textContent = item.owner;
+      const details = document.createElement("a");
+      details.href = item.href;
+      details.textContent = detailsLabel;
+      const install = document.createElement("a");
+      install.href = `${item.href}#install`;
+      install.textContent = installLabel;
+      meta.append(owner, details, install);
+      article.append(logo, name, summary, meta);
+      return article;
+    }
+
+    function syncChrome(matches: DirectoryEntry[]) {
+      if (!nav || !chips) return;
+      for (const link of nav.querySelectorAll<HTMLAnchorElement>("a[data-view]")) {
+        if ((link.dataset.view || "") === state.view) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      }
+      for (const chip of chips.querySelectorAll<HTMLButtonElement>("[data-task]")) {
+        chip.setAttribute("aria-pressed", chip.dataset.task === state.task ? "true" : "false");
+      }
+      if (more) more.hidden = state.shown >= matches.length;
+      if (empty) empty.hidden = matches.length !== 0;
+      if (status) {
+        const viewLink = [...nav.querySelectorAll<HTMLAnchorElement>("a[data-view]")].find(
+          (link) => (link.dataset.view || "") === state.view,
+        );
+        const taskChip = [...chips.querySelectorAll<HTMLButtonElement>("[data-task]")].find(
+          (chip) => chip.dataset.task === state.task,
+        );
+        const parts = [viewLink?.textContent?.trim() || "", taskChip?.textContent?.trim() || "", state.q.trim()].filter(Boolean);
+        status.textContent = matches.length === 0 ? emptyText : parts.join(", ");
+      }
+    }
+
+    function paint(scroll: boolean) {
+      if (!grid) return;
+      const matches = applyDirectory(directory, state);
+      grid.replaceChildren(...matches.slice(0, state.shown).map(card));
+      syncChrome(matches);
+      window.justmcpRefresh?.();
+      if (!scroll) return;
+      const top = grid.getBoundingClientRect().top + window.scrollY - 72;
+      if (window.scrollY > top) window.scrollTo({ top, behavior: "smooth" });
+    }
+
+    function writeUrl() {
+      const url = new URL(location.href);
+      const set = (key: string, value: string) => {
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+      };
+      set("view", state.view);
+      set("task", state.task);
+      set("q", state.q);
+      history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    }
+
+    const params = new URLSearchParams(location.search);
+    state.view = params.get("view") || "";
+    state.task = params.get("task") || "";
+    state.q = params.get("q") || "";
+    if (input && state.q) input.value = state.q;
+
+    const filtering = Boolean(state.view || state.task || state.q);
+    if (filtering) paint(false);
+    else syncChrome(directory);
+
+    nav?.addEventListener("click", (event) => {
+      const link = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>("a[data-view]");
+      if (!link || !nav.contains(link)) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      state.view = link.dataset.view || "";
+      state.shown = PAGE_SIZE;
+      paint(true);
+      writeUrl();
+    });
+
+    chips?.addEventListener("click", (event) => {
+      const chip = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>("[data-task]");
+      if (!chip || !chips.contains(chip)) return;
+      const task = chip.dataset.task || "";
+      state.task = state.task === task ? "" : task;
+      state.shown = PAGE_SIZE;
+      paint(true);
+      writeUrl();
+    });
+
+    input?.addEventListener("input", () => {
+      state.q = input.value;
+      state.shown = PAGE_SIZE;
+      paint(false);
+      writeUrl();
+    });
+
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      state.q = input?.value || "";
+      state.shown = PAGE_SIZE;
+      paint(false);
+      writeUrl();
+    });
+
+    more?.addEventListener("click", () => {
+      state.shown += PAGE_SIZE;
+      paint(false);
+    });
+  </script>
 </Base>
