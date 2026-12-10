@@ -19,6 +19,7 @@ interface Props {
   indexable?: boolean;
   alternateHref: string;
   crumbs?: Crumb[];
+  wide?: boolean;
 }
 const {
   locale,
@@ -29,6 +30,7 @@ const {
   indexable = true,
   alternateHref,
   crumbs = [],
+  wide = false,
 } = Astro.props;
 const robots = site.noindex || !indexable ? "noindex, nofollow" : "index, follow";
 const home = locale === "zh" ? "/zh/" : "/";
@@ -67,7 +69,7 @@ const crumbLd =
     {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
     {crumbLd && <script type="application/ld+json" set:html={JSON.stringify(crumbLd)} />}
   </head>
-  <body data-pagefind-filter={`lang:${locale === "zh" ? "zh" : "en"}`}>
+  <body class={wide ? "wide" : undefined} data-pagefind-filter={`lang:${locale === "zh" ? "zh" : "en"}`}>
     <header class="site-header" data-pagefind-ignore>
       <div class="frame bar">
         <a class="brand" href={home}>

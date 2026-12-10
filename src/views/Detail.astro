@@ -98,7 +98,7 @@ const repoLabel = server.subfolder ? `${server.repo} (${server.subfolder})` : se
     </section>
   )}
 
-  <section class="section">
+  <section class="section" id="install">
     <h2>{zh ? "怎么接入" : "Install"}</h2>
     {server.install.env && server.install.env.length > 0 && (
       <ul class="list">
