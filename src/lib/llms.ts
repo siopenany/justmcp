@@ -1,5 +1,5 @@
 import { COLLECTIONS } from "../content/collections.ts";
-import { SKILLS } from "../content/skills.ts";
+import { SKILLS } from "../data/skills.ts";
 import { allListings, CATEGORIES, displayName, displaySummary } from "./load.ts";
 import { collectionPath, serverPath } from "./paths.ts";
 import { absolute } from "./seo.ts";
@@ -26,7 +26,7 @@ JustMCP lists MCP servers as one JSON file each. English pages are canonical. A 
 ${link("Home", `${site.url}/`, "Search by name, task, or author, or filter with the task chips.")}
 ${link("Chinese home", `${site.url}/zh/`, "The same directory in Chinese where a translation exists.")}
 ${link("By Task", absolute("/collections/"), "MCP servers grouped by task, such as keyword research, Xiaohongshu, email lookup, and token prices.")}
-${link("Skills", absolute("/skills/"), "SKILL.md files published beside listed servers.")}
+${link("Skills", absolute("/skills/"), "Standalone agent skills: a SKILL.md folder you install into a client. Separate from MCP servers.")}
 ${link("Connect your agent", absolute("/connect/"), "How an agent reads this directory and adds the OpenAny MCP server.")}
 ${link("What is an MCP server?", `${site.url}/what-is-mcp/`, "How a client and a server divide the work, and what a JustMCP listing is.")}
 ${link("Search", `${site.url}/search/`, "Keyword search. This URL is noindex; use it, do not cite it as a listing.")}
@@ -38,7 +38,7 @@ ${collections}
 ${categories}
 
 ## Skills
-${link("Skills", absolute("/skills/"), "Each card links to a SKILL.md in a repository this directory already lists.")}
+${link("Skills", absolute("/skills/"), "Installable SKILL.md folders from public repositories. Each page names the source file and license.")}
 
 ## Setup guides
 ${link("Claude Desktop", `${site.url}/use-with/claude/`)}
@@ -92,7 +92,9 @@ ${members}
       return link(displayName(server, "en"), href, `${displaySummary(server, "en")}${zh}${flag}`);
     })
     .join("\n");
-  const skills = SKILLS.map((skill) => link(skill.title_en, skill.skill_url, skill.summary_en)).join("\n");
+  const skills = SKILLS.map((skill) =>
+    link(skill.name, absolute(`/skills/${skill.slug}/`), `${skill.summary_en} Source: ${skill.source_url}. License: ${skill.license}.`),
+  ).join("\n");
   return `${head}
 ## Collection detail
 ${collectionDetail}

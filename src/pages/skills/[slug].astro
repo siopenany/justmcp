@@ -1,0 +1,14 @@
+---
+import SkillDetail from "../../views/SkillDetail.astro";
+import { SKILLS } from "../../data/skills.ts";
+
+export function getStaticPaths() {
+  return SKILLS.map((skill) => ({
+    params: { slug: skill.slug },
+    props: { skill },
+  }));
+}
+
+const { skill } = Astro.props;
+---
+<SkillDetail locale="en" skill={skill} />

@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { COLLECTIONS } from "../content/collections.ts";
 import { GUIDES } from "../content/guides.ts";
+import { SKILLS } from "../data/skills.ts";
 import { allListings, CATEGORIES, categoryIndexable } from "../lib/load.ts";
 import { site } from "../site.config.ts";
 
@@ -32,6 +33,7 @@ export const GET: APIRoute = () => {
     urls("/", true),
     urls("/collections/", true),
     urls("/skills/", true),
+    ...SKILLS.map((skill) => urls(`/skills/${skill.slug}/`, true)),
     urls("/connect/", true),
     urls("/submit/", true),
     urls("/about/", true),
