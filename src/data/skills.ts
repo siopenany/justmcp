@@ -18,6 +18,8 @@ export interface Skill {
   logo?: string;
   logo_webp?: string;
   logo_source?: string;
+  /** Repository push date, when we have one. */
+  updated?: string;
 }
 
 export const SKILLS: Skill[] = raw;

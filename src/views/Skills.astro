@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { SKILL_GROUPS, SKILLS } from "../data/skills.ts";
+import { PAGE_SIZE } from "../lib/directory.ts";
 import { compactJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
 import { skillDetailPath, skillPath, withLocale } from "../lib/paths.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
@@ -15,10 +16,16 @@ const path = "/skills/";
 const description = zh
   ? "这里收录可以装进 Claude Code、Codex 或其他读取 SKILL.md 的客户端的 Agent Skill。它们是独立的技能文件夹，不是 MCP 服务器。"
   : "Agent skills you can install into Claude Code, Codex, or another client that reads a SKILL.md folder. These are standalone skills, not MCP servers.";
+const skills = [...SKILLS].sort((a, b) => {
+  const byDate = (b.updated || "").localeCompare(a.updated || "");
+  if (byDate !== 0) return byDate;
+  return a.slug.localeCompare(b.slug);
+});
+const groups = SKILL_GROUPS.filter((group) => skills.some((skill) => skill.group === group.id));
 const jsonLd = compactJsonLd([
   itemListJsonLd(
     "JustMCP skills",
-    SKILLS.map((skill) => ({
+    skills.map((skill) => ({
       name: skill.name,
       url: absolute(skillDetailPath(locale, skill.slug)),
     })),
@@ -31,6 +38,13 @@ function hue(name: string): number {
 
 function repoName(repo: string): string {
   return repo.replace("https://github.com/", "");
+}
+
+function haystack(skill: (typeof skills)[number]): string {
+  return [skill.name, skill.summary_en, skill.summary_zh, skill.repo, skill.author, skill.slug]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
 }
 ---
 
@@ -49,39 +63,57 @@ function repoName(repo: string): string {
     { name: "Skills", href: skillPath(locale) },
   ]}
 >
-  <h1>Skills</h1>
-  <p class="lede">{description}</p>
-  {SKILL_GROUPS.map((group) => {
-    const items = SKILLS.filter((skill) => skill.group === group.id);
-    if (items.length === 0) return null;
-    return (
-      <section class="section">
-        <h2>{zh ? group.zh : group.en}</h2>
-        <div class="grid dir-cards">
-          {items.map((skill) => (
-            <article class="mcp-card">
-              <span class="logo" data-hue={hue(skill.author || skill.name)}>
-                {skill.logo ? (
-                  <picture>
-                    {skill.logo_webp && <source srcset={skill.logo_webp} type="image/webp" />}
-                    <img src={skill.logo} alt="" width="36" height="36" loading="lazy" decoding="async" data-letter={skill.name.trim().charAt(0).toUpperCase()} />
-                  </picture>
-                ) : (
-                  <span class="logo-fallback">{skill.name.trim().charAt(0).toUpperCase()}</span>
-                )}
-              </span>
-              <a class="mcp-card-name" href={skillDetailPath(locale, skill.slug)}>{skill.name}</a>
-              <p class="mcp-card-summary">{zh ? skill.summary_zh : skill.summary_en}</p>
-              <p class="mcp-card-meta">
-                <span class="skill-id">{repoName(skill.repo)}</span>
-                <span>{skill.license}</span>
-              </p>
-            </article>
-          ))}
-        </div>
-      </section>
-    );
-  })}
+  <section class="hero hero-home">
+    <h1>Skills</h1>
+    <p class="lede">{description}</p>
+    <form class="search" id="skills-search" role="search" action={skillPath(locale)} method="get">
+      <label class="visually-hidden" for="skills-q">{zh ? "搜索" : "Search"}</label>
+      <input id="skills-q" type="search" name="q" placeholder={zh ? "搜索名称、说明或仓库" : "Search name, description, or repository"} autocomplete="off" />
+      <button type="submit">{zh ? "搜索" : "Search"}</button>
+    </form>
+    <div class="task-row" id="skill-tags" role="toolbar" aria-label={zh ? "按类别筛选" : "Filter by category"}>
+      <button type="button" class="task-chip" data-tag="" aria-pressed="true">{zh ? "全部 Skills" : "All Skills"}</button>
+      {groups.map((group) => (
+        <button type="button" class="task-chip" data-tag={group.id} aria-pressed="false">{zh ? group.zh : group.en}</button>
+      ))}
+    </div>
+  </section>
+
+  <section class="directory" aria-label={zh ? "技能" : "Skills"}>
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <div id="skill-grid" class="grid dir-cards">
+      {skills.map((skill, index) => (
+        <article
+          class:list={["mcp-card", "skill-card", index >= PAGE_SIZE && "is-extra"]}
+          data-skill
+          data-tag={skill.group}
+          data-hay={haystack(skill)}
+        >
+          <span class="logo" data-hue={hue(skill.author || skill.name)}>
+            {skill.logo ? (
+              <picture>
+                {skill.logo_webp && <source srcset={skill.logo_webp} type="image/webp" />}
+                <img src={skill.logo} alt="" width="36" height="36" loading="lazy" decoding="async" data-letter={skill.name.trim().charAt(0).toUpperCase()} />
+              </picture>
+            ) : (
+              <span class="logo-fallback">{skill.name.trim().charAt(0).toUpperCase()}</span>
+            )}
+          </span>
+          <a class="mcp-card-name" href={skillDetailPath(locale, skill.slug)}>{skill.name}</a>
+          <p class="mcp-card-summary">{zh ? skill.summary_zh : skill.summary_en}</p>
+          <p class="mcp-card-meta">
+            <span class="skill-id">{repoName(skill.repo)}</span>
+            <span>{skill.license}</span>
+          </p>
+        </article>
+      ))}
+    </div>
+    <p id="skill-empty" class="dir-empty" hidden>{zh ? "没有符合的技能。" : "No skills match."}</p>
+    <div id="skill-sentinel" class="dir-sentinel" aria-hidden="true"></div>
+    <p id="skill-loading" class="dir-loading" hidden>{zh ? "正在加载" : "Loading"}</p>
+    <button type="button" id="skill-more" class="button secondary" hidden>{zh ? "加载更多" : "Load more"}</button>
+  </section>
+
   <section class="section panel">
     <h2>{zh ? "提交一个 Skill" : "Submit a skill"}</h2>
     <p>
@@ -91,4 +123,169 @@ function repoName(repo: string): string {
     </p>
     <a class="button" href={withLocale(locale, "/submit/")}>{zh ? "去提交" : "Go to submit"}</a>
   </section>
+
+  <script>
+    import { PAGE_SIZE } from "../lib/directory.ts";
+
+    const cards = [...document.querySelectorAll<HTMLElement>("[data-skill]")];
+    const input = document.querySelector<HTMLInputElement>("#skills-q");
+    const form = document.querySelector<HTMLFormElement>("#skills-search");
+    const tags = document.querySelector<HTMLElement>("#skill-tags");
+    const empty = document.querySelector<HTMLElement>("#skill-empty");
+    const more = document.querySelector<HTMLButtonElement>("#skill-more");
+    const loading = document.querySelector<HTMLElement>("#skill-loading");
+    const sentinel = document.querySelector<HTMLElement>("#skill-sentinel");
+    const knownTags = new Set(
+      [...(tags?.querySelectorAll<HTMLButtonElement>("[data-tag]") || [])]
+        .map((button) => button.dataset.tag || "")
+        .filter(Boolean),
+    );
+    const state = { tag: "", q: "", shown: PAGE_SIZE };
+    const scrollKey = () => `justmcp-skills:${location.pathname}${location.search}`;
+    const navEntry = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const fromHistory = navEntry?.type === "back_forward";
+
+    function readUrl() {
+      const params = new URLSearchParams(location.search);
+      const tag = params.get("tag") || "";
+      state.tag = knownTags.has(tag) ? tag : "";
+      state.q = (params.get("q") || "").trim();
+      if (input) input.value = state.q;
+    }
+
+    function writeUrl() {
+      const url = new URL(location.href);
+      if (state.tag) url.searchParams.set("tag", state.tag);
+      else url.searchParams.delete("tag");
+      if (state.q) url.searchParams.set("q", state.q);
+      else url.searchParams.delete("q");
+      history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    }
+
+    function matches(card: HTMLElement): boolean {
+      if (state.tag && card.dataset.tag !== state.tag) return false;
+      if (state.q && !(card.dataset.hay || "").includes(state.q.toLowerCase())) return false;
+      return true;
+    }
+
+    function hits(): HTMLElement[] {
+      return cards.filter(matches);
+    }
+
+    let observer: IntersectionObserver | null = null;
+    let paging = false;
+
+    function paint() {
+      let seen = 0;
+      for (const card of cards) {
+        if (!matches(card)) {
+          card.classList.add("is-extra");
+          continue;
+        }
+        card.classList.toggle("is-extra", seen >= state.shown);
+        seen += 1;
+      }
+      const total = seen;
+      if (empty) empty.hidden = total !== 0;
+      if (more) more.hidden = state.shown >= total;
+      if (loading && state.shown >= total) loading.hidden = true;
+      for (const button of tags?.querySelectorAll<HTMLButtonElement>("[data-tag]") || []) {
+        button.setAttribute("aria-pressed", (button.dataset.tag || "") === state.tag ? "true" : "false");
+      }
+      if (state.shown >= total) observer?.disconnect();
+      else if (sentinel && observer) observer.observe(sentinel);
+    }
+
+    function loadMore() {
+      const total = hits().length;
+      if (paging || state.shown >= total) {
+        if (state.shown >= total) {
+          observer?.disconnect();
+          if (more) more.hidden = true;
+          if (loading) loading.hidden = true;
+        }
+        return;
+      }
+      paging = true;
+      if (loading) loading.hidden = false;
+      requestAnimationFrame(() => {
+        state.shown = Math.min(state.shown + PAGE_SIZE, total);
+        paint();
+        paging = false;
+        if (loading) loading.hidden = true;
+        remember();
+        if (state.shown < hits().length) requestAnimationFrame(fillIfNear);
+      });
+    }
+
+    function fillIfNear() {
+      if (!sentinel || paging) return;
+      if (sentinel.getBoundingClientRect().top <= window.innerHeight + 600) loadMore();
+    }
+
+    function remember() {
+      try {
+        sessionStorage.setItem(scrollKey(), JSON.stringify({ shown: state.shown, y: window.scrollY }));
+      } catch {
+        /* storage can be unavailable */
+      }
+    }
+
+    readUrl();
+    if (fromHistory) {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(scrollKey()) || "null") as { shown?: number; y?: number } | null;
+        if (saved && (saved.shown || 0) > PAGE_SIZE) state.shown = saved.shown || PAGE_SIZE;
+        if ((saved?.y || 0) > 0) {
+          history.scrollRestoration = "manual";
+          const y = saved?.y || 0;
+          requestAnimationFrame(() => window.scrollTo(0, y));
+        }
+      } catch {
+        /* ignore a bad saved value */
+      }
+    }
+    paint();
+
+    tags?.addEventListener("click", (event) => {
+      const button = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>("[data-tag]");
+      if (!button || !tags.contains(button)) return;
+      state.tag = button.dataset.tag || "";
+      state.shown = PAGE_SIZE;
+      observer?.disconnect();
+      if (sentinel && observer) observer.observe(sentinel);
+      paint();
+      writeUrl();
+    });
+
+    input?.addEventListener("input", () => {
+      state.q = input.value.trim();
+      state.shown = PAGE_SIZE;
+      observer?.disconnect();
+      if (sentinel && observer) observer.observe(sentinel);
+      paint();
+      writeUrl();
+    });
+
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      state.q = input?.value.trim() || "";
+      state.shown = PAGE_SIZE;
+      paint();
+      writeUrl();
+    });
+
+    more?.addEventListener("click", () => loadMore());
+
+    if (sentinel && "IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) loadMore();
+        },
+        { rootMargin: "600px" },
+      );
+      observer.observe(sentinel);
+    }
+    window.addEventListener("pagehide", remember);
+  </script>
 </Base>
