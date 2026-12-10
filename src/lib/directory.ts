@@ -85,8 +85,9 @@ export function taskChipIds(taskLists: readonly (readonly string[])[]): string[]
 }
 
 /**
- * Sidebar view, task chip, and search all apply together.
+ * Sort tab, task chip, and search all apply together.
  * "recent" keeps the same rows and sorts by listing date.
+ * "cat:<slug>" and "col:<slug>" still filter, so older homepage URLs keep working.
  * Any other view value leaves the ranked order from the caller.
  */
 export function applyDirectory(items: readonly DirectoryEntry[], query: DirectoryQuery): DirectoryEntry[] {
