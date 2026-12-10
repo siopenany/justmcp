@@ -19,7 +19,7 @@ Three ways, same review. Nothing merges automatically. Merges usually happen wit
 **Agent.** Give your agent this sentence:
 
 ```
-把我这个仓库的 MCP 提交到 JustMCP，按 https://justmcp.openany.si/submit.md 的说明做。
+Submit the MCP in this repo to JustMCP, following the instructions at https://justmcp.openany.si/submit.md.
 ```
 
 [`submit.md`](submit.md) is also published at `/submit.md`. It tells the agent how to read the repo, write the JSON, and open the pull request with your `gh` login. A CLI named `@openany/justmcp` is planned for later and is not in this repository.
