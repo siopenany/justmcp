@@ -33,6 +33,7 @@ export const GET: APIRoute = () => {
     urls("/collections/", true),
     urls("/submit/", true),
     urls("/about/", true),
+    urls("/what-is-mcp/", true),
     ...CATEGORIES.filter((item) => categoryIndexable(item.slug)).map((item) => urls(`/category/${item.slug}/`, true)),
     ...COLLECTIONS.map((item) => urls(`/best/${item.slug}/`, true)),
     ...GUIDES.map((item) => urls(`/use-with/${item.slug}/`, true)),

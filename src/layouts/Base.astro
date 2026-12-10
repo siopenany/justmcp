@@ -115,26 +115,55 @@ const crumbLd =
       <slot />
     </main>
     <footer class="site-footer" id="site-footer" data-pagefind-ignore>
-      <div class="footer-inner">
-        <p>
-          <a class="arrow" href={`${site.openany}?utm_source=justmcp`}>
-            {locale === "zh" ? "由 OpenAny 提供" : "Powered by OpenAny"}
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="footer-logo" href={home}>
+            <svg class="mark" viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="10" cy="10" r="10" fill="#111111" />
+            </svg>
+            <strong>Just<span>MCP</span></strong>
           </a>
-        </p>
+          <p>
+            {locale === "zh"
+              ? "一个 MCP 服务器目录，按你希望 Agent 完成的任务来整理。"
+              : "A directory of MCP servers, organized by the task you want an agent to do."}
+          </p>
+          <p class="footer-tag">OpenAny, The B2A Gateway</p>
+        </div>
+        <div class="footer-cols">
+          <nav aria-label={locale === "zh" ? "目录" : "Directory"}>
+            <h2>{locale === "zh" ? "目录" : "Directory"}</h2>
+            <a href={home}>{locale === "zh" ? "全部 MCP" : "All MCP servers"}</a>
+            <a href={`${home}?view=recent`}>{locale === "zh" ? "最近收录" : "Recently added"}</a>
+            <a href={`${prefix}/collections/`}>{locale === "zh" ? "合集" : "Collections"}</a>
+            <a href={`${home}#categories`}>{locale === "zh" ? "分类" : "Categories"}</a>
+          </nav>
+          <nav aria-label={locale === "zh" ? "了解" : "Learn"}>
+            <h2>{locale === "zh" ? "了解" : "Learn"}</h2>
+            <a href={`${prefix}/what-is-mcp/`}>{locale === "zh" ? "什么是 MCP 服务器" : "What is an MCP server?"}</a>
+            <a href={`${prefix}/use-with/claude/`}>Claude Desktop</a>
+            <a href={`${prefix}/use-with/cursor/`}>Cursor</a>
+            <a href={`${prefix}/use-with/codex/`}>Codex</a>
+            <a href="/llms.txt">llms.txt</a>
+            <a href="/llms-full.txt">llms-full.txt</a>
+          </nav>
+          <nav aria-label={locale === "zh" ? "更多" : "More"}>
+            <h2>{locale === "zh" ? "更多" : "More"}</h2>
+            <a href={submitHref}>{locale === "zh" ? "提交" : "Submit"}</a>
+            <a href={`${prefix}/about/`}>{locale === "zh" ? "关于" : "About"}</a>
+            <a href={site.repo}>GitHub</a>
+            <a href="/sitemap.xml">{locale === "zh" ? "站点地图" : "Sitemap"}</a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 JustMCP</p>
         <p>
-          <a href={`${prefix}/about/`}>{locale === "zh" ? "关于" : "About"}</a>
-          {" · "}
-          <a href={submitHref}>{locale === "zh" ? "提交" : "Submit"}</a>
-          {" · "}
-          <a href={site.repo}>GitHub</a>
-          {" · "}
-          <a href="/llms.txt">llms.txt</a>
-          {" · "}
           <a href={alternateHref} hreflang={locale === "zh" ? "en" : "zh-Hans"}>
             {locale === "zh" ? "EN" : "中文"}
           </a>
-          {" · "}
-          Apache-2.0
+          <a href="https://openany.si">{locale === "zh" ? "由 OpenAny.si 提供" : "Powered by OpenAny.si"}</a>
+          <a href={`mailto:${site.contact}`}>{site.contact}</a>
         </p>
       </div>
     </footer>

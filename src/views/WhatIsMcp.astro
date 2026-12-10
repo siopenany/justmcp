@@ -1,0 +1,94 @@
+---
+import Base from "../layouts/Base.astro";
+import { compactJsonLd, faqJsonLd } from "../lib/jsonld.ts";
+import { guidePath, withLocale } from "../lib/paths.ts";
+import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const zh = locale === "zh";
+const path = "/what-is-mcp/";
+const title = zh ? "什么是 MCP 服务器 — JustMCP" : "What is an MCP server? — JustMCP";
+const description = zh
+  ? "MCP 服务器通过 Model Context Protocol 把工具交给 AI 客户端。JustMCP 按任务收录这些服务器，并不替你运行它们。"
+  : "An MCP server exposes tools to an AI client over the Model Context Protocol. JustMCP lists those servers by task and does not run them.";
+const faqs = zh
+  ? [
+      {
+        q: "MCP 服务器会训练模型吗？",
+        a: "不会。它响应客户端发来的工具调用。训练是另一件事。",
+      },
+      {
+        q: "JustMCP 会托管这些服务器吗？",
+        a: "不会。条目记录的是别人发布的服务器怎么安装或怎么连接。本站不调用这些工具。",
+      },
+    ]
+  : [
+      {
+        q: "Does an MCP server train the model?",
+        a: "No. It answers tool calls from the client. Training is a separate process.",
+      },
+      {
+        q: "Does JustMCP host the server?",
+        a: "No. A listing documents how to install or connect to a server someone else publishes. This site does not call the tools.",
+      },
+    ];
+---
+
+<Base
+  locale={locale}
+  title={title}
+  description={description}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, true)}
+  alternateHref={switchHref(locale, path, true)}
+  indexable={true}
+  jsonLd={compactJsonLd([faqJsonLd(faqs)])}
+  crumbs={[
+    { name: "JustMCP", href: zh ? "/zh/" : "/" },
+    { name: zh ? "什么是 MCP 服务器" : "What is an MCP server?", href: withLocale(locale, "/what-is-mcp/") },
+  ]}
+>
+  <h1>{zh ? "什么是 MCP 服务器" : "What is an MCP server?"}</h1>
+  <p class="lede">{description}</p>
+  <h2>{zh ? "客户端和服务器各自做什么" : "What the client and the server each do"}</h2>
+  <p>
+    {zh
+      ? "客户端是你对话的那个应用，例如 Claude、Cursor 或 Codex。它决定何时调用工具。服务器是实现这些工具的进程或网址。它可以和客户端在同一台机器上通过 stdio 运行，也可以通过 HTTP 连接。"
+      : "The client is the app you talk to, such as Claude, Cursor, or Codex. It decides when to call a tool. The server is the process or URL that implements those tools. It can run on the same machine over stdio, or it can be reached over HTTP."}
+  </p>
+  <p>
+    {zh
+      ? "服务器不代替模型。它让模型能读取或操作对话之外的东西，例如一次搜索、一条记录或一个页面。"
+      : "The server does not replace the model. It gives the model a way to read or act on something outside the chat, such as a search, a record, or a page."}
+  </p>
+  <h2>{zh ? "JustMCP 是什么" : "What JustMCP is"}</h2>
+  <p>
+    {zh
+      ? "JustMCP 按任务整理这些服务器。一个条目页写出它做什么，以及从仓库文档整理来的安装配置。本站不运行服务器，也不调用它的工具。"
+      : "JustMCP organizes these servers by the task you want done. A listing page states what the server does and shows an install config taken from its repository documentation. This site does not run the server and does not call its tools."}
+  </p>
+  <h2>{zh ? "怎么装上一个" : "How to install one"}</h2>
+  <p>
+    {zh
+      ? "打开条目，复制你所用客户端的配置，并在本机填入密钥。不要把密钥写进仓库。"
+      : "Open a listing, copy the config for your client, and fill in any secret on your own machine. Do not commit the secret."}
+  </p>
+  <p>
+    <a href={guidePath(locale, "claude")}>Claude Desktop</a>
+    {" · "}
+    <a href={guidePath(locale, "cursor")}>Cursor</a>
+    {" · "}
+    <a href={guidePath(locale, "codex")}>Codex</a>
+  </p>
+  <h2>{zh ? "常见问题" : "Questions"}</h2>
+  {faqs.map((item) => (
+    <div>
+      <h3>{item.q}</h3>
+      <p>{item.a}</p>
+    </div>
+  ))}
+</Base>
