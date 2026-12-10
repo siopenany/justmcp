@@ -89,12 +89,12 @@ p { margin: 0 0 14px; }
   height: var(--header);
   background: #fffffff0;
   backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
 }
 .bar {
   display: flex;
   align-items: stretch;
-  height: var(--header);
+  height: 100%;
   border-inline: 1px solid var(--line-strong);
 }
 .brand {
@@ -135,18 +135,22 @@ p { margin: 0 0 14px; }
   color: var(--ink);
 }
 .header-cta {
+  align-self: center;
   margin-left: auto;
+  margin-right: var(--gutter);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0 22px;
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
   background: #111;
   color: #fff;
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.01em;
-  border-left: 1px solid #111;
   flex: none;
 }
 .header-cta:hover { background: #000; color: #fff; text-decoration: none; }
@@ -806,7 +810,7 @@ body.wide .site-header { background: #fff; }
     border-top: 1px solid var(--line-strong);
   }
   .site-header nav a { height: 40px; padding: 0 12px; flex: none; }
-  .header-cta { height: 44px; padding: 0 16px; }
+  .header-cta { height: 36px; padding: 0 16px; margin-right: var(--gutter); }
   .search { flex-direction: column; }
   .agent-prompt {
     flex-direction: column;
