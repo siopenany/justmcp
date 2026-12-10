@@ -11,7 +11,13 @@
     "source_url": "https://github.com/anthropics/skills/blob/main/skills/docx/SKILL.md",
     "license": "Apache-2.0",
     "license_url": "https://github.com/anthropics/skills/blob/main/skills/docx/LICENSE.txt",
-    "install": "mkdir -p ~/.claude/skills/docx\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/docx ~/.claude/skills/docx\nRestart the client so it reads the new skill folder."
+    "install": "mkdir -p ~/.claude/skills/docx\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/docx ~/.claude/skills/docx\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "LICENSE.txt",
+      "SKILL.md",
+      "scripts/"
+    ],
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/docx"
   },
   {
     "slug": "pdf",
@@ -25,7 +31,15 @@
     "source_url": "https://github.com/anthropics/skills/blob/main/skills/pdf/SKILL.md",
     "license": "Apache-2.0",
     "license_url": "https://github.com/anthropics/skills/blob/main/skills/pdf/LICENSE.txt",
-    "install": "mkdir -p ~/.claude/skills/pdf\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/pdf ~/.claude/skills/pdf\nRestart the client so it reads the new skill folder."
+    "install": "mkdir -p ~/.claude/skills/pdf\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/pdf ~/.claude/skills/pdf\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "FORMS.md",
+      "LICENSE.txt",
+      "REFERENCE.md",
+      "SKILL.md",
+      "scripts/"
+    ],
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/pdf"
   },
   {
     "slug": "pptx",
@@ -39,7 +53,13 @@
     "source_url": "https://github.com/anthropics/skills/blob/main/skills/pptx/SKILL.md",
     "license": "Apache-2.0",
     "license_url": "https://github.com/anthropics/skills/blob/main/skills/pptx/LICENSE.txt",
-    "install": "mkdir -p ~/.claude/skills/pptx\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/pptx ~/.claude/skills/pptx\nRestart the client so it reads the new skill folder."
+    "install": "mkdir -p ~/.claude/skills/pptx\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/pptx ~/.claude/skills/pptx\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "LICENSE.txt",
+      "SKILL.md",
+      "scripts/"
+    ],
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/pptx"
   },
   {
     "slug": "internal-comms",
@@ -53,7 +73,13 @@
     "source_url": "https://github.com/anthropics/skills/blob/main/skills/internal-comms/SKILL.md",
     "license": "Apache-2.0",
     "license_url": "https://github.com/anthropics/skills/blob/main/skills/internal-comms/LICENSE.txt",
-    "install": "mkdir -p ~/.claude/skills/internal-comms\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/internal-comms ~/.claude/skills/internal-comms\nRestart the client so it reads the new skill folder."
+    "install": "mkdir -p ~/.claude/skills/internal-comms\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/internal-comms ~/.claude/skills/internal-comms\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "LICENSE.txt",
+      "SKILL.md",
+      "examples/"
+    ],
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/internal-comms"
   },
   {
     "slug": "frontend-design",
@@ -67,7 +93,12 @@
     "source_url": "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md",
     "license": "Apache-2.0",
     "license_url": "https://github.com/anthropics/skills/blob/main/skills/frontend-design/LICENSE.txt",
-    "install": "mkdir -p ~/.claude/skills/frontend-design\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/frontend-design ~/.claude/skills/frontend-design\nRestart the client so it reads the new skill folder."
+    "install": "mkdir -p ~/.claude/skills/frontend-design\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/frontend-design ~/.claude/skills/frontend-design\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "LICENSE.txt",
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/frontend-design"
   },
   {
     "slug": "canvas-design",
@@ -81,7 +112,13 @@
     "source_url": "https://github.com/anthropics/skills/blob/main/skills/canvas-design/SKILL.md",
     "license": "Apache-2.0",
     "license_url": "https://github.com/anthropics/skills/blob/main/skills/canvas-design/LICENSE.txt",
-    "install": "mkdir -p ~/.claude/skills/canvas-design\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/canvas-design ~/.claude/skills/canvas-design\nRestart the client so it reads the new skill folder."
+    "install": "mkdir -p ~/.claude/skills/canvas-design\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/canvas-design ~/.claude/skills/canvas-design\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "LICENSE.txt",
+      "SKILL.md",
+      "canvas-fonts/"
+    ],
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/canvas-design"
   },
   {
     "slug": "algorithmic-art",
@@ -95,7 +132,13 @@
     "source_url": "https://github.com/anthropics/skills/blob/main/skills/algorithmic-art/SKILL.md",
     "license": "Apache-2.0",
     "license_url": "https://github.com/anthropics/skills/blob/main/skills/algorithmic-art/LICENSE.txt",
-    "install": "mkdir -p ~/.claude/skills/algorithmic-art\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/algorithmic-art ~/.claude/skills/algorithmic-art\nRestart the client so it reads the new skill folder."
+    "install": "mkdir -p ~/.claude/skills/algorithmic-art\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/algorithmic-art ~/.claude/skills/algorithmic-art\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "LICENSE.txt",
+      "SKILL.md",
+      "templates/"
+    ],
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/algorithmic-art"
   },
   {
     "slug": "theme-factory",
@@ -109,7 +152,14 @@
     "source_url": "https://github.com/anthropics/skills/blob/main/skills/theme-factory/SKILL.md",
     "license": "Apache-2.0",
     "license_url": "https://github.com/anthropics/skills/blob/main/skills/theme-factory/LICENSE.txt",
-    "install": "mkdir -p ~/.claude/skills/theme-factory\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/theme-factory ~/.claude/skills/theme-factory\nRestart the client so it reads the new skill folder."
+    "install": "mkdir -p ~/.claude/skills/theme-factory\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/theme-factory ~/.claude/skills/theme-factory\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "LICENSE.txt",
+      "SKILL.md",
+      "theme-showcase.pdf",
+      "themes/"
+    ],
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/theme-factory"
   },
   {
     "slug": "brand-guidelines",
@@ -123,7 +173,12 @@
     "source_url": "https://github.com/anthropics/skills/blob/main/skills/brand-guidelines/SKILL.md",
     "license": "Apache-2.0",
     "license_url": "https://github.com/anthropics/skills/blob/main/skills/brand-guidelines/LICENSE.txt",
-    "install": "mkdir -p ~/.claude/skills/brand-guidelines\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/brand-guidelines ~/.claude/skills/brand-guidelines\nRestart the client so it reads the new skill folder."
+    "install": "mkdir -p ~/.claude/skills/brand-guidelines\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/brand-guidelines ~/.claude/skills/brand-guidelines\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "LICENSE.txt",
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/brand-guidelines"
   },
   {
     "slug": "slack-gif-creator",
@@ -137,7 +192,14 @@
     "source_url": "https://github.com/anthropics/skills/blob/main/skills/slack-gif-creator/SKILL.md",
     "license": "Apache-2.0",
     "license_url": "https://github.com/anthropics/skills/blob/main/skills/slack-gif-creator/LICENSE.txt",
-    "install": "mkdir -p ~/.claude/skills/slack-gif-creator\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/slack-gif-creator ~/.claude/skills/slack-gif-creator\nRestart the client so it reads the new skill folder."
+    "install": "mkdir -p ~/.claude/skills/slack-gif-creator\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/slack-gif-creator ~/.claude/skills/slack-gif-creator\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "LICENSE.txt",
+      "SKILL.md",
+      "requirements.txt",
+      "core/"
+    ],
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/slack-gif-creator"
   },
   {
     "slug": "webapp-testing",
@@ -151,7 +213,14 @@
     "source_url": "https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md",
     "license": "Apache-2.0",
     "license_url": "https://github.com/anthropics/skills/blob/main/skills/webapp-testing/LICENSE.txt",
-    "install": "mkdir -p ~/.claude/skills/webapp-testing\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/webapp-testing ~/.claude/skills/webapp-testing\nRestart the client so it reads the new skill folder."
+    "install": "mkdir -p ~/.claude/skills/webapp-testing\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/webapp-testing ~/.claude/skills/webapp-testing\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "LICENSE.txt",
+      "SKILL.md",
+      "examples/",
+      "scripts/"
+    ],
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/webapp-testing"
   },
   {
     "slug": "web-artifacts-builder",
@@ -165,7 +234,13 @@
     "source_url": "https://github.com/anthropics/skills/blob/main/skills/web-artifacts-builder/SKILL.md",
     "license": "Apache-2.0",
     "license_url": "https://github.com/anthropics/skills/blob/main/skills/web-artifacts-builder/LICENSE.txt",
-    "install": "mkdir -p ~/.claude/skills/web-artifacts-builder\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/web-artifacts-builder ~/.claude/skills/web-artifacts-builder\nRestart the client so it reads the new skill folder."
+    "install": "mkdir -p ~/.claude/skills/web-artifacts-builder\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/web-artifacts-builder ~/.claude/skills/web-artifacts-builder\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "LICENSE.txt",
+      "SKILL.md",
+      "scripts/"
+    ],
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder"
   },
   {
     "slug": "mcp-builder",
@@ -179,7 +254,14 @@
     "source_url": "https://github.com/anthropics/skills/blob/main/skills/mcp-builder/SKILL.md",
     "license": "Apache-2.0",
     "license_url": "https://github.com/anthropics/skills/blob/main/skills/mcp-builder/LICENSE.txt",
-    "install": "mkdir -p ~/.claude/skills/mcp-builder\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/mcp-builder ~/.claude/skills/mcp-builder\nRestart the client so it reads the new skill folder."
+    "install": "mkdir -p ~/.claude/skills/mcp-builder\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/mcp-builder ~/.claude/skills/mcp-builder\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "LICENSE.txt",
+      "SKILL.md",
+      "reference/",
+      "scripts/"
+    ],
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/mcp-builder"
   },
   {
     "slug": "skill-creator",
@@ -193,7 +275,17 @@
     "source_url": "https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md",
     "license": "Apache-2.0",
     "license_url": "https://github.com/anthropics/skills/blob/main/skills/skill-creator/LICENSE.txt",
-    "install": "mkdir -p ~/.claude/skills/skill-creator\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/skill-creator ~/.claude/skills/skill-creator\nRestart the client so it reads the new skill folder."
+    "install": "mkdir -p ~/.claude/skills/skill-creator\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/skill-creator ~/.claude/skills/skill-creator\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "LICENSE.txt",
+      "SKILL.md",
+      "agents/",
+      "assets/",
+      "eval-viewer/",
+      "references/",
+      "scripts/"
+    ],
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/skill-creator"
   },
   {
     "slug": "claude-api",
@@ -207,7 +299,21 @@
     "source_url": "https://github.com/anthropics/skills/blob/main/skills/claude-api/SKILL.md",
     "license": "Apache-2.0",
     "license_url": "https://github.com/anthropics/skills/blob/main/skills/claude-api/LICENSE.txt",
-    "install": "mkdir -p ~/.claude/skills/claude-api\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/claude-api ~/.claude/skills/claude-api\nRestart the client so it reads the new skill folder."
+    "install": "mkdir -p ~/.claude/skills/claude-api\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/claude-api ~/.claude/skills/claude-api\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "LICENSE.txt",
+      "SKILL.md",
+      "csharp/",
+      "curl/",
+      "go/",
+      "java/",
+      "php/",
+      "python/",
+      "ruby/",
+      "shared/",
+      "typescript/"
+    ],
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/claude-api"
   },
   {
     "slug": "react-best-practices",
@@ -221,7 +327,15 @@
     "source_url": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/SKILL.md",
     "license": "MIT",
     "license_url": "https://github.com/vercel-labs/agent-skills/blob/main/README.md#license",
-    "install": "npx skills add vercel-labs/agent-skills\n\nmkdir -p ~/.claude/skills/react-best-practices\ngit clone --depth 1 https://github.com/vercel-labs/agent-skills.git /tmp/vercel-skills\ncp -R /tmp/vercel-skills/skills/react-best-practices ~/.claude/skills/react-best-practices\nRestart the client so it reads the new skill folder."
+    "install": "npx skills add vercel-labs/agent-skills\n\nmkdir -p ~/.claude/skills/react-best-practices\ngit clone --depth 1 https://github.com/vercel-labs/agent-skills.git /tmp/vercel-skills\ncp -R /tmp/vercel-skills/skills/react-best-practices ~/.claude/skills/react-best-practices\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "AGENTS.md",
+      "README.md",
+      "SKILL.md",
+      "metadata.json",
+      "rules/"
+    ],
+    "install_command": "npx skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices"
   },
   {
     "slug": "composition-patterns",
@@ -235,7 +349,15 @@
     "source_url": "https://github.com/vercel-labs/agent-skills/blob/main/skills/composition-patterns/SKILL.md",
     "license": "MIT",
     "license_url": "https://github.com/vercel-labs/agent-skills/blob/main/README.md#license",
-    "install": "npx skills add vercel-labs/agent-skills\n\nmkdir -p ~/.claude/skills/composition-patterns\ngit clone --depth 1 https://github.com/vercel-labs/agent-skills.git /tmp/vercel-skills\ncp -R /tmp/vercel-skills/skills/composition-patterns ~/.claude/skills/composition-patterns\nRestart the client so it reads the new skill folder."
+    "install": "npx skills add vercel-labs/agent-skills\n\nmkdir -p ~/.claude/skills/composition-patterns\ngit clone --depth 1 https://github.com/vercel-labs/agent-skills.git /tmp/vercel-skills\ncp -R /tmp/vercel-skills/skills/composition-patterns ~/.claude/skills/composition-patterns\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "AGENTS.md",
+      "README.md",
+      "SKILL.md",
+      "metadata.json",
+      "rules/"
+    ],
+    "install_command": "npx skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns"
   },
   {
     "slug": "react-native",
@@ -249,7 +371,15 @@
     "source_url": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-native-skills/SKILL.md",
     "license": "MIT",
     "license_url": "https://github.com/vercel-labs/agent-skills/blob/main/README.md#license",
-    "install": "npx skills add vercel-labs/agent-skills\n\nmkdir -p ~/.claude/skills/react-native-skills\ngit clone --depth 1 https://github.com/vercel-labs/agent-skills.git /tmp/vercel-skills\ncp -R /tmp/vercel-skills/skills/react-native-skills ~/.claude/skills/react-native-skills\nRestart the client so it reads the new skill folder."
+    "install": "npx skills add vercel-labs/agent-skills\n\nmkdir -p ~/.claude/skills/react-native-skills\ngit clone --depth 1 https://github.com/vercel-labs/agent-skills.git /tmp/vercel-skills\ncp -R /tmp/vercel-skills/skills/react-native-skills ~/.claude/skills/react-native-skills\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "AGENTS.md",
+      "README.md",
+      "SKILL.md",
+      "metadata.json",
+      "rules/"
+    ],
+    "install_command": "npx skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/react-native-skills"
   },
   {
     "slug": "view-transitions",
@@ -263,7 +393,15 @@
     "source_url": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-view-transitions/SKILL.md",
     "license": "MIT",
     "license_url": "https://github.com/vercel-labs/agent-skills/blob/main/README.md#license",
-    "install": "npx skills add vercel-labs/agent-skills\n\nmkdir -p ~/.claude/skills/react-view-transitions\ngit clone --depth 1 https://github.com/vercel-labs/agent-skills.git /tmp/vercel-skills\ncp -R /tmp/vercel-skills/skills/react-view-transitions ~/.claude/skills/react-view-transitions\nRestart the client so it reads the new skill folder."
+    "install": "npx skills add vercel-labs/agent-skills\n\nmkdir -p ~/.claude/skills/react-view-transitions\ngit clone --depth 1 https://github.com/vercel-labs/agent-skills.git /tmp/vercel-skills\ncp -R /tmp/vercel-skills/skills/react-view-transitions ~/.claude/skills/react-view-transitions\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "AGENTS.md",
+      "README.md",
+      "SKILL.md",
+      "metadata.json",
+      "references/"
+    ],
+    "install_command": "npx skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/react-view-transitions"
   },
   {
     "slug": "security-best-practices",
@@ -277,7 +415,14 @@
     "source_url": "https://github.com/openai/skills/blob/main/skills/.curated/security-best-practices/SKILL.md",
     "license": "Apache-2.0",
     "license_url": "https://github.com/openai/skills/blob/main/skills/.curated/security-best-practices/LICENSE.txt",
-    "install": "$skill-installer install https://github.com/openai/skills/tree/main/skills/.curated/security-best-practices\n\nmkdir -p ~/.claude/skills/security-best-practices\ngit clone --depth 1 https://github.com/openai/skills.git /tmp/openai-skills\ncp -R /tmp/openai-skills/skills/.curated/security-best-practices ~/.claude/skills/security-best-practices\nRestart the client so it reads the new skill folder."
+    "install": "$skill-installer install https://github.com/openai/skills/tree/main/skills/.curated/security-best-practices\n\nmkdir -p ~/.claude/skills/security-best-practices\ngit clone --depth 1 https://github.com/openai/skills.git /tmp/openai-skills\ncp -R /tmp/openai-skills/skills/.curated/security-best-practices ~/.claude/skills/security-best-practices\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "LICENSE.txt",
+      "SKILL.md",
+      "agents/",
+      "references/"
+    ],
+    "install_command": "npx skills add https://github.com/openai/skills/tree/main/skills/.curated/security-best-practices"
   },
   {
     "slug": "threat-model",
@@ -291,7 +436,14 @@
     "source_url": "https://github.com/openai/skills/blob/main/skills/.curated/security-threat-model/SKILL.md",
     "license": "Apache-2.0",
     "license_url": "https://github.com/openai/skills/blob/main/skills/.curated/security-threat-model/LICENSE.txt",
-    "install": "$skill-installer install https://github.com/openai/skills/tree/main/skills/.curated/security-threat-model\n\nmkdir -p ~/.claude/skills/security-threat-model\ngit clone --depth 1 https://github.com/openai/skills.git /tmp/openai-skills\ncp -R /tmp/openai-skills/skills/.curated/security-threat-model ~/.claude/skills/security-threat-model\nRestart the client so it reads the new skill folder."
+    "install": "$skill-installer install https://github.com/openai/skills/tree/main/skills/.curated/security-threat-model\n\nmkdir -p ~/.claude/skills/security-threat-model\ngit clone --depth 1 https://github.com/openai/skills.git /tmp/openai-skills\ncp -R /tmp/openai-skills/skills/.curated/security-threat-model ~/.claude/skills/security-threat-model\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "LICENSE.txt",
+      "SKILL.md",
+      "agents/",
+      "references/"
+    ],
+    "install_command": "npx skills add https://github.com/openai/skills/tree/main/skills/.curated/security-threat-model"
   },
   {
     "slug": "gh-fix-ci",
@@ -305,7 +457,15 @@
     "source_url": "https://github.com/openai/skills/blob/main/skills/.curated/gh-fix-ci/SKILL.md",
     "license": "Apache-2.0",
     "license_url": "https://github.com/openai/skills/blob/main/skills/.curated/gh-fix-ci/LICENSE.txt",
-    "install": "$skill-installer install https://github.com/openai/skills/tree/main/skills/.curated/gh-fix-ci\n\nmkdir -p ~/.claude/skills/gh-fix-ci\ngit clone --depth 1 https://github.com/openai/skills.git /tmp/openai-skills\ncp -R /tmp/openai-skills/skills/.curated/gh-fix-ci ~/.claude/skills/gh-fix-ci\nRestart the client so it reads the new skill folder."
+    "install": "$skill-installer install https://github.com/openai/skills/tree/main/skills/.curated/gh-fix-ci\n\nmkdir -p ~/.claude/skills/gh-fix-ci\ngit clone --depth 1 https://github.com/openai/skills.git /tmp/openai-skills\ncp -R /tmp/openai-skills/skills/.curated/gh-fix-ci ~/.claude/skills/gh-fix-ci\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "LICENSE.txt",
+      "SKILL.md",
+      "agents/",
+      "assets/",
+      "scripts/"
+    ],
+    "install_command": "npx skills add https://github.com/openai/skills/tree/main/skills/.curated/gh-fix-ci"
   },
   {
     "slug": "screenshot",
@@ -319,7 +479,15 @@
     "source_url": "https://github.com/openai/skills/blob/main/skills/.curated/screenshot/SKILL.md",
     "license": "Apache-2.0",
     "license_url": "https://github.com/openai/skills/blob/main/skills/.curated/screenshot/LICENSE.txt",
-    "install": "$skill-installer install https://github.com/openai/skills/tree/main/skills/.curated/screenshot\n\nmkdir -p ~/.claude/skills/screenshot\ngit clone --depth 1 https://github.com/openai/skills.git /tmp/openai-skills\ncp -R /tmp/openai-skills/skills/.curated/screenshot ~/.claude/skills/screenshot\nRestart the client so it reads the new skill folder."
+    "install": "$skill-installer install https://github.com/openai/skills/tree/main/skills/.curated/screenshot\n\nmkdir -p ~/.claude/skills/screenshot\ngit clone --depth 1 https://github.com/openai/skills.git /tmp/openai-skills\ncp -R /tmp/openai-skills/skills/.curated/screenshot ~/.claude/skills/screenshot\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "LICENSE.txt",
+      "SKILL.md",
+      "agents/",
+      "assets/",
+      "scripts/"
+    ],
+    "install_command": "npx skills add https://github.com/openai/skills/tree/main/skills/.curated/screenshot"
   },
   {
     "slug": "xlsx",
@@ -333,7 +501,13 @@
     "source_url": "https://github.com/anthropics/skills/blob/main/skills/xlsx/SKILL.md",
     "license": "Apache-2.0",
     "license_url": "https://github.com/anthropics/skills/blob/main/skills/xlsx/LICENSE.txt",
-    "install": "mkdir -p ~/.claude/skills/xlsx\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/xlsx ~/.claude/skills/xlsx\nRestart the client so it reads the new skill folder."
+    "install": "mkdir -p ~/.claude/skills/xlsx\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/xlsx ~/.claude/skills/xlsx\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "LICENSE.txt",
+      "SKILL.md",
+      "scripts/"
+    ],
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/xlsx"
   },
   {
     "slug": "jupyter-notebook",
@@ -347,7 +521,16 @@
     "source_url": "https://github.com/openai/skills/blob/main/skills/.curated/jupyter-notebook/SKILL.md",
     "license": "Apache-2.0",
     "license_url": "https://github.com/openai/skills/blob/main/skills/.curated/jupyter-notebook/LICENSE.txt",
-    "install": "$skill-installer install https://github.com/openai/skills/tree/main/skills/.curated/jupyter-notebook\n\nmkdir -p ~/.claude/skills/jupyter-notebook\ngit clone --depth 1 https://github.com/openai/skills.git /tmp/openai-skills\ncp -R /tmp/openai-skills/skills/.curated/jupyter-notebook ~/.claude/skills/jupyter-notebook\nRestart the client so it reads the new skill folder."
+    "install": "$skill-installer install https://github.com/openai/skills/tree/main/skills/.curated/jupyter-notebook\n\nmkdir -p ~/.claude/skills/jupyter-notebook\ngit clone --depth 1 https://github.com/openai/skills.git /tmp/openai-skills\ncp -R /tmp/openai-skills/skills/.curated/jupyter-notebook ~/.claude/skills/jupyter-notebook\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "LICENSE.txt",
+      "SKILL.md",
+      "agents/",
+      "assets/",
+      "references/",
+      "scripts/"
+    ],
+    "install_command": "npx skills add https://github.com/openai/skills/tree/main/skills/.curated/jupyter-notebook"
   },
   {
     "slug": "academy-guide",
@@ -361,7 +544,12 @@
     "source_url": "https://github.com/anthropics/skills/blob/main/skills/academy-guide/SKILL.md",
     "license": "Apache-2.0",
     "license_url": "https://github.com/anthropics/skills/blob/main/skills/academy-guide/LICENSE.txt",
-    "install": "mkdir -p ~/.claude/skills/academy-guide\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/academy-guide ~/.claude/skills/academy-guide\nRestart the client so it reads the new skill folder."
+    "install": "mkdir -p ~/.claude/skills/academy-guide\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/academy-guide ~/.claude/skills/academy-guide\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "LICENSE.txt",
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/academy-guide"
   },
   {
     "slug": "discernment-nudge",
@@ -375,6 +563,11 @@
     "source_url": "https://github.com/anthropics/skills/blob/main/skills/discernment-nudge/SKILL.md",
     "license": "Apache-2.0",
     "license_url": "https://github.com/anthropics/skills/blob/main/skills/discernment-nudge/LICENSE.txt",
-    "install": "mkdir -p ~/.claude/skills/discernment-nudge\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/discernment-nudge ~/.claude/skills/discernment-nudge\nRestart the client so it reads the new skill folder."
+    "install": "mkdir -p ~/.claude/skills/discernment-nudge\ngit clone --depth 1 https://github.com/anthropics/skills.git /tmp/anthropics-skills\ncp -R /tmp/anthropics-skills/skills/discernment-nudge ~/.claude/skills/discernment-nudge\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "LICENSE.txt",
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/discernment-nudge"
   }
 ]
