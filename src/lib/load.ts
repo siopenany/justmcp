@@ -3,7 +3,8 @@ import path from "node:path";
 import categories from "../../data/categories.json";
 import { site, type Locale } from "../site.config.ts";
 import { qualityTier, type Tier } from "./quality.ts";
-import { sortByAdded, sortServers, type Ranked } from "./rank.ts";
+import { compareRecent } from "./recent.ts";
+import { sortServers, type Ranked } from "./rank.ts";
 
 export interface EnvVar {
   name: string;
@@ -120,7 +121,10 @@ export function categoryIndexable(slug: string): boolean {
 }
 
 export function recentListings(limit = 12): Listing[] {
-  return sortByAdded(allListings().filter((item) => item.status !== "deprecated")).slice(0, limit);
+  return allListings()
+    .filter((item) => item.status !== "deprecated")
+    .sort(compareRecent)
+    .slice(0, limit);
 }
 
 export function relatedListings(server: Listing, limit = 6): Listing[] {

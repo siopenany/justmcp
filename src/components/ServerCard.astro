@@ -11,8 +11,9 @@ interface Props {
   locale: Locale;
   compact?: boolean;
   embedded?: boolean;
+  hideThin?: boolean;
 }
-const { server, locale, compact = false, embedded = false } = Astro.props;
+const { server, locale, compact = false, embedded = false, hideThin = false } = Astro.props;
 const shown = locale === "zh" && server.hasZh ? "zh" : "en";
 const href = serverPath(shown, server);
 const name = displayName(server, shown);
@@ -32,6 +33,6 @@ const when = server.added ? relativeTime(server.added, Date.now(), locale === "z
   <span class="server-card-foot">
     <Views id={id} />
     {when && <time data-added={server.added} datetime={server.added}>{when}</time>}
-    {server.tier === "L0" && <span class="thin-mark">{locale === "zh" ? "资料较少" : "Thin"}</span>}
+    {!hideThin && server.tier === "L0" && <span class="thin-mark">{locale === "zh" ? "资料较少" : "Thin"}</span>}
   </span>
 </a>

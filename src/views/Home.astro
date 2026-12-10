@@ -35,8 +35,6 @@ const description = zh
   alternateHref={switchHref(locale, path, true)}
   indexable={true}
 >
-  <div class="home-split">
-  <div class="home-primary">
   <section class="hero">
   <p class="eyebrow"><span class="dot" aria-hidden="true"></span>{zh ? "中立目录" : "A neutral directory"}</p>
   <h1>
@@ -54,6 +52,8 @@ const description = zh
   </form>
   </section>
 
+  <div class="home-body">
+  <div class="home-main">
   <section class="section" id="categories">
     <p class="section-label">{zh ? "任务" : "Tasks"}</p>
     <h2>{zh ? "按任务分类" : "Browse by task"}</h2>
@@ -103,7 +103,7 @@ const description = zh
     <p class="section-label">{zh ? "最近收录" : "Recently added"}</p>
     <ol class="rail-list">
       {recentListings(12).map((server) => (
-        <li><ServerCard server={server} locale={locale} compact /></li>
+        <li><ServerCard server={server} locale={locale} compact hideThin /></li>
       ))}
     </ol>
   </aside>

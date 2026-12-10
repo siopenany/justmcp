@@ -441,7 +441,7 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
 .server-card.compact .server-card-foot { grid-column: 2; }
 .detail-stats { margin-top: 8px; }
 
-.home-split { display: block; }
+.home-body { display: block; }
 .recent-rail {
   margin-top: 36px;
   border: 1px solid var(--line);
@@ -452,29 +452,20 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
 .rail-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .rail-list li { margin: 0; }
 
-@media (min-width: 1100px) and (max-width: 1819px) {
-  .home-split {
+@media (min-width: 960px) {
+  .home-body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 20px;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 28px;
     align-items: start;
   }
+  .home-main .cats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-main > .section:first-child { margin-top: 36px; }
   .recent-rail {
-    margin-top: 28px;
     position: sticky;
     top: 80px;
-    max-height: calc(100vh - 96px);
-    overflow: auto;
-  }
-}
-@media (min-width: 1820px) {
-  .recent-rail {
-    position: fixed;
-    z-index: 4;
-    top: 80px;
-    left: calc(50% + 560px + 20px);
     width: 320px;
-    margin-top: 0;
+    margin-top: 36px;
     max-height: calc(100vh - 96px);
     overflow: auto;
   }

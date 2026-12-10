@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { compareRecent, type RecentItem } from "../src/lib/recent.ts";
 import {
   formatCount,
   handleViews,
@@ -18,6 +19,26 @@ test("listing ids accept owner/slug and reject anything else", () => {
   assert.equal(isListingId("../etc/passwd"), false);
   assert.equal(isListingId("owner"), false);
   assert.equal(isListingId("owner/slug/extra"), false);
+});
+
+function recent(partial: Partial<RecentItem> & Pick<RecentItem, "owner" | "slug">): RecentItem {
+  return { added: "2026-12-10", ...partial };
+}
+
+test("same-day recent order prefers complete listings, then siopenany", () => {
+  const items = [
+    recent({ owner: "adspirer", slug: "ads", thin: true }),
+    recent({ owner: "brave", slug: "search", thin: false, added: "2026-12-10" }),
+    recent({ owner: "siopenany", slug: "seo", thin: false }),
+    recent({ owner: "adspirer", slug: "older", thin: true, added: "2026-12-09" }),
+  ];
+  const order = [...items].sort(compareRecent).map((item) => `${item.owner}/${item.slug}`);
+  assert.deepEqual(order, [
+    "siopenany/seo",
+    "brave/search",
+    "adspirer/ads",
+    "adspirer/older",
+  ]);
 });
 
 test("formatCount uses compact thousands and never invents a value", () => {
