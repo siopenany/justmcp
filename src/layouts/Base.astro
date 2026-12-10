@@ -119,5 +119,80 @@ const crumbLd =
       </div>
     </footer>
     </div>
+    <script>
+      import { formatCount, isBot, relativeTime } from "../lib/views.ts";
+
+      const zh = document.documentElement.lang.toLowerCase().startsWith("zh");
+
+      function bindLogo(img: HTMLImageElement) {
+        const fail = () => {
+          if (!img.parentElement) return;
+          const fallback = document.createElement("span");
+          fallback.className = "logo-fallback";
+          fallback.textContent = img.dataset.letter || "?";
+          img.replaceWith(fallback);
+        };
+        img.addEventListener("error", fail);
+        if (img.complete && img.naturalWidth === 0) fail();
+      }
+
+      function refresh() {
+        document.querySelectorAll<HTMLImageElement>(".logo img").forEach(bindLogo);
+        document.querySelectorAll<HTMLTimeElement>("[data-added]").forEach((time) => {
+          const label = relativeTime(time.dataset.added || "", Date.now(), zh);
+          if (label) time.textContent = label;
+        });
+        const nodes = [...document.querySelectorAll<HTMLElement>("[data-views]")];
+        const ids = [...new Set(nodes.map((node) => node.dataset.views || "").filter(Boolean))];
+        const paint = (counts: Record<string, number>) => {
+          for (const node of nodes) {
+            const id = node.dataset.views || "";
+            const value = typeof counts[id] === "number" ? counts[id] : 0;
+            const num = node.querySelector(".views-num");
+            if (num) num.textContent = formatCount(value);
+            node.setAttribute("aria-label", zh ? `${formatCount(value)} 次查看` : `${formatCount(value)} views`);
+          }
+        };
+        if (!ids.length) return;
+        const batches: string[][] = [];
+        for (let index = 0; index < ids.length; index += 40) batches.push(ids.slice(index, index + 40));
+        Promise.all(
+          batches.map((batch) =>
+            fetch(`/api/views?ids=${encodeURIComponent(batch.join(","))}`)
+              .then((response) => (response.ok ? response.json() : null))
+              .then((body: { counts?: Record<string, number> } | null) => body?.counts || {})
+              .catch(() => ({})),
+          ),
+        )
+          .then((parts) => paint(Object.assign({}, ...parts)))
+          .catch(() => paint({}));
+      }
+
+      function countThisPage() {
+        const node = document.querySelector<HTMLElement>("[data-count-view]");
+        const id = node?.dataset.countView || "";
+        if (!id || isBot(navigator.userAgent)) return;
+        const key = "justmcp-viewed";
+        let seen: Record<string, number> = {};
+        try {
+          seen = JSON.parse(localStorage.getItem(key) || "{}");
+        } catch {
+          seen = {};
+        }
+        const previous = Number(seen[id] || 0);
+        if (Date.now() - previous < 30 * 60 * 1000) return;
+        seen[id] = Date.now();
+        try {
+          localStorage.setItem(key, JSON.stringify(seen));
+        } catch {
+          /* private mode still sends one beacon */
+        }
+        fetch(`/api/views/${id}`, { method: "POST", keepalive: true }).catch(() => undefined);
+      }
+
+      window.justmcpRefresh = refresh;
+      refresh();
+      countThisPage();
+    </script>
   </body>
 </html>

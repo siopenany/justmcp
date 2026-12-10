@@ -2,9 +2,11 @@
 import Base from "../layouts/Base.astro";
 import InstallTabs from "../components/InstallTabs.astro";
 import ServerCard from "../components/ServerCard.astro";
+import Views from "../components/Views.astro";
 import { categoryBySlug, displayName, relatedListings, type Listing } from "../lib/load.ts";
 import { categoryPath, serverPath, withLocale } from "../lib/paths.ts";
 import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import { relativeTime } from "../lib/views.ts";
 import { site, type Locale } from "../site.config.ts";
 
 interface Props {
@@ -29,6 +31,8 @@ const crumbs = [
   { name, href: serverPath(locale, server) },
 ];
 const title = `${name} — JustMCP`;
+const listingId = `${server.owner}/${server.slug}`;
+const listed = server.added ? relativeTime(server.added, Date.now(), zh) : "";
 const repoLabel = server.subfolder ? `${server.repo} (${server.subfolder})` : server.repo;
 ---
 
@@ -44,6 +48,10 @@ const repoLabel = server.subfolder ? `${server.repo} (${server.subfolder})` : se
 >
   <p class="kicker">{server.owner}/{server.slug}</p>
   <h1>{name}</h1>
+  <p class="meta detail-stats" data-count-view={listingId}>
+    <Views id={listingId} />
+    {listed && <time data-added={server.added} datetime={server.added}>{listed}</time>}
+  </p>
   <div class="tags">
     {server.first_party && <span class="tag">{zh ? "OpenAny 出品" : "By OpenAny"}</span>}
     {server.registry_name && <span class="tag plain">{zh ? "已在官方 Registry 收录" : "In the official MCP Registry"}</span>}

@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS listing_views (
+  id TEXT PRIMARY KEY,
+  count INTEGER NOT NULL DEFAULT 0
+);

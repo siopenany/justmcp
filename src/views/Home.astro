@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import CategoryMark from "../components/CategoryMark.astro";
 import ServerCard from "../components/ServerCard.astro";
 import { COLLECTIONS } from "../content/collections.ts";
 import {
@@ -34,6 +35,8 @@ const description = zh
   alternateHref={switchHref(locale, path, true)}
   indexable={true}
 >
+  <div class="home-split">
+  <div class="home-primary">
   <section class="hero">
   <p class="eyebrow"><span class="dot" aria-hidden="true"></span>{zh ? "中立目录" : "A neutral directory"}</p>
   <h1>
@@ -59,7 +62,8 @@ const description = zh
       {CATEGORIES.map((category) => {
         const count = listingsInCategory(category.slug).length;
         return (
-          <a class="card" href={categoryPath(locale, category.slug)}>
+          <a class="card cat-card" href={categoryPath(locale, category.slug)}>
+            <CategoryMark slug={category.slug} />
             <h3>{zh ? category.name_zh : category.name_en}</h3>
             <p class="count">{zh ? `${count} 个` : `${count}`}</p>
           </a>
@@ -84,16 +88,6 @@ const description = zh
     </div>
   </section>
 
-  <section class="section">
-    <p class="section-label">{zh ? "新收录" : "New"}</p>
-    <h2>{zh ? "最近收录" : "Recently added"}</h2>
-    <div class="panel-group">
-    <div class="grid cards">
-      {recentListings(8).map((server) => <ServerCard server={server} locale={locale} />)}
-    </div>
-    </div>
-  </section>
-
   <section class="section panel">
     <p class="section-label">{zh ? "收录" : "Listings"}</p>
     <h2>{zh ? "收录你的服务器" : "List your server"}</h2>
@@ -104,4 +98,14 @@ const description = zh
     </p>
     <a class="arrow" href={withLocale(locale, "/submit/")}>{zh ? "如何提交" : "How to submit"}</a>
   </section>
+  </div>
+  <aside class="recent-rail" aria-label={zh ? "最近收录" : "Recently added"}>
+    <p class="section-label">{zh ? "最近收录" : "Recently added"}</p>
+    <ol class="rail-list">
+      {recentListings(12).map((server) => (
+        <li><ServerCard server={server} locale={locale} compact /></li>
+      ))}
+    </ol>
+  </aside>
+  </div>
 </Base>

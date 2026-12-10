@@ -1,0 +1,20 @@
+---
+interface Props {
+  owner: string;
+  letter: string;
+}
+const { owner, letter } = Astro.props;
+const hue = [...owner].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 6;
+---
+
+<span class="logo" data-hue={hue}>
+  <img
+    src={`https://github.com/${owner}.png?size=96`}
+    alt=""
+    width="40"
+    height="40"
+    loading="lazy"
+    decoding="async"
+    data-letter={letter}
+  />
+</span>
