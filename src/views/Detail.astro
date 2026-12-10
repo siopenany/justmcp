@@ -1,0 +1,185 @@
+---
+import Base from "../layouts/Base.astro";
+import InstallTabs from "../components/InstallTabs.astro";
+import ServerCard from "../components/ServerCard.astro";
+import { categoryBySlug, displayName, relatedListings, type Listing } from "../lib/load.ts";
+import { categoryPath, serverPath, withLocale } from "../lib/paths.ts";
+import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import { site, type Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+  server: Listing;
+}
+const { locale, server } = Astro.props;
+const zh = locale === "zh";
+const path = serverPath("en", server);
+const name = displayName(server, locale);
+const summary = zh && server.summary_zh ? server.summary_zh : server.summary_en;
+const description = zh && server.description_zh ? server.description_zh : server.description_en;
+const prompts = zh && server.example_prompts_zh?.length ? server.example_prompts_zh : server.example_prompts ?? [];
+const limits = zh && server.limits_zh?.length ? server.limits_zh : server.limits_en ?? [];
+const category = categoryBySlug(server.categories[0]);
+const crumbs = [
+  { name: "JustMCP", href: zh ? "/zh/" : "/" },
+  {
+    name: category ? (zh ? category.name_zh : category.name_en) : server.categories[0],
+    href: categoryPath(locale, server.categories[0]),
+  },
+  { name, href: serverPath(locale, server) },
+];
+const title = `${name} — JustMCP`;
+const repoLabel = server.subfolder ? `${server.repo} (${server.subfolder})` : server.repo;
+---
+
+<Base
+  locale={locale}
+  title={title}
+  description={summary}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, server.hasZh)}
+  alternateHref={switchHref(locale, path, server.hasZh)}
+  indexable={server.indexable}
+  crumbs={crumbs}
+>
+  <p class="kicker">{server.owner}/{server.slug}</p>
+  <h1>{name}</h1>
+  <div class="tags">
+    {server.first_party && <span class="tag">{zh ? "OpenAny 出品" : "By OpenAny"}</span>}
+    {server.registry_name && <span class="tag plain">{zh ? "已在官方 Registry 收录" : "In the official MCP Registry"}</span>}
+    {server.status === "deprecated" && <span class="tag plain">{zh ? "已标记停用" : "Deprecated"}</span>}
+    {server.tier === "L0" && <span class="tag plain">{zh ? "资料较少，不进入搜索引擎" : "Thin listing, not indexed"}</span>}
+  </div>
+  <p class="lede">{summary}</p>
+  {description && <p>{description}</p>}
+
+  {prompts.length > 0 && (
+    <section class="section">
+      <h2>{zh ? "适合什么时候用" : "When to use it"}</h2>
+      <ul class="list">
+        {server.tasks.map((task) => <li>{task}</li>)}
+      </ul>
+      <h3>{zh ? "示例提示词" : "Example prompts"}</h3>
+      <ol class="list">
+        {prompts.slice(0, 5).map((prompt) => <li>{prompt}</li>)}
+      </ol>
+    </section>
+  )}
+
+  {server.tools && server.tools.length > 0 && (
+    <section class="section">
+      <h2>{zh ? `工具列表（${server.tools.length}）` : `Tools (${server.tools.length})`}</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>{zh ? "工具" : "Tool"}</th>
+              <th>{zh ? "做什么" : "What it does"}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {server.tools.map((tool) => (
+              <tr>
+                <td><code>{tool.name}</code></td>
+                <td>{zh && tool.description_zh ? tool.description_zh : tool.description}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <h2>{zh ? "怎么接入" : "Install"}</h2>
+    {server.install.env && server.install.env.length > 0 && (
+      <ul class="list">
+        {server.install.env.map((variable) => (
+          <li>
+            <code>{variable.name}</code>
+            {variable.secret ? (zh ? "（密钥）" : " (secret)") : ""}
+            {variable.required_for ? ` — ${variable.required_for}` : ""}
+            . {zh && variable.description_zh ? variable.description_zh : variable.description}
+          </li>
+        ))}
+      </ul>
+    )}
+    <InstallTabs server={server} locale={locale} />
+  </section>
+
+  {limits.length > 0 && (
+    <section class="section">
+      <h2>{zh ? "限制与不适合" : "Limits"}</h2>
+      <ul class="list">
+        {limits.map((limit) => <li>{limit}</li>)}
+      </ul>
+    </section>
+  )}
+
+  {server.faq && server.faq.length > 0 && (
+    <section class="section">
+      <h2>{zh ? "常见问题" : "Questions"}</h2>
+      {server.faq.map((item) => (
+        <div>
+          <h3>{zh && item.q_zh ? item.q_zh : item.q}</h3>
+          <p>{zh && item.a_zh ? item.a_zh : item.a}</p>
+        </div>
+      ))}
+    </section>
+  )}
+
+  <section class="section">
+    <h2>{zh ? "来源" : "Source"}</h2>
+    <p>
+      <a href={server.repo} rel="nofollow ugc">{repoLabel}</a>
+    </p>
+    <p class="meta">
+      {server.license && <span>{server.license}</span>}
+      <span>{server.transport}</span>
+      {server.registry_name && <span>{server.registry_name}</span>}
+      {server.added && <span>{zh ? `收录于 ${server.added}` : `Listed ${server.added}`}</span>}
+    </p>
+    {server.subfolder && (
+      <p class="muted">
+        {zh
+          ? "如果显示星数，那是整个仓库共享的，不是这个子目录单独的。"
+          : "If a star count is shown, it belongs to the whole repository, not this subfolder alone."}
+      </p>
+    )}
+    <p class="muted">
+      {zh ? "未实测。信息来自仓库文档。" : "Not run by JustMCP. Facts are from the repository documentation."}
+    </p>
+    {server.docs_url && (
+      <p><a href={server.docs_url} rel="nofollow ugc">{zh ? "文档" : "Docs"}</a></p>
+    )}
+    <p>
+      <a href={`${site.issues}/new?template=correction.yml&title=${encodeURIComponent(`Correction: ${server.owner}/${server.slug}`)}`}>
+        {zh ? "纠错或申请下架" : "Report an error or ask to remove this listing"}
+      </a>
+    </p>
+  </section>
+
+  {server.first_party && (
+    <section class="section callout" id="about-openany">
+      <h2>{zh ? "关于 OpenAny" : "About OpenAny"}</h2>
+      <p>
+        {zh
+          ? "数据工具需要 OPENANY_API_KEY。查看参数、任务指南和能力搜索这三个工具不需要密钥。"
+          : "Data tools need OPENANY_API_KEY. The tools that show the schema, load a workflow guide, or search capabilities do not."}
+      </p>
+      <p>
+        <a href={`${site.openanyKeys}&utm_source=justmcp`}>{zh ? "创建 API Key" : "Create an API key"}</a>
+        {" · "}
+        <a href={`${site.openany}?utm_source=justmcp`}>{zh ? "关于 OpenAny" : "About OpenAny"}</a>
+      </p>
+    </section>
+  )}
+
+  <section class="section">
+    <h2>{zh ? "相关 MCP" : "Related servers"}</h2>
+    <div class="grid cards">
+      {relatedListings(server).map((item) => <ServerCard server={item} locale={locale} />)}
+    </div>
+    <p><a href={withLocale(locale, "/use-with/claude/")}>{zh ? "查看接入步骤" : "Setup guides"}</a></p>
+  </section>
+</Base>

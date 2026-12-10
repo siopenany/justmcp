@@ -1,0 +1,120 @@
+{
+  "name": "Tripadvisor Travel Research MCP",
+  "name_zh": "目的地、景点与旅行评价研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/tripadvisor-travel-research-mcp",
+  "summary_en": "Research Tripadvisor travel listings and available reviews for destination briefs.",
+  "summary_zh": "查询目的地、景点与旅行评价研究。",
+  "description_en": "Research Tripadvisor travel listings and available reviews for destination briefs. Use it for Search places to find places matching the destination task; Get place to confirm a place before comparing its attributes; Get place reviews to use review evidence without claiming complete traveler opinion.",
+  "description_zh": "查询目的地、景点与旅行评价研究。适合：搜索目的地地点，用于发现符合目的地任务的地点；读取地点详情，用于比较属性前确认地点；读取地点评论样本，用于使用评论证据而不声称覆盖全部游客意见。",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "tripadvisor",
+    "travel research",
+    "destination research",
+    "reviews",
+    "place comparison"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/tripadvisor-travel-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/tripadvisor-travel-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_places",
+      "description": "Source-dependent; backup records may include placeid, title, link, rating, location."
+    },
+    {
+      "name": "get_place",
+      "description": "Get place"
+    },
+    {
+      "name": "get_place_reviews",
+      "description": "Source-dependent; backup records may include id, text, rating, publisheddate, user."
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Compare places and review samples for a destination research brief.",
+    "Find a small sample of restaurants or attractions in my destination and show the returned place references first.",
+    "Compare selected places' review themes with the same language and currency context; do not imply booking availability.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "比较目的地地点资料和评论样本，形成旅行研究简报。",
+    "查找我的目的地少量餐厅或景点，先展示返回的地点标识。",
+    "在相同语言和币种背景下比较选中地点的评论主题，不暗示可预订性。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchplaces requires query; getplace requires request; getplacereviews requires url. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchplaces 需要 query；getplace 需要 request；getplacereviews 需要 url。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Place reference; Type / destination; Language / currency before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐地点标识、类型 / 目的地、语言 / 币种。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Place discovery, known-place details and review samples use matching place identities. Travel prices, hours and availability require current confirmation; no booking is performed.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "仅公开样本；不能保证实时价格或营业。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/tripadvisor-travel-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/tripadvisor-travel-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

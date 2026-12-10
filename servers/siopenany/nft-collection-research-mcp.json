@@ -1,0 +1,120 @@
+{
+  "name": "Nft Collection Research MCP",
+  "name_zh": "NFT 元数据、集合与持有分布研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/nft-collection-research-mcp",
+  "summary_en": "Research NFT metadata, collections and available owner records.",
+  "summary_zh": "查询 NFT 元数据、集合与持有分布研究。",
+  "description_en": "Research NFT metadata, collections and available owner records. Use it for Get nft metadata to inspect a precise token reference; List contract nfts to keep a contract sample separate from a single asset; Get collection owners to interpret owner-address records within source scope.",
+  "description_zh": "查询 NFT 元数据、集合与持有分布研究。适合：读取 NFT 元数据，用于查看精确代币标识；列出合约 NFT，用于区分合约样本与单个资产；读取集合持有地址，用于在来源范围内解读持有地址。",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "nft",
+    "nft metadata",
+    "collection research",
+    "onchain data",
+    "contract data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/nft-collection-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/nft-collection-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_nft_metadata",
+      "description": "Get nft metadata"
+    },
+    {
+      "name": "list_contract_nfts",
+      "description": "List contract nfts"
+    },
+    {
+      "name": "get_collection_owners",
+      "description": "Get collection owners"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Research NFT metadata and collection records for a supplied contract.",
+    "Read metadata for the contract and token ID I supply before inspecting a collection sample.",
+    "Do not infer real-world owner identity or guaranteed resale value from addresses and metadata.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "研究指定合约的 NFT 元数据与集合记录。",
+    "先读取我提供合约和 token ID 的元数据，再查看集合样本。",
+    "不由地址和元数据推断真实持有人身份或转售价值保证。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "getnftmetadata requires contractaddress, tokenid; listcontractnfts requires contractaddress; getcollectionowners requires contractaddress. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "getnftmetadata 需要 contractaddress, tokenid；listcontractnfts 需要 contractaddress；getcollectionowners 需要 contractaddress。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Chain / contract; Token ID; Record type before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐链 / 合约、Token ID、记录类型。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Read NFT token metadata, a contract's token sample and ownership records on the configured network. Match contract, token, chain context and page tokens. Metadata/ownership do not grant media rights or establish trading activity; no minting or transfers.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "元数据和地板价不证明流动性、真实性或版权。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/nft-collection-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/nft-collection-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

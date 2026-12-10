@@ -1,0 +1,116 @@
+{
+  "name": "Walmart Product Research MCP",
+  "name_zh": "Walmart 商品搜索与商品资料比较 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/walmart-product-research-mcp",
+  "summary_en": "Research Walmart product search results and available product information.",
+  "summary_zh": "查询 Walmart 商品搜索与商品资料比较。",
+  "description_en": "Research Walmart product search results and available product information. Use it for Search products to find retail candidates from a clear query; Get product to check identity and variants before price comparison; comparing collected records with their object, time and field-coverage context.",
+  "description_zh": "查询 Walmart 商品搜索与商品资料比较。适合：搜索 Walmart 商品，用于按明确查询发现零售候选；读取商品详情，用于比较价格前核对身份与规格；比较已收集记录的对象、时间和字段覆盖，明确缺失信息。",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "walmart",
+    "product research",
+    "retail research",
+    "product comparison",
+    "merchandising"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/walmart-product-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/walmart-product-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_products",
+      "description": "Search products"
+    },
+    {
+      "name": "get_product",
+      "description": "Source-dependent; backup records may include itemId, title, priceText, availability, sellerName."
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Compare Walmart product listings and available detail records.",
+    "Search a product category on Walmart and inspect the exact products I choose from the returned list.",
+    "Compare like-for-like variants; do not treat a displayed listing as a confirmed purchase offer.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "比较 Walmart 商品列表与可用详情记录。",
+    "搜索 Walmart 某类商品，只查看我从返回列表中选中的具体商品。",
+    "对比同类规格，不把展示记录当作已确认购买报价。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchproducts requires request; getproduct requires request. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchproducts 需要 request；getproduct 需要 request。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Product ID / URL; Variant; Displayed price before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐商品 ID / URL、规格、展示价格。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Search products and read a known product URL. Compare seller, shipping destination, variants and observation time; no review tool or checkout is included.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "邮编、配送和卖家口径须一致；当前不承诺评论工具。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；2 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/walmart-product-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/walmart-product-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

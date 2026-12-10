@@ -1,0 +1,20 @@
+{
+  "name": "Build Once AI Pages",
+  "repo": "https://github.com/buildonce-ai/publish-and-host",
+  "summary_en": "Read publish and host web pages: an HTML page goes online at its own address in one step.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.buildonce.ai/"
+  },
+  "registry_name": "ai.buildonce/ai-pages",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-03"
+}

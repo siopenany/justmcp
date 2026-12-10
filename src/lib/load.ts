@@ -1,0 +1,148 @@
+import fs from "node:fs";
+import path from "node:path";
+import categories from "../../data/categories.json";
+import { site, type Locale } from "../site.config.ts";
+import { qualityTier, type Tier } from "./quality.ts";
+import { sortByAdded, sortServers, type Ranked } from "./rank.ts";
+
+export interface EnvVar {
+  name: string;
+  secret?: boolean;
+  required_for?: string;
+  description: string;
+  description_zh?: string;
+}
+
+export interface Tool {
+  name: string;
+  description: string;
+  description_zh?: string;
+}
+
+export interface Faq {
+  q: string;
+  a: string;
+  q_zh?: string;
+  a_zh?: string;
+}
+
+export interface ServerFile {
+  name: string;
+  name_zh?: string;
+  repo: string;
+  subfolder?: string;
+  summary_en: string;
+  summary_zh?: string;
+  description_en?: string;
+  description_zh?: string;
+  categories: string[];
+  tasks: string[];
+  transport: "stdio" | "streamable-http" | "sse";
+  install: {
+    npm?: string;
+    pypi?: string;
+    docker?: string;
+    url?: string;
+    command?: string;
+    args?: string[];
+    env?: EnvVar[];
+  };
+  tools?: Tool[];
+  example_prompts?: string[];
+  example_prompts_zh?: string[];
+  limits_en?: string[];
+  limits_zh?: string[];
+  faq?: Faq[];
+  license?: string;
+  registry_name?: string;
+  docs_url?: string;
+  first_party?: boolean;
+  thin?: boolean;
+  status?: "active" | "deprecated";
+  added?: string;
+}
+
+export interface Listing extends ServerFile, Ranked {
+  tier: Tier;
+  indexable: boolean;
+  hasZh: boolean;
+}
+
+export interface Category {
+  slug: string;
+  name_en: string;
+  name_zh: string;
+  blurb_en: string;
+  blurb_zh: string;
+}
+
+export const CATEGORIES = categories as Category[];
+
+let cache: Listing[] | null = null;
+
+export function allListings(): Listing[] {
+  if (cache) return cache;
+  const root = path.resolve("servers");
+  const items: Listing[] = [];
+  if (!fs.existsSync(root)) return [];
+  for (const owner of fs.readdirSync(root)) {
+    const ownerDir = path.join(root, owner);
+    if (!fs.statSync(ownerDir).isDirectory()) continue;
+    for (const file of fs.readdirSync(ownerDir)) {
+      if (!file.endsWith(".json")) continue;
+      const data = JSON.parse(fs.readFileSync(path.join(ownerDir, file), "utf8")) as ServerFile;
+      const slug = file.replace(/\.json$/, "");
+      const tier = qualityTier(data);
+      items.push({
+        ...data,
+        owner,
+        slug,
+        tier,
+        indexable: tier !== "L0",
+        hasZh: Boolean(data.summary_zh),
+      });
+    }
+  }
+  cache = sortServers(items).slice(0, site.maxDetailPages);
+  return cache;
+}
+
+export function categoryBySlug(slug: string): Category | undefined {
+  return CATEGORIES.find((item) => item.slug === slug);
+}
+
+export function listingsInCategory(slug: string): Listing[] {
+  return allListings().filter((item) => item.categories.includes(slug) && item.status !== "deprecated");
+}
+
+export function categoryIndexable(slug: string): boolean {
+  return listingsInCategory(slug).filter((item) => item.indexable).length >= 3;
+}
+
+export function recentListings(limit = 12): Listing[] {
+  return sortByAdded(allListings().filter((item) => item.status !== "deprecated")).slice(0, limit);
+}
+
+export function relatedListings(server: Listing, limit = 6): Listing[] {
+  return allListings()
+    .filter(
+      (item) =>
+        item.status !== "deprecated" &&
+        !(item.owner === server.owner && item.slug === server.slug) &&
+        (item.categories.some((category) => server.categories.includes(category)) ||
+          item.tasks.some((task) => server.tasks.includes(task))),
+    )
+    .slice(0, limit);
+}
+
+export function displayName(server: Listing, locale: Locale): string {
+  return locale === "zh" && server.name_zh ? server.name_zh : server.name;
+}
+
+export function displaySummary(server: Listing, locale: Locale): string {
+  return locale === "zh" && server.summary_zh ? server.summary_zh : server.summary_en;
+}
+
+export function hasChinesePage(server: Listing): boolean {
+  return server.hasZh;
+}

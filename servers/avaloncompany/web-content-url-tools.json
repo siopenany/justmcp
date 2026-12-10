@@ -1,0 +1,20 @@
+{
+  "name": "Web Content & URL Tools",
+  "repo": "https://github.com/avaloncompany/web-content-mcp-server",
+  "summary_en": "Read 26 tools: web pages to Markdown, metadata, tech stack, SSL, SEO, domains, email auth and SSO checks.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://avalonai--web-content-url-tools-mcp.apify.actor/mcp"
+  },
+  "registry_name": "ai.avaloncompany/web-content-url-tools",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-03"
+}

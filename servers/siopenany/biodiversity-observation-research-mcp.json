@@ -1,0 +1,120 @@
+{
+  "name": "Biodiversity Observation Research MCP",
+  "name_zh": "物种与生物多样性观察数据研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/biodiversity-observation-research-mcp",
+  "summary_en": "Research biodiversity records and available species observations.",
+  "summary_zh": "查询物种与生物多样性观察数据研究。",
+  "description_en": "Research biodiversity records and available species observations. Use it for Search occurrences to inspect available occurrence evidence; Get species media to keep media identity tied to the source species key; Get observation to read an exact observation with its own context.",
+  "description_zh": "查询物种与生物多样性观察数据研究。适合：搜索物种分布记录，用于查看可用分布证据；读取物种媒体，用于将媒体身份关联到来源物种 key；读取观察记录，用于按独立背景读取精确观察。",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "biodiversity",
+    "gbif",
+    "inaturalist",
+    "species research",
+    "occurrence data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/biodiversity-observation-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/biodiversity-observation-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_occurrences",
+      "description": "Search occurrences"
+    },
+    {
+      "name": "get_species_media",
+      "description": "Get species media"
+    },
+    {
+      "name": "get_observation",
+      "description": "Get observation"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Research occurrence and observation records for a supplied biodiversity question.",
+    "Find occurrence records within my supported criteria and inspect only confirmed species or observation references.",
+    "Do not interpret missing observations as species absence or raw counts as population estimates.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "为指定生物多样性问题研究分布与观察记录。",
+    "按我指定的已支持条件查找分布记录，只检查已确认物种或观察标识。",
+    "不把缺少观察解释为物种不存在，也不把记录数当作种群估计。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchoccurrences requires a deliberate choice of the supported inputs; getspeciesmedia requires key; getobservation requires id. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchoccurrences 需要 按具体任务选择已支持的输入；getspeciesmedia 需要 key；getobservation 需要 id。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Taxon / source ID; Observation date; Location precision before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐分类 / 来源 ID、观察日期、位置精度。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Occurrence samples, species media and an individual observation are separate records. Preserve taxon, coordinates, date, license and geographic uncertainty. Coverage is limited to observed records; verify absence elsewhere and media reuse conditions separately.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "观测偏差、地理精度与授权信息需保留。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/biodiversity-observation-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/biodiversity-observation-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

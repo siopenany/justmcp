@@ -1,0 +1,56 @@
+{
+  "name": "Arcane RMCP",
+  "repo": "https://github.com/dinglebear-ai/rarcane",
+  "summary_en": "Read arcane Docker and Compose management over MCP and CLI with authenticated stdio and HTTP.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@dinglebear/rarcane",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@dinglebear/rarcane"
+    ],
+    "env": [
+      {
+        "name": "RARCANE_API_URL",
+        "secret": false,
+        "description": "Arcane API base URL."
+      },
+      {
+        "name": "RARCANE_API_KEY",
+        "secret": true,
+        "description": "Arcane API key or bearer token."
+      },
+      {
+        "name": "ARCANE_RMCP_VERSION",
+        "secret": false,
+        "description": "Optional GitHub release tag override for the downloaded Arcane RMCP binary."
+      },
+      {
+        "name": "ARCANE_RMCP_REPO",
+        "secret": false,
+        "description": "Optional GitHub owner/repo override for release asset downloads."
+      },
+      {
+        "name": "ARCANE_RMCP_RELEASE_BASE_URL",
+        "secret": false,
+        "description": "Optional release download base URL override."
+      },
+      {
+        "name": "RUST_LOG",
+        "secret": false,
+        "description": "Tracing filter for Arcane RMCP logs."
+      }
+    ]
+  },
+  "registry_name": "ai.dinglebear/rarcane",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-04"
+}

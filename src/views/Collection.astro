@@ -1,0 +1,138 @@
+---
+import Base from "../layouts/Base.astro";
+import { type CollectionDef } from "../content/collections.ts";
+import { allListings, type Listing } from "../lib/load.ts";
+import { collectionPath, guidePath, serverPath } from "../lib/paths.ts";
+import { sortServers } from "../lib/rank.ts";
+import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+  collection: CollectionDef;
+}
+const { locale, collection } = Astro.props;
+const zh = locale === "zh";
+const path = collectionPath("en", collection.slug);
+const found = collection.members.map((member) => {
+  const [owner, slug] = member.id.split("/");
+  const server = allListings().find((item) => item.owner === owner && item.slug === slug);
+  if (!server) throw new Error(`Missing listing for collection ${collection.slug}: ${member.id}`);
+  return { member, server };
+});
+const ordered = sortServers(found.map((item) => item.server)).map((server) => {
+  const member = found.find((item) => item.server.owner === server.owner && item.server.slug === server.slug)!;
+  return { ...member, server };
+});
+const firstPartyCount = ordered.filter((item) => item.server.first_party).length;
+const title = zh ? collection.title_zh : collection.title_en;
+const lede = zh ? collection.lede_zh : collection.lede_en;
+const faqs = zh ? collection.faq_zh : collection.faq_en;
+const criteria = zh ? collection.criteria_zh : collection.criteria_en;
+
+function needsKey(server: Listing): string {
+  const secret = (server.install.env ?? []).some((item) => item.secret);
+  if (!secret) return zh ? "未列出密钥" : "No secret listed";
+  if (server.first_party) return zh ? "数据工具需要 API Key，三个工具不需要" : "API key for data tools; three tools do not need it";
+  return zh ? "需要密钥" : "Needs a secret";
+}
+---
+
+<Base
+  locale={locale}
+  title={`${title} — JustMCP`}
+  description={lede}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, true)}
+  alternateHref={switchHref(locale, path, true)}
+  indexable={true}
+  crumbs={[
+    { name: "JustMCP", href: zh ? "/zh/" : "/" },
+    { name: title, href: collectionPath(locale, collection.slug) },
+  ]}
+>
+  <h1>{title}</h1>
+  <p class="lede">{lede}</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>{zh ? "名称" : "Name"}</th>
+          <th>{zh ? "交付物" : "Delivers"}</th>
+          <th>{zh ? "密钥" : "Key"}</th>
+          <th>{zh ? "接入" : "Install"}</th>
+          <th>{zh ? "适合谁" : "Fit"}</th>
+          <th>{zh ? "最近更新" : "Updated"}</th>
+          <th>{zh ? "是否实测" : "Tried here"}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ordered.map(({ member, server }) => (
+          <tr>
+            <td>
+              <a href={serverPath(zh && server.hasZh ? "zh" : "en", server)}>{zh && server.name_zh ? server.name_zh : server.name}</a>
+              {server.first_party && <div class="tag">{zh ? "OpenAny 出品" : "By OpenAny"}</div>}
+            </td>
+            <td>{zh && server.summary_zh ? server.summary_zh : server.summary_en}</td>
+            <td>{needsKey(server)}</td>
+            <td>{server.install.npm || server.install.pypi || server.install.docker || server.transport}</td>
+            <td>{zh ? member.fit_zh : member.fit_en}</td>
+            <td>—</td>
+            <td>{zh ? "未实测" : "Not run here"}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <section class="section">
+    <h2>{zh ? "怎么选" : "How this page chooses"}</h2>
+    <ol class="list">
+      {criteria.map((item) => <li>{item}</li>)}
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2>{zh ? "逐条说明" : "Each server"}</h2>
+    {ordered.map(({ member, server }) => (
+      <article class="panel" style="margin-bottom: 0.8rem;">
+        <h3>
+          <a href={serverPath(zh && server.hasZh ? "zh" : "en", server)}>{zh && server.name_zh ? server.name_zh : server.name}</a>
+        </h3>
+        {server.first_party && <p class="tag">{zh ? "OpenAny 出品" : "By OpenAny"}</p>}
+        <p>{zh ? member.note_zh : member.note_en}</p>
+      </article>
+    ))}
+  </section>
+
+  <section class="section callout">
+    <h2>{zh ? "披露" : "Disclosure"}</h2>
+    <p>
+      {zh
+        ? `本页包含 ${firstPartyCount} 个 OpenAny 出品的 MCP，已标注。排序只按上面的标准：先看信息完整度，再看收录时间。OpenAny 出品不会因此靠前。`
+        : `This page includes ${firstPartyCount} MCP server${firstPartyCount === 1 ? "" : "s"} published by OpenAny. They are labeled. Order follows the criteria above: completeness, then the date listed. Publishing through OpenAny does not move a row up.`}
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>{zh ? "怎么装" : "Install"}</h2>
+    <p>
+      <a href={guidePath(locale, "claude")}>Claude Desktop</a>
+      {" · "}
+      <a href={guidePath(locale, "cursor")}>Cursor</a>
+      {" · "}
+      <a href={guidePath(locale, "codex")}>Codex</a>
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>{zh ? "常见问题" : "Questions"}</h2>
+    {faqs.map((item) => (
+      <div>
+        <h3>{item.q}</h3>
+        <p>{item.a}</p>
+      </div>
+    ))}
+  </section>
+  <p class="muted">{zh ? `最后核对日期：${collection.updated}` : `Last checked ${collection.updated}.`}</p>
+</Base>

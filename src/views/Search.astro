@@ -1,0 +1,119 @@
+---
+import Base from "../layouts/Base.astro";
+import { allListings, displayName, displaySummary } from "../lib/load.ts";
+import { serverPath, withLocale } from "../lib/paths.ts";
+import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const zh = locale === "zh";
+const path = "/search/";
+const directory = allListings().map((server) => ({
+  name: displayName(server, server.hasZh && zh ? "zh" : "en"),
+  summary: displaySummary(server, server.hasZh && zh ? "zh" : "en"),
+  href: serverPath(server.hasZh && zh ? "zh" : "en", server),
+  haystack: [server.name, server.name_zh, server.summary_en, server.summary_zh, server.owner, server.slug, ...(server.tasks ?? [])]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase(),
+}));
+const payload = JSON.stringify(directory).replace(/</g, "\\u003c");
+---
+
+<Base
+  locale={locale}
+  title={zh ? "搜索 — JustMCP" : "Search — JustMCP"}
+  description={zh ? "在 JustMCP 目录里搜索。" : "Search the JustMCP directory."}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, true)}
+  alternateHref={switchHref(locale, path, true)}
+  indexable={false}
+  crumbs={[
+    { name: "JustMCP", href: zh ? "/zh/" : "/" },
+    { name: zh ? "搜索" : "Search", href: withLocale(locale, "/search/") },
+  ]}
+>
+  <h1>{zh ? "搜索" : "Search"}</h1>
+  <form class="search" action={withLocale(locale, "/search/")} method="get">
+    <input id="q" type="search" name="q" placeholder={zh ? "关键词、任务、作者" : "Keyword, task, or author"} />
+    <button type="submit">{zh ? "搜索" : "Search"}</button>
+  </form>
+  <div id="results"></div>
+  <script id="directory" type="application/json" set:html={payload} />
+  <script>
+    const input = document.querySelector<HTMLInputElement>("#q");
+    const results = document.querySelector("#results");
+    const directory = JSON.parse(document.querySelector("#directory")?.textContent || "[]") as {
+      name: string;
+      summary: string;
+      href: string;
+      haystack: string;
+    }[];
+    const params = new URLSearchParams(location.search);
+    if (input && params.get("q")) input.value = params.get("q") || "";
+
+    function render(query: string) {
+      if (!results) return;
+      const needle = query.trim().toLowerCase();
+      const hits = needle
+        ? directory.filter((item) => item.haystack.includes(needle) || item.name.toLowerCase().includes(needle)).slice(0, 40)
+        : [];
+      results.replaceChildren();
+      for (const item of hits) {
+        const article = document.createElement("article");
+        article.className = "result";
+        const link = document.createElement("a");
+        link.href = item.href;
+        link.textContent = item.name;
+        const paragraph = document.createElement("p");
+        paragraph.textContent = item.summary;
+        article.append(link, paragraph);
+        results.append(article);
+      }
+    }
+
+    async function tryPagefind(query: string) {
+      if (!query || !results) return false;
+      try {
+        const load = new Function("specifier", "return import(specifier)");
+        const pagefind = await load("/pagefind/pagefind.js");
+        const lang = document.documentElement.lang.startsWith("zh") ? "zh" : "en";
+        const search = await pagefind.search(query, { filters: { lang } });
+        if (!search?.results?.length) return false;
+        const loaded = await Promise.all(search.results.slice(0, 20).map((result: { data: () => Promise<{ url: string; meta: { title: string }; excerpt: string }> }) => result.data()));
+        results.innerHTML = loaded
+          .map((item) => `<article class="result"><a href="${item.url}">${item.meta.title}</a><p>${item.excerpt}</p></article>`)
+          .join("");
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    async function run() {
+      const query = input?.value || "";
+      render(query);
+      const used = await Promise.race([
+        tryPagefind(query),
+        new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 1200)),
+      ]);
+      if (!used) render(query);
+    }
+    input?.addEventListener("input", () => {
+      const query = input.value;
+      const url = new URL(location.href);
+      if (query) url.searchParams.set("q", query);
+      else url.searchParams.delete("q");
+      history.replaceState(null, "", url);
+      render(query);
+    });
+    input?.form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      void run();
+    });
+    void run();
+  </script>
+</Base>

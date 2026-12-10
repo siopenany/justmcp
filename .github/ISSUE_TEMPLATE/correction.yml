@@ -1,0 +1,33 @@
+name: Correction or removal
+description: Report a wrong listing or ask for one to be taken down.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+      placeholder: https://justmcp.openany.si/servers/owner/name/
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Request
+      options:
+        - Correct a fact
+        - Mark deprecated
+        - Remove the listing
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should change
+    validations:
+      required: true
+  - type: textarea
+    id: contact
+    attributes:
+      label: How to reach you
+      description: Optional. You can also email team@openany.si.

@@ -1,0 +1,61 @@
+{
+  "name": "Synapse RMCP",
+  "repo": "https://github.com/dinglebear-ai/synapse",
+  "summary_en": "Read host, Docker, Compose, SSH, logs, ZFS, and file operations over MCP and CLI.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@dinglebear/synapse",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@dinglebear/synapse"
+    ],
+    "env": [
+      {
+        "name": "SYNAPSE_HOME",
+        "secret": false,
+        "description": "Optional Synapse appdata directory."
+      },
+      {
+        "name": "SYNAPSE_HOSTS_CONFIG",
+        "secret": false,
+        "description": "Inline host topology as a JSON array."
+      },
+      {
+        "name": "SYNAPSE_CONFIG_FILE",
+        "secret": false,
+        "description": "Path to a host configuration file."
+      },
+      {
+        "name": "SYNAPSE_RMCP_VERSION",
+        "secret": false,
+        "description": "Optional GitHub release tag override for the downloaded Synapse binary."
+      },
+      {
+        "name": "SYNAPSE_RMCP_REPO",
+        "secret": false,
+        "description": "Optional GitHub owner/repo override for release asset downloads."
+      },
+      {
+        "name": "SYNAPSE_RMCP_RELEASE_BASE_URL",
+        "secret": false,
+        "description": "Optional release download base URL override."
+      },
+      {
+        "name": "RUST_LOG",
+        "secret": false,
+        "description": "Tracing filter for Synapse logs."
+      }
+    ]
+  },
+  "registry_name": "ai.dinglebear/synapse",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-04"
+}

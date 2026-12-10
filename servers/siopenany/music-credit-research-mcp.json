@@ -1,0 +1,116 @@
+{
+  "name": "Music Credit Research MCP",
+  "name_zh": "录音、唱片版本与音乐署名研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/music-credit-research-mcp",
+  "summary_en": "Research music recordings, releases and available artist credits.",
+  "summary_zh": "查询录音、唱片版本与音乐署名研究。",
+  "description_en": "Research music recordings, releases and available artist credits. Use it for Get recording to inspect the exact recording and credits; List master versions to compare release versions without conflating recordings; comparing collected records with their object, time and field-coverage context.",
+  "description_zh": "查询录音、唱片版本与音乐署名研究。适合：读取录音资料，用于查看精确录音及署名；列出主发行版本，用于比较发行版本而不混淆录音身份；比较已收集记录的对象、时间和字段覆盖，明确缺失信息。",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "musicbrainz",
+    "discogs",
+    "music research",
+    "music metadata",
+    "music credits"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/music-credit-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/music-credit-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_recording",
+      "description": "Get recording"
+    },
+    {
+      "name": "list_master_versions",
+      "description": "List master versions"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Research recording credits and master-release versions.",
+    "Inspect the recording and master-release IDs I provide; do not derive one platform's ID from the other.",
+    "Separate metadata and credits from audio access or redistribution rights.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "研究录音署名与主发行版本。",
+    "查看我提供的录音和主发行 ID，不将一个平台 ID 推导为另一个。",
+    "区分元数据、署名与音频访问或再分发权。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "getrecording requires a deliberate choice of the supported inputs; listmasterversions requires id. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "getrecording 需要 按具体任务选择已支持的输入；listmasterversions 需要 id。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Recording / master ID; Artist credit; Version / territory before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐录音 / 主发行 ID、艺人署名、版本 / 地区。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "MusicBrainz recordings and Discogs master-release versions are separate identities. Preserve artist credits, recording/release dates and territories; metadata does not provide audio or playback/redistribution rights.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "版本与录音身份分开；元数据不代表播放或版权授权。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；2 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/music-credit-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/music-credit-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

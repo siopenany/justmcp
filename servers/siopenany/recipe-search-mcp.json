@@ -1,0 +1,116 @@
+{
+  "name": "Recipe Search MCP",
+  "name_zh": "食谱发现、食材和烹饪资料研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/recipe-search-mcp",
+  "summary_en": "Research recipe listings, ingredients and available cooking instructions.",
+  "summary_zh": "查询食谱发现、食材和烹饪资料研究。",
+  "description_en": "Research recipe listings, ingredients and available cooking instructions. Use it for Search recipes to find candidates within supported cooking criteria; Get recipe to inspect a verified recipe reference and its units; comparing collected records with their object, time and field-coverage context.",
+  "description_zh": "查询食谱发现、食材和烹饪资料研究。适合：搜索食谱，用于按支持的烹饪条件发现候选；读取食谱详情，用于核查已确认食谱标识与单位；比较已收集记录的对象、时间和字段覆盖，明确缺失信息。",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "recipes",
+    "recipe search",
+    "ingredients",
+    "cooking research",
+    "recipe research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/recipe-search-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/recipe-search-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_recipes",
+      "description": "Search recipes"
+    },
+    {
+      "name": "get_recipe",
+      "description": "Get recipe"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Research recipe candidates for a supplied ingredient or cooking goal.",
+    "Find recipes for my ingredient and time limit, retaining source links before selecting details.",
+    "Do not invent nutrition or allergen values that the records omit.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "为指定食材或烹饪目标研究食谱候选。",
+    "按食材与耗时要求查找食谱，选择详情前保留来源链接。",
+    "不补造记录缺失的营养或过敏原数值。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchrecipes requires query; getrecipe requires id. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchrecipes 需要 query；getrecipe 需要 id。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Recipe source / ID; Servings; Ingredients / units before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐食谱来源 / ID、份量、食材 / 单位。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Recipe discovery and a supplied recipe ID use different catalogues. Preserve servings, measurement units, ingredients and source links; nutrition/allergen completeness is not guaranteed and no dietary or medical recommendation is made.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "营养信息仅按返回；不编造过敏安全性或医疗建议。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；2 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/recipe-search-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/recipe-search-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

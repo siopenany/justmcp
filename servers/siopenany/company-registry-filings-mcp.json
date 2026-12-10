@@ -1,0 +1,124 @@
+{
+  "name": "Company Registry and Filings Research MCP",
+  "name_zh": "企业登记与备案调研 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/company-registry-filings-mcp",
+  "summary_en": "Resolve registered company identities and inspect company records and filing metadata.",
+  "summary_zh": "查询企业登记与备案调研。",
+  "description_en": "Resolve registered company identities and inspect company records and filing metadata. Use it for Search registered companies to discover registered entities in jurisdiction context; Get registered company to confirm exact identity without losing leading zeros; List company filings to find actual filing references rather than guessing IDs.",
+  "description_zh": "查询企业登记与备案调研。适合：搜索注册公司，用于在辖区背景内发现注册主体；读取注册公司记录，用于保留前导零并确认精确身份；列出公司备案，用于发现真实备案标识而不猜测 ID。",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company registry",
+    "opencorporates",
+    "corporate filings",
+    "company identity",
+    "due diligence"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/company-registry-filings-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/company-registry-filings-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_registered_companies",
+      "description": "Search registered companies"
+    },
+    {
+      "name": "get_registered_company",
+      "description": "Get registered company"
+    },
+    {
+      "name": "list_company_filings",
+      "description": "List company filings"
+    },
+    {
+      "name": "get_filing",
+      "description": "Get filing metadata"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Research registered-company identity and available filing metadata.",
+    "Find my supplied company in its jurisdiction and summarize one filing selected from its actual filing list.",
+    "Distinguish filing metadata from original document text and incorporation from current trading status.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "研究注册公司身份与可用备案元数据。",
+    "在指定辖区查找我提供的公司，从实际备案列表选择一份并归纳。",
+    "区分备案元数据与原件全文，以及注册与当前经营状态。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchregisteredcompanies requires query; getregisteredcompany requires a deliberate choice of the supported inputs; listcompanyfilings requires a deliberate choice of the supported inputs. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchregisteredcompanies 需要 query；getregisteredcompany 需要 按具体任务选择已支持的输入；listcompanyfilings 需要 按具体任务选择已支持的输入。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Jurisdiction / company number; Registered name; Filing ID / source before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐辖区 / 注册号、注册名称、备案 ID / 来源。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Resolve a registered entity by jurisdiction and a string company number, or its exact source URL. Preserve leading zeros and distinguish namesakes. Filing metadata is distinct from a complete original document; incorporation does not prove current trading activity.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "用辖区与字符串登记号或准确来源 URL 定位主体，保留前导零并区分同名企业。备案元数据不等同完整原文；登记存在不证明当前经营活动。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 4 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；4 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/company-registry-filings-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/company-registry-filings-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

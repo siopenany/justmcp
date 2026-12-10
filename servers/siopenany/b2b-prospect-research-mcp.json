@@ -1,0 +1,130 @@
+{
+  "name": "B2B Company Discovery, Enrichment & Email Finder MCP",
+  "name_zh": "B2B 企业发现、信息补全与邮箱查找 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/b2b-prospect-research-mcp",
+  "summary_en": "Read B2B company discovery, domain enrichment, domain email search, and known-person email lookup.",
+  "summary_zh": "查询 B2B 企业发现、信息补全与邮箱查找。",
+  "description_en": "B2B company discovery, domain enrichment, domain email search, and known-person email lookup. Use it for Finding companies for a stated ICP and enriching confirmed domains; Researching business contact matches while retaining returned verification/provenance context; Deduplicated prospect tables and account briefs in Claude or Cursor.",
+  "description_zh": "查询 B2B 企业发现、信息补全与邮箱查找。适合：按明确 ICP 查找企业，并补全已确认域名的信息；研究商务联系人匹配结果，保留返回的验证和来源背景；在 Claude 或 Cursor 中整理去重后的潜在客户表和企业简报。",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "b2b",
+    "b2b sales",
+    "lead generation",
+    "prospect research",
+    "sales research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/b2b-prospect-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/b2b-prospect-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "discover_companies",
+      "description": "Discovers companies matching a natural-language ICP query"
+    },
+    {
+      "name": "get_company",
+      "description": "Retrieves available company profile data for a domain"
+    },
+    {
+      "name": "find_domain_emails",
+      "description": "Finds business email records associated with a domain"
+    },
+    {
+      "name": "find_person_email",
+      "description": "Looks up an available email match for a specific person and domain"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Returns the current input schema, pricing, and limits for a data tool."
+    },
+    {
+      "name": "get_workflow",
+      "description": "Loads a bilingual B2B research guide and output template"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Discovers related OpenAny APIs and models without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Find a first-page sample of 10 European B2B SaaS companies matching our ICP; explain the fit evidence for each match.",
+    "Enrich these five company domains and produce a comparison table with missing fields marked explicitly.",
+    "For example.com, research up to 10 decision-maker contacts with a CTO or VP Engineering title, preserving source and verification status.",
+    "Look up the business email for Jane Doe at example.com and distinguish an unverified address from an absent match.",
+    "Using only the prospect records I supplied, deduplicate domains and export a CSV; do not fetch new data."
+  ],
+  "example_prompts_zh": [
+    "查找符合我们 ICP 的欧洲 B2B SaaS 企业，获取第一页的 10 家样本，解释每个匹配结果的依据。",
+    "补全这五个企业域名的信息，并生成比较表，明确标记缺失字段。",
+    "针对 example.com，研究最多 10 名职位为 CTO 或 VP Engineering 的决策者联系人，保留来源和验证状态。",
+    "查询 example.com 的 Jane Doe 的商务邮箱，并区分未验证地址与未找到匹配结果。",
+    "仅使用我提供的潜在客户记录，按域名去重并导出 CSV，不获取新数据。"
+  ],
+  "limits_en": [
+    "Automatically sending outreach, modifying CRM records, or managing campaigns.",
+    "Guaranteeing email deliverability or inferring consent from a returned address.",
+    "Inventing missing contact details or treating inferred addresses as confirmed."
+  ],
+  "limits_zh": [
+    "自动发送开发邮件、修改 CRM 记录或管理营销活动。",
+    "保证邮件可送达，或根据返回邮箱推断收件人已同意联系。",
+    "编造缺失联系方式，或将推断地址当成已确认地址。"
+  ],
+  "faq": [
+    {
+      "q": "How much does b2b-prospect-research-mcp cost?",
+      "a": "The open-source MCP package is free to use, with no MCP subscription fee. Its 3 utility tools are free and require no API key; its 4 data tools use the selected OpenAny API's current pricing and billing units. Inspect gettoolinfo before data calls; charges can depend on the API and quantity. Your client's LLM usage is separate.",
+      "q_zh": "b2b-prospect-research-mcp 如何收费？",
+      "a_zh": "开源 MCP 包免费使用，无需支付 MCP 订阅费。3 个辅助工具免费且无需 API Key；4 个数据工具按所选 OpenAny API 的当前价格和计费单位收费。调用前通过 gettoolinfo 查看价格；费用可能取决于 API 和数量。客户端自身的 LLM 用量另计。"
+    },
+    {
+      "q": "Does an email match guarantee deliverability or permission to contact?",
+      "a": "No. Preserve the returned verification and provenance context; an address match does not confirm inbox delivery or permission for outreach.",
+      "q_zh": "邮箱命中能保证可送达或已获联系许可吗？",
+      "a_zh": "不能。应保留返回的验证和来源背景；命中地址不代表能够投递到收件箱，也不代表已获得外联许可。"
+    },
+    {
+      "q": "Does it work with Cursor, Claude Desktop, and Claude Code?",
+      "a": "Yes. It uses standard local stdio MCP. Clients using mcpServers can use the configuration above; other hosts can register the same npx command, arguments, and OPENANYAPIKEY through their MCP settings or CLI.",
+      "q_zh": "支持 Cursor、Claude Desktop 和 Claude Code 吗？",
+      "a_zh": "支持。本服务采用标准本地 stdio MCP。采用 mcpServers 格式的客户端可使用上方配置；其他宿主可通过各自的 MCP 设置或 CLI 注册相同的 npx 命令、参数及 OPENANYAPIKEY。"
+    },
+    {
+      "q": "Can I filter domain emails by role or decision makers?",
+      "a": "Yes. finddomainemails supports optional filters for type, department, seniority, jobtitles, decisionmaker, verificationstatus, and provenance.",
+      "q_zh": "可以按角色或决策者筛选域名邮箱吗？",
+      "a_zh": "可以。finddomainemails 支持可选筛选条件 type、department、seniority、jobtitles、decisionmaker、verificationstatus 和 provenance。"
+    },
+    {
+      "q": "Can I look up a specific person's business email?",
+      "a": "Yes. Pass the company domain and fullname to findpersonemail to look up an available business email match.",
+      "q_zh": "可以查询某个具体人员的商务邮箱吗？",
+      "a_zh": "可以。向 findpersonemail 传入企业 domain 和 fullname，即可查询可用的商务邮箱匹配结果。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/b2b-prospect-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/b2b-prospect-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

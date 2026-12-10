@@ -1,0 +1,19 @@
+{
+  "name": "BAMF.ai",
+  "repo": "https://github.com/houstongolden/bamfaiapp",
+  "summary_en": "Read linkedIn and X content, scheduling, analytics and outreach agent for founders, via your BAMF login.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.bamf.ai/"
+  },
+  "registry_name": "ai.bamf/bamf",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-08"
+}

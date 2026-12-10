@@ -1,0 +1,14 @@
+---
+import Guide from "../../views/Guide.astro";
+import { GUIDES } from "../../content/guides.ts";
+
+export function getStaticPaths() {
+  return GUIDES.map((guide) => ({
+    params: { client: guide.slug },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props;
+---
+<Guide locale="en" guide={guide} />

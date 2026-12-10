@@ -1,0 +1,120 @@
+{
+  "name": "YouTube Content Research MCP",
+  "name_zh": "YouTube 视频、频道和评论调研 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/youtube-content-research-mcp",
+  "summary_en": "Research YouTube videos, channel uploads and available comments for sourced content briefs.",
+  "summary_zh": "查询 YouTube 视频、频道和评论调研。",
+  "description_en": "Research YouTube videos, channel uploads and available comments for sourced content briefs. Use it for Search YouTube videos to find topic references before choosing videos; List videos for a YouTube handle to understand a supplied channel's published sample; Read YouTube video comment samples to turn viewer questions into testable content ideas.",
+  "description_zh": "查询 YouTube 视频、频道和评论调研。适合：搜索 YouTube 视频，用于先发现主题参考再选择视频；读取已知频道投稿，用于理解指定频道的投稿样本；读取视频评论样本，用于将观众问题转成可验证的选题。",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "youtube",
+    "youtube research",
+    "video research",
+    "comment analysis",
+    "creator research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/youtube-content-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/youtube-content-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_videos",
+      "description": "Search YouTube videos"
+    },
+    {
+      "name": "list_channel_videos",
+      "description": "List videos for a YouTube handle"
+    },
+    {
+      "name": "get_video_comments",
+      "description": "Read YouTube video comment samples"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Research how videos about home coffee brewing address viewer questions.",
+    "Search home coffee videos by relevance, compare a small sample, and read comments only for the video URLs I select.",
+    "Compare my channel's uploads with topic search results; separate observed titles and comments from hypotheses about audience demand.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "研究居家咖啡视频如何回应观众问题。",
+    "按相关度搜索居家咖啡视频，比较少量样本，只读取我选中视频 URL 的评论。",
+    "将我的频道投稿与主题搜索结果对照，区分可观察的标题、评论与受众需求假设。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchvideos requires query; listchannelvideos requires handle; getvideocomments requires url. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchvideos 需要 query；listchannelvideos 需要 handle；getvideocomments 需要 url。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Video URL / channel; Selection context; Published date when available before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐视频 URL / 频道、选样背景、可用发布日期。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Video search, known-channel uploads and comment samples are separate operations. This package does not retrieve transcripts or predict video performance.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "字幕与视频正文须另验；不能用观看量推导转化。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/youtube-content-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/youtube-content-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

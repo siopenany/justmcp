@@ -1,0 +1,120 @@
+{
+  "name": "Chess Game Research MCP",
+  "name_zh": "棋手、对局与 PGN 样本研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/chess-game-research-mcp",
+  "summary_en": "Research chess player records and available games with PGN data.",
+  "summary_zh": "查询棋手、对局与 PGN 样本研究。",
+  "description_en": "Research chess player records and available games with PGN data. Use it for Get player to confirm a player on the correct site; Get player games to collect games under explicit time-control context; Get tournament to keep tournament records tied to source identity.",
+  "description_zh": "查询棋手、对局与 PGN 样本研究。适合：读取棋手记录，用于在正确站点确认棋手；读取棋手对局，用于在明确时限背景下采集对局；读取赛事记录，用于保留赛事记录的来源身份。",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "chess",
+    "chesscom",
+    "lichess",
+    "pgn",
+    "game records"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/chess-game-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/chess-game-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_player",
+      "description": "Get player"
+    },
+    {
+      "name": "get_player_games",
+      "description": "Get player games"
+    },
+    {
+      "name": "get_tournament",
+      "description": "Get tournament"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Research a known player's game records and available PGN data.",
+    "Review my supplied player and site for the time range I specify, preserving available PGN references.",
+    "Do not present records as engine analysis or a verified assessment of playing strength.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "研究已知棋手的对局记录和可用 PGN 数据。",
+    "按指定期间研究我提供的棋手和站点，保留可用 PGN 参考。",
+    "不把记录当作引擎分析或已核实棋力评估。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "getplayer requires username; getplayergames requires username; gettournament requires tournament. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "getplayer 需要 username；getplayergames 需要 username；gettournament 需要 tournament。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Site / username; Game / tournament ID; Date before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐站点 / 用户名、对局 / 赛事 ID、日期。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Known player profiles, supplied-player game samples and tournament details use source-specific IDs. Preserve site, time control, rating pool, dates and PGN availability; no engine analysis, live play or account actions.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "无引擎分析能力；不能声称评估真实棋力或最佳着。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/chess-game-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/chess-game-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

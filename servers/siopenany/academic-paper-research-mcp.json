@@ -1,0 +1,144 @@
+{
+  "name": "Academic Paper Research MCP",
+  "name_zh": "学术论文与研究数据调研 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/academic-paper-research-mcp",
+  "summary_en": "Research scholarly paper metadata, references, public peer reviews and research-data records for sourced literature briefs.",
+  "summary_zh": "查询学术论文与研究数据调研。",
+  "description_en": "Research scholarly paper metadata, references, public peer reviews and research-data records for sourced literature briefs. Use it for Discovering papers or research-data records for a literature question; Following confirmed paper references and citation metadata; Comparing public-review observations with the corresponding paper version.",
+  "description_zh": "查询学术论文与研究数据调研。适合：为文献问题发现论文或研究数据记录；追踪已确认论文的参考文献和引用元数据；将公开评审观察与对应论文版本对照。",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "paper research",
+    "literature review",
+    "arxiv",
+    "semantic scholar",
+    "openreview"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/academic-paper-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/academic-paper-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_arxiv_papers",
+      "description": "Search arXiv paper metadata"
+    },
+    {
+      "name": "search_papers",
+      "description": "Search scholarly paper metadata"
+    },
+    {
+      "name": "get_references",
+      "description": "Read references for a known scholarly paper"
+    },
+    {
+      "name": "search_research_data",
+      "description": "Search research-data records"
+    },
+    {
+      "name": "get_research_record",
+      "description": "Read a research-data record"
+    },
+    {
+      "name": "get_citation",
+      "description": "Read citation data for a research record"
+    },
+    {
+      "name": "search_peer_review_papers",
+      "description": "Search papers with public peer-review records"
+    },
+    {
+      "name": "get_public_reviews",
+      "description": "Read public reviews for a known paper"
+    },
+    {
+      "name": "get_peer_review_paper",
+      "description": "Read a paper from its public review record"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Build a sourced literature brief on a research topic using paper, citation and public-review records.",
+    "Find papers about my topic and show candidate identifiers; read references or public reviews only for the records I select.",
+    "Compare a paper's available review record with its cited research-data metadata; keep excerpts and full text distinct.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "结合论文、引用和公开评审记录，为研究主题撰写带来源的文献简报。",
+    "查找我主题的论文并展示候选标识，只为我选中的记录读取参考文献或公开评审。",
+    "将论文可用评审记录与引用的研究数据元数据对照，区分摘录和全文。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searcharxivpapers requires request; searchpapers requires query; getreferences requires id. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searcharxivpapers 需要 request；searchpapers 需要 query；getreferences 需要 id。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Paper / DOI / record ID; Version / venue; Evidence type before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐论文 / DOI / 记录 ID、版本 / 场所、证据类型。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Paper metadata, references, public peer reviews, research-data records and citations remain separate tools. Search abstracts may be excerpts. Use DOI/version identity for provenance; check paper conclusions and text reuse conditions separately.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "论文、审稿与研究数据使用独立工具组；元数据不等于全文，DOI/数据版本不等于论文结论；保留来源和标识，不编造引用。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 9 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；9 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/academic-paper-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/academic-paper-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

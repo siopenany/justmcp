@@ -1,0 +1,76 @@
+---
+import Base from "../layouts/Base.astro";
+import { withLocale } from "../lib/paths.ts";
+import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import { site, type Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const zh = locale === "zh";
+const path = "/about/";
+const intro = zh
+  ? "OpenAny 是 B2A（Business-to-Agent）网关，连接 AI Agent 与模型、数据 API 和工具。一个 API Key、一个共享余额，通过 MCP 或 REST 即可接入。按使用付费，无需月费订阅。"
+  : "OpenAny is the B2A (Business-to-Agent) Gateway that connects AI agents to models, data APIs, and tools—with one key and one shared balance. Connect via MCP or REST. Pay per use, no subscriptions.";
+---
+
+<Base
+  locale={locale}
+  title={zh ? "关于 JustMCP" : "About JustMCP"}
+  description={zh ? "JustMCP 是一个中立、公开的 MCP 服务器目录。" : "JustMCP is a neutral, open directory of MCP servers."}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, true)}
+  alternateHref={switchHref(locale, path, true)}
+  indexable={true}
+  crumbs={[
+    { name: "JustMCP", href: zh ? "/zh/" : "/" },
+    { name: zh ? "关于" : "About", href: withLocale(locale, "/about/") },
+  ]}
+>
+  <h1>{zh ? "关于 JustMCP" : "About JustMCP"}</h1>
+  <p class="lede">
+    {zh
+      ? "JustMCP 是一个按任务查找 MCP 服务器的目录。英文在根路径，有中文原文的条目才有中文页。"
+      : "JustMCP lists MCP servers by the task they do. English lives at the root. A Chinese page exists only when the listing has a Chinese description."}
+  </p>
+  <h2>{zh ? "谁在维护" : "Who maintains it"}</h2>
+  <p>
+    {zh
+      ? "仓库是 github.com/siopenany/justmcp。代码和 servers/ 里的数据都使用 Apache-2.0。合并由维护者完成，不自动合并。"
+      : "The repository is github.com/siopenany/justmcp. Code and the files under servers/ are Apache-2.0. Maintainers merge listings. Nothing merges automatically."}
+  </p>
+  <h2>{zh ? "披露" : "Disclosure"}</h2>
+  <ul class="list">
+    <li>
+      {zh
+        ? "标有“OpenAny 出品”的条目来自 OpenAny 发布的包。排序代码不读取这个标记。"
+        : "Listings tagged “By OpenAny” are packages OpenAny publishes. The ordering code does not read that flag."}
+    </li>
+    <li>
+      {zh
+        ? "第三方页面不推荐 OpenAny。页眉和页脚的“由 OpenAny 提供”以及本页是仅有的站点级说明。"
+        : "Third-party pages do not promote OpenAny. The header and footer “Powered by OpenAny” link, and this page, are the site-level mentions."}
+    </li>
+    <li>
+      {zh
+        ? "本站不显示没有取到的星数、用户数或评分。薄页面使用 noindex，不进站点地图。"
+        : "The site does not show star counts, user counts, or ratings it does not have. Thin pages are noindex and stay out of the sitemap."}
+    </li>
+  </ul>
+  <h2>{zh ? "OpenAny" : "OpenAny"}</h2>
+  <p>{intro}</p>
+  <p><a href={`${site.openany}?utm_source=justmcp`}>openany.si</a></p>
+  <h2>MCP</h2>
+  <p>
+    {zh
+      ? "MCP（Model Context Protocol）是一种让客户端调用外部工具的协议。JustMCP 只做目录，不代理这些服务器，也不代你调用它们。"
+      : "MCP (Model Context Protocol) is a way for a client to call tools. JustMCP is a directory. It does not proxy those servers and it does not call them for you."}
+  </p>
+  <h2>{zh ? "联系" : "Contact"}</h2>
+  <p>
+    <a href={`mailto:${site.contact}`}>{site.contact}</a>
+    {" · "}
+    <a href={site.issues}>{site.issues}</a>
+  </p>
+</Base>

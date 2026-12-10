@@ -1,0 +1,86 @@
+---
+import Base from "../layouts/Base.astro";
+import { withLocale } from "../lib/paths.ts";
+import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import { site, type Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const zh = locale === "zh";
+const path = "/submit/";
+const prompt = "把我这个仓库的 MCP 提交到 JustMCP，按 https://justmcp.openany.si/submit.md 的说明做。";
+const title = zh ? "提交一个 MCP 服务器" : "Submit an MCP server";
+const description = zh
+  ? "用 Pull Request、Issue 或你自己的 Agent 提交。通常 2 天内合并，这是目标，不是保证。"
+  : "Submit by pull request, issue, or your own agent. Merges usually happen within 2 days — a target, not a guarantee.";
+---
+
+<Base
+  locale={locale}
+  title={`${title} — JustMCP`}
+  description={description}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, true)}
+  alternateHref={switchHref(locale, path, true)}
+  indexable={true}
+  crumbs={[
+    { name: "JustMCP", href: zh ? "/zh/" : "/" },
+    { name: title, href: withLocale(locale, "/submit/") },
+  ]}
+>
+  <h1>{title}</h1>
+  <p class="lede">{description}</p>
+  <h2>{zh ? "交给 Agent 的一句话" : "One sentence for your agent"}</h2>
+  <pre><code>{prompt}</code></pre>
+  <p>
+    <a href="/submit.md">submit.md</a>
+    {zh ? " 写给 Agent，不进入搜索引擎。" : " is the agent instructions. It is not indexed."}
+  </p>
+
+  <h2>Pull request</h2>
+  <ol class="list">
+    <li>{zh ? "Fork siopenany/justmcp。" : "Fork siopenany/justmcp."}</li>
+    <li>
+      {zh ? "新增 " : "Add "}
+      <code>servers/&lt;owner&gt;/&lt;slug&gt;.json</code>
+      {zh ? "。owner 必须是该 GitHub 仓库的所有者，且用小写。" : ". owner is the GitHub repository owner, in lowercase."}
+    </li>
+    <li>
+      {zh ? "对照 " : "Follow "}
+      <a href="/schema/server.v1.json">server.v1.json</a>.
+    </li>
+    <li>{zh ? "不要填写 first_party，不要写星数或用户数。" : "Do not set first_party. Do not write stars or user counts."}</li>
+  </ol>
+  <p>
+    {zh ? "提交即表示这份数据文件以 Apache-2.0 授权。" : "Submitting means this data file is licensed Apache-2.0."}
+  </p>
+
+  <h2>Issue</h2>
+  <p>
+    <a href={`${site.issues}/new?template=submit-mcp.yml`}>
+      {zh ? "不用 PR 时，填写提交表单。" : "If you cannot open a pull request, use the submission form."}
+    </a>
+  </p>
+
+  <h2>{zh ? "审核" : "Review"}</h2>
+  <ul class="list">
+    <li>{zh ? "CI 检查 JSON、仓库是否存在、是否重复，以及垃圾链接。CI 不运行 PR 里的代码。" : "CI checks the JSON, that the repository exists, duplicates, and spammy links. CI does not run code from the pull request."}</li>
+    <li>{zh ? "维护者合并。通常 2 天内合并。这是目标，不是保证。" : "A maintainer merges. Merges usually happen within 2 days. That is a target, not a guarantee."}</li>
+    <li>{zh ? "拒绝时会在 PR 里写原因，改好后可以再提交。" : "A rejection says why in the pull request. You can resubmit after fixing it."}</li>
+    <li>{zh ? "一个 PR 只包含一个 MCP。同一作者同时打开的 PR 不超过 3 个。" : "One pull request contains one MCP. The same author keeps at most 3 open."}</li>
+  </ul>
+
+  <h2>{zh ? "更新与下架" : "Updates and removal"}</h2>
+  <p>
+    {zh
+      ? "改你自己的文件再提 PR。下架可以提 PR，或开一个纠错 Issue。仓库被删或归档的条目会先标为 deprecated。"
+      : "Edit your file and open a pull request. To remove a listing, open a pull request or a correction issue. Deleted or archived repositories are marked deprecated first."}
+  </p>
+  <p>
+    <a href={`mailto:${site.contact}`}>{site.contact}</a>
+    {" · "}
+    <a href={site.issues}>{site.issues}</a>
+  </p>
+</Base>

@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import ServerCard from "../components/ServerCard.astro";
+import { COLLECTIONS } from "../content/collections.ts";
+import { categoryIndexable, listingsInCategory, type Category } from "../lib/load.ts";
+import { categoryPath, collectionPath } from "../lib/paths.ts";
+import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+  category: Category;
+}
+const { locale, category } = Astro.props;
+const zh = locale === "zh";
+const path = categoryPath("en", category.slug);
+const listings = listingsInCategory(category.slug);
+const name = zh ? category.name_zh : category.name_en;
+const blurb = zh ? category.blurb_zh : category.blurb_en;
+const related = COLLECTIONS.filter((collection) =>
+  collection.members.some((member) => listings.some((item) => `${item.owner}/${item.slug}` === member.id)),
+);
+---
+
+<Base
+  locale={locale}
+  title={`${name} — JustMCP`}
+  description={blurb}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, true)}
+  alternateHref={switchHref(locale, path, true)}
+  indexable={categoryIndexable(category.slug)}
+  crumbs={[
+    { name: "JustMCP", href: zh ? "/zh/" : "/" },
+    { name, href: path === categoryPath("en", category.slug) && zh ? categoryPath("zh", category.slug) : categoryPath(locale, category.slug) },
+  ]}
+>
+  <h1>{name}</h1>
+  <p class="lede">{blurb}</p>
+  <p class="muted">{zh ? `${listings.length} 个服务器。默认按信息完整度，再按收录时间。` : `${listings.length} servers. Ordered by completeness, then by the date listed.`}</p>
+  <div class="grid cards">
+    {listings.map((server) => <ServerCard server={server} locale={locale} />)}
+  </div>
+  {listings.length === 0 && <p>{zh ? "这一类还没有收录。" : "Nothing is listed in this category yet."}</p>}
+  {related.length > 0 && (
+    <section class="section">
+      <h2>{zh ? "相关合集" : "Related collections"}</h2>
+      <ul class="list">
+        {related.map((collection) => (
+          <li><a href={collectionPath(locale, collection.slug)}>{zh ? collection.title_zh : collection.title_en}</a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>

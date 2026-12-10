@@ -1,0 +1,126 @@
+{
+  "name": "Amazon ASIN Product & Customer Review Research MCP",
+  "name_zh": "Amazon ASIN 商品与客户评论研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/amazon-review-research-mcp",
+  "summary_en": "Read Amazon product details, filtered ordinary reviews, and top reviews by URL/ASIN.",
+  "summary_zh": "查询 Amazon ASIN 商品与客户评论研究。",
+  "description_en": "Amazon product details, filtered ordinary reviews, and top reviews by URL/ASIN. Use it for ASIN product research and filtered Voice of Customer review samples; Competitor comparisons under consistent storefront and sampling rules; Source-backed improvement hypotheses and CSV/Markdown briefs in Claude or Cursor.",
+  "description_zh": "查询 Amazon ASIN 商品与客户评论研究。适合：研究 ASIN 商品，并采样获取经过筛选的客户之声评论；按一致站点和采样规则开展竞品比较；在 Claude 或 Cursor 中整理有来源的改进假设和 CSV/Markdown 简报。",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "amazon",
+    "amazon reviews",
+    "ecommerce",
+    "product research",
+    "review analysis"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/amazon-review-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/amazon-review-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_product",
+      "description": "Reads available product details from a supported HTTPS Amazon product URL"
+    },
+    {
+      "name": "get_reviews",
+      "description": "Reads one ordinary review sample using supported filters"
+    },
+    {
+      "name": "get_top_reviews",
+      "description": "Reads a platform-selected top-review sample"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Returns the current input schema, pricing, and limits for a data tool."
+    },
+    {
+      "name": "get_workflow",
+      "description": "Loads a bilingual VoC guide and output templates"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Finds related OpenAny APIs and models without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Use the ASIN and amazon.com storefront I supply to sample 1–3 star verified reviews and separate observed complaints from interpretation.",
+    "Compare reviews of these two competing ASINs using the same storefront and filters. Show actual sample counts and missing information.",
+    "Pull top reviews for ASIN <ASIN in US and summarize the top praise points and recurring defects.",
+    "Draft product-improvement hypotheses and listing-copy angles backed by the collected review quotes, then export to CSV.",
+    "Using only the review excerpts I supplied, write a product-improvement brief without making any new data requests."
+  ],
+  "example_prompts_zh": [
+    "使用我提供的 ASIN 和 amazon.com 站点，抽样获取 1–3 星已验证购买评论，区分实际抱怨与分析解读。",
+    "使用相同站点和筛选条件比较这两个竞品 ASIN 的评论，列出实际样本量和缺失信息。",
+    "获取 ASIN <ASIN 在 US 的热门评论，总结主要好评点和反复出现的缺陷。",
+    "根据采集到的评论引文，提出商品改进假设和商品页面文案角度，再导出为 CSV。",
+    "仅使用我提供的评论摘录撰写商品改进简报，不发起任何新的数据请求。"
+  ],
+  "limits_en": [
+    "Exhaustive collection of every review or a representative defect-rate estimate.",
+    "Posting reviews, changing listings, or operating seller accounts.",
+    "Assuming the top-review sample supports the ordinary-review filters or pagination."
+  ],
+  "limits_zh": [
+    "穷尽采集全部评论或估计具有代表性的缺陷率。",
+    "发布评论、修改商品页面或操作卖家账号。",
+    "假设热门评论样本也支持普通评论工具的筛选或分页。"
+  ],
+  "faq": [
+    {
+      "q": "How much does amazon-review-research-mcp cost?",
+      "a": "The open-source MCP package is free to use, with no MCP subscription fee. Its 3 utility tools are free and require no API key; its 3 data tools use the selected OpenAny API's current pricing and billing units. Inspect gettoolinfo before data calls; charges can depend on the API and quantity. Your client's LLM usage is separate.",
+      "q_zh": "amazon-review-research-mcp 如何收费？",
+      "a_zh": "开源 MCP 包免费使用，无需支付 MCP 订阅费。3 个辅助工具免费且无需 API Key；3 个数据工具按所选 OpenAny API 的当前价格和计费单位收费。调用前通过 gettoolinfo 查看价格；费用可能取决于 API 和数量。客户端自身的 LLM 用量另计。"
+    },
+    {
+      "q": "Is this an Amazon seller-automation MCP?",
+      "a": "No. It provides read-only product and review samples for research; it does not post reviews, edit listings, or manage seller accounts.",
+      "q_zh": "这是 Amazon 卖家自动化 MCP 吗？",
+      "a_zh": "不是。它提供只读商品与评论样本用于研究，不发布评论、不修改商品页面，也不管理卖家账号。"
+    },
+    {
+      "q": "Does it work with Cursor, Claude Desktop, and Claude Code?",
+      "a": "Yes. It uses standard local stdio MCP. Clients using mcpServers can use the configuration above; other hosts can register the same npx command, arguments, and OPENANYAPIKEY through their MCP settings or CLI.",
+      "q_zh": "支持 Cursor、Claude Desktop 和 Claude Code 吗？",
+      "a_zh": "支持。本服务采用标准本地 stdio MCP。采用 mcpServers 格式的客户端可使用上方配置；其他宿主可通过各自的 MCP 设置或 CLI 注册相同的 npx 命令、参数及 OPENANYAPIKEY。"
+    },
+    {
+      "q": "What inputs do I need to inspect an Amazon product or its reviews?",
+      "a": "An uppercase 10-character ASIN or a supported HTTPS Amazon product URL, plus the storefront region (e.g., amazon.com) for getreviews or country code (e.g., US) for gettopreviews.",
+      "q_zh": "查看 Amazon 商品或其评论需要哪些输入？",
+      "a_zh": "需要一个 10 位大写 ASIN 或支持的 HTTPS Amazon 商品 URL；使用 getreviews 时还需提供站点 region（例如 amazon.com），使用 gettopreviews 时需提供 country 代码（例如 US）。"
+    },
+    {
+      "q": "Can I filter Amazon reviews by rating, date, keyword, or verified purchase?",
+      "a": "Yes. getreviews supports optional sort, ratings, limit, keyword, startdate, enddate, verifiedonly, and maxcostusd.",
+      "q_zh": "能按评分、日期、关键词或已验证购买状态筛选 Amazon 评论吗？",
+      "a_zh": "可以。getreviews 支持可选参数 sort、ratings、limit、keyword、startdate、enddate、verifiedonly 和 maxcostusd。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/amazon-review-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/amazon-review-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

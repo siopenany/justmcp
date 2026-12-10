@@ -1,0 +1,19 @@
+{
+  "name": "DEEMERGE Conversation Fire Detector",
+  "repo": "https://github.com/DEEMERGE/mcp-conversation-fire-detector",
+  "summary_en": "Read detect silent task owners, hard deadlines, and buried fires in Slack, Teams, Gmail & Outlook.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.deemerge.ai/mcp"
+  },
+  "registry_name": "ai.deemerge.www/conversation-fire-detector",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-07"
+}

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Pull request template
+    url: https://github.com/siopenany/justmcp/blob/main/.github/PULL_REQUEST_TEMPLATE.md
+    about: Prefer a pull request when you can edit the JSON file yourself.

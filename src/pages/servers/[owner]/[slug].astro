@@ -1,0 +1,14 @@
+---
+import Detail from "../../../views/Detail.astro";
+import { allListings } from "../../../lib/load.ts";
+
+export function getStaticPaths() {
+  return allListings().map((server) => ({
+    params: { owner: server.owner, slug: server.slug },
+    props: { server },
+  }));
+}
+
+const { server } = Astro.props;
+---
+<Detail locale="en" server={server} />

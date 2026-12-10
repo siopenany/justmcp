@@ -1,0 +1,120 @@
+{
+  "name": "Instagram Content Research MCP",
+  "name_zh": "Instagram 内容调研 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/instagram-content-research-mcp",
+  "summary_en": "Research public Instagram profiles, posts and Reels for content comparisons.",
+  "summary_zh": "查询 Instagram 内容调研。",
+  "description_en": "Research public Instagram profiles, posts and Reels for content comparisons. Use it for Read an Instagram profile by user ID to confirm the intended public account; List Instagram Reels for a handle to compare a known account's available Reels; Read Instagram post comments to separate audience feedback from demographic guesses.",
+  "description_zh": "查询 Instagram 内容调研。适合：按用户 ID 读取公开资料，用于确认目标公开账号；按 handle 读取 Reels，用于比较已知账号的可用 Reels；读取公开帖子评论，用于将受众反馈与画像猜测分开。",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "instagram",
+    "reels",
+    "content research",
+    "instagram research",
+    "creator research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/instagram-content-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/instagram-content-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_profile",
+      "description": "Read an Instagram profile by user ID"
+    },
+    {
+      "name": "list_reels",
+      "description": "List Instagram Reels for a handle"
+    },
+    {
+      "name": "get_post_comments",
+      "description": "Read Instagram post comments"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Review a known Instagram account's public Reels and audience questions.",
+    "Use my supplied Instagram user ID and handle to review one account; ask for missing identifiers rather than guessing them.",
+    "Compare the Reels I select with their available comments; report viewer questions without inferring follower demographics.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "研究已知 Instagram 账号的公开 Reels 与受众问题。",
+    "使用我提供的 Instagram 用户 ID 和 handle 研究一个账号，缺少标识时向我补充，不猜测转换。",
+    "对比我选中的 Reels 与可用评论，整理观众问题，不推断粉丝人口画像。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "getprofile requires userid; listreels requires handle; getpostcomments requires url. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "getprofile 需要 userid；listreels 需要 handle；getpostcomments 需要 url。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Account ID / handle; Reel URL; Collection date before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐账号 ID / handle、Reel URL、采集日期。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Profiles require a user ID; Reels use a supplied handle; comments accept a public post/Reel URL or exact shortcode. Keep long identifiers as strings; do not reconstruct them from rounded numbers. No keyword-wide account discovery, private content or audience demographic inference is included.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "主页查询需要用户 ID，Reels 使用账号 handle，评论使用公开帖子/Reel URL 或准确短码。长标识应保留字符串，不从已舍入的数字重建。不推导受众画像。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/instagram-content-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/instagram-content-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

@@ -1,0 +1,120 @@
+{
+  "name": "LinkedIn Company Research MCP",
+  "name_zh": "LinkedIn 公司调研 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/linkedin-research-mcp",
+  "summary_en": "Search LinkedIn companies and research public company profiles and posts for sourced business briefs.",
+  "summary_zh": "查询 LinkedIn 公司调研。",
+  "description_en": "Search LinkedIn companies and research public company profiles and posts for sourced business briefs. Use it for Read public LinkedIn company posts to trace company activity to a public statement; Read public LinkedIn company details to confirm the company before interpreting its content; Search LinkedIn companies to find candidate organizations within supplied criteria.",
+  "description_zh": "查询 LinkedIn 公司调研。适合：读取公开公司帖子，用于将公司动态追溯到公开声明；读取公开公司详情，用于解读内容前核实公司主体；搜索 LinkedIn 公司，用于按用户条件发现公司候选。",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "linkedin",
+    "company research",
+    "b2b research",
+    "company posts",
+    "account research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/linkedin-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/linkedin-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "list_company_posts",
+      "description": "Read public LinkedIn company posts"
+    },
+    {
+      "name": "get_company",
+      "description": "Read public LinkedIn company details"
+    },
+    {
+      "name": "search_companies",
+      "description": "Search LinkedIn companies"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Research public LinkedIn company profiles and posts for a B2B account brief.",
+    "Find companies matching my keyword and location; confirm URLs before reading profiles or posts.",
+    "Compare public company posts from my supplied URLs without inferring private contacts or verified purchasing intent.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "研究 LinkedIn 公开公司资料与帖子，形成 B2B 客户研究简报。",
+    "按我的关键词和地点查找公司，确认 URL 后再读取资料或帖子。",
+    "比较我提供 URL 的公开公司帖子，不推断私密联系人或已证实采购意图。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "listcompanyposts requires url; getcompany requires url; searchcompanies requires query. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "listcompanyposts 需要 url；getcompany 需要 url；searchcompanies 需要 query。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Company URL; Profile fact; Post source / date before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐公司 URL、资料事实、帖子来源 / 日期。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "The first version covers company discovery, known company profiles and public company posts. No personal-profile database, job search, private contact details or automated outreach is included.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "首版不包含人物库、招聘岗位、私人联系方式或自动外联；公司 URL 衔接和分页需样本验证。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/linkedin-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/linkedin-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

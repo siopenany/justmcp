@@ -1,0 +1,120 @@
+{
+  "name": "Email and Phone Validation MCP",
+  "name_zh": "邮箱与电话数据质量校验 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/contact-hygiene-mcp",
+  "summary_en": "Check supplied email addresses, disposable-email flags and phone-number formatting.",
+  "summary_zh": "查询邮箱与电话数据质量校验。",
+  "description_en": "Check supplied email addresses, disposable-email flags and phone-number formatting. Use it for Verify an email address to preserve verification uncertainty rather than inventing deliverability; Check disposable email to separate disposable-email signals from delivery status; Validate phone formatting to normalize documented phone formats without implying live checks.",
+  "description_zh": "查询邮箱与电话数据质量校验。适合：验证指定邮箱，用于保留验证不确定性而不编造可投递性；检查临时邮箱标志，用于区分临时邮箱信号与投递状态；校验电话格式，用于规范电话格式而不暗示实时接通验证。",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "contact hygiene",
+    "email verification",
+    "disposable email",
+    "phone validation",
+    "crm data quality"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/contact-hygiene-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/contact-hygiene-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "verify_email",
+      "description": "Verify an email address"
+    },
+    {
+      "name": "check_disposable_email",
+      "description": "Check disposable email"
+    },
+    {
+      "name": "validate_phone_format",
+      "description": "Validate phone formatting"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Check supplied email and phone records for contact-data quality.",
+    "Check my supplied email addresses and format my phone numbers without sending any messages.",
+    "Do not interpret formatting as phone reachability or an email status as permission for outreach.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "检查用户提供的邮箱和电话记录的数据质量。",
+    "检查我提供的邮箱并规范电话格式，不发送任何消息。",
+    "不把格式正确解释为电话可接通，也不把邮箱状态当作外联许可。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "verifyemail requires email; checkdisposableemail requires email; validatephoneformat requires request. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "verifyemail 需要 email；checkdisposableemail 需要 email；validatephoneformat 需要 request。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Supplied contact; Check type; Returned status before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐指定联系方式、检查类型、返回状态。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Check contacts supplied by the user; this package does not discover contacts or send messages. Keep disposable flags separate from deliverability, and phone formatting separate from live reachability. Unknown and catch-all results remain unresolved.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "只核验用户提供的联系方式，不发现联系人或发消息。一次性邮箱标记与可投递性分开，电话格式与实时可达性分开；未知和 catch-all 保持未确定。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/contact-hygiene-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/contact-hygiene-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

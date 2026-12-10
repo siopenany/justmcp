@@ -1,0 +1,19 @@
+{
+  "name": "backengine-mcp",
+  "repo": "https://github.com/BackEngine-ai/backengine-mcp",
+  "summary_en": "Read surface customer & prospect context from Slack, email, transcripts and tickets in any MCP client.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://backengine-prod.backengine.ai/mcp"
+  },
+  "registry_name": "ai.backengine/backengine-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-07-10"
+}

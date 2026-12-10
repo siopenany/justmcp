@@ -1,0 +1,35 @@
+{
+  "name": "Creator SKILL — Influencer Discovery",
+  "repo": "https://github.com/deinai/deinai_backend",
+  "summary_en": "Read aI influencer search on TikTok, Instagram, YouTube. Deinai MCP token required; credits per result.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "deinai-mcp",
+    "command": "uvx",
+    "args": [
+      "deinai-mcp"
+    ],
+    "env": [
+      {
+        "name": "DEINAI_MCP_TOKEN",
+        "secret": true,
+        "description": "MCP JWT from Deinai token API"
+      },
+      {
+        "name": "DEINAI_MCP_URL",
+        "secret": false,
+        "description": "Optional MCP endpoint override (default"
+      }
+    ]
+  },
+  "registry_name": "ai.deinai/creator-skill",
+  "thin": true,
+  "status": "active",
+  "added": "2026-06-05"
+}

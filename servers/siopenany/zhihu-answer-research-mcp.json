@@ -1,0 +1,120 @@
+{
+  "name": "Zhihu Answer Research MCP",
+  "name_zh": "知乎回答调研 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/zhihu-answer-research-mcp",
+  "summary_en": "Research Zhihu questions, answers and available comments for sourced insight briefs.",
+  "summary_zh": "查询知乎回答调研。",
+  "description_en": "Research Zhihu questions, answers and available comments for sourced insight briefs. Use it for Search Zhihu answers to find relevant answers rather than unrelated content types; Read a Zhihu answer to verify attribution and available answer context; Read Zhihu answer comments to identify unresolved questions without merging them into the author's claims.",
+  "description_zh": "查询知乎回答调研。适合：搜索知乎回答，用于发现相关回答而非无关内容类型；读取回答详情，用于核对作者归属与可用回答背景；读取回答评论，用于识别追问而不混成作者观点。",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "zhihu",
+    "question answering",
+    "audience research",
+    "answer research",
+    "customer problems"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/zhihu-answer-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/zhihu-answer-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_answers",
+      "description": "Search Zhihu answers"
+    },
+    {
+      "name": "get_answer",
+      "description": "Read a Zhihu answer"
+    },
+    {
+      "name": "get_answer_comments",
+      "description": "Read Zhihu answer comments"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Compare Zhihu answers about a user problem and the follow-up questions in their comments.",
+    "Search answers about my supplied problem using vertical=answer; show the selected IDs before reading details.",
+    "Compare answer claims with their comment questions; label excerpts and preserve opposing viewpoints.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "对比知乎中围绕某用户问题的回答及评论中的追问。",
+    "使用 vertical=answer 搜索我提供的问题，先展示选中的 ID 再读取详情。",
+    "将回答说法与评论追问对照，标记摘录并保留不同观点。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchanswers requires query, vertical; getanswer requires answerid; getanswercomments requires answerid. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchanswers 需要 query, vertical；getanswer 需要 answerid；getanswercomments 需要 answerid。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Answer ID / URL; Author; Sort / selection before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐回答 ID / URL、作者、排序 / 选样。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Search is restricted to answers. An answer ID is required for detail and comment reads; preserve author attribution and distinguish excerpts from complete text.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "回答摘要不等于全文；保留作者与上下文。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/zhihu-answer-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/zhihu-answer-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

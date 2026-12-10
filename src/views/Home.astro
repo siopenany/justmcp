@@ -1,0 +1,89 @@
+---
+import Base from "../layouts/Base.astro";
+import ServerCard from "../components/ServerCard.astro";
+import { COLLECTIONS } from "../content/collections.ts";
+import {
+  allListings,
+  CATEGORIES,
+  listingsInCategory,
+  recentListings,
+} from "../lib/load.ts";
+import { categoryPath, collectionPath, withLocale } from "../lib/paths.ts";
+import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import { site, type Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const zh = locale === "zh";
+const path = "/";
+const total = allListings().length;
+const title = zh ? "JustMCP：按任务找 MCP 服务器" : "JustMCP — find an MCP server by task";
+const description = zh
+  ? "按任务找 MCP：关键词研究、小红书、找邮箱、代币价格。"
+  : "Find an MCP by the task: keyword research, Xiaohongshu, email lookup, token prices.";
+---
+
+<Base
+  locale={locale}
+  title={title}
+  description={description}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, true)}
+  alternateHref={switchHref(locale, path, true)}
+  indexable={true}
+>
+  <p class="kicker">{zh ? "中立目录" : "A neutral directory"}</p>
+  <h1>{zh ? "按任务找 MCP" : "Find an MCP by the task"}</h1>
+  <p class="lede">{description}</p>
+  <p class="muted">{zh ? `当前收录 ${total} 个服务器。` : `${total} servers listed.`}</p>
+  <form class="search" action={withLocale(locale, "/search/")} method="get">
+    <input type="search" name="q" placeholder={zh ? "搜索名称、任务或作者" : "Search name, task, or author"} />
+    <button type="submit">{zh ? "搜索" : "Search"}</button>
+  </form>
+
+  <section class="section" id="categories">
+    <h2>{zh ? "按任务分类" : "Browse by task"}</h2>
+    <div class="grid cats">
+      {CATEGORIES.map((category) => {
+        const count = listingsInCategory(category.slug).length;
+        return (
+          <a class="card" href={categoryPath(locale, category.slug)}>
+            <h3>{zh ? category.name_zh : category.name_en}</h3>
+            <p class="count">{zh ? `${count} 个` : `${count}`}</p>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="section" id="collections">
+    <h2>{zh ? "场景合集" : "Collections"}</h2>
+    <div class="grid cards">
+      {COLLECTIONS.map((collection) => (
+        <a class="card" href={collectionPath(locale, collection.slug)}>
+          <h3>{zh ? collection.title_zh : collection.title_en}</h3>
+          <p>{zh ? collection.lede_zh : collection.lede_en}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>{zh ? "最近收录" : "Recently added"}</h2>
+    <div class="grid cards">
+      {recentListings(8).map((server) => <ServerCard server={server} locale={locale} />)}
+    </div>
+  </section>
+
+  <section class="section panel">
+    <h2>{zh ? "收录你的服务器" : "List your server"}</h2>
+    <p>
+      {zh
+        ? "用 Pull Request、Issue，或把一句话交给你的 Agent。数据文件使用 Apache-2.0。"
+        : "Open a pull request, file an issue, or hand one sentence to your agent. Data files are Apache-2.0."}
+    </p>
+    <a class="button" href={withLocale(locale, "/submit/")}>{zh ? "如何提交" : "How to submit"}</a>
+  </section>
+</Base>

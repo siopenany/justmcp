@@ -1,0 +1,20 @@
+{
+  "name": "AlchemyAgent",
+  "repo": "https://github.com/alchemyleads-seo/alchemyagent-claude-plugin",
+  "summary_en": "Read-only SEO and AI search checks: AI crawler access, what AI sees, speed, schema, brand entity.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.alchemyagent.ai/mcp"
+  },
+  "registry_name": "ai.alchemyagent/alchemyagent",
+  "thin": true,
+  "status": "active",
+  "added": "2026-11-26"
+}

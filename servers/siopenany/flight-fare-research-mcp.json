@@ -1,0 +1,112 @@
+{
+  "name": "Flight Fare Research MCP",
+  "name_zh": "指定航线与日期的 Google Flights 行程和报价调研 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/flight-fare-research-mcp",
+  "summary_en": "Research available Google Flights itineraries and fare quotes for supplied routes and dates.",
+  "summary_zh": "查询指定航线与日期的 Google Flights 行程和报价调研。",
+  "description_en": "Research available Google Flights itineraries and fare quotes for supplied routes and dates. Use it for Comparing like-for-like fares for a known route and departure date; Separating nonstop and connecting itineraries under the same passenger and cabin assumptions; Keeping quote currency and collection context beside each option.",
+  "description_zh": "查询指定航线与日期的 Google Flights 行程和报价调研。适合：比较已知航线与出发日期的同口径报价；在相同乘客与舱位条件下区分直飞和中转方案；为每个候选保留报价币种与采集背景。",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "flight search",
+    "flight research",
+    "airfare",
+    "travel",
+    "airfare research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/flight-fare-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/flight-fare-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_flights",
+      "description": "Search flights"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Compare flight-search observations for a supplied route and departure date.",
+    "Search my route and date in a chosen currency and compare the returned nonstop and connecting options.",
+    "Compare like-for-like passenger and cabin settings; identify price components left unconfirmed by the response.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "比较指定航线与出发日期的航班搜索观察。",
+    "按选定币种搜索我的航线与日期，对比返回的直飞与中转方案。",
+    "在相同乘客和舱位条件下比较，标明响应无法确定的价格组成。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations and filters absent from Tools Reference; coverage limits are stated below."
+  ],
+  "limits_zh": [
+    "工具参考未开放的操作和筛选；覆盖限制见下文。"
+  ],
+  "faq": [
+    {
+      "q": "Can this confirm a ticket or monitor an airport?",
+      "a": "No. searchflights compares fare observations. Use the booking provider to confirm a ticket and a separate airport-status tool for operations.",
+      "q_zh": "能确认出票或监控机场吗？",
+      "a_zh": "不能。searchflights 用于比较报价观察；出票由预订方确认，运行状态使用独立航班状态工具。"
+    },
+    {
+      "q": "Which settings must match across fare comparisons?",
+      "a": "Keep origin, destination and depart aligned, plus passenger counts, cabin, currency and relevant stop filters. A cheaper result under different assumptions is not the same itinerary offer.",
+      "q_zh": "比较报价时哪些条件必须一致？",
+      "a_zh": "统一 origin、destination、depart，以及人数、舱位、币种和相关经停条件。条件不同的低价不能当作同一行程报价。"
+    },
+    {
+      "q": "Do I need a platform account or cookies?",
+      "a": "This MCP uses OPENANYAPIKEY for data requests and does not take your personal platform login or browser cookies. Its exposed read-only scope still applies.",
+      "q_zh": "需要平台账号或 Cookie 吗？",
+      "a_zh": "本 MCP 的数据请求使用 OPENANYAPIKEY，不接收个人平台登录或浏览器 Cookie；工具已开放的只读范围仍然适用。"
+    },
+    {
+      "q": "What is charged, and how can I start without a key?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. The 3 utilities are free and keyless; 1 data tool follows current OpenAny pricing via gettoolinfo. Client model costs are separate.",
+      "q_zh": "哪些操作收费，无 Key 如何开始？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费，3 个辅助工具免费免 Key；1 个数据工具通过 gettoolinfo 查看当前 OpenAny 价格，客户端模型费用另计。"
+    },
+    {
+      "q": "Which client and export setup should I use?",
+      "a": "Use a local stdio MCP client; the JSON example is for mcpServers hosts. Load getworkflow with language: \"en\" for English. Your client handles analysis and available Markdown/CSV export; keep missing fields unknown.",
+      "q_zh": "客户端和文件导出如何配置？",
+      "a_zh": "使用本地 stdio MCP 客户端；示例 JSON 适用于 mcpServers 宿主。英文指南通过 getworkflow 传 language: \"en\"。客户端负责分析和可用的 Markdown / CSV 导出，缺失字段保留未知。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/flight-fare-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/flight-fare-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

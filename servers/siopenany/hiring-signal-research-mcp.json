@@ -1,0 +1,116 @@
+{
+  "name": "Hiring Signal Research MCP",
+  "name_zh": "公司招聘与业务变化信号研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/hiring-signal-research-mcp",
+  "summary_en": "Research company hiring signals and available public business changes.",
+  "summary_zh": "查询公司招聘与业务变化信号研究。",
+  "description_en": "Research company hiring signals and available public business changes. Use it for Search jobs to locate relevant observed hiring records; Get company events to check a confirmed company's dated public events; comparing collected records with their object, time and field-coverage context.",
+  "description_zh": "查询公司招聘与业务变化信号研究。适合：搜索职位记录，用于定位相关招聘观察记录；读取公司事件，用于核查已确认公司带日期的公开事件；比较已收集记录的对象、时间和字段覆盖，明确缺失信息。",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "hiring signals",
+    "company research",
+    "job data",
+    "sales intelligence",
+    "company events"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/hiring-signal-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/hiring-signal-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_jobs",
+      "description": "Search jobs"
+    },
+    {
+      "name": "get_company_events",
+      "description": "Get company events"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Compare job-listing observations with a supplied company's public events.",
+    "Use the domain I provide to inspect company events and compare them with a relevant job-listing sample.",
+    "Separate new postings, duplicates and company events before suggesting follow-up research.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "将职位列表观察与指定公司公开事件对照。",
+    "使用我提供的域名查看公司事件，并与相关职位样本对照。",
+    "先区分新职位、重复记录和公司事件，再提出后续研究。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchjobs requires a deliberate choice of the supported inputs; getcompanyevents requires companyidordomain. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchjobs 需要 按具体任务选择已支持的输入；getcompanyevents 需要 companyidordomain。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Company ID / domain; Job or event source; Date before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐公司 ID / 域名、职位或事件来源、日期。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "LinkedIn job postings and classified company news are separate signals; LinkedIn company IDs and company-event domains are different namespaces and are never resolved implicitly; a posting describes an advertised role; growth, headcount and actual hiring intent remain unverified. Match the supplied company domain, date window and job location. Contact discovery and outreach are excluded.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "招聘数量不直接等于增长或购买意向；不自动外联 岗位按 LinkedIn company ID 筛选，事件按独立公司 ID/domain 查询；两类标识不自动转换。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；2 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/hiring-signal-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/hiring-signal-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

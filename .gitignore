@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+public/schema/
+public/submit.md
+*.log
+.DS_Store
+.env
+.env.*
+data/tmp-registry.json

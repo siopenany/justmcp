@@ -1,0 +1,116 @@
+{
+  "name": "Solana Token Risk Research MCP",
+  "name_zh": "Solana 代币公开风险指标与报告核查 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/solana-token-risk-research-mcp",
+  "summary_en": "Research Solana token-security flags and available token risk reports.",
+  "summary_zh": "查询 Solana 代币公开风险指标与报告核查。",
+  "description_en": "Research Solana token-security flags and available token risk reports. Use it for Get token security to inspect security signals for the exact mint; Get token report to compare a distinct report without merging methodologies; comparing collected records with their object, time and field-coverage context.",
+  "description_zh": "查询 Solana 代币公开风险指标与报告核查。适合：读取代币安全信号，用于查看精确 mint 的安全信号；读取代币风险报告，用于对照另一报告而不合并方法；比较已收集记录的对象、时间和字段覆盖，明确缺失信息。",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "solana",
+    "token security",
+    "contract research",
+    "risk reports",
+    "token research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/solana-token-risk-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/solana-token-risk-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_token_security",
+      "description": "Get token security"
+    },
+    {
+      "name": "get_token_report",
+      "description": "Get token report"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Compare available risk observations for a supplied Solana mint.",
+    "Inspect my Solana mint and show where the two report methodologies differ.",
+    "Treat absent flags as missing evidence rather than proof of token safety.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "比较指定 Solana mint 的可用风险观察。",
+    "检查我提供的 Solana mint，说明两类报告方法的差别。",
+    "将缺少标志视为尚无证据，而不是代币安全证明。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "gettokensecurity requires contractaddresses; gettokenreport requires id. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "gettokensecurity 需要 contractaddresses；gettokenreport 需要 id。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Mint; Report source / time; Method before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐 Mint、报告来源 / 时间、方法。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Solana token-address reports from two distinct methodologies remain separate tools. Report unflagged fields as unflagged, leaving safety unresolved; match the exact mint and report time. No wallet interaction or token transaction.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "当前仅 Solana；不同风险报告不自动视为可互换；报告不保证安全或构成投资结论。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；2 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/solana-token-risk-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/solana-token-risk-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

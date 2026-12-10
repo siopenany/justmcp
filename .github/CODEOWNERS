@@ -1,0 +1,6 @@
+# Maintainers review every change. Listing authors can be added per directory
+# when they ask to review updates to their own file, for example:
+# servers/acme/ @acme
+
+* @siopenany
+servers/siopenany/ @siopenany

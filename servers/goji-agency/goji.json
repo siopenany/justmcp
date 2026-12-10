@@ -1,0 +1,19 @@
+{
+  "name": "goji",
+  "repo": "https://github.com/goji-agency/goji-mcp",
+  "summary_en": "Read answers on AEO, SEO, web and brand from GOJI's published material. Melbourne, Australia.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.goji.agency/mcp"
+  },
+  "registry_name": "agency.goji/goji",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-13"
+}

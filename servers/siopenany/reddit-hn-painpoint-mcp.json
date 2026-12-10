@@ -1,0 +1,130 @@
+{
+  "name": "Reddit & Hacker News Pain-Point & Product Discovery MCP",
+  "name_zh": "Reddit 与 Hacker News 痛点研究及产品机会发现 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/reddit-hn-painpoint-mcp",
+  "summary_en": "Read Reddit and Hacker News discussion search and comment retrieval for pain-point discovery.",
+  "summary_zh": "查询 Reddit 与 Hacker News 痛点研究及产品机会发现。",
+  "description_en": "Reddit and Hacker News discussion search and comment retrieval for pain-point discovery. Use it for Cross-community customer-problem and feature-request research; Reading selected Reddit threads and Hacker News story comments with source context; Evidence-backed opportunity briefs in Claude or Cursor without Reddit OAuth setup.",
+  "description_zh": "查询 Reddit 与 Hacker News 痛点研究及产品机会发现。适合：跨社区研究客户问题和功能诉求；保留来源上下文，阅读选定 Reddit 讨论和 Hacker News 帖子评论；无需配置 Reddit OAuth，在 Claude 或 Cursor 中整理有证据的机会简报。",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "reddit",
+    "hacker news",
+    "pain points",
+    "feature requests",
+    "customer feedback"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/reddit-hn-painpoint-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/reddit-hn-painpoint-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_reddit_posts",
+      "description": "Searches Reddit discussions and retrieves available metadata"
+    },
+    {
+      "name": "get_reddit_comments",
+      "description": "Reads comments and available post info for one Reddit discussion URL"
+    },
+    {
+      "name": "search_hn_discussions",
+      "description": "Searches Hacker News; tags can select stories or comments"
+    },
+    {
+      "name": "get_hn_comments",
+      "description": "Reads available comments for one Hacker News story ID"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Returns the current input schema, pricing, and limits for a data tool."
+    },
+    {
+      "name": "get_workflow",
+      "description": "Loads a bilingual research guide and output templates"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Discovers related OpenAny capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Search Reddit for recent complaints about project-management tools; keep dates and original discussion links.",
+    "Read these Reddit discussion URLs and identify feature requests, workarounds, and disagreements.",
+    "Find related Hacker News discussions on CI/CD billing pain points and compare the evidence with the Reddit sample.",
+    "Cluster recurring complaints from these threads into an opportunity brief with hypotheses, counterevidence, and validation steps.",
+    "Use only the research notes I supplied to draft an opportunity brief; do not fetch new data."
+  ],
+  "example_prompts_zh": [
+    "搜索 Reddit 上近期关于项目管理工具的抱怨，保留日期和原始讨论链接。",
+    "阅读这些 Reddit 讨论 URL，识别功能诉求、应对办法和不同意见。",
+    "查找 Hacker News 上与 CI/CD 计费痛点相关的讨论，并与 Reddit 样本中的证据比较。",
+    "将这些讨论中反复出现的抱怨聚类，形成包含假设、反证和验证步骤的机会简报。",
+    "仅使用我提供的调研笔记起草机会简报，不获取新数据。"
+  ],
+  "limits_en": [
+    "Representative market sizing or proving willingness to pay from thread counts.",
+    "Posting, voting, messaging, or modifying community accounts.",
+    "Complete subreddit collection or automatic traversal of every comment tree."
+  ],
+  "limits_zh": [
+    "通过讨论数量估计具有代表性的市场规模或证明付费意愿。",
+    "发帖、投票、发送消息或修改社区账号。",
+    "采集整个 subreddit，或自动遍历全部评论树。"
+  ],
+  "faq": [
+    {
+      "q": "How much does reddit-hn-painpoint-mcp cost?",
+      "a": "The open-source MCP package is free to use, with no MCP subscription fee. Its 3 utility tools are free and require no API key; its 4 data tools use the selected OpenAny API's current pricing and billing units. Inspect gettoolinfo before data calls; charges can depend on the API and quantity. Your client's LLM usage is separate.",
+      "q_zh": "reddit-hn-painpoint-mcp 如何收费？",
+      "a_zh": "开源 MCP 包免费使用，无需支付 MCP 订阅费。3 个辅助工具免费且无需 API Key；4 个数据工具按所选 OpenAny API 的当前价格和计费单位收费。调用前通过 gettoolinfo 查看价格；费用可能取决于 API 和数量。客户端自身的 LLM 用量另计。"
+    },
+    {
+      "q": "Can it post replies or validate demand automatically?",
+      "a": "No. It reads discussion evidence for client-side analysis; it does not post, vote, message users, or establish demand without further validation.",
+      "q_zh": "能自动回复或验证市场需求吗？",
+      "a_zh": "不能。它读取讨论证据供客户端分析，不发帖、不投票、不联系用户；需求结论仍需进一步验证。"
+    },
+    {
+      "q": "Does it work with Cursor, Claude Desktop, and Claude Code?",
+      "a": "Yes. It uses standard local stdio MCP. Clients using mcpServers can use the configuration above; other hosts can register the same npx command, arguments, and OPENANYAPIKEY through their MCP settings or CLI.",
+      "q_zh": "支持 Cursor、Claude Desktop 和 Claude Code 吗？",
+      "a_zh": "支持。本服务采用标准本地 stdio MCP。采用 mcpServers 格式的客户端可使用上方配置；其他宿主可通过各自的 MCP 设置或 CLI 注册相同的 npx 命令、参数及 OPENANYAPIKEY。"
+    },
+    {
+      "q": "Do I need Reddit or Hacker News API credentials?",
+      "a": "No. Data requests authenticate with OPENANYAPIKEY only—no Reddit OAuth setup or scraping cookies are required.",
+      "q_zh": "需要 Reddit 或 Hacker News API 凭据吗？",
+      "a_zh": "不需要。数据请求仅使用 OPENANYAPIKEY 鉴权，无需配置 Reddit OAuth 或抓取 Cookie。"
+    },
+    {
+      "q": "Can I try it without an OpenAny API key?",
+      "a": "Yes. Omit the env block to inspect live schemas and pricing via gettoolinfo, load bilingual guides via getworkflow, and search related APIs via searchopenanycapabilities.",
+      "q_zh": "可以不填 OpenAny API Key 试用吗？",
+      "a_zh": "可以。省略 env 配置块后，可通过 gettoolinfo 查看实时 Schema 和价格，通过 getworkflow 加载双语指南，并通过 searchopenanycapabilities 搜索相关 API。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/reddit-hn-painpoint-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/reddit-hn-painpoint-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

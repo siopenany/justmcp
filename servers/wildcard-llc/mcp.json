@@ -1,0 +1,19 @@
+{
+  "name": "BnBGenius MCP for Airbnb hosts",
+  "repo": "https://github.com/wildcard-llc/bnbgenius-mcp",
+  "summary_en": "Read ask your AI about your Airbnb and VRBO listings, bookings, guest messages and reviews. Read-only.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://my.bnbgenius.ai/mcp"
+  },
+  "registry_name": "ai.bnbgenius/mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-10-21"
+}

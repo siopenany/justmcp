@@ -1,0 +1,116 @@
+{
+  "name": "PC Component Research MCP",
+  "name_zh": "电脑配件规格与公开组合比较 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/pc-component-research-mcp",
+  "summary_en": "Research PC component listings and available specification information.",
+  "summary_zh": "查询电脑配件规格与公开组合比较。",
+  "description_en": "Research PC component listings and available specification information. Use it for Search components to find category-specific component candidates; Get component to check returned details without filling absent price/specification sections; comparing collected records with their object, time and field-coverage context.",
+  "description_zh": "查询电脑配件规格与公开组合比较。适合：搜索电脑配件，用于发现指定类别的配件候选；读取配件详情，用于核对返回详情而不补造价格或规格；比较已收集记录的对象、时间和字段覆盖，明确缺失信息。",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "pcpartpicker",
+    "pc components",
+    "hardware research",
+    "pc building",
+    "component specifications"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/pc-component-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/pc-component-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_components",
+      "description": "Search components"
+    },
+    {
+      "name": "get_component",
+      "description": "Get component"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Research PC component records within a supplied category and country.",
+    "Search my component category and country, then compare only selected IDs and returned fields.",
+    "Do not treat a compatibility filter or component record as full-system validation.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "在指定类别与国家内研究电脑配件记录。",
+    "按配件类别和国家搜索，只比较选中 ID 和实际返回字段。",
+    "不把兼容性筛选或单件记录当作整机验证。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchcomponents requires category; getcomponent requires id. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchcomponents 需要 category；getcomponent 需要 id。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Component ID; Country / category; Socket / units before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐配件 ID、国家 / 类别、接口 / 单位。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Read component listings and a supplied component ID with country context. A compatibility filter is not a full build validation; preserve sockets, units, prices and dates. No purchase or guaranteed system compatibility.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "不保证整机兼容、实时库存或最终装机成本。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；2 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/pc-component-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/pc-component-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

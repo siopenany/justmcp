@@ -1,0 +1,124 @@
+{
+  "name": "Competitor SEO, Keyword Gap & Backlink Research MCP",
+  "name_zh": "竞品 SEO、关键词差距与外链研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/competitor-seo-research-mcp",
+  "summary_en": "Pull ranked keywords, backlink summaries and keyword metrics for any domain to run competitor keyword-gap analysis in Claude or Cursor.",
+  "summary_zh": "查询任意域名的排名关键词、外链概览和关键词指标，在 Claude、Cursor 中做竞品关键词差距分析。",
+  "description_en": "Domain ranked keywords, backlink summaries, and keyword metrics. Use it for Competitor ranked-keyword samples under consistent market and language settings; Domain backlink-summary comparisons and shortlist keyword-metric research; Prioritized, source-backed content plans in Claude or Cursor.",
+  "description_zh": "查询竞品 SEO、关键词差距与外链研究。适合：在一致市场和语言设置下获取竞品排名关键词样本；比较域名外链概览，研究候选关键词指标；在 Claude 或 Cursor 中整理有来源、按优先级排列的内容计划。",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "competitor keyword gap",
+    "keyword research",
+    "backlink comparison"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/competitor-seo-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/competitor-seo-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_ranked_keywords",
+      "description": "Fetches available ranked keywords and metrics for a domain"
+    },
+    {
+      "name": "get_backlink_summary",
+      "description": "Fetches available backlink summary for a domain"
+    },
+    {
+      "name": "get_keyword_metrics",
+      "description": "Fetches available metrics for a non-empty array of keywords"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Returns the current input schema, pricing, and limits for a data tool."
+    },
+    {
+      "name": "get_workflow",
+      "description": "Loads a bilingual SEO task guide and output templates"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Discovers related OpenAny APIs and models without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Compare these two domains in the same market. Separate shared keywords from terms missing in our returned sample, and exclude our brand terms.",
+    "Compare these domains' backlink summaries with includesubdomains: true. Report link count and referring-domain count separately.",
+    "Use this keyword shortlist to draft a content plan. Fetch keyword metrics only where needed and keep missing values unknown.",
+    "Build a competitor SEO brief for competitor.com and export the keyword gap table to CSV.",
+    "Use only the SEO exports I supplied to draft a competitor brief; do not collect new data."
+  ],
+  "example_prompts_zh": [
+    "在相同市场比较这两个域名，区分共同关键词和我方返回样本中缺失的词，并排除我们的品牌词。",
+    "使用 includesubdomains: true 比较这些域名的外链概览，分别报告链接数和引用域名数。",
+    "根据这份关键词短名单起草内容计划。仅在必要时获取关键词指标，缺失值保留为未知。",
+    "为 competitor.com 编写竞品 SEO 简报，并将关键词差距表导出为 CSV。",
+    "仅使用我提供的 SEO 导出文件起草竞品简报，不采集新数据。"
+  ],
+  "limits_en": [
+    "A full-site crawl, complete backlink export, or guaranteed traffic/ranking gains.",
+    "Publishing pages, changing links, or modifying search-engine accounts.",
+    "Treating sample gaps as proof that a domain never ranks for a term."
+  ],
+  "limits_zh": [
+    "全站抓取、完整外链导出或保证流量/排名增长。",
+    "发布页面、修改链接或操作搜索引擎账号。",
+    "将样本中的缺词视为某域名从未获得该词排名的证明。"
+  ],
+  "faq": [
+    {
+      "q": "How much does competitor-seo-research-mcp cost?",
+      "a": "The open-source MCP package is free to use, with no MCP subscription fee. Its 3 utility tools are free and require no API key; its 3 data tools use the selected OpenAny API's current pricing and billing units. Inspect gettoolinfo before data calls; charges can depend on the API and quantity. Your client's LLM usage is separate.",
+      "q_zh": "competitor-seo-research-mcp 如何收费？",
+      "a_zh": "开源 MCP 包免费使用，无需支付 MCP 订阅费。3 个辅助工具免费且无需 API Key；3 个数据工具按所选 OpenAny API 的当前价格和计费单位收费。调用前通过 gettoolinfo 查看价格；费用可能取决于 API 和数量。客户端自身的 LLM 用量另计。"
+    },
+    {
+      "q": "Does it crawl a whole site or automatically improve rankings?",
+      "a": "No. It reads keyword samples, backlink summaries, and keyword metrics; your agent plans content, while crawling, publishing, and ranking measurement require separate work.",
+      "q_zh": "会抓取整个网站或自动提升排名吗？",
+      "a_zh": "不会。它读取关键词样本、外链概览和关键词指标；Agent 负责内容规划，抓取、发布和排名测量需要另行完成。"
+    },
+    {
+      "q": "Does it work with Cursor, Claude Desktop, and Claude Code?",
+      "a": "Yes. It uses standard local stdio MCP. Clients using mcpServers can use the configuration above; other hosts can register the same npx command, arguments, and OPENANYAPIKEY through their MCP settings or CLI.",
+      "q_zh": "支持 Cursor、Claude Desktop 和 Claude Code 吗？",
+      "a_zh": "支持。本服务采用标准本地 stdio MCP。采用 mcpServers 格式的客户端可使用上方配置；其他宿主可通过各自的 MCP 设置或 CLI 注册相同的 npx 命令、参数及 OPENANYAPIKEY。"
+    },
+    {
+      "q": "Do I need a separate SEO platform subscription?",
+      "a": "No. Data requests authenticate with OPENANYAPIKEY on a pay-per-call basis, and each data tool supports an optional maxcostusd cap per request.",
+      "q_zh": "需要另行订阅 SEO 平台吗？",
+      "a_zh": "不需要。数据请求通过 OPENANYAPIKEY 鉴权并按次计费，每个数据工具均支持可选的单次请求 maxcostusd 上限。"
+    },
+    {
+      "q": "What SEO data can it fetch for competitor and keyword gap analysis?",
+      "a": "Domain ranked keywords (getrankedkeywords), domain backlink summaries (getbacklinksummary), and keyword metrics for a supplied shortlist (getkeywordmetrics).",
+      "q_zh": "竞品与关键词差距分析可以获取哪些 SEO 数据？",
+      "a_zh": "域名排名关键词（getrankedkeywords）、域名外链概览（getbacklinksummary），以及提供的关键词短名单指标（getkeywordmetrics）。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/competitor-seo-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/competitor-seo-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

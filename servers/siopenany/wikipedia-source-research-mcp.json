@@ -1,0 +1,120 @@
+{
+  "name": "Wikipedia Source Research MCP",
+  "name_zh": "百科条目、引用关系与背景研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/wikipedia-source-research-mcp",
+  "summary_en": "Research Wikipedia articles and available reference links for background briefs.",
+  "summary_zh": "查询百科条目、引用关系与背景研究。",
+  "description_en": "Research Wikipedia articles and available reference links for background briefs. Use it for Search articles to find the intended page rather than guessing its title; Get article to inspect the chosen article context; Get external links to collect external-source candidates for separate verification.",
+  "description_zh": "查询百科条目、引用关系与背景研究。适合：搜索百科文章，用于发现目标页面而不猜测标题；读取指定文章，用于查看选定条目背景；读取文章外部链接，用于收集待独立核实的外部来源。",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "wikipedia",
+    "encyclopedia",
+    "background research",
+    "source research",
+    "reference research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/wikipedia-source-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/wikipedia-source-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_articles",
+      "description": "Search articles"
+    },
+    {
+      "name": "get_article",
+      "description": "Get article"
+    },
+    {
+      "name": "get_external_links",
+      "description": "Get external links"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Research a topic's Wikipedia pages and available external-source links.",
+    "Find pages for my topic and list external references for the exact title I choose.",
+    "Distinguish article text from independently checked primary evidence.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "研究主题相关的维基百科页面和可用外部来源链接。",
+    "寻找主题页面，为我选中的精确标题列出外部参考。",
+    "区分条目文本与独立核查的一手证据。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searcharticles requires query; getarticle requires title; getexternallinks requires action, format, formatversion, redirects, prop, titles, ellimit. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searcharticles 需要 query；getarticle 需要 title；getexternallinks 需要 action, format, formatversion, redirects, prop, titles, ellimit。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Language / title; Page source; Available date before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐语言 / 标题、页面来源、可用日期。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Search English Wikipedia pages, read a title and list external links. Page IDs, titles and external-link continuations are distinct. An external link is not necessarily a citation supporting a claim; preserve page context and source dates.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "免费替代强；重要事实需核对原始来源。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/wikipedia-source-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/wikipedia-source-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

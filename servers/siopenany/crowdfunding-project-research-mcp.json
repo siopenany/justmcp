@@ -1,0 +1,116 @@
+{
+  "name": "Crowdfunding Project Research MCP",
+  "name_zh": "众筹项目、品类与项目进展研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/crowdfunding-project-research-mcp",
+  "summary_en": "Research crowdfunding projects and available campaign information.",
+  "summary_zh": "查询众筹项目、品类与项目进展研究。",
+  "description_en": "Research crowdfunding projects and available campaign information. Use it for Search projects to discover campaign candidates; List project updates to check dated statements from the selected project; comparing collected records with their object, time and field-coverage context.",
+  "description_zh": "查询众筹项目、品类与项目进展研究。适合：搜索众筹项目，用于发现项目候选；读取项目更新，用于核查选中项目带日期的声明；比较已收集记录的对象、时间和字段覆盖，明确缺失信息。",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "kickstarter",
+    "crowdfunding",
+    "product discovery",
+    "campaign research",
+    "project updates"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/crowdfunding-project-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/crowdfunding-project-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_projects",
+      "description": "Search projects"
+    },
+    {
+      "name": "list_project_updates",
+      "description": "List project updates"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Research crowdfunding project records and their published updates.",
+    "Find projects about my topic and inspect updates only for the project IDs I select.",
+    "Do not interpret funding totals as product quality or fulfillment guarantees.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "研究众筹项目记录与已发布更新。",
+    "查找主题项目，只查看我选择项目 ID 的更新。",
+    "不将筹资额解释为质量或履约保证。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchprojects requires a deliberate choice of the supported inputs; listprojectupdates requires id. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchprojects 需要 按具体任务选择已支持的输入；listprojectupdates 需要 id。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Project ID / source; Campaign claim; Funding observation before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐项目 ID / 来源、宣传说法、筹资观察。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Research crowdfunding discovery and public project updates. Project slug, funding target, pledged amount, campaign state and update date remain distinct; sample pledges do not establish future delivery or investment returns.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "筹资不等于交付、收入或持续需求。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；2 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/crowdfunding-project-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/crowdfunding-project-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

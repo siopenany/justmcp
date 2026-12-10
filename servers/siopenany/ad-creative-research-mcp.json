@@ -1,0 +1,128 @@
+{
+  "name": "Meta Ad Library & Google Ads Transparency Research MCP",
+  "name_zh": "Meta 广告资料库与 Google 广告透明度研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/ad-creative-research-mcp",
+  "summary_en": "Read Meta Ad Library search, creative details, video speech transcripts, and Google Ads Transparency lists.",
+  "summary_zh": "查询 Meta 广告资料库与 Google 广告透明度研究。",
+  "description_en": "Meta Ad Library search, creative details, video speech transcripts, and Google Ads Transparency lists. Use it for Public Meta and Google competitor-ad research with explicit advertiser and market context; Speech-transcript analysis and original creative briefs grounded in supplied product facts; Structured ad-reference tables in Claude or Cursor without supplying ad-account cookies.",
+  "description_zh": "查询 Meta 广告资料库与 Google 广告透明度研究。适合：按广告主与市场范围开展 Meta 和 Google 公开竞品广告调研；分析语音转录，依据真实产品事实起草原创创意简报；无需提供广告账号 Cookie，在 Claude 或 Cursor 中整理广告参考表。",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "meta ad library",
+    "google ads transparency",
+    "meta ads",
+    "facebook ads",
+    "google ads"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/ad-creative-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/ad-creative-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_meta_ads",
+      "description": "Searches public Meta Ad Library ads by keyword"
+    },
+    {
+      "name": "get_meta_ad",
+      "description": "Retrieves creative details for one Meta ad ID"
+    },
+    {
+      "name": "get_meta_ad_transcript",
+      "description": "Retrieves available speech transcription for a Meta video ad"
+    },
+    {
+      "name": "list_google_ads",
+      "description": "Lists public Google Ads Transparency ads for a known advertiser"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Returns the current input schema, pricing, and limits for a data tool."
+    },
+    {
+      "name": "get_workflow",
+      "description": "Loads a bilingual creative research guide and output templates"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Finds related OpenAny APIs and models without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Compare the ad messages in a small US sample for competitor-a.com and competitor-b.com. Keep platform and date scope beside every observation.",
+    "Search active US Meta video ads for 'standing desk', inspect 3 relevant ad IDs, and pull transcripts only for the video ads that match our angle.",
+    "List public Google YouTube and Search ads for competitor.com in US and group their recurring offers and CTAs.",
+    "Using only the ad references and product facts I pasted, draft three original creative angles and script outlines without fetching new data."
+  ],
+  "example_prompts_zh": [
+    "用少量美国广告样本比较 competitor-a.com 和 competitor-b.com 的表达方式，每项观察都注明平台和日期范围。",
+    "搜索美国正在投放的‘standing desk’Meta 视频广告，查看 3 个相关广告 ID，只为符合我们创意方向的视频广告提取转录。",
+    "列出 competitor.com 在 US 的 Google YouTube 和搜索公开广告，归纳反复出现的优惠与 CTA。",
+    "只使用我粘贴的广告参考和产品事实，写出 3 个原创创意角度及脚本大纲，不获取新数据。"
+  ],
+  "limits_en": [
+    "Launching campaigns, editing ads, or automating account actions.",
+    "Proving competitor spend, conversions, ROAS, or complete ad-library coverage.",
+    "Treating speech transcription as visual OCR or frame-by-frame video analysis."
+  ],
+  "limits_zh": [
+    "投放广告、修改广告或自动执行账号操作。",
+    "证明竞品花费、转化、ROAS 或完整广告库覆盖。",
+    "将语音转录当成视觉 OCR 或逐帧视频分析。"
+  ],
+  "faq": [
+    {
+      "q": "How much does ad-creative-research-mcp cost?",
+      "a": "The open-source MCP package is free to use, with no MCP subscription fee. Its 3 utility tools are free and require no API key; its 4 data tools use the selected OpenAny API's current pricing and billing units. Inspect gettoolinfo before data calls; charges can depend on the API and quantity. Your client's LLM usage is separate.",
+      "q_zh": "ad-creative-research-mcp 如何收费？",
+      "a_zh": "开源 MCP 包免费使用，无需支付 MCP 订阅费。3 个辅助工具免费且无需 API Key；4 个数据工具按所选 OpenAny API 的当前价格和计费单位收费。调用前通过 gettoolinfo 查看价格；费用可能取决于 API 和数量。客户端自身的 LLM 用量另计。"
+    },
+    {
+      "q": "Can this replace a campaign-management or ad-performance tool?",
+      "a": "No. It reads public ad references and available transcripts; it does not manage campaigns or establish spend, conversion, or ROAS metrics.",
+      "q_zh": "能替代广告投放管理或广告效果工具吗？",
+      "a_zh": "不能。它读取公开广告参考和可用转录，不管理广告系列，也不能据此确定花费、转化或 ROAS。"
+    },
+    {
+      "q": "Does it work with Cursor, Claude Desktop, and Claude Code?",
+      "a": "Yes. It uses standard local stdio MCP. Clients using mcpServers can use the configuration above; other hosts can register the same npx command, arguments, and OPENANYAPIKEY through their MCP settings or CLI.",
+      "q_zh": "支持 Cursor、Claude Desktop 和 Claude Code 吗？",
+      "a_zh": "支持。本服务采用标准本地 stdio MCP。采用 mcpServers 格式的客户端可使用上方配置；其他宿主可通过各自的 MCP 设置或 CLI 注册相同的 npx 命令、参数及 OPENANYAPIKEY。"
+    },
+    {
+      "q": "Which ad platforms are supported?",
+      "a": "Public Meta Ad Library (keyword ad search, creative details, and Meta video ad speech transcripts) and Google Ads Transparency (advertiser ad lists across Google Search, YouTube, Shopping, Play, and Maps).",
+      "q_zh": "支持哪些广告平台？",
+      "a_zh": "支持公开的 Meta Ad Library（关键词搜索、创意详情、视频广告语音转录）及 Google Ads Transparency（Google Search、YouTube、Shopping、Play、Maps 的广告主广告列表）。"
+    },
+    {
+      "q": "Do I need a Meta or Google Ads account?",
+      "a": "No. Data requests authenticate with OPENANYAPIKEY only—no Meta/Google ad account login or browser cookies are required.",
+      "q_zh": "需要 Meta 或 Google Ads 账户吗？",
+      "a_zh": "不需要。数据请求只用 OPENANYAPIKEY 鉴权，无需登录 Meta／Google 广告账户，也无需浏览器 Cookie。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/ad-creative-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/ad-creative-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

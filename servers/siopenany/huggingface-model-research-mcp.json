@@ -1,0 +1,120 @@
+{
+  "name": "Huggingface Model Research MCP",
+  "name_zh": "模型卡、数据集与公开模型比较 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/huggingface-model-research-mcp",
+  "summary_en": "Research Hugging Face model and dataset metadata for model selection briefs.",
+  "summary_zh": "查询模型卡、数据集与公开模型比较。",
+  "description_en": "Research Hugging Face model and dataset metadata for model selection briefs. Use it for Search models to find relevant model candidates; Get model to check a selected model's metadata; Get dataset to keep dataset records separate from model claims.",
+  "description_zh": "查询模型卡、数据集与公开模型比较。适合：搜索模型，用于发现相关模型候选；读取模型资料，用于核查选中模型元数据；读取数据集资料，用于区分数据集记录与模型说法。",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "huggingface",
+    "model research",
+    "model cards",
+    "datasets",
+    "model discovery"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/huggingface-model-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/huggingface-model-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_models",
+      "description": "Search models"
+    },
+    {
+      "name": "get_model",
+      "description": "Get model"
+    },
+    {
+      "name": "get_dataset",
+      "description": "Get dataset"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Research model and dataset metadata for an ML shortlist.",
+    "Find models for my task and inspect only the exact IDs I select.",
+    "Compare metadata without claiming tested inference quality or license clearance.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "研究模型和数据集元数据，形成机器学习候选清单。",
+    "寻找适合我任务的模型，只查看我选中的精确 ID。",
+    "比较元数据，不声称已测试推理质量或完成许可核准。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchmodels requires a deliberate choice of the supported inputs; getmodel requires id; getdataset requires id. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchmodels 需要 按具体任务选择已支持的输入；getmodel 需要 id；getdataset 需要 id。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Model / dataset ID; Task; License before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐模型 / 数据集 ID、任务、许可。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Model and dataset metadata use separate repository IDs. Preserve revision, license, gating and card context; metadata does not grant download access, establish commercial rights or benchmark performance.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "模型卡声明不等于本机实测；不自动下载运行模型。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/huggingface-model-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/huggingface-model-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

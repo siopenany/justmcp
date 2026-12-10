@@ -1,0 +1,62 @@
+{
+  "name": "Cortex RMCP",
+  "repo": "https://github.com/dinglebear-ai/cortex",
+  "summary_en": "Read self-hosted homelab log intelligence over MCP, CLI, and REST with SQLite/FTS.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@dinglebear/cortex",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@dinglebear/cortex"
+    ],
+    "env": [
+      {
+        "name": "CORTEX_HOME",
+        "secret": false,
+        "description": "Optional Cortex home directory containing configuration and local SQLite data."
+      },
+      {
+        "name": "CORTEX_TOKEN",
+        "secret": true,
+        "description": "Optional bearer token for Cortex MCP HTTP mode; also used by some shared configs."
+      },
+      {
+        "name": "CORTEX_API_TOKEN",
+        "secret": true,
+        "description": "Bearer token for Cortex REST API routes when running daemon/API mode."
+      },
+      {
+        "name": "CORTEX_RMCP_VERSION",
+        "secret": false,
+        "description": "Optional GitHub release tag override for the downloaded Cortex binary."
+      },
+      {
+        "name": "CORTEX_RMCP_REPO",
+        "secret": false,
+        "description": "Optional GitHub owner/repo override for release asset downloads."
+      },
+      {
+        "name": "CORTEX_RMCP_RELEASE_BASE_URL",
+        "secret": false,
+        "description": "Optional release download base URL override."
+      },
+      {
+        "name": "RUST_LOG",
+        "secret": false,
+        "description": "Tracing filter for Cortex logs."
+      }
+    ]
+  },
+  "registry_name": "ai.dinglebear/cortex",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-10"
+}

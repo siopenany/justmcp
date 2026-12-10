@@ -1,0 +1,128 @@
+{
+  "name": "Dependency Risk Research MCP",
+  "name_zh": "软件依赖风险调研 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/dependency-risk-research-mcp",
+  "summary_en": "Research package metadata, releases and known vulnerability records for dependency risk reviews.",
+  "summary_zh": "查询软件依赖风险调研。",
+  "description_en": "Research package metadata, releases and known vulnerability records for dependency risk reviews. Use it for Read package registry metadata to establish package identity before vulnerability checks; Read Maven artifact metadata to preserve Maven coordinates and version context; Query known vulnerabilities for a package version or commit to check known advisories against the supplied version.",
+  "description_zh": "查询软件依赖风险调研。适合：读取包注册表元数据，用于查询漏洞前建立包身份；读取 Maven 构件元数据，用于保留 Maven 坐标与版本背景；按版本或 commit 查询漏洞，用于核对已知通告对指定版本的适用性。",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "dependency risk",
+    "package research",
+    "npm",
+    "pypi",
+    "vulnerability research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/dependency-risk-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/dependency-risk-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_package",
+      "description": "Read package registry metadata"
+    },
+    {
+      "name": "get_maven_artifact",
+      "description": "Read Maven artifact metadata"
+    },
+    {
+      "name": "query_vulnerabilities",
+      "description": "Query known vulnerabilities for a package version or commit"
+    },
+    {
+      "name": "get_vulnerability",
+      "description": "Read one indexed vulnerability advisory"
+    },
+    {
+      "name": "batch_query_vulnerabilities",
+      "description": "Query a bounded batch of package versions"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Review metadata and known vulnerability evidence for the package versions I supply.",
+    "Inspect my dependency shortlist, match exact versions to known advisories, and mark packages with no returned advisory as unresolved rather than safe.",
+    "Compare two supplied package versions using the same ecosystem and advisory scope; retain the exact affected-range evidence.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "审查我提供的软件包版本的元数据与已知漏洞证据。",
+    "检查我的依赖清单，将精确版本与已知通告匹配；没有返回通告的包标为尚无发现，不写成安全。",
+    "在相同生态和漏洞范围内比较两个指定版本，保留受影响范围证据。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "getpackage requires request; getmavenartifact requires id; queryvulnerabilities requires request. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "getpackage 需要 request；getmavenartifact 需要 id；queryvulnerabilities 需要 request。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Ecosystem / package; Version / commit; Advisory ID before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐生态 / 包、版本 / commit、漏洞 ID。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Package metadata, Maven artifacts and vulnerability advisories are separate evidence groups. Match ecosystem, package and version. Use commit or version as documented; absence of an advisory is not a security guarantee. Batches are limited locally to 20 queries.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "精确匹配生态、包名和版本；查无漏洞不等于安全；元数据和漏洞工具独立执行，不自动升级依赖。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 5 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；5 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/dependency-risk-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/dependency-risk-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

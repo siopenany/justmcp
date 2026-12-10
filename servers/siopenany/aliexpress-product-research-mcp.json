@@ -1,0 +1,116 @@
+{
+  "name": "AliExpress Product Research MCP",
+  "name_zh": "AliExpress 商品搜索与商品资料比较 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/aliexpress-product-research-mcp",
+  "summary_en": "Research AliExpress product search results and available product information.",
+  "summary_zh": "查询 AliExpress 商品搜索与商品资料比较。",
+  "description_en": "Research AliExpress product search results and available product information. Use it for Search products to discover relevant product candidates; Get product to verify the selected product and price context; comparing collected records with their object, time and field-coverage context.",
+  "description_zh": "查询 AliExpress 商品搜索与商品资料比较。适合：搜索 AliExpress 商品，用于发现相关商品候选；读取商品详情，用于核对选中商品与价格背景；比较已收集记录的对象、时间和字段覆盖，明确缺失信息。",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "aliexpress",
+    "product research",
+    "cross border ecommerce",
+    "product comparison",
+    "sourcing"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/aliexpress-product-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/aliexpress-product-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_products",
+      "description": "Source-dependent; backup records may include itemId, title, itemUrl, averageStarRate."
+    },
+    {
+      "name": "get_product",
+      "description": "Get product"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Compare AliExpress product candidates for a specified sourcing need.",
+    "Search my product keyword and compare the selected product details without adding review or sales claims.",
+    "Compare returned prices only after matching variants and currency.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "为指定寻源需求比较 AliExpress 商品候选。",
+    "搜索我的商品关键词，比较选中商品详情，不添加评论或销量说法。",
+    "匹配规格和币种后再比较返回价格。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "searchproducts requires request; getproduct requires request. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "searchproducts 需要 request；getproduct 需要 request。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Product reference; Market / variant; Price / currency before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐商品标识、市场 / 规格、价格 / 币种。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Product search and known-product details only. Keep market, currency, variants and collection time separate; no reviews, verified sales or profit projections are included.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "地区价格和变体需核对；不提供利润保证；当前不承诺评论工具。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；2 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/aliexpress-product-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/aliexpress-product-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

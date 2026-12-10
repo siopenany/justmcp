@@ -1,0 +1,120 @@
+{
+  "name": "Movie Streaming Research MCP",
+  "name_zh": "影视资料与地区播放平台研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/movie-streaming-research-mcp",
+  "summary_en": "Research film metadata and available regional streaming listings.",
+  "summary_zh": "查询影视资料与地区播放平台研究。",
+  "description_en": "Research film metadata and available regional streaming listings. Use it for Get streaming title to inspect a title in explicit regions; List new offers to observe newly listed offers; Get imdb title to check IMDb context without assuming shared IDs.",
+  "description_zh": "查询影视资料与地区播放平台研究。适合：读取作品播放渠道，用于查看作品在明确地区的渠道；读取新增播放报价，用于观察新增播放报价；读取 IMDb 作品资料，用于核对 IMDb 背景而不假设 ID 通用。",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "imdb",
+    "justwatch",
+    "movie research",
+    "streaming availability",
+    "viewing options"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/movie-streaming-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/movie-streaming-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_streaming_title",
+      "description": "Get streaming title"
+    },
+    {
+      "name": "list_new_offers",
+      "description": "List new offers"
+    },
+    {
+      "name": "get_imdb_title",
+      "description": "Get imdb title"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Research streaming availability for specified titles and countries.",
+    "Check the titles I identify for my country and inspect recent offers separately.",
+    "Do not equate historical offer records with current playback or subscription rights.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "研究指定影视作品在目标国家的播放渠道。",
+    "按我的国家检查指定作品，另外查看近期播放报价。",
+    "不把历史报价记录等同于当前播放或订阅权限。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "getstreamingtitle requires a deliberate choice of the supported inputs; listnewoffers requires a deliberate choice of the supported inputs; getimdbtitle requires id. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "getstreamingtitle 需要 按具体任务选择已支持的输入；listnewoffers 需要 按具体任务选择已支持的输入；getimdbtitle 需要 id。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Title / source ID; Country; Provider / offer type before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐作品 / 来源 ID、国家、平台 / 报价类型。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "Read title availability for explicit regions, recent streaming offers and known IMDb title IDs. Availability, subscription/rental type and observation time may vary; no playback, downloads, subscription purchase or assumption that IDs match across sources.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "片单与地区版权会变化；不提供盗版或下载能力。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 3 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；3 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/movie-streaming-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/movie-streaming-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

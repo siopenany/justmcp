@@ -1,0 +1,31 @@
+{
+  "name": "Bowmark web data: LinkedIn, Amazon, YouTube, Reddit",
+  "repo": "https://github.com/bowmark-ai/skill",
+  "summary_en": "Read web scraping and automation for AI agents: live prices, quotes, bookings, anything behind a login.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "bowmark-mcp",
+    "command": "uvx",
+    "args": [
+      "bowmark-mcp"
+    ],
+    "env": [
+      {
+        "name": "BOWMARK_API_KEY",
+        "secret": true,
+        "description": "Required. Your Bowmark API key. Sign up at then create a key at Your first $10 of usage is free."
+      }
+    ]
+  },
+  "registry_name": "ai.bowmark/bowmark",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-09"
+}

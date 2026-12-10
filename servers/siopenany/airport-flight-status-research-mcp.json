@@ -1,0 +1,116 @@
+{
+  "name": "Airport Flight Status Research MCP",
+  "name_zh": "航空公司在飞航班与机场航班板信息调研 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/airport-flight-status-research-mcp",
+  "summary_en": "Research airline airborne-flight lists and available airport flight-board information.",
+  "summary_zh": "查询航空公司在飞航班与机场航班板信息调研。",
+  "description_en": "Research airline airborne-flight lists and available airport flight-board information. Use it for List airline airborne flights to inspect the intended airline's observed airborne sample; Get airport board to read a selected airport's board with its own scope; comparing collected records with their object, time and field-coverage context.",
+  "description_zh": "查询航空公司在飞航班与机场航班板信息调研。适合：列出航空公司在空航班，用于查看目标航空公司的在空样本；读取机场看板，用于按独立范围读取指定机场看板；比较已收集记录的对象、时间和字段覆盖，明确缺失信息。",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "airport data",
+    "flight status",
+    "airline flights",
+    "aviation",
+    "aviation data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/airport-flight-status-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/airport-flight-status-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息、任务指南和能力搜索不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "list_airline_airborne_flights",
+      "description": "List airline airborne flights"
+    },
+    {
+      "name": "get_airport_board",
+      "description": "Source-dependent; backup records may include ident, origin, destination, arrival, departure."
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a guide; use language: \"en\" for English"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without executing them"
+    }
+  ],
+  "example_prompts": [
+    "Inspect an airline's airborne-flight sample and a selected airport board.",
+    "Use the airline and airport codes I provide; show the appropriate tool inputs before reading a small status sample.",
+    "Compare observed status records without treating missing flights as cancellations or complete traffic coverage.",
+    "Use only the records I provide. Make no new data calls. Organize the evidence columns below, mark missing fields and list follow-up questions."
+  ],
+  "example_prompts_zh": [
+    "查看某航空公司的在空航班样本与指定机场看板。",
+    "使用我提供的航空公司与机场代码，读取少量状态样本前先展示对应工具输入。",
+    "比较观察状态，不把缺失航班解释为取消或完整流量覆盖。",
+    "只使用我提供的记录，不新增数据调用。按下方证据列整理表格，标记缺失字段并提出后续核对问题。"
+  ],
+  "limits_en": [
+    "operations or filters absent from Tools Reference, or treating samples as complete coverage; see the scope FAQ."
+  ],
+  "limits_zh": [
+    "使用工具未开放的操作或筛选，或将样本当作完整覆盖；具体范围见 FAQ。"
+  ],
+  "faq": [
+    {
+      "q": "Which inputs should I confirm before starting?",
+      "a": "listairlineairborneflights requires code; getairportboard requires code. Choose the operation that matches the supplied query or known record; ask for missing identifiers rather than guessing from names.",
+      "q_zh": "开始前需要确认哪些输入？",
+      "a_zh": "listairlineairborneflights 需要 code；getairportboard 需要 code。先按工具表选择查询或已知记录读取；缺少标识时向用户补充，不按相似名称猜测。"
+    },
+    {
+      "q": "How should I compare the returned records?",
+      "a": "Align Flight / code; Airline or airport context; Direction before comparing. Keep supported observations separate from unavailable fields and list the specific follow-up evidence needed.",
+      "q_zh": "如何比较本领域的记录？",
+      "a_zh": "比较前对齐航班 / 代码、航空公司或机场背景、方向。将可比观察与未知字段分别记录，所需证据不足时明确列出后续核查项。"
+    },
+    {
+      "q": "What are the domain-specific scope limits?",
+      "a": "List airborne flights for an airline ICAO code or read an airport board by IATA/ICAO code. Coverage and delay vary; these tools do not provide every flight trajectory or operational flight-safety guidance.",
+      "q_zh": "有哪些领域范围限制？",
+      "a_zh": "当前支持航空公司在飞列表与机场板，不承诺任意航班号的完整轨迹；注明地区与延迟，不用于飞行安全决策。"
+    },
+    {
+      "q": "How much does this MCP cost?",
+      "a": "The Apache-2.0 package has no MCP subscription fee. Three utilities are free and keyless; 2 data tools follow current OpenAny pricing. Inspect gettoolinfo before calling. Client model costs are separate.",
+      "q_zh": "使用费用是多少？",
+      "a_zh": "Apache-2.0 软件包没有 MCP 订阅费。3 个辅助工具免费免 Key；2 个数据工具按 OpenAny 当前价格计费，调用前通过 gettoolinfo 查看。客户端模型费用另计。"
+    },
+    {
+      "q": "Do I need a platform account or browser cookies?",
+      "a": "Data calls use OPENANYAPIKEY. The MCP configuration does not require a personal platform account or browser cookies, and does not grant access to unprovided private account data.",
+      "q_zh": "需要目标平台账号或 Cookie 吗？",
+      "a_zh": "本包的数据调用使用 OPENANYAPIKEY，不要求在 MCP 配置中保存个人平台账号或浏览器 Cookie。它不能借此访问未提供的私密账号数据。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/airport-flight-status-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/airport-flight-status-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-10"
+}

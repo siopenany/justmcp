@@ -1,0 +1,19 @@
+{
+  "name": "DABLOCK AI Visibility Index",
+  "repo": "https://github.com/creanlab/ai-visibility-index",
+  "summary_en": "Read measured share of answer for 24 crypto and Web3 brands. An open dataset, not an audit of your site.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://dablock.ai/mcp"
+  },
+  "registry_name": "ai.dablock/visibility-index",
+  "thin": true,
+  "status": "active",
+  "added": "2026-08-05"
+}
