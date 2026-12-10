@@ -1066,3 +1066,7 @@ a.task-chip:hover { text-decoration: none; }
   .skill-layout { grid-template-columns: 1fr; }
   .skill-side { position: static; }
 }
+html.js .skill-card.is-extra { display: none !important; }
+#skill-more { margin-top: 16px; background: #fff; }
+#skill-more[hidden],
+#skill-empty[hidden] { display: none !important; }

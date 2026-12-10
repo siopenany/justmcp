@@ -20,7 +20,8 @@
     "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/docx",
     "logo": "/logos/skill-anthropics.png",
     "logo_webp": "/logos/skill-anthropics.webp",
-    "logo_source": "https://github.com/anthropics.png?size=128"
+    "logo_source": "https://github.com/anthropics.png?size=128",
+    "updated": "2026-12-04T17:29:03Z"
   },
   {
     "slug": "pdf",
@@ -45,7 +46,8 @@
     "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/pdf",
     "logo": "/logos/skill-anthropics.png",
     "logo_webp": "/logos/skill-anthropics.webp",
-    "logo_source": "https://github.com/anthropics.png?size=128"
+    "logo_source": "https://github.com/anthropics.png?size=128",
+    "updated": "2026-12-04T17:29:03Z"
   },
   {
     "slug": "pptx",
@@ -68,7 +70,8 @@
     "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/pptx",
     "logo": "/logos/skill-anthropics.png",
     "logo_webp": "/logos/skill-anthropics.webp",
-    "logo_source": "https://github.com/anthropics.png?size=128"
+    "logo_source": "https://github.com/anthropics.png?size=128",
+    "updated": "2026-12-04T17:29:03Z"
   },
   {
     "slug": "internal-comms",
@@ -91,7 +94,8 @@
     "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/internal-comms",
     "logo": "/logos/skill-anthropics.png",
     "logo_webp": "/logos/skill-anthropics.webp",
-    "logo_source": "https://github.com/anthropics.png?size=128"
+    "logo_source": "https://github.com/anthropics.png?size=128",
+    "updated": "2026-12-04T17:29:03Z"
   },
   {
     "slug": "frontend-design",
@@ -113,7 +117,8 @@
     "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/frontend-design",
     "logo": "/logos/skill-anthropics.png",
     "logo_webp": "/logos/skill-anthropics.webp",
-    "logo_source": "https://github.com/anthropics.png?size=128"
+    "logo_source": "https://github.com/anthropics.png?size=128",
+    "updated": "2026-12-04T17:29:03Z"
   },
   {
     "slug": "canvas-design",
@@ -136,7 +141,8 @@
     "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/canvas-design",
     "logo": "/logos/skill-anthropics.png",
     "logo_webp": "/logos/skill-anthropics.webp",
-    "logo_source": "https://github.com/anthropics.png?size=128"
+    "logo_source": "https://github.com/anthropics.png?size=128",
+    "updated": "2026-12-04T17:29:03Z"
   },
   {
     "slug": "algorithmic-art",
@@ -159,7 +165,8 @@
     "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/algorithmic-art",
     "logo": "/logos/skill-anthropics.png",
     "logo_webp": "/logos/skill-anthropics.webp",
-    "logo_source": "https://github.com/anthropics.png?size=128"
+    "logo_source": "https://github.com/anthropics.png?size=128",
+    "updated": "2026-12-04T17:29:03Z"
   },
   {
     "slug": "theme-factory",
@@ -183,7 +190,8 @@
     "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/theme-factory",
     "logo": "/logos/skill-anthropics.png",
     "logo_webp": "/logos/skill-anthropics.webp",
-    "logo_source": "https://github.com/anthropics.png?size=128"
+    "logo_source": "https://github.com/anthropics.png?size=128",
+    "updated": "2026-12-04T17:29:03Z"
   },
   {
     "slug": "brand-guidelines",
@@ -205,7 +213,8 @@
     "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/brand-guidelines",
     "logo": "/logos/skill-anthropics.png",
     "logo_webp": "/logos/skill-anthropics.webp",
-    "logo_source": "https://github.com/anthropics.png?size=128"
+    "logo_source": "https://github.com/anthropics.png?size=128",
+    "updated": "2026-12-04T17:29:03Z"
   },
   {
     "slug": "slack-gif-creator",
@@ -229,7 +238,8 @@
     "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/slack-gif-creator",
     "logo": "/logos/skill-anthropics.png",
     "logo_webp": "/logos/skill-anthropics.webp",
-    "logo_source": "https://github.com/anthropics.png?size=128"
+    "logo_source": "https://github.com/anthropics.png?size=128",
+    "updated": "2026-12-04T17:29:03Z"
   },
   {
     "slug": "webapp-testing",
@@ -253,7 +263,8 @@
     "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
     "logo": "/logos/skill-anthropics.png",
     "logo_webp": "/logos/skill-anthropics.webp",
-    "logo_source": "https://github.com/anthropics.png?size=128"
+    "logo_source": "https://github.com/anthropics.png?size=128",
+    "updated": "2026-12-04T17:29:03Z"
   },
   {
     "slug": "web-artifacts-builder",
@@ -276,7 +287,8 @@
     "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder",
     "logo": "/logos/skill-anthropics.png",
     "logo_webp": "/logos/skill-anthropics.webp",
-    "logo_source": "https://github.com/anthropics.png?size=128"
+    "logo_source": "https://github.com/anthropics.png?size=128",
+    "updated": "2026-12-04T17:29:03Z"
   },
   {
     "slug": "mcp-builder",
@@ -300,7 +312,8 @@
     "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
     "logo": "/logos/skill-anthropics.png",
     "logo_webp": "/logos/skill-anthropics.webp",
-    "logo_source": "https://github.com/anthropics.png?size=128"
+    "logo_source": "https://github.com/anthropics.png?size=128",
+    "updated": "2026-12-04T17:29:03Z"
   },
   {
     "slug": "skill-creator",
@@ -327,7 +340,8 @@
     "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/skill-creator",
     "logo": "/logos/skill-anthropics.png",
     "logo_webp": "/logos/skill-anthropics.webp",
-    "logo_source": "https://github.com/anthropics.png?size=128"
+    "logo_source": "https://github.com/anthropics.png?size=128",
+    "updated": "2026-12-04T17:29:03Z"
   },
   {
     "slug": "claude-api",
@@ -358,7 +372,8 @@
     "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/claude-api",
     "logo": "/logos/skill-anthropics.png",
     "logo_webp": "/logos/skill-anthropics.webp",
-    "logo_source": "https://github.com/anthropics.png?size=128"
+    "logo_source": "https://github.com/anthropics.png?size=128",
+    "updated": "2026-12-04T17:29:03Z"
   },
   {
     "slug": "react-best-practices",
@@ -383,7 +398,8 @@
     "install_command": "npx skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices",
     "logo": "/logos/skill-vercel-labs.png",
     "logo_webp": "/logos/skill-vercel-labs.webp",
-    "logo_source": "https://github.com/vercel-labs.png?size=128"
+    "logo_source": "https://github.com/vercel-labs.png?size=128",
+    "updated": "2026-11-20T19:20:13Z"
   },
   {
     "slug": "composition-patterns",
@@ -408,7 +424,8 @@
     "install_command": "npx skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns",
     "logo": "/logos/skill-vercel-labs.png",
     "logo_webp": "/logos/skill-vercel-labs.webp",
-    "logo_source": "https://github.com/vercel-labs.png?size=128"
+    "logo_source": "https://github.com/vercel-labs.png?size=128",
+    "updated": "2026-11-20T19:20:13Z"
   },
   {
     "slug": "react-native",
@@ -433,7 +450,8 @@
     "install_command": "npx skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/react-native-skills",
     "logo": "/logos/skill-vercel-labs.png",
     "logo_webp": "/logos/skill-vercel-labs.webp",
-    "logo_source": "https://github.com/vercel-labs.png?size=128"
+    "logo_source": "https://github.com/vercel-labs.png?size=128",
+    "updated": "2026-11-20T19:20:13Z"
   },
   {
     "slug": "view-transitions",
@@ -458,7 +476,8 @@
     "install_command": "npx skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/react-view-transitions",
     "logo": "/logos/skill-vercel-labs.png",
     "logo_webp": "/logos/skill-vercel-labs.webp",
-    "logo_source": "https://github.com/vercel-labs.png?size=128"
+    "logo_source": "https://github.com/vercel-labs.png?size=128",
+    "updated": "2026-11-20T19:20:13Z"
   },
   {
     "slug": "security-best-practices",
@@ -482,7 +501,8 @@
     "install_command": "npx skills add https://github.com/openai/skills/tree/main/skills/.curated/security-best-practices",
     "logo": "/logos/skill-openai.png",
     "logo_webp": "/logos/skill-openai.webp",
-    "logo_source": "https://github.com/openai.png?size=128"
+    "logo_source": "https://github.com/openai.png?size=128",
+    "updated": "2026-10-28T17:31:41Z"
   },
   {
     "slug": "threat-model",
@@ -506,7 +526,8 @@
     "install_command": "npx skills add https://github.com/openai/skills/tree/main/skills/.curated/security-threat-model",
     "logo": "/logos/skill-openai.png",
     "logo_webp": "/logos/skill-openai.webp",
-    "logo_source": "https://github.com/openai.png?size=128"
+    "logo_source": "https://github.com/openai.png?size=128",
+    "updated": "2026-10-28T17:31:41Z"
   },
   {
     "slug": "gh-fix-ci",
@@ -531,7 +552,8 @@
     "install_command": "npx skills add https://github.com/openai/skills/tree/main/skills/.curated/gh-fix-ci",
     "logo": "/logos/skill-openai.png",
     "logo_webp": "/logos/skill-openai.webp",
-    "logo_source": "https://github.com/openai.png?size=128"
+    "logo_source": "https://github.com/openai.png?size=128",
+    "updated": "2026-10-28T17:31:41Z"
   },
   {
     "slug": "screenshot",
@@ -556,7 +578,8 @@
     "install_command": "npx skills add https://github.com/openai/skills/tree/main/skills/.curated/screenshot",
     "logo": "/logos/skill-openai.png",
     "logo_webp": "/logos/skill-openai.webp",
-    "logo_source": "https://github.com/openai.png?size=128"
+    "logo_source": "https://github.com/openai.png?size=128",
+    "updated": "2026-10-28T17:31:41Z"
   },
   {
     "slug": "xlsx",
@@ -579,7 +602,8 @@
     "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/xlsx",
     "logo": "/logos/skill-anthropics.png",
     "logo_webp": "/logos/skill-anthropics.webp",
-    "logo_source": "https://github.com/anthropics.png?size=128"
+    "logo_source": "https://github.com/anthropics.png?size=128",
+    "updated": "2026-12-04T17:29:03Z"
   },
   {
     "slug": "jupyter-notebook",
@@ -605,7 +629,8 @@
     "install_command": "npx skills add https://github.com/openai/skills/tree/main/skills/.curated/jupyter-notebook",
     "logo": "/logos/skill-openai.png",
     "logo_webp": "/logos/skill-openai.webp",
-    "logo_source": "https://github.com/openai.png?size=128"
+    "logo_source": "https://github.com/openai.png?size=128",
+    "updated": "2026-10-28T17:31:41Z"
   },
   {
     "slug": "academy-guide",
@@ -627,7 +652,8 @@
     "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/academy-guide",
     "logo": "/logos/skill-anthropics.png",
     "logo_webp": "/logos/skill-anthropics.webp",
-    "logo_source": "https://github.com/anthropics.png?size=128"
+    "logo_source": "https://github.com/anthropics.png?size=128",
+    "updated": "2026-12-04T17:29:03Z"
   },
   {
     "slug": "discernment-nudge",
@@ -649,7 +675,8 @@
     "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/discernment-nudge",
     "logo": "/logos/skill-anthropics.png",
     "logo_webp": "/logos/skill-anthropics.webp",
-    "logo_source": "https://github.com/anthropics.png?size=128"
+    "logo_source": "https://github.com/anthropics.png?size=128",
+    "updated": "2026-12-04T17:29:03Z"
   },
   {
     "slug": "brainstorming",
@@ -673,7 +700,8 @@
     "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/brainstorming",
     "logo": "/logos/skill-obra.png",
     "logo_webp": "/logos/skill-obra.webp",
-    "logo_source": "https://github.com/obra.png?size=128"
+    "logo_source": "https://github.com/obra.png?size=128",
+    "updated": "2026-12-10T08:17:53Z"
   },
   {
     "slug": "dispatching-parallel-agents",
@@ -694,7 +722,8 @@
     "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/dispatching-parallel-agents",
     "logo": "/logos/skill-obra.png",
     "logo_webp": "/logos/skill-obra.webp",
-    "logo_source": "https://github.com/obra.png?size=128"
+    "logo_source": "https://github.com/obra.png?size=128",
+    "updated": "2026-12-10T08:17:53Z"
   },
   {
     "slug": "executing-plans",
@@ -716,7 +745,8 @@
     "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/executing-plans",
     "logo": "/logos/skill-obra.png",
     "logo_webp": "/logos/skill-obra.webp",
-    "logo_source": "https://github.com/obra.png?size=128"
+    "logo_source": "https://github.com/obra.png?size=128",
+    "updated": "2026-12-10T08:17:53Z"
   },
   {
     "slug": "finishing-a-development-branch",
@@ -737,7 +767,8 @@
     "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/finishing-a-development-branch",
     "logo": "/logos/skill-obra.png",
     "logo_webp": "/logos/skill-obra.webp",
-    "logo_source": "https://github.com/obra.png?size=128"
+    "logo_source": "https://github.com/obra.png?size=128",
+    "updated": "2026-12-10T08:17:53Z"
   },
   {
     "slug": "receiving-code-review",
@@ -758,7 +789,8 @@
     "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/receiving-code-review",
     "logo": "/logos/skill-obra.png",
     "logo_webp": "/logos/skill-obra.webp",
-    "logo_source": "https://github.com/obra.png?size=128"
+    "logo_source": "https://github.com/obra.png?size=128",
+    "updated": "2026-12-10T08:17:53Z"
   },
   {
     "slug": "requesting-code-review",
@@ -780,7 +812,8 @@
     "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/requesting-code-review",
     "logo": "/logos/skill-obra.png",
     "logo_webp": "/logos/skill-obra.webp",
-    "logo_source": "https://github.com/obra.png?size=128"
+    "logo_source": "https://github.com/obra.png?size=128",
+    "updated": "2026-12-10T08:17:53Z"
   },
   {
     "slug": "subagent-driven-development",
@@ -806,7 +839,8 @@
     "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/subagent-driven-development",
     "logo": "/logos/skill-obra.png",
     "logo_webp": "/logos/skill-obra.webp",
-    "logo_source": "https://github.com/obra.png?size=128"
+    "logo_source": "https://github.com/obra.png?size=128",
+    "updated": "2026-12-10T08:17:53Z"
   },
   {
     "slug": "systematic-debugging",
@@ -832,7 +866,8 @@
     "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/systematic-debugging",
     "logo": "/logos/skill-obra.png",
     "logo_webp": "/logos/skill-obra.webp",
-    "logo_source": "https://github.com/obra.png?size=128"
+    "logo_source": "https://github.com/obra.png?size=128",
+    "updated": "2026-12-10T08:17:53Z"
   },
   {
     "slug": "test-driven-development",
@@ -854,7 +889,8 @@
     "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/test-driven-development",
     "logo": "/logos/skill-obra.png",
     "logo_webp": "/logos/skill-obra.webp",
-    "logo_source": "https://github.com/obra.png?size=128"
+    "logo_source": "https://github.com/obra.png?size=128",
+    "updated": "2026-12-10T08:17:53Z"
   },
   {
     "slug": "using-git-worktrees",
@@ -875,7 +911,8 @@
     "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/using-git-worktrees",
     "logo": "/logos/skill-obra.png",
     "logo_webp": "/logos/skill-obra.webp",
-    "logo_source": "https://github.com/obra.png?size=128"
+    "logo_source": "https://github.com/obra.png?size=128",
+    "updated": "2026-12-10T08:17:53Z"
   },
   {
     "slug": "verification-before-completion",
@@ -896,7 +933,8 @@
     "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/verification-before-completion",
     "logo": "/logos/skill-obra.png",
     "logo_webp": "/logos/skill-obra.webp",
-    "logo_source": "https://github.com/obra.png?size=128"
+    "logo_source": "https://github.com/obra.png?size=128",
+    "updated": "2026-12-10T08:17:53Z"
   },
   {
     "slug": "writing-plans",
@@ -917,7 +955,8 @@
     "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/writing-plans",
     "logo": "/logos/skill-obra.png",
     "logo_webp": "/logos/skill-obra.webp",
-    "logo_source": "https://github.com/obra.png?size=128"
+    "logo_source": "https://github.com/obra.png?size=128",
+    "updated": "2026-12-10T08:17:53Z"
   },
   {
     "slug": "writing-skills",
@@ -940,7 +979,8 @@
     "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/writing-skills",
     "logo": "/logos/skill-obra.png",
     "logo_webp": "/logos/skill-obra.webp",
-    "logo_source": "https://github.com/obra.png?size=128"
+    "logo_source": "https://github.com/obra.png?size=128",
+    "updated": "2026-12-10T08:17:53Z"
   },
   {
     "slug": "diagnosing-superpowers",
@@ -964,7 +1004,8 @@
     "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/diagnosing-superpowers",
     "logo": "/logos/skill-obra.png",
     "logo_webp": "/logos/skill-obra.webp",
-    "logo_source": "https://github.com/obra.png?size=128"
+    "logo_source": "https://github.com/obra.png?size=128",
+    "updated": "2026-12-10T08:17:53Z"
   },
   {
     "slug": "using-superpowers",
@@ -986,7 +1027,8 @@
     "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/using-superpowers",
     "logo": "/logos/skill-obra.png",
     "logo_webp": "/logos/skill-obra.webp",
-    "logo_source": "https://github.com/obra.png?size=128"
+    "logo_source": "https://github.com/obra.png?size=128",
+    "updated": "2026-12-10T08:17:53Z"
   },
   {
     "slug": "accessibility-engineering",
@@ -1009,7 +1051,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/accessibility-engineering",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "addyosmani-test-driven-development",
@@ -1031,7 +1074,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/test-driven-development",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "api-and-interface-design",
@@ -1052,7 +1096,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/api-and-interface-design",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "ask-matt",
@@ -1075,7 +1120,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/engineering/ask-matt",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "browser-testing-with-devtools",
@@ -1096,7 +1142,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/browser-testing-with-devtools",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "ci-cd-and-automation",
@@ -1117,7 +1164,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/ci-cd-and-automation",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "code-review",
@@ -1139,7 +1187,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "code-review-and-quality",
@@ -1161,7 +1210,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/code-review-and-quality",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "code-simplification",
@@ -1182,7 +1232,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/code-simplification",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "codebase-design",
@@ -1206,7 +1257,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "constraint-driven-development",
@@ -1229,7 +1281,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/constraint-driven-development",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "context-engineering",
@@ -1251,7 +1304,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/context-engineering",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "debugging-and-error-recovery",
@@ -1273,7 +1327,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/debugging-and-error-recovery",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "deprecation-and-migration",
@@ -1294,7 +1349,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/deprecation-and-migration",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "diagnosing-bugs",
@@ -1317,7 +1373,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "documentation-and-adrs",
@@ -1338,7 +1395,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/documentation-and-adrs",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "domain-modeling",
@@ -1362,7 +1420,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "doubt-driven-development",
@@ -1384,7 +1443,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/doubt-driven-development",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "frontend-ui-engineering",
@@ -1406,7 +1466,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/frontend-ui-engineering",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "git-guardrails-claude-code",
@@ -1429,7 +1490,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/misc/git-guardrails-claude-code",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "git-workflow-and-versioning",
@@ -1451,7 +1513,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/git-workflow-and-versioning",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "grill-me",
@@ -1473,7 +1536,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "grill-with-docs",
@@ -1495,7 +1559,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "grilling",
@@ -1517,7 +1582,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "handoff",
@@ -1539,7 +1605,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "idea-refine",
@@ -1564,7 +1631,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/idea-refine",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "implement",
@@ -1586,7 +1654,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/engineering/implement",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "implement-spec",
@@ -1608,7 +1677,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/engineering/implement-spec",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "improve-codebase-architecture",
@@ -1631,7 +1701,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "incremental-implementation",
@@ -1653,7 +1724,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/incremental-implementation",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "interview-me",
@@ -1674,7 +1746,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/interview-me",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "observability-and-instrumentation",
@@ -1696,7 +1769,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/observability-and-instrumentation",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "performance-optimization",
@@ -1718,7 +1792,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/performance-optimization",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "planning-and-task-breakdown",
@@ -1740,7 +1815,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/planning-and-task-breakdown",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "ponytail",
@@ -1761,7 +1837,8 @@
     "install_command": "npx skills add https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail",
     "logo": "/logos/skill-dietrichgebert.png",
     "logo_webp": "/logos/skill-dietrichgebert.webp",
-    "logo_source": "https://github.com/DietrichGebert.png?size=128"
+    "logo_source": "https://github.com/DietrichGebert.png?size=128",
+    "updated": "2026-12-10T15:06:23Z"
   },
   {
     "slug": "ponytail-audit",
@@ -1782,7 +1859,8 @@
     "install_command": "npx skills add https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail-audit",
     "logo": "/logos/skill-dietrichgebert.png",
     "logo_webp": "/logos/skill-dietrichgebert.webp",
-    "logo_source": "https://github.com/DietrichGebert.png?size=128"
+    "logo_source": "https://github.com/DietrichGebert.png?size=128",
+    "updated": "2026-12-10T15:06:23Z"
   },
   {
     "slug": "ponytail-debt",
@@ -1803,7 +1881,8 @@
     "install_command": "npx skills add https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail-debt",
     "logo": "/logos/skill-dietrichgebert.png",
     "logo_webp": "/logos/skill-dietrichgebert.webp",
-    "logo_source": "https://github.com/DietrichGebert.png?size=128"
+    "logo_source": "https://github.com/DietrichGebert.png?size=128",
+    "updated": "2026-12-10T15:06:23Z"
   },
   {
     "slug": "ponytail-review",
@@ -1824,7 +1903,8 @@
     "install_command": "npx skills add https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail-review",
     "logo": "/logos/skill-dietrichgebert.png",
     "logo_webp": "/logos/skill-dietrichgebert.webp",
-    "logo_source": "https://github.com/DietrichGebert.png?size=128"
+    "logo_source": "https://github.com/DietrichGebert.png?size=128",
+    "updated": "2026-12-10T15:06:23Z"
   },
   {
     "slug": "pr",
@@ -1847,7 +1927,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/engineering/pr",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "prototype",
@@ -1871,7 +1952,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/engineering/prototype",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "research",
@@ -1893,7 +1975,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/engineering/research",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "retro",
@@ -1915,7 +1998,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/engineering/retro",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "security-and-hardening",
@@ -1937,7 +2021,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/security-and-hardening",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "setup-pre-commit",
@@ -1959,7 +2044,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/misc/setup-pre-commit",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "shipping-and-launch",
@@ -1981,7 +2067,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/shipping-and-launch",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "source-driven-development",
@@ -2002,7 +2089,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/source-driven-development",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "spec-driven-development",
@@ -2023,7 +2111,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/spec-driven-development",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "tdd",
@@ -2047,7 +2136,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "teach",
@@ -2072,7 +2162,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/productivity/teach",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "to-questionnaire",
@@ -2094,7 +2185,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/productivity/to-questionnaire",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "to-spec",
@@ -2116,7 +2208,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/engineering/to-spec",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "to-tickets",
@@ -2138,7 +2231,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/engineering/to-tickets",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "triage",
@@ -2162,7 +2256,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/engineering/triage",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "using-agent-skills",
@@ -2184,7 +2279,8 @@
     "install_command": "npx skills add https://github.com/addyosmani/agent-skills/tree/main/skills/using-agent-skills",
     "logo": "/logos/skill-addyosmani.png",
     "logo_webp": "/logos/skill-addyosmani.webp",
-    "logo_source": "https://github.com/addyosmani.png?size=128"
+    "logo_source": "https://github.com/addyosmani.png?size=128",
+    "updated": "2026-12-03T05:46:19Z"
   },
   {
     "slug": "wait-what",
@@ -2206,7 +2302,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "wayfinder",
@@ -2228,7 +2325,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/engineering/wayfinder",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "wizard",
@@ -2251,7 +2349,8 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/engineering/wizard",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   },
   {
     "slug": "writing-for-agents",
@@ -2274,6 +2373,7 @@
     "install_command": "npx skills add https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents",
     "logo": "/logos/skill-mattpocock.png",
     "logo_webp": "/logos/skill-mattpocock.webp",
-    "logo_source": "https://github.com/mattpocock.png?size=128"
+    "logo_source": "https://github.com/mattpocock.png?size=128",
+    "updated": "2026-12-10T09:16:14Z"
   }
 ]
