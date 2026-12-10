@@ -28,6 +28,10 @@ const jsonLd = compactJsonLd([
 function hue(name: string): number {
   return [...name].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 6;
 }
+
+function repoName(repo: string): string {
+  return repo.replace("https://github.com/", "");
+}
 ---
 
 <Base
@@ -62,8 +66,8 @@ function hue(name: string): number {
               <a class="mcp-card-name" href={skillDetailPath(locale, skill.slug)}>{skill.name}</a>
               <p class="mcp-card-summary">{zh ? skill.summary_zh : skill.summary_en}</p>
               <p class="mcp-card-meta">
-                <span class="skill-id">{skill.license}</span>
-                <a href={skill.source_url}>{zh ? "来源" : "Source"}</a>
+                <span class="skill-id">{repoName(skill.repo)}</span>
+                <span>{skill.license}</span>
               </p>
             </article>
           ))}

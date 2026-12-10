@@ -13,6 +13,8 @@ export interface Skill {
   license: string;
   license_url: string;
   install: string;
+  install_command: string;
+  files: string[];
 }
 
 export const SKILLS: Skill[] = raw;

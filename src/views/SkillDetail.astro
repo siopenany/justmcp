@@ -1,7 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
-import type { Skill } from "../data/skills.ts";
-import { SKILL_GROUPS } from "../data/skills.ts";
+import { skillDocument } from "../data/skill-docs.ts";
+import { SKILLS, type Skill } from "../data/skills.ts";
+import { renderSkillMarkdown, skillTreeUrl } from "../lib/skill-md.ts";
 import { compactJsonLd, sourceCodeJsonLd } from "../lib/jsonld.ts";
 import { skillDetailPath, skillPath, withLocale } from "../lib/paths.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
@@ -14,9 +15,17 @@ interface Props {
 const { locale, skill } = Astro.props;
 const zh = locale === "zh";
 const summary = zh ? skill.summary_zh : skill.summary_en;
-const group = SKILL_GROUPS.find((item) => item.id === skill.group);
 const pagePath = `/skills/${skill.slug}/`;
 const pageUrl = absolute(skillDetailPath(locale, skill.slug));
+const repoName = skill.repo.replace("https://github.com/", "");
+const folder = skill.path.replace(/\/SKILL\.md$/, "");
+const linkBase = `${skill.repo}/blob/main/${folder}/`;
+const markdown = skillDocument(skill.slug);
+const body = renderSkillMarkdown(markdown, linkBase);
+const related = SKILLS.filter((item) => item.repo === skill.repo && item.slug !== skill.slug);
+const command = skill.install_command || `npx skills add ${skillTreeUrl(skill.repo, skill.path)}`;
+const fileHref = (file: string) =>
+  file.endsWith("/") ? `${skill.repo}/tree/main/${folder}/${file}` : `${linkBase}${file}`;
 const jsonLd = compactJsonLd([
   sourceCodeJsonLd({
     name: skill.name,
@@ -37,37 +46,85 @@ const jsonLd = compactJsonLd([
   alternates={alternatesFor(pagePath, true)}
   alternateHref={switchHref(locale, pagePath, true)}
   indexable={true}
+  wide={true}
   jsonLd={jsonLd}
   crumbs={[
-    { name: "JustMCP", href: zh ? "/zh/" : "/" },
     { name: "Skills", href: skillPath(locale) },
-    { name: skill.name, href: skillDetailPath(locale, skill.slug) },
+    { name: repoName, href: skill.repo },
+    { name: folder.split("/").pop() || skill.slug, href: skillDetailPath(locale, skill.slug) },
   ]}
 >
-  <p class="kicker">{group ? (zh ? group.zh : group.en) : skill.group}</p>
   <h1>{skill.name}</h1>
   <p class="lede">{summary}</p>
-  <p class="meta">
-    <span>{skill.author}</span>
-    <a href={skill.license_url}>{skill.license}</a>
-  </p>
-  <h2>{zh ? "来源" : "Source"}</h2>
-  <p>
-    <a href={skill.source_url}>{skill.path}</a>
-  </p>
-  <p class="muted">
-    <a href={skill.repo}>{skill.repo.replace("https://github.com/", "")}</a>
-  </p>
-  <h2 id="install">{zh ? "安装" : "Install"}</h2>
-  <p>
+
+  <p class="install-label">{zh ? "安装" : "Install"}</p>
+  <div class="install-line">
+    <code id={`install-${skill.slug}`}>{command}</code>
+    <button type="button" class="copy-agent" data-copy={`install-${skill.slug}`} data-copied={zh ? "已复制" : "Copied"}>
+      <span>{zh ? "复制" : "Copy"}</span>
+    </button>
+  </div>
+  <p class="muted install-note">
     {zh
-      ? "把含有 SKILL.md 的文件夹复制到客户端读取的技能目录。Claude Code 读取 ~/.claude/skills/。装好后重启客户端。"
-      : "Copy the folder that contains SKILL.md into the skills directory your client reads. Claude Code reads ~/.claude/skills/. Restart the client after copying."}
+      ? "这条命令来自 skills CLI。它把该目录安装到 Claude Code、Cursor 或 Codex。也可以把文件夹复制到 ~/.claude/skills/。"
+      : "This command is the skills CLI. It installs this folder for Claude Code, Cursor, or Codex. You can also copy the folder into ~/.claude/skills/."}
   </p>
-  <pre><code>{skill.install}</code></pre>
-  <p>
-    <a href={skillPath(locale)}>{zh ? "返回 Skills" : "Back to Skills"}</a>
-    {" · "}
-    <a href={withLocale(locale, "/submit/")}>{zh ? "提交一个 Skill" : "Submit a skill"}</a>
-  </p>
+
+  <div class="skill-layout">
+    <article class="skill-doc">
+      <p class="skill-source">
+        {zh ? "下文是仓库中的 SKILL.md，未改写。" : "The text below is the SKILL.md from the repository, unchanged."}
+        {" "}
+        <a href={skill.source_url}>{skill.path}</a>
+      </p>
+      <Fragment set:html={body} />
+    </article>
+    <aside class="skill-side">
+      <h2>{zh ? "仓库" : "Repository"}</h2>
+      <p><a href={skill.repo}>{repoName}</a></p>
+      <h2>{zh ? "许可" : "License"}</h2>
+      <p><a href={skill.license_url}>{skill.license}</a></p>
+      <h2>{zh ? "文件" : "Files"}</h2>
+      <ul>
+        {skill.files.map((file) => (
+          <li>
+            <a href={fileHref(file)}>{file}</a>
+          </li>
+        ))}
+      </ul>
+      {related.length > 0 && (
+        <>
+          <h2>{zh ? "同一仓库" : "Same repository"}</h2>
+          <ul>
+            {related.map((item) => (
+              <li><a href={skillDetailPath(locale, item.slug)}>{item.name}</a></li>
+            ))}
+          </ul>
+        </>
+      )}
+      <p><a href={withLocale(locale, "/submit/")}>{zh ? "提交一个 Skill" : "Submit a skill"}</a></p>
+    </aside>
+  </div>
 </Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const node = document.getElementById(button.dataset.copy || "");
+      const text = node?.textContent?.trim() || "";
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        return;
+      }
+      const label = button.querySelector("span");
+      if (!label) return;
+      const previous = label.textContent;
+      label.textContent = button.dataset.copied || "Copied";
+      window.setTimeout(() => {
+        label.textContent = previous;
+      }, 1600);
+    });
+  });
+</script>
