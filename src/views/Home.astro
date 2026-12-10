@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import CategoryMark from "../components/CategoryMark.astro";
+import CollectionMark from "../components/CollectionMark.astro";
 import ServerCard from "../components/ServerCard.astro";
 import { COLLECTIONS } from "../content/collections.ts";
 import {
@@ -77,13 +78,18 @@ const description = zh
     <p class="section-label">{zh ? "场景" : "Scenes"}</p>
     <h2>{zh ? "场景合集" : "Collections"}</h2>
     <div class="panel-group">
-    <div class="grid cards">
-      {COLLECTIONS.map((collection) => (
-        <a class="card" href={collectionPath(locale, collection.slug)}>
-          <h3>{zh ? collection.title_zh : collection.title_en}</h3>
-          <p>{zh ? collection.lede_zh : collection.lede_en}</p>
-        </a>
-      ))}
+    <div class="grid collection-grid">
+      {COLLECTIONS.map((collection) => {
+        const count = collection.members.length;
+        return (
+          <a class="card collection-card" href={collectionPath(locale, collection.slug)}>
+            <CollectionMark slug={collection.slug} />
+            <h3>{zh ? collection.title_zh : collection.title_en}</h3>
+            <p>{zh ? collection.card_zh : collection.card_en}</p>
+            <p class="collection-count">{zh ? `${count} 个服务器` : `${count} server${count === 1 ? "" : "s"}`}</p>
+          </a>
+        );
+      })}
     </div>
     </div>
   </section>
