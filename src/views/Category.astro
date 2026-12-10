@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import ServerCard from "../components/ServerCard.astro";
-import { COLLECTIONS } from "../content/collections.ts";
+import { siteCollections } from "../content/collections.ts";
 import { categoryIndexable, displayName, listingsInCategory, type Category } from "../lib/load.ts";
 import { compactJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
 import { categoryPath, collectionPath, serverPath } from "../lib/paths.ts";
@@ -18,7 +18,7 @@ const path = categoryPath("en", category.slug);
 const listings = listingsInCategory(category.slug);
 const name = zh ? category.name_zh : category.name_en;
 const blurb = zh ? category.blurb_zh : category.blurb_en;
-const related = COLLECTIONS.filter((collection) =>
+const related = siteCollections().filter((collection) =>
   collection.members.some((member) => listings.some((item) => `${item.owner}/${item.slug}` === member.id)),
 );
 const jsonLd = compactJsonLd([

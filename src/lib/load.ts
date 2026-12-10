@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import categories from "../../data/categories.json";
+import importedServers from "../data/imported-servers.json";
 import { site, type Locale } from "../site.config.ts";
 import { qualityTier, type Tier } from "./quality.ts";
 import { compareRecent } from "./recent.ts";
@@ -59,6 +60,11 @@ export interface ServerFile {
   docs_url?: string;
   first_party?: boolean;
   thin?: boolean;
+  /** community = imported from the public registry. openany = published by OpenAny. */
+  source?: "community" | "openany" | "verified";
+  logo?: string;
+  logo_webp?: string;
+  logo_source?: string;
   status?: "active" | "deprecated";
   added?: string;
 }
@@ -98,11 +104,28 @@ export function allListings(): Listing[] {
         ...data,
         owner,
         slug,
+        source: data.source ?? (data.first_party ? "openany" : "verified"),
         tier,
         indexable: tier !== "L0",
         hasZh: Boolean(data.summary_zh),
       });
     }
+  }
+  const seen = new Set(items.map((item) => `${item.owner}/${item.slug}`));
+  for (const data of importedServers as Array<ServerFile & { owner: string; slug: string }>) {
+    const owner = data.owner;
+    const slug = data.slug;
+    if (!owner || !slug || seen.has(`${owner}/${slug}`)) continue;
+    const tier = qualityTier(data);
+    items.push({
+      ...data,
+      owner,
+      slug,
+      source: "community",
+      tier,
+      indexable: tier !== "L0",
+      hasZh: Boolean(data.summary_zh),
+    });
   }
   cache = sortServers(items).slice(0, site.maxDetailPages);
   return cache;

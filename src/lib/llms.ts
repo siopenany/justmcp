@@ -1,4 +1,4 @@
-import { COLLECTIONS } from "../content/collections.ts";
+import { siteCollections } from "../content/collections.ts";
 import { SKILLS } from "../data/skills.ts";
 import { allListings, CATEGORIES, displayName, displaySummary } from "./load.ts";
 import { collectionPath, serverPath } from "./paths.ts";
@@ -10,7 +10,7 @@ function link(title: string, url: string, note?: string): string {
 }
 
 export function llmsTxt(): string {
-  const collections = COLLECTIONS.map((item) =>
+  const collections = siteCollections().map((item) =>
     link(item.title_en, absolute(collectionPath("en", item.slug)), item.card_en),
   ).join("\n");
   const categories = CATEGORIES.map((item) =>
@@ -67,7 +67,7 @@ ${link("About JustMCP", `${site.url}/about/`)}
 
 export function llmsFullTxt(): string {
   const head = llmsTxt();
-  const collectionDetail = COLLECTIONS.map((item) => {
+  const collectionDetail = siteCollections().map((item) => {
     const members = item.members
       .map((member) => {
         const [owner, slug] = member.id.split("/");
@@ -89,7 +89,8 @@ ${members}
       const href = absolute(serverPath("en", server));
       const zh = server.hasZh ? ` Chinese: ${absolute(serverPath("zh", server))}.` : "";
       const flag = server.indexable ? "" : " Not indexed.";
-      return link(displayName(server, "en"), href, `${displaySummary(server, "en")}${zh}${flag}`);
+      const origin = server.source === "community" ? " Community listing." : "";
+      return link(displayName(server, "en"), href, `${displaySummary(server, "en")}${zh}${flag}${origin}`);
     })
     .join("\n");
   const skills = SKILLS.map((skill) =>
@@ -120,5 +121,6 @@ export function listingsJson(): unknown[] {
     repo: server.repo,
     added: server.added ?? null,
     indexable: server.indexable,
+    source: server.source ?? (server.first_party ? "openany" : "verified"),
   }));
 }

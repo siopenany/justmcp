@@ -1,9 +1,9 @@
 ---
 import Collection from "../../../views/Collection.astro";
-import { COLLECTIONS } from "../../../content/collections.ts";
+import { siteCollections } from "../../../content/collections.ts";
 
 export function getStaticPaths() {
-  return COLLECTIONS.map((collection) => ({
+  return siteCollections().map((collection) => ({
     params: { scene: collection.slug },
     props: { collection },
   }));

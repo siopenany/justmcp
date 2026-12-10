@@ -1010,6 +1010,14 @@ body.wide .site-header { background: #fff; }
 .skill-side p, .skill-side ul { margin: 0 0 4px; font-size: 13px; }
 .skill-side ul { padding-left: 1rem; }
 .skill-side li { margin: 4px 0; word-break: break-word; }
+.detail-title { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+.detail-title h1 { margin: 0; }
+.detail-title .logo, .detail-title .logo img, .detail-title .logo-fallback {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  flex: none;
+}
 @media (max-width: 900px) {
   .skill-layout { grid-template-columns: 1fr; }
   .skill-side { position: static; }

@@ -15,6 +15,9 @@ export interface Skill {
   install: string;
   install_command: string;
   files: string[];
+  logo?: string;
+  logo_webp?: string;
+  logo_source?: string;
 }
 
 export const SKILLS: Skill[] = raw;

@@ -2,19 +2,31 @@
 interface Props {
   owner: string;
   letter: string;
+  src?: string;
+  webp?: string;
+  /** When set, do not hotlink a missing file. Show the letter instead. */
+  localOnly?: boolean;
 }
-const { owner, letter } = Astro.props;
+const { owner, letter, src = "", webp = "", localOnly = false } = Astro.props;
 const hue = [...owner].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 6;
+const image = src || (localOnly ? "" : `https://github.com/${owner}.png?size=96`);
 ---
 
 <span class="logo" data-hue={hue}>
-  <img
-    src={`https://github.com/${owner}.png?size=96`}
-    alt=""
-    width="40"
-    height="40"
-    loading="lazy"
-    decoding="async"
-    data-letter={letter}
-  />
+  {image ? (
+    <picture>
+      {webp && <source srcset={webp} type="image/webp" />}
+      <img
+        src={image}
+        alt=""
+        width="40"
+        height="40"
+        loading="lazy"
+        decoding="async"
+        data-letter={letter}
+      />
+    </picture>
+  ) : (
+    <span class="logo-fallback">{letter}</span>
+  )}
 </span>

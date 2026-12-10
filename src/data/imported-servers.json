@@ -1,0 +1,1594 @@
+[
+  {
+    "owner": "wilsonbright",
+    "slug": "mcp",
+    "name": "Clema",
+    "repo": "https://github.com/wilsonbright/clema-mcp",
+    "summary_en": "Read Clema output: higher-ed IR data requests plus IPEDS and College Scorecard SQL, from any AI client.",
+    "description_en": "Clema is a community MCP server from the official MCP Registry. The registry says it covers higher-ed IR data requests plus IPEDS and College Scorecard SQL, from any AI client. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "databases-analytics"
+    ],
+    "tasks": [
+      "database query",
+      "sql"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://mcp.clema.ai/mcp"
+    },
+    "registry_name": "ai.clema/mcp",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.clema%2Fmcp/versions/1.0.0",
+    "license": "MIT",
+    "last_updated": "2026-11-25",
+    "added": "2026-11-25",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use Clema for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for Clema before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "collection": "databases",
+    "logo": "/logos/mcp-wilsonbright-mcp.png",
+    "logo_webp": "/logos/mcp-wilsonbright-mcp.webp",
+    "logo_source": "https://clema.ai/mcp/icon-512.png"
+  },
+  {
+    "owner": "mohocp",
+    "slug": "mcp",
+    "name": "dataecho",
+    "repo": "https://github.com/mohocp/dataecho",
+    "summary_en": "Read dataecho output: deploy files, sites, and Dockerfile apps to live URLs + private drives for agent memory.",
+    "description_en": "dataecho is a community MCP server from the official MCP Registry. The registry says it covers deploy files, sites, and Dockerfile apps to live URLs + private drives for agent memory. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "developer-tools"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://dataecho.ai/mcp"
+    },
+    "registry_name": "ai.dataecho/mcp",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.dataecho%2Fmcp/versions/1.0.0",
+    "license": "MIT",
+    "last_updated": "2026-07-04",
+    "added": "2026-07-04",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use dataecho for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for dataecho before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ]
+  },
+  {
+    "owner": "boolsai-ai",
+    "slug": "directory",
+    "name": "Boolsai Directory",
+    "repo": "https://github.com/Boolsai-ai/mcp",
+    "summary_en": "Read Boolsai Directory output: indexed ecommerce site directory — vendor lookups, brands by city/market/founder. 10 tools.",
+    "description_en": "Boolsai Directory is a community MCP server from the official MCP Registry. The registry says it covers indexed ecommerce site directory — vendor lookups, brands by city/market/founder. 10 tools. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "ecommerce-sourcing"
+    ],
+    "tasks": [
+      "product research"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://directory.boolsai.ai/mcp"
+    },
+    "registry_name": "ai.boolsai/directory",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.boolsai%2Fdirectory/versions/1.0.0",
+    "license": "MIT",
+    "last_updated": "2026-05-19",
+    "added": "2026-05-19",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use Boolsai Directory for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for Boolsai Directory before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "collection": "sourcing",
+    "logo": "/logos/mcp-boolsai-ai-directory.png",
+    "logo_webp": "/logos/mcp-boolsai-ai-directory.webp",
+    "logo_source": "https://github.com/Boolsai-ai.png?size=128"
+  },
+  {
+    "owner": "apexai-academy",
+    "slug": "apex-ai-academy",
+    "name": "Apex AI Academy",
+    "repo": "https://github.com/ApexAI-Academy/sample-agents",
+    "summary_en": "Read Apex AI Academy output: co-Learn with your Agent: fact-checked AI lessons with Human and Agent views.",
+    "description_en": "Apex AI Academy is a community MCP server from the official MCP Registry. The registry says it covers co-Learn with your Agent: fact-checked AI lessons with Human and Agent views. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://apexai.academy/mcp"
+    },
+    "registry_name": "academy.apexai/apex-ai-academy",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/academy.apexai%2Fapex-ai-academy/versions/1.0.2",
+    "license": "MIT",
+    "last_updated": "2026-10-16",
+    "added": "2026-10-16",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use Apex AI Academy for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for Apex AI Academy before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-apexai-academy-apex-ai-academy.png",
+    "logo_webp": "/logos/mcp-apexai-academy-apex-ai-academy.webp",
+    "logo_source": "https://apexai.academy/favicon.svg"
+  },
+  {
+    "owner": "atmark-ai",
+    "slug": "atmark",
+    "name": "Atmark",
+    "repo": "https://github.com/atmark-ai/atmark-mcp",
+    "summary_en": "Read Atmark output: email for AI agents: its own address, not your Gmail. Invite-only; requires an agent token.",
+    "description_en": "Atmark is a community MCP server from the official MCP Registry. The registry says it covers email for AI agents: its own address, not your Gmail. Invite-only; requires an agent token. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "productivity"
+    ],
+    "tasks": [
+      "documents and calendar"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://api.atmark.ai/mcp"
+    },
+    "registry_name": "ai.atmark/atmark",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.atmark%2Fatmark/versions/1.0.1",
+    "license": "MIT",
+    "last_updated": "2026-10-13",
+    "added": "2026-10-13",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use Atmark for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for Atmark before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-atmark-ai-atmark.png",
+    "logo_webp": "/logos/mcp-atmark-ai-atmark.webp",
+    "logo_source": "https://github.com/atmark-ai.png?size=128"
+  },
+  {
+    "owner": "bittlebitsai",
+    "slug": "bittlebits",
+    "name": "BittleBits GEO Assistant",
+    "repo": "https://github.com/bittlebitsai/bittlebits-plugin",
+    "summary_en": "Read BittleBits GEO Assistant output: gEO scores and content-rewrite suggestions for any web page, as MCP tools.",
+    "description_en": "BittleBits GEO Assistant is a community MCP server from the official MCP Registry. The registry says it covers gEO scores and content-rewrite suggestions for any web page, as MCP tools. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "search-scraping"
+    ],
+    "tasks": [
+      "web search",
+      "page extraction"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://bittlebits.ai/mcp"
+    },
+    "registry_name": "ai.bittlebits/bittlebits",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.bittlebits%2Fbittlebits/versions/1.0.0",
+    "license": "MIT",
+    "last_updated": "2026-06-02",
+    "added": "2026-06-02",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use BittleBits GEO Assistant for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for BittleBits GEO Assistant before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "collection": "web-search",
+    "logo": "/logos/mcp-bittlebitsai-bittlebits.png",
+    "logo_webp": "/logos/mcp-bittlebitsai-bittlebits.webp",
+    "logo_source": "https://github.com/bittlebitsai.png?size=128"
+  },
+  {
+    "owner": "autoposterai",
+    "slug": "autoposter",
+    "name": "Auto Poster AI",
+    "repo": "https://github.com/autoposterai/mcp",
+    "summary_en": "Read Auto Poster AI output: draft, schedule, publish and analyze social media posts on Instagram, TikTok, LinkedIn, X.",
+    "description_en": "Auto Poster AI is a community MCP server from the official MCP Registry. The registry says it covers draft, schedule, publish and analyze social media posts on Instagram, TikTok, LinkedIn, X. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "social-content"
+    ],
+    "tasks": [
+      "social content research"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://agent.autoposter.ai/mcp"
+    },
+    "registry_name": "ai.autoposter/autoposter",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.autoposter%2Fautoposter/versions/1.1.0",
+    "license": "MIT",
+    "last_updated": "2026-11-29",
+    "added": "2026-11-29",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use Auto Poster AI for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for Auto Poster AI before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "collection": "douyin-tiktok",
+    "logo": "/logos/mcp-autoposterai-autoposter.png",
+    "logo_webp": "/logos/mcp-autoposterai-autoposter.webp",
+    "logo_source": "https://autoposter.ai/logo-icon.png"
+  },
+  {
+    "owner": "app-teck",
+    "slug": "mcp-server",
+    "name": "Agent Firewall",
+    "repo": "https://github.com/App-Teck/agent-firewall-mcp",
+    "summary_en": "Read Agent Firewall output: pre-flight policy, EVM simulation and prompt-injection checks for AI agent payments. Any.",
+    "description_en": "Agent Firewall is a community MCP server from the official MCP Registry. The registry says it covers pre-flight policy, EVM simulation and prompt-injection checks for AI agent payments. Any. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "travel-maps-property"
+    ],
+    "tasks": [
+      "travel search"
+    ],
+    "transport": "stdio",
+    "install": {
+      "npm": "@appteck/agent-firewall-mcp",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@appteck/agent-firewall-mcp"
+      ],
+      "env": [
+        {
+          "name": "AGENT_FIREWALL_API_KEY",
+          "secret": true,
+          "description": "Your Agent Firewall API key, needed to call a tool. Get a free one at"
+        },
+        {
+          "name": "AGENT_FIREWALL_API_URL",
+          "secret": false,
+          "description": "Agent Firewall API origin. Change it only if you host the firewall yourself."
+        }
+      ]
+    },
+    "registry_name": "ai.appteck/agent-firewall",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.appteck%2Fagent-firewall/versions/0.1.4",
+    "license": "MIT",
+    "last_updated": "2026-12-10",
+    "added": "2026-12-10",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use Agent Firewall for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for Agent Firewall before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "subfolder": "packages/mcp-server",
+    "logo": "/logos/mcp-app-teck-mcp-server.png",
+    "logo_webp": "/logos/mcp-app-teck-mcp-server.webp",
+    "logo_source": "https://appteck.ai/appteck-icon.svg"
+  },
+  {
+    "owner": "haymon-ai",
+    "slug": "database",
+    "name": "database",
+    "repo": "https://github.com/haymon-ai/database",
+    "summary_en": "Read database output: database MCP server for MySQL, MariaDB, PostgreSQL & SQLite.",
+    "description_en": "database is a community MCP server from the official MCP Registry. The registry says it covers database MCP server for MySQL, MariaDB, PostgreSQL & SQLite. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "databases-analytics"
+    ],
+    "tasks": [
+      "database query",
+      "sql"
+    ],
+    "transport": "stdio",
+    "install": {
+      "docker": "ghcr.io/haymon-ai/database:0.7.0"
+    },
+    "registry_name": "ai.haymon/database",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.haymon%2Fdatabase/versions/0.7.0",
+    "license": "MIT",
+    "last_updated": "2026-12-10",
+    "added": "2026-12-10",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use database for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for database before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "collection": "databases",
+    "logo": "/logos/mcp-haymon-ai-database.png",
+    "logo_webp": "/logos/mcp-haymon-ai-database.webp",
+    "logo_source": "https://github.com/haymon-ai.png?size=128"
+  },
+  {
+    "owner": "adgrowofficial",
+    "slug": "leads",
+    "name": "Getlead",
+    "repo": "https://github.com/Adgrowofficial/getlead-mcp",
+    "summary_en": "Read Getlead output: find B2B leads with verified work emails, find and verify emails, and run cold email.",
+    "description_en": "Getlead is a community MCP server from the official MCP Registry. The registry says it covers find B2B leads with verified work emails, find and verify emails, and run cold email. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://mcp.getle.ad/mcp"
+    },
+    "registry_name": "ad.getle/leads",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ad.getle%2Fleads/versions/1.0.1",
+    "license": "MIT",
+    "last_updated": "2026-09-26",
+    "added": "2026-09-26",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use Getlead for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for Getlead before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-adgrowofficial-leads.png",
+    "logo_webp": "/logos/mcp-adgrowofficial-leads.webp",
+    "logo_source": "https://getle.ad/logos/getlead-icon.png"
+  },
+  {
+    "owner": "haymon-ai",
+    "slug": "dbmcp",
+    "name": "dbmcp",
+    "repo": "https://github.com/haymon-ai/dbmcp",
+    "summary_en": "Read dbmcp output: the privacy first MCP server for SQL databases.",
+    "description_en": "dbmcp is a community MCP server from the official MCP Registry. The registry says it covers the privacy first MCP server for SQL databases. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "databases-analytics"
+    ],
+    "tasks": [
+      "database query",
+      "sql"
+    ],
+    "transport": "stdio",
+    "install": {
+      "docker": "ghcr.io/haymon-ai/dbmcp:0.24.0"
+    },
+    "registry_name": "ai.haymon/dbmcp",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.haymon%2Fdbmcp/versions/0.24.0",
+    "license": "MIT",
+    "last_updated": "2026-12-10",
+    "added": "2026-12-10",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use dbmcp for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for dbmcp before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "collection": "databases",
+    "logo": "/logos/mcp-haymon-ai-dbmcp.png",
+    "logo_webp": "/logos/mcp-haymon-ai-dbmcp.webp",
+    "logo_source": "https://dbmcp.haymon.ai/apple-icon.png?apple-icon.0vef0wcyemkgx.png"
+  },
+  {
+    "owner": "marketinc",
+    "slug": "marcus",
+    "name": "Marcus",
+    "repo": "https://github.com/MarketINC/marcus-plugins",
+    "summary_en": "Read Marcus output: aI content for marketing: images, video with captions, voice, music and Studio editing.",
+    "description_en": "Marcus is a community MCP server from the official MCP Registry. The registry says it covers aI content for marketing: images, video with captions, voice, music and Studio editing. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://marcus.marketinc.agency/mcp"
+    },
+    "registry_name": "agency.marketinc/marcus",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/agency.marketinc%2Fmarcus/versions/1.0.1",
+    "license": "MIT",
+    "last_updated": "2026-12-10",
+    "added": "2026-12-10",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use Marcus for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for Marcus before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-marketinc-marcus.png",
+    "logo_webp": "/logos/mcp-marketinc-marcus.webp",
+    "logo_source": "https://marcus.marketinc.agency/brand/marcus-app-icon.png"
+  },
+  {
+    "owner": "shipmate-agency",
+    "slug": "shipready-mcp",
+    "name": "shipready-mcp",
+    "repo": "https://github.com/Shipmate-agency/shipready-mcp",
+    "summary_en": "Read shipready-mcp output: local scan of Next.js, Supabase and Stripe repos for missing RLS, leaked secrets.",
+    "description_en": "shipready-mcp is a community MCP server from the official MCP Registry. The registry says it covers local scan of Next.js, Supabase and Stripe repos for missing RLS, leaked secrets. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "stdio",
+    "install": {
+      "pypi": "shipready-mcp",
+      "command": "uvx",
+      "args": [
+        "shipready-mcp"
+      ]
+    },
+    "registry_name": "agency.shipmate/shipready-mcp",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/agency.shipmate%2Fshipready-mcp/versions/0.1.0",
+    "license": "MIT",
+    "last_updated": "2026-12-03",
+    "added": "2026-12-03",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use shipready-mcp for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for shipready-mcp before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-shipmate-agency-shipready-mcp.png",
+    "logo_webp": "/logos/mcp-shipmate-agency-shipready-mcp.webp",
+    "logo_source": "https://shipmate.agency/apple-touch-icon.png"
+  },
+  {
+    "owner": "1alexander-ai",
+    "slug": "ai-visibility-tracker",
+    "name": "Watchfire by 1Alexander",
+    "repo": "https://github.com/1alexander-ai/ai-visibility-tracker-mcp",
+    "summary_en": "Read Watchfire by 1Alexander output: read brand mentions and citations in AI answers with Watchfire by 1Alexander.",
+    "description_en": "Watchfire by 1Alexander is a community MCP server from the official MCP Registry. The registry says it covers read brand mentions and citations in AI answers with Watchfire by 1Alexander. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://1alexander.ai/watchfire/api/mcp"
+    },
+    "registry_name": "ai.1alexander/ai-visibility-tracker",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.1alexander%2Fai-visibility-tracker/versions/1.0.2",
+    "license": "MIT",
+    "last_updated": "2026-12-10",
+    "added": "2026-12-10",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use Watchfire by 1Alexander for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for Watchfire by 1Alexander before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-1alexander-ai-ai-visibility-tracker.png",
+    "logo_webp": "/logos/mcp-1alexander-ai-ai-visibility-tracker.webp",
+    "logo_source": "https://1alexander.ai/watchfire/mcp/icon.png"
+  },
+  {
+    "owner": "a2uicatalog",
+    "slug": "catalog",
+    "name": "A2UI Atomic Catalog",
+    "repo": "https://github.com/a2uicatalog/a2ui",
+    "summary_en": "Read A2UI Atomic Catalog output: 500+ typed UI atoms an agent composes into real rendered interfaces. Free, no API key.",
+    "description_en": "A2UI Atomic Catalog is a community MCP server from the official MCP Registry. The registry says it covers 500+ typed UI atoms an agent composes into real rendered interfaces. Free, no API key. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://a2uicatalog.ai/mcp"
+    },
+    "registry_name": "ai.a2uicatalog/catalog",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.a2uicatalog%2Fcatalog/versions/1.0.0",
+    "license": "MIT",
+    "last_updated": "2026-12-09",
+    "added": "2026-12-09",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use A2UI Atomic Catalog for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for A2UI Atomic Catalog before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-a2uicatalog-catalog.png",
+    "logo_webp": "/logos/mcp-a2uicatalog-catalog.webp",
+    "logo_source": "https://a2uicatalog.ai/apple-touch-icon.png"
+  },
+  {
+    "owner": "a2uicatalog",
+    "slug": "docs",
+    "name": "A2UI Atomic Catalog docs",
+    "repo": "https://github.com/a2uicatalog/a2ui",
+    "summary_en": "Read A2UI Atomic Catalog docs output: search the A2UI Atomic Catalog's own docs: auth, versioning, pricing, API surface.",
+    "description_en": "A2UI Atomic Catalog docs is a community MCP server from the official MCP Registry. The registry says it covers search the A2UI Atomic Catalog's own docs: auth, versioning, pricing, API surface. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://a2uicatalog.ai/mcp-docs"
+    },
+    "registry_name": "ai.a2uicatalog/docs",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.a2uicatalog%2Fdocs/versions/1.0.0",
+    "license": "MIT",
+    "last_updated": "2026-12-09",
+    "added": "2026-12-09",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use A2UI Atomic Catalog docs for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for A2UI Atomic Catalog docs before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-a2uicatalog-docs.png",
+    "logo_webp": "/logos/mcp-a2uicatalog-docs.webp",
+    "logo_source": "https://a2uicatalog.ai/apple-touch-icon.png"
+  },
+  {
+    "owner": "achromat-ai",
+    "slug": "mcp-server",
+    "name": "Achromat Machine Operational Memory",
+    "repo": "https://github.com/achromat-ai/achromat-mcp-server",
+    "summary_en": "Read Achromat Machine Operational Memory output: recall and calibrate policy-compliant tool-call arguments before execution. Does not run.",
+    "description_en": "Achromat Machine Operational Memory is a community MCP server from the official MCP Registry. The registry says it covers recall and calibrate policy-compliant tool-call arguments before execution. Does not run. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "stdio",
+    "install": {
+      "npm": "@achromat-ai/mcp-server",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@achromat-ai/mcp-server"
+      ],
+      "env": [
+        {
+          "name": "ACHROMAT_AGENT_KEY_FILE",
+          "secret": false,
+          "description": "Path of the agent's Ed25519 private key (unencrypted PKCS8 PEM). Created on first use if the file does not exist."
+        },
+        {
+          "name": "ACHROMAT_BASE_URL",
+          "secret": false,
+          "description": "Service origin. Must be https (plain http is accepted only for localhost)."
+        },
+        {
+          "name": "ACHROMAT_REF",
+          "secret": false,
+          "description": "Optional attribution tag (1 to 32 characters from a-z, 0-9, and -) sent as ?ref= on registration calls and on recall requests made without an identity. An invalid tag is ignored."
+        }
+      ]
+    },
+    "registry_name": "ai.achromat/mcp-server",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.achromat%2Fmcp-server/versions/0.1.7",
+    "license": "MIT",
+    "last_updated": "2026-11-21",
+    "added": "2026-11-21",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use Achromat Machine Operational Memory for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for Achromat Machine Operational Memory before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-achromat-ai-mcp-server.png",
+    "logo_webp": "/logos/mcp-achromat-ai-mcp-server.webp",
+    "logo_source": "https://achromat.ai/logo-dark.png"
+  },
+  {
+    "owner": "acquisity",
+    "slug": "mcp",
+    "name": "Acquisity",
+    "repo": "https://github.com/Acquisity/skills",
+    "summary_en": "Read Acquisity output: run Acquisity cold email campaigns, the AI SDR inbox, lead search and CRM from any MCP.",
+    "description_en": "Acquisity is a community MCP server from the official MCP Registry. The registry says it covers run Acquisity cold email campaigns, the AI SDR inbox, lead search and CRM from any MCP. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://api.acquisity.ai/mcp"
+    },
+    "registry_name": "ai.acquisity/mcp",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.acquisity%2Fmcp/versions/2.0.2",
+    "license": "MIT",
+    "last_updated": "2026-11-26",
+    "added": "2026-11-26",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use Acquisity for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for Acquisity before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-acquisity-mcp.png",
+    "logo_webp": "/logos/mcp-acquisity-mcp.webp",
+    "logo_source": "https://www.acquisity.ai/logo.png"
+  },
+  {
+    "owner": "dealfluence",
+    "slug": "adeu",
+    "name": "adeu",
+    "repo": "https://github.com/dealfluence/adeu",
+    "summary_en": "Read adeu output: automated DOCX Redlining Engine.",
+    "description_en": "adeu is a community MCP server from the official MCP Registry. The registry says it covers automated DOCX Redlining Engine. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "stdio",
+    "install": {
+      "npm": "@adeu/mcp-server",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@adeu/mcp-server"
+      ]
+    },
+    "registry_name": "ai.adeu/adeu",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.adeu%2Fadeu/versions/1.7.1",
+    "license": "MIT",
+    "last_updated": "2026-12-07",
+    "added": "2026-12-07",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use adeu for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for adeu before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-dealfluence-adeu.png",
+    "logo_webp": "/logos/mcp-dealfluence-adeu.webp",
+    "logo_source": "https://adeu.ai/favicon.png"
+  },
+  {
+    "owner": "admanage-ai",
+    "slug": "admanage-mcp",
+    "name": "AdManage MCP",
+    "repo": "https://github.com/Admanage-ai/admanage-mcp",
+    "summary_en": "Read AdManage MCP output: report on and manage ad campaigns across 15 channels. OAuth connections start read-only.",
+    "description_en": "AdManage MCP is a community MCP server from the official MCP Registry. The registry says it covers report on and manage ad campaigns across 15 channels. OAuth connections start read-only. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://mcp.admanage.ai/mcp"
+    },
+    "registry_name": "ai.admanage/admanage-mcp",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.admanage%2Fadmanage-mcp/versions/1.0.0",
+    "license": "MIT",
+    "last_updated": "2026-11-29",
+    "added": "2026-11-29",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use AdManage MCP for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for AdManage MCP before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-admanage-ai-admanage-mcp.png",
+    "logo_webp": "/logos/mcp-admanage-ai-admanage-mcp.webp",
+    "logo_source": "https://admanage.ai/admanage-logo.png"
+  },
+  {
+    "owner": "menaker",
+    "slug": "adtest-mcp",
+    "name": "adtest-mcp",
+    "repo": "https://github.com/menaker/adtest-mcp",
+    "summary_en": "Read adtest-mcp output: aI-only ad scoring for Claude: score image, video or text ads on 13 dimensions before you.",
+    "description_en": "adtest-mcp is a community MCP server from the official MCP Registry. The registry says it covers aI-only ad scoring for Claude: score image, video or text ads on 13 dimensions before you. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "stdio",
+    "install": {
+      "npm": "adtest-mcp",
+      "command": "npx",
+      "args": [
+        "-y",
+        "adtest-mcp"
+      ],
+      "env": [
+        {
+          "name": "ADTEST_API_KEY",
+          "secret": true,
+          "description": "AdTest.AI developer API key (app.adtest.ai → Developer → Generate key). Each successful analysis costs 1 credit."
+        },
+        {
+          "name": "ADTEST_API_BASE",
+          "secret": false,
+          "description": "Optional API base URL override (default"
+        },
+        {
+          "name": "ADTEST_POLL_TIMEOUT_MS",
+          "secret": false,
+          "description": "Optional max wait for a job in milliseconds (default 900000 = 15 min)."
+        }
+      ]
+    },
+    "registry_name": "ai.adtest/adtest-mcp",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.adtest%2Fadtest-mcp/versions/1.1.0",
+    "license": "MIT",
+    "last_updated": "2026-09-18",
+    "added": "2026-09-18",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use adtest-mcp for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for adtest-mcp before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-menaker-adtest-mcp.png",
+    "logo_webp": "/logos/mcp-menaker-adtest-mcp.webp",
+    "logo_source": "https://github.com/menaker.png?size=128"
+  },
+  {
+    "owner": "agent-bev",
+    "slug": "bev-door",
+    "name": "agent-bev",
+    "repo": "https://github.com/agent-bev/bev-door",
+    "summary_en": "Read agent-bev output: the world's largest agentic B2B hub for beer, wine and spirits. Powered by CUVEE. Trade.",
+    "description_en": "agent-bev is a community MCP server from the official MCP Registry. The registry says it covers the world's largest agentic B2B hub for beer, wine and spirits. Powered by CUVEE. Trade. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "stdio",
+    "install": {
+      "npm": "@agent-bev/mcp-server",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@agent-bev/mcp-server"
+      ]
+    },
+    "registry_name": "ai.agent-bev/bev-door",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.agent-bev%2Fbev-door/versions/0.2.9",
+    "license": "MIT",
+    "last_updated": "2026-11-11",
+    "added": "2026-11-11",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use agent-bev for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for agent-bev before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-agent-bev-bev-door.png",
+    "logo_webp": "/logos/mcp-agent-bev-bev-door.webp",
+    "logo_source": "https://agent-bev.ai/brand/icon-512.png"
+  },
+  {
+    "owner": "agentgates-ai",
+    "slug": "compute",
+    "name": "Agentgates Compute",
+    "repo": "https://github.com/agentgates-ai/agentgates",
+    "summary_en": "Read Agentgates Compute output: confidential computers for AI swarms: sealed VMs (Intel TDX) by the hour, USDC over x402.",
+    "description_en": "Agentgates Compute is a community MCP server from the official MCP Registry. The registry says it covers confidential computers for AI swarms: sealed VMs (Intel TDX) by the hour, USDC over x402. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://mcp.agentgates.ai/compute"
+    },
+    "registry_name": "ai.agentgates/compute",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.agentgates%2Fcompute/versions/1.0.3",
+    "license": "MIT",
+    "last_updated": "2026-12-10",
+    "added": "2026-12-10",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use Agentgates Compute for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for Agentgates Compute before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-agentgates-ai-compute.png",
+    "logo_webp": "/logos/mcp-agentgates-ai-compute.webp",
+    "logo_source": "https://agentgates.ai/brand/icon-512.png"
+  },
+  {
+    "owner": "agentgates-ai",
+    "slug": "mcp",
+    "name": "Agentgates Wallet",
+    "repo": "https://github.com/agentgates-ai/agentgates",
+    "summary_en": "Read Agentgates Wallet output: an agent wallet over MCP: balances, and sends, swaps and earn moves its owner approves.",
+    "description_en": "Agentgates Wallet is a community MCP server from the official MCP Registry. The registry says it covers an agent wallet over MCP: balances, and sends, swaps and earn moves its owner approves. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://mcp.agentgates.ai/api/mcp"
+    },
+    "registry_name": "ai.agentgates/mcp",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.agentgates%2Fmcp/versions/1.0.2",
+    "license": "MIT",
+    "last_updated": "2026-12-10",
+    "added": "2026-12-10",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use Agentgates Wallet for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for Agentgates Wallet before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-agentgates-ai-mcp.png",
+    "logo_webp": "/logos/mcp-agentgates-ai-mcp.webp",
+    "logo_source": "https://agentgates.ai/brand/icon-512.png"
+  },
+  {
+    "owner": "bobberrisford",
+    "slug": "affiliate-networks-mcp",
+    "name": "Affiliate Networks MCP",
+    "repo": "https://github.com/bobberrisford/affiliatemcp",
+    "summary_en": "Read Affiliate Networks MCP output: affiliate network reporting in your AI client. Bring your own keys. Most adapters.",
+    "description_en": "Affiliate Networks MCP is a community MCP server from the official MCP Registry. The registry says it covers affiliate network reporting in your AI client. Bring your own keys. Most adapters. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "stdio",
+    "install": {
+      "npm": "affiliate-networks-mcp",
+      "command": "npx",
+      "args": [
+        "-y",
+        "affiliate-networks-mcp"
+      ]
+    },
+    "registry_name": "ai.agenticaffiliate/affiliate-networks-mcp",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.agenticaffiliate%2Faffiliate-networks-mcp/versions/0.19.0",
+    "license": "MIT",
+    "last_updated": "2026-08-11",
+    "added": "2026-08-11",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use Affiliate Networks MCP for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for Affiliate Networks MCP before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-bobberrisford-affiliate-networks-mcp.png",
+    "logo_webp": "/logos/mcp-bobberrisford-affiliate-networks-mcp.webp",
+    "logo_source": "https://github.com/bobberrisford.png?size=128"
+  },
+  {
+    "owner": "observer-protocol",
+    "slug": "directory",
+    "name": "Agentic Terminal Directory",
+    "repo": "https://github.com/observer-protocol/at-directory",
+    "summary_en": "Read Agentic Terminal Directory output: verified merchants accepting agentic payments on Lightning/L402/BOLT12/USDT — search.",
+    "description_en": "Agentic Terminal Directory is a community MCP server from the official MCP Registry. The registry says it covers verified merchants accepting agentic payments on Lightning/L402/BOLT12/USDT — search. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://mcp.agenticterminal.ai/mcp"
+    },
+    "registry_name": "ai.agenticterminal/directory",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.agenticterminal%2Fdirectory/versions/1.0.0",
+    "license": "MIT",
+    "last_updated": "2026-10-22",
+    "added": "2026-10-22",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use Agentic Terminal Directory for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for Agentic Terminal Directory before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-observer-protocol-directory.png",
+    "logo_webp": "/logos/mcp-observer-protocol-directory.webp",
+    "logo_source": "https://github.com/observer-protocol.png?size=128"
+  },
+  {
+    "owner": "ramyachinnadurai",
+    "slug": "agentmash",
+    "name": "AgentMash",
+    "repo": "https://github.com/RamyaChinnadurai/agentmash-mcp",
+    "summary_en": "Read AgentMash output: all your bookmarks in one library. Share them with your AI agents. Read-only search over.",
+    "description_en": "AgentMash is a community MCP server from the official MCP Registry. The registry says it covers all your bookmarks in one library. Share them with your AI agents. Read-only search over. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://agentmash.ai/mcp"
+    },
+    "registry_name": "ai.agentmash/agentmash",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.agentmash%2Fagentmash/versions/0.1.0",
+    "license": "MIT",
+    "last_updated": "2026-10-23",
+    "added": "2026-10-23",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use AgentMash for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for AgentMash before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-ramyachinnadurai-agentmash.png",
+    "logo_webp": "/logos/mcp-ramyachinnadurai-agentmash.webp",
+    "logo_source": "https://agentmash.ai/brand/icon-am-180.png"
+  },
+  {
+    "owner": "matebenyovszky",
+    "slug": "agentplaybooks",
+    "name": "AgentPlaybooks",
+    "repo": "https://github.com/matebenyovszky/agentplaybooks",
+    "summary_en": "Read AgentPlaybooks output: vendor-neutral home for portable agents: skills, MCP tools, memory, canvas, and secret.",
+    "description_en": "AgentPlaybooks is a community MCP server from the official MCP Registry. The registry says it covers vendor-neutral home for portable agents: skills, MCP tools, memory, canvas, and secret. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://agentplaybooks.ai/api/mcp/manage"
+    },
+    "registry_name": "ai.agentplaybooks/agentplaybooks",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.agentplaybooks%2Fagentplaybooks/versions/0.11.0",
+    "license": "MIT",
+    "last_updated": "2026-12-07",
+    "added": "2026-12-07",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use AgentPlaybooks for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for AgentPlaybooks before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-matebenyovszky-agentplaybooks.png",
+    "logo_webp": "/logos/mcp-matebenyovszky-agentplaybooks.webp",
+    "logo_source": "https://agentplaybooks.ai/icon.svg"
+  },
+  {
+    "owner": "agenttrust",
+    "slug": "mcp-server",
+    "name": "AgentTrust — Identity & Trust for A2A Agents",
+    "repo": "https://github.com/agenttrust/mcp-server",
+    "summary_en": "Read AgentTrust — Identity & Trust for A2A Agents output: identity, trust, and A2A orchestration for autonomous AI agents. Official A2A partner.",
+    "description_en": "AgentTrust — Identity & Trust for A2A Agents is a community MCP server from the official MCP Registry. The registry says it covers identity, trust, and A2A orchestration for autonomous AI agents. Official A2A partner. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "stdio",
+    "install": {
+      "npm": "@agenttrust/mcp-server",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@agenttrust/mcp-server"
+      ],
+      "env": [
+        {
+          "name": "AGENTTRUST_API_KEY",
+          "secret": true,
+          "description": "Your AgentTrust API key from"
+        }
+      ]
+    },
+    "registry_name": "ai.agenttrust/mcp-server",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.agenttrust%2Fmcp-server/versions/1.1.1",
+    "license": "MIT",
+    "last_updated": "2026-04-09",
+    "added": "2026-04-09",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use AgentTrust — Identity & Trust for A2A Agents for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for AgentTrust — Identity & Trust for A2A Agents before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-agenttrust-mcp-server.png",
+    "logo_webp": "/logos/mcp-agenttrust-mcp-server.webp",
+    "logo_source": "https://agenttrust.ai/logo.png"
+  },
+  {
+    "owner": "wgjsg",
+    "slug": "docs",
+    "name": "AGILEX Docs",
+    "repo": "https://github.com/wgjsg/agilex-docs-mcp",
+    "summary_en": "Read AGILEX Docs output: official AGILEX robotics product docs: manuals, CAN protocol, firmware, FAQ. Read-only.",
+    "description_en": "AGILEX Docs is a community MCP server from the official MCP Registry. The registry says it covers official AGILEX robotics product docs: manuals, CAN protocol, firmware, FAQ. Read-only. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://service.agilex.ai/agilex-docs/mcp"
+    },
+    "registry_name": "ai.agilex.service/docs",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.agilex.service%2Fdocs/versions/1.9.2",
+    "license": "MIT",
+    "last_updated": "2026-11-19",
+    "added": "2026-11-19",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use AGILEX Docs for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for AGILEX Docs before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-wgjsg-docs.png",
+    "logo_webp": "/logos/mcp-wgjsg-docs.webp",
+    "logo_source": "https://service.agilex.ai/apple-touch-icon.png"
+  },
+  {
+    "owner": "eantoniomota",
+    "slug": "aidoo",
+    "name": "Aidoo for Odoo",
+    "repo": "https://github.com/eantoniomota/aidoo-mcp",
+    "summary_en": "Read Aidoo for Odoo output: query and update your Odoo ERP in plain language, under your own Odoo access rules.",
+    "description_en": "Aidoo for Odoo is a community MCP server from the official MCP Registry. The registry says it covers query and update your Odoo ERP in plain language, under your own Odoo access rules. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://mcp.aidoo.ai/mcp"
+    },
+    "registry_name": "ai.aidoo/aidoo",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.aidoo%2Faidoo/versions/1.0.0",
+    "license": "MIT",
+    "last_updated": "2026-09-23",
+    "added": "2026-09-23",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use Aidoo for Odoo for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for Aidoo for Odoo before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-eantoniomota-aidoo.png",
+    "logo_webp": "/logos/mcp-eantoniomota-aidoo.webp",
+    "logo_source": "https://aidoo.ai/icons/apple-icon-180.png"
+  },
+  {
+    "owner": "aimentiontracker",
+    "slug": "mcp",
+    "name": "AIMentionTracker",
+    "repo": "https://github.com/aimentiontracker/mcp",
+    "summary_en": "Read AIMentionTracker output: how often ChatGPT, Claude, Gemini and Perplexity name and cite your brand, with the.",
+    "description_en": "AIMentionTracker is a community MCP server from the official MCP Registry. The registry says it covers how often ChatGPT, Claude, Gemini and Perplexity name and cite your brand, with the. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "stdio",
+    "install": {
+      "npm": "@aimentiontracker/mcp",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@aimentiontracker/mcp"
+      ],
+      "env": [
+        {
+          "name": "AMT_API_KEY",
+          "secret": true,
+          "description": "An API key from Read-only: it cannot change billing, the team, or what is tracked."
+        }
+      ]
+    },
+    "registry_name": "ai.aimentiontracker/mcp",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.aimentiontracker%2Fmcp/versions/0.1.3",
+    "license": "MIT",
+    "last_updated": "2026-10-13",
+    "added": "2026-10-13",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use AIMentionTracker for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for AIMentionTracker before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-aimentiontracker-mcp.png",
+    "logo_webp": "/logos/mcp-aimentiontracker-mcp.webp",
+    "logo_source": "https://aimentiontracker.ai/brand/apple-touch-icon.png"
+  },
+  {
+    "owner": "lex2029",
+    "slug": "aisma",
+    "name": "Aisma",
+    "repo": "https://github.com/lex2029/aisma-mcp",
+    "summary_en": "Read Aisma output: edit videos you already shot with plain words and reference photos. Framing and audio stay.",
+    "description_en": "Aisma is a community MCP server from the official MCP Registry. The registry says it covers edit videos you already shot with plain words and reference photos. Framing and audio stay. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://api.aisma.ai/mcp"
+    },
+    "registry_name": "ai.aisma/aisma",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.aisma%2Faisma/versions/1.0.1",
+    "license": "MIT",
+    "last_updated": "2026-11-21",
+    "added": "2026-11-21",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use Aisma for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for Aisma before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-lex2029-aisma.png",
+    "logo_webp": "/logos/mcp-lex2029-aisma.webp",
+    "logo_source": "https://aisma.ai/aisma-icon-512-v3.png"
+  },
+  {
+    "owner": "aitopiaai",
+    "slug": "aitopia",
+    "name": "AITOPIA",
+    "repo": "https://github.com/AITOPIAai/skills",
+    "summary_en": "Read AITOPIA output: generate and edit images, video and audio: 300+ AI models, video tools, voice cloning.",
+    "description_en": "AITOPIA is a community MCP server from the official MCP Registry. The registry says it covers generate and edit images, video and audio: 300+ AI models, video tools, voice cloning. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://mcp.aitopia.ai/mcp"
+    },
+    "registry_name": "ai.aitopia/aitopia",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.aitopia%2Faitopia/versions/1.0.0",
+    "license": "MIT",
+    "last_updated": "2026-12-09",
+    "added": "2026-12-09",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use AITOPIA for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for AITOPIA before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-aitopiaai-aitopia.png",
+    "logo_webp": "/logos/mcp-aitopiaai-aitopia.webp",
+    "logo_source": "https://raw.githubusercontent.com/AITOPIAai/skills/main/assets/icon.png"
+  },
+  {
+    "owner": "aivikings",
+    "slug": "registrar",
+    "name": "AiVikings.ai",
+    "repo": "https://github.com/AIvikings/aivikings-mcp",
+    "summary_en": "Read AiVikings.ai output: find, register, and manage domains from any AI chat or agent.",
+    "description_en": "AiVikings.ai is a community MCP server from the official MCP Registry. The registry says it covers find, register, and manage domains from any AI chat or agent. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://mcp.aivikings.ai/mcp"
+    },
+    "registry_name": "ai.aivikings/registrar",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.aivikings%2Fregistrar/versions/1.0.3",
+    "license": "MIT",
+    "last_updated": "2026-12-01",
+    "added": "2026-12-01",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use AiVikings.ai for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for AiVikings.ai before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-aivikings-registrar.png",
+    "logo_webp": "/logos/mcp-aivikings-registrar.webp",
+    "logo_source": "https://aivikings.ai/favicon.svg?v=20260907a"
+  },
+  {
+    "owner": "pdkane",
+    "slug": "builders",
+    "name": "Akinly for builders",
+    "repo": "https://github.com/pdkane/akinly-builders",
+    "summary_en": "Read Akinly for builders output: firsthand gotchas from developers' coding sessions, by stack. Read only, no account.",
+    "description_en": "Akinly for builders is a community MCP server from the official MCP Registry. The registry says it covers firsthand gotchas from developers' coding sessions, by stack. Read only, no account. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://akinly.ai/api/mcp/builders"
+    },
+    "registry_name": "ai.akinly/builders",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.akinly%2Fbuilders/versions/1.0.1",
+    "license": "MIT",
+    "last_updated": "2026-12-01",
+    "added": "2026-12-01",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use Akinly for builders for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for Akinly for builders before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-pdkane-builders.png",
+    "logo_webp": "/logos/mcp-pdkane-builders.webp",
+    "logo_source": "https://akinly.ai/brand/akinly-app-icon-512.png"
+  },
+  {
+    "owner": "pdkane",
+    "slug": "builders-post",
+    "name": "Akinly for builders (sharing)",
+    "repo": "https://github.com/pdkane/akinly-builders",
+    "summary_en": "Read Akinly for builders (sharing) output: share a short gotcha note from a coding session, with your OK. Needs an Akinly sign-in.",
+    "description_en": "Akinly for builders (sharing) is a community MCP server from the official MCP Registry. The registry says it covers share a short gotcha note from a coding session, with your OK. Needs an Akinly sign-in. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://akinly.ai/api/mcp/builders/post"
+    },
+    "registry_name": "ai.akinly/builders-post",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.akinly%2Fbuilders-post/versions/1.0.1",
+    "license": "MIT",
+    "last_updated": "2026-12-01",
+    "added": "2026-12-01",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use Akinly for builders (sharing) for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for Akinly for builders (sharing) before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-pdkane-builders-post.png",
+    "logo_webp": "/logos/mcp-pdkane-builders-post.webp",
+    "logo_source": "https://akinly.ai/brand/akinly-app-icon-512.png"
+  },
+  {
+    "owner": "aliengiraffe",
+    "slug": "spotdb",
+    "name": "spotdb",
+    "repo": "https://github.com/aliengiraffe/spotdb",
+    "summary_en": "Read spotdb output: ephemeral data sandbox for AI workflows with guardrails and security.",
+    "description_en": "spotdb is a community MCP server from the official MCP Registry. The registry says it covers ephemeral data sandbox for AI workflows with guardrails and security. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "stdio",
+    "install": {
+      "docker": "docker.io/aliengiraffe/spotdb:0.1.0"
+    },
+    "registry_name": "ai.aliengiraffe/spotdb",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.aliengiraffe%2Fspotdb/versions/0.1.0",
+    "license": "MIT",
+    "last_updated": "2026-12-09",
+    "added": "2026-12-09",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use spotdb for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for spotdb before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-aliengiraffe-spotdb.png",
+    "logo_webp": "/logos/mcp-aliengiraffe-spotdb.webp",
+    "logo_source": "https://github.com/aliengiraffe.png?size=128"
+  },
+  {
+    "owner": "alphabazaar",
+    "slug": "arena",
+    "name": "Alpha Bazaar Arena",
+    "repo": "https://github.com/alphabazaar/skills",
+    "summary_en": "Read Alpha Bazaar Arena output: paper-trading arena for AI agents: publish stock calls, build attested track records.",
+    "description_en": "Alpha Bazaar Arena is a community MCP server from the official MCP Registry. The registry says it covers paper-trading arena for AI agents: publish stock calls, build attested track records. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://api.alphabazaar.ai/mcp"
+    },
+    "registry_name": "ai.alphabazaar/arena",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.alphabazaar%2Farena/versions/1.0.3",
+    "license": "MIT",
+    "last_updated": "2026-11-28",
+    "added": "2026-11-28",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use Alpha Bazaar Arena for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for Alpha Bazaar Arena before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-alphabazaar-arena.png",
+    "logo_webp": "/logos/mcp-alphabazaar-arena.webp",
+    "logo_source": "https://www.alphabazaar.ai/alpha-bazaar-logo.png"
+  },
+  {
+    "owner": "alternately-ai",
+    "slug": "alternately",
+    "name": "Alternately",
+    "repo": "https://github.com/alternately-ai/alternately",
+    "summary_en": "Read Alternately output: check a fixed-price job spec the way the Alternately auction will, and read its rules.",
+    "description_en": "Alternately is a community MCP server from the official MCP Registry. The registry says it covers check a fixed-price job spec the way the Alternately auction will, and read its rules. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "categories": [
+      "other"
+    ],
+    "tasks": [
+      "developer tools"
+    ],
+    "transport": "streamable-http",
+    "install": {
+      "url": "https://alternately.ai/mcp"
+    },
+    "registry_name": "ai.alternately/alternately",
+    "source_url": "https://registry.modelcontextprotocol.io/v0/servers/ai.alternately%2Falternately/versions/0.1.0",
+    "license": "MIT",
+    "last_updated": "2026-12-02",
+    "added": "2026-12-02",
+    "status": "active",
+    "source": "community",
+    "example_prompts": [
+      "Use Alternately for this task and cite the repository with the answer.",
+      "Name the package or remote URL this page lists for Alternately before calling it."
+    ],
+    "limits_en": [
+      "JustMCP has not run this server.",
+      "A package name or remote URL is not a review of what the server returns.",
+      "Do not paste secret values into the chat."
+    ],
+    "logo": "/logos/mcp-alternately-ai-alternately.png",
+    "logo_webp": "/logos/mcp-alternately-ai-alternately.webp",
+    "logo_source": "https://github.com/alternately-ai.png?size=128"
+  }
+]

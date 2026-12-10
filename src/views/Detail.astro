@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import InstallTabs from "../components/InstallTabs.astro";
+import Logo from "../components/Logo.astro";
 import ServerCard from "../components/ServerCard.astro";
 import Views from "../components/Views.astro";
 import { categoryBySlug, displayName, relatedListings, type Listing } from "../lib/load.ts";
@@ -73,10 +74,20 @@ const repoLabel = server.subfolder ? `${server.repo} (${server.subfolder})` : se
     )}
   </p>
   <p class="kicker">{server.owner}/{server.slug}</p>
-  <h1>{name}</h1>
+  <div class="detail-title">
+    <Logo
+      owner={server.owner}
+      letter={(name.trim().charAt(0) || "?").toUpperCase()}
+      src={server.logo}
+      webp={server.logo_webp}
+      localOnly={server.source === "community"}
+    />
+    <h1>{name}</h1>
+  </div>
   <p class="lede">{summary}</p>
   <div class="tags">
     {server.first_party && <span class="tag">{zh ? "OpenAny 出品" : "By OpenAny"}</span>}
+    {server.source === "community" && <span class="tag plain">{zh ? "社区收录" : "Community listing"}</span>}
     {server.registry_name && <span class="tag plain">{zh ? "已在官方 Registry 收录" : "In the official MCP Registry"}</span>}
     {server.status === "deprecated" && <span class="tag plain">{zh ? "已标记停用" : "Deprecated"}</span>}
     {server.tier === "L0" && <span class="tag plain">{zh ? "资料较少，不进入搜索引擎" : "Thin listing, not indexed"}</span>}
@@ -162,6 +173,12 @@ const repoLabel = server.subfolder ? `${server.repo} (${server.subfolder})` : se
     <h2>{zh ? "来源" : "Source"}</h2>
     <p>
       <a href={server.repo} rel="nofollow ugc">{repoLabel}</a>
+      {server.source === "community" && (
+        <>
+          {" · "}
+          <a href={server.repo} rel="nofollow ugc">{zh ? "查看源码" : "View source"}</a>
+        </>
+      )}
     </p>
     <p class="meta">
       {server.license && <span>{server.license}</span>}

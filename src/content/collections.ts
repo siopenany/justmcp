@@ -1,3 +1,5 @@
+import importedServers from "../data/imported-servers.json";
+
 export interface CollectionMember {
   id: string;
   note_en: string;
@@ -593,6 +595,31 @@ export const COLLECTIONS: CollectionDef[] = [
   },
 ];
 
+interface ImportedServerRow {
+  owner: string;
+  slug: string;
+  collection?: string;
+  summary_en: string;
+  description_en?: string;
+}
+
+/** Curated collections plus community servers whose task clearly matches a group. */
+export function siteCollections(): CollectionDef[] {
+  const rows = importedServers as ImportedServerRow[];
+  return COLLECTIONS.map((collection) => {
+    const extras: CollectionMember[] = rows
+      .filter((row) => row.collection === collection.slug)
+      .map((row) => ({
+        id: `${row.owner}/${row.slug}`,
+        fit_en: row.summary_en,
+        fit_zh: "社区收录，任务和这一组相同。",
+        note_en: row.description_en || row.summary_en,
+        note_zh: "社区收录。本站没有运行过它。安装片段和仓库链接在服务器页面。",
+      }));
+    return { ...collection, members: [...collection.members, ...extras] };
+  });
+}
+
 export function collectionBySlug(slug: string): CollectionDef | undefined {
-  return COLLECTIONS.find((item) => item.slug === slug);
+  return siteCollections().find((item) => item.slug === slug);
 }

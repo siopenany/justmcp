@@ -47,6 +47,9 @@ export interface DirectoryEntry {
   collections: string[];
   added: string;
   thin?: boolean;
+  logo?: string;
+  logoWebp?: string;
+  useLetter?: boolean;
   haystack: string;
 }
 
