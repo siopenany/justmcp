@@ -10,7 +10,7 @@ interface Props {
 const { locale } = Astro.props;
 const zh = locale === "zh";
 const path = "/submit/";
-const prompt = "把我这个仓库的 MCP 提交到 JustMCP，按 https://justmcp.openany.si/submit.md 的说明做。";
+const prompt = "Submit the MCP in this repo to JustMCP, following the instructions at https://justmcp.openany.si/submit.md.";
 const title = zh ? "提交一个 MCP 服务器" : "Submit an MCP server";
 const description = zh
   ? "用 Pull Request、Issue 或你自己的 Agent 提交。通常 2 天内合并，这是目标，不是保证。"
@@ -33,7 +33,10 @@ const description = zh
   <h1>{title}</h1>
   <p class="lede">{description}</p>
   <h2>{zh ? "交给 Agent 的一句话" : "One sentence for your agent"}</h2>
-  <pre><code>{prompt}</code></pre>
+  <div class="agent-prompt">
+    <pre><code id="agent-prompt">{prompt}</code></pre>
+    <button type="button" class="copy-agent" data-copy={prompt}>Copy to agent</button>
+  </div>
   <p>
     <a href="/submit.md">submit.md</a>
     {zh ? " 写给 Agent，不进入搜索引擎。" : " is the agent instructions. It is not indexed."}
@@ -41,7 +44,10 @@ const description = zh
 
   <h2>Pull request</h2>
   <ol class="list">
-    <li>{zh ? "Fork siopenany/justmcp。" : "Fork siopenany/justmcp."}</li>
+    <li>
+      Fork{" "}
+      <a href="https://github.com/siopenany/justmcp/fork" target="_blank" rel="noopener noreferrer">siopenany/justmcp</a>.
+    </li>
     <li>
       {zh ? "新增 " : "Add "}
       <code>servers/&lt;owner&gt;/&lt;slug&gt;.json</code>
@@ -83,4 +89,21 @@ const description = zh
     {" · "}
     <a href={site.issues}>{site.issues}</a>
   </p>
+  <script>
+    const button = document.querySelector<HTMLButtonElement>(".copy-agent");
+    button?.addEventListener("click", async () => {
+      const text = button.dataset.copy || "";
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        return;
+      }
+      const previous = button.textContent;
+      button.textContent = "Copied";
+      window.setTimeout(() => {
+        if (previous) button.textContent = previous;
+      }, 1600);
+    });
+  </script>
 </Base>
