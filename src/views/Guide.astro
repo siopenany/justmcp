@@ -53,7 +53,7 @@ const jsonLd = compactJsonLd([faqJsonLd(faqs)]);
   ))}
   <p>
     {zh ? "下一步：" : "Next: "}
-    <a href={collectionPath(locale, "seo")}>{zh ? "看 SEO 合集" : "Browse the SEO collection"}</a>
+    <a href={collectionPath(locale, "seo")}>{zh ? "看 SEO 任务" : "Browse SEO by task"}</a>
   </p>
   <p class="muted">
     {GUIDES.filter((item) => item.slug !== guide.slug).map((item) => (

@@ -1,0 +1,100 @@
+---
+import Base from "../layouts/Base.astro";
+import { SKILLS } from "../content/skills.ts";
+import { compactJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
+import { allListings } from "../lib/load.ts";
+import { serverPath, withLocale } from "../lib/paths.ts";
+import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import { site, type Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const zh = locale === "zh";
+const path = "/skills/";
+const title = zh ? "Skills — JustMCP" : "Skills — JustMCP";
+const description = zh
+  ? "这些 Skill 是已收录服务器仓库里的 SKILL.md。每张卡片链到那个文件，以及对应的服务器页面。"
+  : "These skills are SKILL.md files in repositories this directory already lists. Each card links to that file and to the server page.";
+const jsonLd = compactJsonLd([
+  itemListJsonLd(
+    zh ? "JustMCP Skills" : "JustMCP skills",
+    SKILLS.map((skill) => ({ name: zh ? skill.title_zh : skill.title_en, url: skill.skill_url })),
+  ),
+]);
+
+const servers = new Map(allListings().map((server) => [`${server.owner}/${server.slug}`, server]));
+
+function hue(owner: string): number {
+  return [...owner].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 6;
+}
+
+function serverHref(id: string): string {
+  const server = servers.get(id);
+  if (!server) return withLocale(locale, "/");
+  return serverPath(zh && server.hasZh ? "zh" : "en", server);
+}
+---
+
+<Base
+  locale={locale}
+  title={title}
+  description={description}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, true)}
+  alternateHref={switchHref(locale, path, true)}
+  indexable={true}
+  wide={true}
+  jsonLd={jsonLd}
+  crumbs={[
+    { name: "JustMCP", href: zh ? "/zh/" : "/" },
+    { name: "Skills", href: withLocale(locale, path) },
+  ]}
+>
+  <h1>Skills</h1>
+  <p class="lede">{description}</p>
+  {SKILLS.length === 0 ? (
+    <p>{zh ? "还没有收录的 Skill。" : "No skills are listed yet."}</p>
+  ) : (
+    <div class="grid dir-cards">
+      {SKILLS.map((skill) => (
+        <article class="mcp-card">
+          <span class="logo" data-hue={hue(skill.owner)}>
+            <img
+              src={`https://github.com/${skill.owner}.png?size=64`}
+              alt=""
+              width="36"
+              height="36"
+              loading="lazy"
+              decoding="async"
+              data-letter={(skill.title_en.trim().charAt(0) || "?").toUpperCase()}
+            />
+          </span>
+          <a class="mcp-card-name" href={skill.skill_url} title={zh ? skill.title_zh : skill.title_en}>
+            {zh ? skill.title_zh : skill.title_en}
+          </a>
+          <p class="mcp-card-summary" title={zh ? skill.summary_zh : skill.summary_en}>
+            {zh ? skill.summary_zh : skill.summary_en}
+          </p>
+          <p class="mcp-card-meta">
+            <span class="skill-id">{skill.skill}</span>
+            <a href={serverHref(skill.id)}>{zh ? "服务器" : "Server"}</a>
+            <a href={skill.skill_url}>SKILL.md</a>
+          </p>
+        </article>
+      ))}
+    </div>
+  )}
+  <section class="section panel">
+    <h2>{zh ? "提交一个 Skill" : "Submit a skill"}</h2>
+    <p>
+      {zh
+        ? "这里只收录仓库里已经发布的 SKILL.md。用 Pull Request 或 Issue 提交，不要附上没有来源的数量。"
+        : "A listing here is a SKILL.md the repository already publishes. Open a pull request or an issue. Do not attach a count that the file does not state."}
+    </p>
+    <a class="button" href={withLocale(locale, "/submit/")}>{zh ? "提交一个 Skill" : "Submit a skill"}</a>
+    {" "}
+    <a class="arrow" href={site.issues}>{zh ? "或开一个 Issue" : "Or open an issue"}</a>
+  </section>
+</Base>
