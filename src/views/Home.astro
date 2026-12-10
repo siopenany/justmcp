@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import McpCard from "../components/McpCard.astro";
 import { COLLECTIONS } from "../content/collections.ts";
 import { applyDirectory, PAGE_SIZE, taskChipIds, taskLabel, type DirectoryEntry } from "../lib/directory.ts";
+import { compactJsonLd, itemListJsonLd, organizationJsonLd, websiteJsonLd } from "../lib/jsonld.ts";
 import {
   allListings,
   CATEGORIES,
@@ -11,7 +12,7 @@ import {
   displaySummary,
 } from "../lib/load.ts";
 import { categoryPath, collectionPath, serverPath, withLocale } from "../lib/paths.ts";
-import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import type { Locale } from "../site.config.ts";
 
 interface Props {
@@ -86,6 +87,19 @@ const entries: DirectoryEntry[] = allListings()
 const chips = taskChipIds(entries.map((entry) => entry.tasks));
 const firstPage = applyDirectory(entries, { view: "", task: "", q: "" }).slice(0, PAGE_SIZE);
 const payload = JSON.stringify(entries).replace(/</g, "\\u003c");
+const jsonLd = compactJsonLd([
+  websiteJsonLd(description),
+  organizationJsonLd(),
+  itemListJsonLd(
+    zh ? "JustMCP 服务器" : "JustMCP servers",
+    allListings()
+      .filter((server) => server.indexable && server.status !== "deprecated")
+      .map((server) => ({
+        name: displayName(server, zh && server.hasZh ? "zh" : "en"),
+        url: absolute(serverPath(zh && server.hasZh ? "zh" : "en", server)),
+      })),
+  ),
+]);
 ---
 
 <Base
@@ -97,6 +111,7 @@ const payload = JSON.stringify(entries).replace(/</g, "\\u003c");
   alternateHref={switchHref(locale, path, true)}
   indexable={true}
   wide={true}
+  jsonLd={jsonLd}
 >
   <section class="hero hero-home">
     <p class="eyebrow"><span class="dot" aria-hidden="true"></span>{zh ? "中立目录" : "A neutral directory"}</p>

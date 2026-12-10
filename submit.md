@@ -63,7 +63,7 @@ Do not put the npm package's star count, version, or download count in the file.
 
 ## 3. Check for duplicates
 
-The public site can lag the repository, and it stays `noindex` until launch, so do not rely on the website search alone.
+The public site can lag the repository, so do not rely on the website search alone.
 
 In a clone of `siopenany/justmcp`, search `servers/` for:
 

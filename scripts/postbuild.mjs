@@ -4,7 +4,7 @@ import path from "node:path";
 import { ROOT, walkListings } from "./lib/rules.mjs";
 
 const dist = path.join(ROOT, "dist");
-const noindex = process.env.SITE_NOINDEX !== "false";
+const noindex = process.env.SITE_NOINDEX === "true";
 
 execSync("npx pagefind --site dist", { cwd: ROOT, stdio: "inherit" });
 
@@ -58,7 +58,7 @@ if (noindex && !sample.includes("noindex")) {
   throw new Error("Expected noindex while the launch flag is on");
 }
 if (!noindex && sample.includes("noindex, nofollow")) {
-  throw new Error("Site-wide noindex is still on the first-party page after SITE_NOINDEX=false");
+  throw new Error("Site-wide noindex is still on a real listing page");
 }
 if (!fs.existsSync(path.join(dist, "zh/servers/siopenany/competitor-seo-research-mcp/index.html"))) {
   throw new Error("Missing Chinese page for a first-party server");
@@ -67,7 +67,18 @@ if (fs.existsSync(path.join(dist, "zh/servers", thirdOwner, thirdSlug, "index.ht
   throw new Error("Thin third-party listing should not have a Chinese page");
 }
 const robots = fs.readFileSync(path.join(dist, "robots.txt"), "utf8");
-if (noindex && !robots.includes("Disallow: /")) throw new Error("robots.txt should disallow while noindex is on");
+if (robots.includes("Disallow:")) throw new Error("robots.txt must allow crawlers");
+if (!robots.includes("Allow: /")) throw new Error("robots.txt is missing Allow");
+if (!robots.includes("Sitemap: https://justmcp.openany.si/sitemap.xml")) {
+  throw new Error("robots.txt is missing sitemap.xml");
+}
+if (!thirdHtml.includes("noindex")) throw new Error("Thin listing should stay noindex");
+for (const file of ["llms.txt", "llms-full.txt", "listings.json", "sitemap.xml", "collections/index.html"]) {
+  if (!fs.existsSync(path.join(dist, file))) throw new Error(`Missing ${file}`);
+}
+const llms = fs.readFileSync(path.join(dist, "llms.txt"), "utf8");
+if (!llms.startsWith("# JustMCP")) throw new Error("llms.txt missing title");
+if (/marketplace/i.test(llms)) throw new Error("llms.txt must not say marketplace");
 if (!fs.existsSync(path.join(dist, "submit.md"))) throw new Error("submit.md missing from the build");
 if (!fs.existsSync(path.join(dist, "schema/server.v1.json"))) throw new Error("schema missing from the build");
 

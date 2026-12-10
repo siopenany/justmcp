@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { withLocale } from "../lib/paths.ts";
+import { organizationJsonLd } from "../lib/jsonld.ts";
 import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import { site, type Locale } from "../site.config.ts";
 
@@ -23,6 +24,7 @@ const intro = zh
   alternates={alternatesFor(path, true)}
   alternateHref={switchHref(locale, path, true)}
   indexable={true}
+  jsonLd={[organizationJsonLd()]}
   crumbs={[
     { name: "JustMCP", href: zh ? "/zh/" : "/" },
     { name: zh ? "关于" : "About", href: withLocale(locale, "/about/") },

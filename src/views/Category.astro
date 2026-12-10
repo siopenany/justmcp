@@ -2,9 +2,10 @@
 import Base from "../layouts/Base.astro";
 import ServerCard from "../components/ServerCard.astro";
 import { COLLECTIONS } from "../content/collections.ts";
-import { categoryIndexable, listingsInCategory, type Category } from "../lib/load.ts";
-import { categoryPath, collectionPath } from "../lib/paths.ts";
-import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import { categoryIndexable, displayName, listingsInCategory, type Category } from "../lib/load.ts";
+import { compactJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
+import { categoryPath, collectionPath, serverPath } from "../lib/paths.ts";
+import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import type { Locale } from "../site.config.ts";
 
 interface Props {
@@ -20,6 +21,17 @@ const blurb = zh ? category.blurb_zh : category.blurb_en;
 const related = COLLECTIONS.filter((collection) =>
   collection.members.some((member) => listings.some((item) => `${item.owner}/${item.slug}` === member.id)),
 );
+const jsonLd = compactJsonLd([
+  itemListJsonLd(
+    name,
+    listings
+      .filter((server) => server.indexable)
+      .map((server) => ({
+        name: displayName(server, zh && server.hasZh ? "zh" : "en"),
+        url: absolute(serverPath(zh && server.hasZh ? "zh" : "en", server)),
+      })),
+  ),
+]);
 ---
 
 <Base
@@ -30,6 +42,7 @@ const related = COLLECTIONS.filter((collection) =>
   alternates={alternatesFor(path, true)}
   alternateHref={switchHref(locale, path, true)}
   indexable={categoryIndexable(category.slug)}
+  jsonLd={jsonLd}
   crumbs={[
     { name: "JustMCP", href: zh ? "/zh/" : "/" },
     { name, href: path === categoryPath("en", category.slug) && zh ? categoryPath("zh", category.slug) : categoryPath(locale, category.slug) },
@@ -37,7 +50,7 @@ const related = COLLECTIONS.filter((collection) =>
 >
   <h1>{name}</h1>
   <p class="lede">{blurb}</p>
-  <p class="muted">{zh ? `${listings.length} 个服务器。默认按信息完整度，再按收录时间。` : `${listings.length} servers. Ordered by completeness, then by the date listed.`}</p>
+  <p class="muted">{zh ? "默认按信息完整度，再按收录时间。" : "Ordered by completeness, then by the date listed."}</p>
   <div class="grid cards">
     {listings.map((server) => <ServerCard server={server} locale={locale} />)}
   </div>

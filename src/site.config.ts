@@ -1,12 +1,12 @@
 /**
- * Site-wide noindex stays ON until launch.
- * Set SITE_NOINDEX=false for the production build to allow indexing.
- * Per-page rules (thin listings, search, submit.md) still apply after that.
+ * The public site is indexable.
+ * Set SITE_NOINDEX=true to put the whole site back to noindex.
+ * Thin listings, /search/, and /submit.md stay noindex either way.
  */
 export const site = {
   url: "https://justmcp.openany.si",
   name: "JustMCP",
-  noindex: process.env.SITE_NOINDEX !== "false",
+  noindex: process.env.SITE_NOINDEX === "true",
   maxDetailPages: 3000,
   /** Stars below this are omitted for every listing. Monorepo stars are shared. */
   starThreshold: 10,
