@@ -27,6 +27,10 @@ export function skillDetailPath(locale: Locale, slug: string): string {
   return withLocale(locale, `/skills/${slug}/`);
 }
 
+export function allMcpPath(locale: Locale): string {
+  return withLocale(locale, "/all/");
+}
+
 export function connectPath(locale: Locale): string {
   return withLocale(locale, "/connect/");
 }

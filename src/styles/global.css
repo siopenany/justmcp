@@ -671,6 +671,8 @@ body.wide .site-header { background: #fff; }
   letter-spacing: 0.01em;
   cursor: pointer;
 }
+a.task-chip { display: inline-block; text-decoration: none; }
+a.task-chip:hover { text-decoration: none; }
 .task-chip:hover { border-color: #b7c0d0; background: #fff; }
 .task-chip[aria-pressed="true"] {
   background: #fff;
@@ -696,6 +698,8 @@ body.wide .site-header { background: #fff; }
 .dir-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .dir-empty { margin: 8px 0; color: var(--text); }
 #dir-more { margin-top: 16px; background: #fff; }
+.dir-sentinel { height: 1px; }
+.dir-loading { margin: 12px 0 0; color: var(--muted); font-size: 13px; font-weight: 400; }
 #categories, #collections, #directory { scroll-margin-top: 80px; }
 
 .mcp-card {
@@ -941,7 +945,8 @@ body.wide .site-header { background: #fff; }
 }
 
 #dir-more[hidden],
-#dir-empty[hidden] { display: none !important; }
+#dir-empty[hidden],
+.dir-loading[hidden] { display: none !important; }
 #install { scroll-margin-top: 80px; }
 
 .install-label {

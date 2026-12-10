@@ -24,6 +24,8 @@ JustMCP lists MCP servers as one JSON file each. English pages are canonical. A 
 
 ## How to use it
 ${link("Home", `${site.url}/`, "Search by name, task, or author, or filter with the task chips.")}
+${link("All MCP", `${site.url}/all/`, "Every listed MCP server, newest first.")}
+${link("All MCP in Chinese", `${site.url}/zh/all/`, "The same newest-first list in Chinese where a translation exists.")}
 ${link("Chinese home", `${site.url}/zh/`, "The same directory in Chinese where a translation exists.")}
 ${link("By Task", absolute("/collections/"), "MCP servers grouped by task, such as keyword research, Xiaohongshu, email lookup, and token prices.")}
 ${link("Skills", absolute("/skills/"), "Standalone agent skills: a SKILL.md folder you install into a client. Separate from MCP servers.")}
