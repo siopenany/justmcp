@@ -27,7 +27,6 @@ const when = server.added ? relativeTime(server.added, Date.now(), locale === "z
   <Logo owner={server.owner} letter={letter} />
   <span class="server-card-id">
     <span class="server-card-name">{name}</span>
-    <span class="server-card-owner">{server.owner}</span>
   </span>
   {!compact && <p class="server-card-summary">{summary}</p>}
   <span class="server-card-foot">

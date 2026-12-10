@@ -144,6 +144,7 @@ const jsonLd = compactJsonLd([
       <div id="server-grid" class="grid dir-cards" aria-labelledby="server-heading">
         {firstPage.map((entry) => (
           <McpCard
+            id={entry.id}
             name={entry.name}
             summary={entry.summary}
             href={entry.href}
@@ -240,16 +241,18 @@ const jsonLd = compactJsonLd([
       summary.textContent = item.summary;
       const meta = document.createElement("p");
       meta.className = "mcp-card-meta";
-      const owner = document.createElement("span");
-      owner.className = "mcp-card-owner";
-      owner.textContent = item.owner;
+      const views = document.createElement("span");
+      views.className = "views";
+      views.dataset.views = item.id;
+      views.innerHTML =
+        '<svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.75"></path><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.75"></circle></svg><span class="views-num">0</span>';
       const details = document.createElement("a");
       details.href = item.href;
       details.textContent = detailsLabel;
       const install = document.createElement("a");
       install.href = `${item.href}#install`;
       install.textContent = installLabel;
-      meta.append(owner, details, install);
+      meta.append(views, details, install);
       article.append(logo, name, summary, meta);
       return article;
     }
