@@ -1,4 +1,4 @@
-import { compareRecent } from "./recent.ts";
+import { compareListed, compareRecent } from "./recent.ts";
 
 /** How many cards the homepage paints before “Load more”. */
 export const PAGE_SIZE = 24;
@@ -46,6 +46,8 @@ export interface DirectoryEntry {
   categories: string[];
   collections: string[];
   added: string;
+  /** Best listing date: registry updatedAt, then the listing added date, then repo push date. */
+  listed?: string;
   thin?: boolean;
   logo?: string;
   logoWebp?: string;
@@ -54,7 +56,7 @@ export interface DirectoryEntry {
 }
 
 export interface DirectoryQuery {
-  /** "" | "recent" | "cat:<slug>" | "col:<slug>" */
+  /** "" | "all" | "recent" | "cat:<slug>" | "col:<slug>" */
   view: string;
   task: string;
   q: string;
@@ -89,7 +91,7 @@ export function taskChipIds(taskLists: readonly (readonly string[])[]): string[]
 
 /**
  * Sort tab, task chip, and search all apply together.
- * "recent" keeps the same rows and sorts by listing date.
+ * "all" and "recent" keep the same rows and sort newest first by listed date.
  * "cat:<slug>" and "col:<slug>" still filter, so older homepage URLs keep working.
  * Any other view value leaves the ranked order from the caller.
  */
@@ -106,6 +108,11 @@ export function applyDirectory(items: readonly DirectoryEntry[], query: Director
     if (q && !item.haystack.includes(q)) return false;
     return true;
   });
-  if (view === "recent") return [...filtered].sort(compareRecent);
+  if (view === "recent" || view === "all") {
+    const compare = view === "all" ? compareListed : compareRecent;
+    return [...filtered].sort((a, b) =>
+      compare({ ...a, added: a.listed || a.added }, { ...b, added: b.listed || b.added }),
+    );
+  }
   return filtered;
 }

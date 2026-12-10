@@ -195,8 +195,13 @@ while (pages < maxPages) {
   for (const row of servers) {
     const server = row.server;
     if (!server?.name) continue;
+    const official = row._meta?.["io.modelcontextprotocol.registry/official"] || {};
+    const stamped = {
+      ...server,
+      _registryUpdated: official.updatedAt || official.publishedAt || "",
+    };
     const previous = byName.get(server.name);
-    if (!previous || String(server.version || "") > String(previous.version || "")) byName.set(server.name, server);
+    if (!previous || String(server.version || "") > String(previous.version || "")) byName.set(server.name, stamped);
   }
   cursor = body.metadata?.nextCursor || "";
   pages += 1;
@@ -368,6 +373,9 @@ for (const server of [...byName.values()].sort((a, b) => a.name.localeCompare(b.
     license: spdx,
     last_updated: body.pushed_at.slice(0, 10),
     added: body.pushed_at.slice(0, 10),
+    registry_updated: /^\d{4}-\d{2}-\d{2}/.test(String(server._registryUpdated || ""))
+      ? String(server._registryUpdated)
+      : undefined,
     status: "active",
     source: "community",
     example_prompts: [

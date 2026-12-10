@@ -31,6 +31,7 @@ function urls(enPath: string, hasZh: boolean): string {
 export const GET: APIRoute = () => {
   const blocks = [
     urls("/", true),
+    urls("/all/", true),
     urls("/collections/", true),
     urls("/skills/", true),
     ...SKILLS.map((skill) => urls(`/skills/${skill.slug}/`, true)),

@@ -48,7 +48,7 @@ const nav = [
 const submitHref = `${prefix}/submit/`;
 const connectHref = `${prefix}/connect/`;
 function navCurrent(match: string): boolean {
-  if (match === "mcp") return here === home || here.startsWith(`${prefix}/category/`);
+  if (match === "mcp") return here === home || here.startsWith(`${prefix}/category/`) || here === `${prefix}/all/`;
   if (match === "skills") return here.startsWith(`${prefix}/skills`);
   if (match === "tasks") return here === `${prefix}/collections/` || here.startsWith(`${prefix}/best/`);
   if (match === "about") return here === `${prefix}/about/`;
@@ -151,8 +151,7 @@ const crumbLd =
         <div class="footer-cols">
           <nav aria-label={locale === "zh" ? "目录" : "Directory"}>
             <h2>{locale === "zh" ? "目录" : "Directory"}</h2>
-            <a href={home}>{locale === "zh" ? "全部 MCP" : "All MCP servers"}</a>
-            <a href={`${home}?view=recent`}>{locale === "zh" ? "最近收录" : "Recently added"}</a>
+            <a href={`${prefix}/all/`}>{locale === "zh" ? "全部 MCP" : "All MCP"}</a>
             <a href={`${prefix}/collections/`}>{locale === "zh" ? "按任务" : "By Task"}</a>
             <a href={`${home}#categories`}>MCP</a>
             <a href={`${prefix}/skills/`}>Skills</a>

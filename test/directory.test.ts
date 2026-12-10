@@ -82,6 +82,15 @@ test("recent view sorts by listing date and still honors the task chip", () => {
   assert.deepEqual(recent.map((item) => item.id), ["acme/new", "acme/old"]);
 });
 
+test("all view sorts by the registry date ahead of the repo push date", () => {
+  const items = [
+    entry({ id: "acme/pushed", tasks: ["web search"], added: "2026-12-01", listed: "2026-01-01" }),
+    entry({ id: "acme/registry", tasks: ["web search"], added: "2026-02-01", listed: "2026-11-01" }),
+  ];
+  const all = applyDirectory(items, { view: "all", task: "", q: "" });
+  assert.deepEqual(all.map((item) => item.id), ["acme/registry", "acme/pushed"]);
+});
+
 test("an unknown sidebar value does not drop listings", () => {
   const items = [entry({ id: "acme/one", tasks: ["web search"] })];
   assert.equal(applyDirectory(items, { view: "nope", task: "", q: "" }).length, 1);

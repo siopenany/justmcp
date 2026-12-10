@@ -67,6 +67,8 @@ export interface ServerFile {
   logo_source?: string;
   status?: "active" | "deprecated";
   added?: string;
+  /** Registry updatedAt or publishedAt for an imported server. Day precision. */
+  registry_updated?: string;
 }
 
 export interface Listing extends ServerFile, Ranked {

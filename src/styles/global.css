@@ -671,6 +671,8 @@ body.wide .site-header { background: #fff; }
   letter-spacing: 0.01em;
   cursor: pointer;
 }
+a.task-chip { display: inline-block; text-decoration: none; }
+a.task-chip:hover { text-decoration: none; }
 .task-chip:hover { border-color: #b7c0d0; background: #fff; }
 .task-chip[aria-pressed="true"] {
   background: #fff;
