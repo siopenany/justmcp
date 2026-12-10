@@ -5,7 +5,6 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { fetchGithubRepo } from "./lib/github.mjs";
 import { ROOT, repoParts } from "./lib/rules.mjs";
 import { firstSavedLogo, iconCandidates, siteIconCandidates } from "./lib/logos.mjs";
 
@@ -41,13 +40,17 @@ for (const server of servers) {
   if (server.logo) continue;
   const parts = repoParts(server.repo);
   if (!parts) continue;
-  await sleep(120);
-  const record = await registryRecord(server.source_url);
-  const github = await fetchGithubRepo(parts.owner, parts.name, headers());
-  const homepage = record?.websiteUrl || github.body?.homepage || "";
+  const homepage = server.website || "";
+  const storedIcons = Array.isArray(server.icon_urls) ? server.icon_urls : [];
+  let recordIcons = storedIcons;
+  if (recordIcons.length === 0 && !homepage) {
+    await sleep(80);
+    const record = await registryRecord(server.source_url);
+    recordIcons = iconCandidates(record?.icons);
+  }
   const urls = [
-    ...iconCandidates(record?.icons),
-    ...(await siteIconCandidates(homepage)),
+    ...recordIcons,
+    ...(homepage ? await siteIconCandidates(homepage) : []),
     `https://github.com/${parts.owner}.png?size=128`,
   ];
   const saved = await firstSavedLogo(`mcp-${server.owner}-${server.slug}`, urls);

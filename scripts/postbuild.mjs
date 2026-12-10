@@ -64,7 +64,15 @@ if (!fs.existsSync(path.join(dist, "zh/servers/siopenany/competitor-seo-research
   throw new Error("Missing Chinese page for a first-party server");
 }
 if (fs.existsSync(path.join(dist, "zh/servers", thirdOwner, thirdSlug, "index.html"))) {
-  throw new Error("Thin third-party listing should not have a Chinese page");
+  throw new Error("Community listing without Chinese copy should not have a Chinese page");
+}
+const thinFile = path.join(ROOT, "servers/buildonce-ai/ai-pages.json");
+const thinData = JSON.parse(fs.readFileSync(thinFile, "utf8"));
+if (thinData.thin !== true) throw new Error("Expected buildonce-ai/ai-pages to stay a thin fixture");
+const thinHtml = fs.readFileSync(path.join(dist, "servers/buildonce-ai/ai-pages/index.html"), "utf8");
+if (!thinHtml.includes("noindex")) throw new Error("Thin listing should stay noindex");
+if (fs.existsSync(path.join(dist, "zh/servers/buildonce-ai/ai-pages/index.html"))) {
+  throw new Error("Thin listing should not have a Chinese page");
 }
 const robots = fs.readFileSync(path.join(dist, "robots.txt"), "utf8");
 if (robots.includes("Disallow:")) throw new Error("robots.txt must allow crawlers");
@@ -72,7 +80,6 @@ if (!robots.includes("Allow: /")) throw new Error("robots.txt is missing Allow")
 if (!robots.includes("Sitemap: https://justmcp.openany.si/sitemap.xml")) {
   throw new Error("robots.txt is missing sitemap.xml");
 }
-if (!thirdHtml.includes("noindex")) throw new Error("Thin listing should stay noindex");
 for (const file of ["llms.txt", "llms-full.txt", "listings.json", "sitemap.xml", "collections/index.html"]) {
   if (!fs.existsSync(path.join(dist, file))) throw new Error(`Missing ${file}`);
 }
