@@ -63,13 +63,18 @@ const repoLabel = server.subfolder ? `${server.repo} (${server.subfolder})` : se
   jsonLd={jsonLd}
   crumbs={crumbs}
 >
+  <p class="detail-corner" slot="crumb-meta" data-count-view={listingId}>
+    <Views id={listingId} />
+    {listed && (
+      <>
+        <span class="detail-dot" aria-hidden="true">·</span>
+        <time data-added={server.added} datetime={server.added}>{listed}</time>
+      </>
+    )}
+  </p>
   <p class="kicker">{server.owner}/{server.slug}</p>
   <h1>{name}</h1>
   <p class="lede">{summary}</p>
-  <p class="meta detail-stats" data-count-view={listingId}>
-    <Views id={listingId} />
-    {listed && <time data-added={server.added} datetime={server.added}>{listed}</time>}
-  </p>
   <div class="tags">
     {server.first_party && <span class="tag">{zh ? "OpenAny 出品" : "By OpenAny"}</span>}
     {server.registry_name && <span class="tag plain">{zh ? "已在官方 Registry 收录" : "In the official MCP Registry"}</span>}

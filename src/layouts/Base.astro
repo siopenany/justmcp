@@ -104,12 +104,15 @@ const crumbLd =
     <main data-pagefind-body>
       {crumbs.length > 0 && (
         <nav class="crumbs" aria-label="Breadcrumb">
-          {crumbs.map((crumb, index) => (
-            <>
-              {index > 0 && " / "}
-              {index === crumbs.length - 1 ? crumb.name : <a href={crumb.href}>{crumb.name}</a>}
-            </>
-          ))}
+          <span class="crumbs-path">
+            {crumbs.map((crumb, index) => (
+              <>
+                {index > 0 && " / "}
+                {index === crumbs.length - 1 ? crumb.name : <a href={crumb.href}>{crumb.name}</a>}
+              </>
+            ))}
+          </span>
+          <slot name="crumb-meta" />
         </nav>
       )}
       <slot />
