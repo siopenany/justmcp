@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import McpCard from "../components/McpCard.astro";
-import { COLLECTIONS } from "../content/collections.ts";
+import { siteCollections } from "../content/collections.ts";
 import { applyDirectory, PAGE_SIZE, taskChipIds, taskLabel, type DirectoryEntry } from "../lib/directory.ts";
 import { compactJsonLd, itemListJsonLd, organizationJsonLd, websiteJsonLd } from "../lib/jsonld.ts";
 import {
@@ -43,7 +43,8 @@ const collectionShort: Record<string, { en: string; zh: string }> = {
 };
 
 const collectionsById = new Map<string, string[]>();
-for (const collection of COLLECTIONS) {
+const siteCollectionList = siteCollections();
+for (const collection of siteCollectionList) {
   for (const member of collection.members) {
     const list = collectionsById.get(member.id) ?? [];
     list.push(collection.slug);
@@ -77,6 +78,9 @@ const entries: DirectoryEntry[] = allListings()
       collections: collectionsById.get(id) ?? [],
       added: server.added || "",
       thin: Boolean(server.thin),
+      logo: server.logo || "",
+      logoWebp: server.logo_webp || "",
+      useLetter: server.source === "community" && !server.logo,
       haystack: [server.name, server.name_zh, server.summary_en, server.summary_zh, server.owner, server.slug, ...tasks, ...catNames]
         .filter(Boolean)
         .join(" ")
@@ -152,6 +156,8 @@ const jsonLd = compactJsonLd([
             letter={entry.letter}
             detailsLabel={detailsLabel}
             installLabel={installLabel}
+            logo={entry.logo}
+            logoWebp={entry.logoWebp}
           />
         ))}
       </div>
@@ -171,7 +177,7 @@ const jsonLd = compactJsonLd([
   <section class="home-links" id="collections" aria-labelledby="collections-heading">
     <h2 id="collections-heading">{zh ? "按任务" : "By Task"}</h2>
     <nav>
-      {COLLECTIONS.map((collection) => {
+      {siteCollectionList.map((collection) => {
         const short = collectionShort[collection.slug];
         const label = short ? (zh ? short.zh : short.en) : zh ? collection.title_zh : collection.title_en;
         return (
@@ -221,15 +227,22 @@ const jsonLd = compactJsonLd([
       const logo = document.createElement("span");
       logo.className = "logo";
       logo.dataset.hue = hue(item.owner);
-      const img = document.createElement("img");
-      img.src = `https://github.com/${item.owner}.png?size=64`;
-      img.alt = "";
-      img.width = 36;
-      img.height = 36;
-      img.loading = "lazy";
-      img.decoding = "async";
-      img.dataset.letter = item.letter;
-      logo.append(img);
+      if (item.useLetter) {
+        const fallback = document.createElement("span");
+        fallback.className = "logo-fallback";
+        fallback.textContent = item.letter;
+        logo.append(fallback);
+      } else {
+        const img = document.createElement("img");
+        img.src = item.logo || `https://github.com/${item.owner}.png?size=64`;
+        img.alt = "";
+        img.width = 36;
+        img.height = 36;
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.dataset.letter = item.letter;
+        logo.append(img);
+      }
       const name = document.createElement("a");
       name.className = "mcp-card-name";
       name.href = item.href;

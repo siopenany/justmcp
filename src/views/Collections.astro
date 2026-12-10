@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import CollectionMark from "../components/CollectionMark.astro";
-import { COLLECTIONS } from "../content/collections.ts";
+import { siteCollections } from "../content/collections.ts";
 import { compactJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
 import { allListings, displayName } from "../lib/load.ts";
 import { collectionPath, withLocale } from "../lib/paths.ts";
@@ -31,7 +31,7 @@ function examples(members: { id: string }[]): string[] {
 const jsonLd = compactJsonLd([
   itemListJsonLd(
     zh ? "按任务查找的 MCP 服务器" : "MCP servers by task",
-    COLLECTIONS.map((collection) => ({
+    siteCollections().map((collection) => ({
       name: zh ? collection.title_zh : collection.title_en,
       url: absolute(collectionPath(locale, collection.slug)),
     })),
@@ -57,7 +57,7 @@ const jsonLd = compactJsonLd([
   <h1>{zh ? "按任务" : "By Task"}</h1>
   <p class="lede">{description}</p>
   <div class="grid dir-cards">
-    {COLLECTIONS.map((collection) => (
+    {siteCollections().map((collection) => (
       <a class="collection-index-card" href={collectionPath(locale, collection.slug)}>
         <span class="collection-icon"><CollectionMark slug={collection.slug} /></span>
         <h2>{zh ? collection.title_zh : collection.title_en}</h2>

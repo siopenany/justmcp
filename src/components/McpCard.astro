@@ -12,22 +12,27 @@ interface Props {
   when?: string;
   detailsLabel: string;
   installLabel: string;
+  logo?: string;
+  logoWebp?: string;
 }
-const { id, name, summary, href, owner, letter, added = "", when = "", detailsLabel, installLabel } = Astro.props;
+const { id, name, summary, href, owner, letter, added = "", when = "", detailsLabel, installLabel, logo = "", logoWebp = "" } = Astro.props;
 const hue = [...owner].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 6;
 ---
 
 <article class="mcp-card">
   <span class="logo" data-hue={hue}>
-    <img
-      src={`https://github.com/${owner}.png?size=64`}
-      alt=""
-      width="36"
-      height="36"
-      loading="lazy"
-      decoding="async"
-      data-letter={letter}
-    />
+    <picture>
+      {logoWebp && <source srcset={logoWebp} type="image/webp" />}
+      <img
+        src={logo || `https://github.com/${owner}.png?size=64`}
+        alt=""
+        width="36"
+        height="36"
+        loading="lazy"
+        decoding="async"
+        data-letter={letter}
+      />
+    </picture>
   </span>
   <a class="mcp-card-name" href={href} title={name}>{name}</a>
   <p class="mcp-card-summary" title={summary}>{summary}</p>

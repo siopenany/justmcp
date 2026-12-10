@@ -17,7 +17,10 @@
       "SKILL.md",
       "scripts/"
     ],
-    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/docx"
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/docx",
+    "logo": "/logos/skill-anthropics.png",
+    "logo_webp": "/logos/skill-anthropics.webp",
+    "logo_source": "https://github.com/anthropics.png?size=128"
   },
   {
     "slug": "pdf",
@@ -39,7 +42,10 @@
       "SKILL.md",
       "scripts/"
     ],
-    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/pdf"
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/pdf",
+    "logo": "/logos/skill-anthropics.png",
+    "logo_webp": "/logos/skill-anthropics.webp",
+    "logo_source": "https://github.com/anthropics.png?size=128"
   },
   {
     "slug": "pptx",
@@ -59,7 +65,10 @@
       "SKILL.md",
       "scripts/"
     ],
-    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/pptx"
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/pptx",
+    "logo": "/logos/skill-anthropics.png",
+    "logo_webp": "/logos/skill-anthropics.webp",
+    "logo_source": "https://github.com/anthropics.png?size=128"
   },
   {
     "slug": "internal-comms",
@@ -79,7 +88,10 @@
       "SKILL.md",
       "examples/"
     ],
-    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/internal-comms"
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/internal-comms",
+    "logo": "/logos/skill-anthropics.png",
+    "logo_webp": "/logos/skill-anthropics.webp",
+    "logo_source": "https://github.com/anthropics.png?size=128"
   },
   {
     "slug": "frontend-design",
@@ -98,7 +110,10 @@
       "LICENSE.txt",
       "SKILL.md"
     ],
-    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/frontend-design"
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+    "logo": "/logos/skill-anthropics.png",
+    "logo_webp": "/logos/skill-anthropics.webp",
+    "logo_source": "https://github.com/anthropics.png?size=128"
   },
   {
     "slug": "canvas-design",
@@ -118,7 +133,10 @@
       "SKILL.md",
       "canvas-fonts/"
     ],
-    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/canvas-design"
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/canvas-design",
+    "logo": "/logos/skill-anthropics.png",
+    "logo_webp": "/logos/skill-anthropics.webp",
+    "logo_source": "https://github.com/anthropics.png?size=128"
   },
   {
     "slug": "algorithmic-art",
@@ -138,7 +156,10 @@
       "SKILL.md",
       "templates/"
     ],
-    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/algorithmic-art"
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/algorithmic-art",
+    "logo": "/logos/skill-anthropics.png",
+    "logo_webp": "/logos/skill-anthropics.webp",
+    "logo_source": "https://github.com/anthropics.png?size=128"
   },
   {
     "slug": "theme-factory",
@@ -159,7 +180,10 @@
       "theme-showcase.pdf",
       "themes/"
     ],
-    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/theme-factory"
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/theme-factory",
+    "logo": "/logos/skill-anthropics.png",
+    "logo_webp": "/logos/skill-anthropics.webp",
+    "logo_source": "https://github.com/anthropics.png?size=128"
   },
   {
     "slug": "brand-guidelines",
@@ -178,7 +202,10 @@
       "LICENSE.txt",
       "SKILL.md"
     ],
-    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/brand-guidelines"
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/brand-guidelines",
+    "logo": "/logos/skill-anthropics.png",
+    "logo_webp": "/logos/skill-anthropics.webp",
+    "logo_source": "https://github.com/anthropics.png?size=128"
   },
   {
     "slug": "slack-gif-creator",
@@ -199,7 +226,10 @@
       "requirements.txt",
       "core/"
     ],
-    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/slack-gif-creator"
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/slack-gif-creator",
+    "logo": "/logos/skill-anthropics.png",
+    "logo_webp": "/logos/skill-anthropics.webp",
+    "logo_source": "https://github.com/anthropics.png?size=128"
   },
   {
     "slug": "webapp-testing",
@@ -220,7 +250,10 @@
       "examples/",
       "scripts/"
     ],
-    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/webapp-testing"
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
+    "logo": "/logos/skill-anthropics.png",
+    "logo_webp": "/logos/skill-anthropics.webp",
+    "logo_source": "https://github.com/anthropics.png?size=128"
   },
   {
     "slug": "web-artifacts-builder",
@@ -240,7 +273,10 @@
       "SKILL.md",
       "scripts/"
     ],
-    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder"
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder",
+    "logo": "/logos/skill-anthropics.png",
+    "logo_webp": "/logos/skill-anthropics.webp",
+    "logo_source": "https://github.com/anthropics.png?size=128"
   },
   {
     "slug": "mcp-builder",
@@ -261,7 +297,10 @@
       "reference/",
       "scripts/"
     ],
-    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/mcp-builder"
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
+    "logo": "/logos/skill-anthropics.png",
+    "logo_webp": "/logos/skill-anthropics.webp",
+    "logo_source": "https://github.com/anthropics.png?size=128"
   },
   {
     "slug": "skill-creator",
@@ -285,7 +324,10 @@
       "references/",
       "scripts/"
     ],
-    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/skill-creator"
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+    "logo": "/logos/skill-anthropics.png",
+    "logo_webp": "/logos/skill-anthropics.webp",
+    "logo_source": "https://github.com/anthropics.png?size=128"
   },
   {
     "slug": "claude-api",
@@ -313,7 +355,10 @@
       "shared/",
       "typescript/"
     ],
-    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/claude-api"
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/claude-api",
+    "logo": "/logos/skill-anthropics.png",
+    "logo_webp": "/logos/skill-anthropics.webp",
+    "logo_source": "https://github.com/anthropics.png?size=128"
   },
   {
     "slug": "react-best-practices",
@@ -335,7 +380,10 @@
       "metadata.json",
       "rules/"
     ],
-    "install_command": "npx skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices"
+    "install_command": "npx skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices",
+    "logo": "/logos/skill-vercel-labs.png",
+    "logo_webp": "/logos/skill-vercel-labs.webp",
+    "logo_source": "https://github.com/vercel-labs.png?size=128"
   },
   {
     "slug": "composition-patterns",
@@ -357,7 +405,10 @@
       "metadata.json",
       "rules/"
     ],
-    "install_command": "npx skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns"
+    "install_command": "npx skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns",
+    "logo": "/logos/skill-vercel-labs.png",
+    "logo_webp": "/logos/skill-vercel-labs.webp",
+    "logo_source": "https://github.com/vercel-labs.png?size=128"
   },
   {
     "slug": "react-native",
@@ -379,7 +430,10 @@
       "metadata.json",
       "rules/"
     ],
-    "install_command": "npx skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/react-native-skills"
+    "install_command": "npx skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/react-native-skills",
+    "logo": "/logos/skill-vercel-labs.png",
+    "logo_webp": "/logos/skill-vercel-labs.webp",
+    "logo_source": "https://github.com/vercel-labs.png?size=128"
   },
   {
     "slug": "view-transitions",
@@ -401,7 +455,10 @@
       "metadata.json",
       "references/"
     ],
-    "install_command": "npx skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/react-view-transitions"
+    "install_command": "npx skills add https://github.com/vercel-labs/agent-skills/tree/main/skills/react-view-transitions",
+    "logo": "/logos/skill-vercel-labs.png",
+    "logo_webp": "/logos/skill-vercel-labs.webp",
+    "logo_source": "https://github.com/vercel-labs.png?size=128"
   },
   {
     "slug": "security-best-practices",
@@ -422,7 +479,10 @@
       "agents/",
       "references/"
     ],
-    "install_command": "npx skills add https://github.com/openai/skills/tree/main/skills/.curated/security-best-practices"
+    "install_command": "npx skills add https://github.com/openai/skills/tree/main/skills/.curated/security-best-practices",
+    "logo": "/logos/skill-openai.png",
+    "logo_webp": "/logos/skill-openai.webp",
+    "logo_source": "https://github.com/openai.png?size=128"
   },
   {
     "slug": "threat-model",
@@ -443,7 +503,10 @@
       "agents/",
       "references/"
     ],
-    "install_command": "npx skills add https://github.com/openai/skills/tree/main/skills/.curated/security-threat-model"
+    "install_command": "npx skills add https://github.com/openai/skills/tree/main/skills/.curated/security-threat-model",
+    "logo": "/logos/skill-openai.png",
+    "logo_webp": "/logos/skill-openai.webp",
+    "logo_source": "https://github.com/openai.png?size=128"
   },
   {
     "slug": "gh-fix-ci",
@@ -465,7 +528,10 @@
       "assets/",
       "scripts/"
     ],
-    "install_command": "npx skills add https://github.com/openai/skills/tree/main/skills/.curated/gh-fix-ci"
+    "install_command": "npx skills add https://github.com/openai/skills/tree/main/skills/.curated/gh-fix-ci",
+    "logo": "/logos/skill-openai.png",
+    "logo_webp": "/logos/skill-openai.webp",
+    "logo_source": "https://github.com/openai.png?size=128"
   },
   {
     "slug": "screenshot",
@@ -487,7 +553,10 @@
       "assets/",
       "scripts/"
     ],
-    "install_command": "npx skills add https://github.com/openai/skills/tree/main/skills/.curated/screenshot"
+    "install_command": "npx skills add https://github.com/openai/skills/tree/main/skills/.curated/screenshot",
+    "logo": "/logos/skill-openai.png",
+    "logo_webp": "/logos/skill-openai.webp",
+    "logo_source": "https://github.com/openai.png?size=128"
   },
   {
     "slug": "xlsx",
@@ -507,7 +576,10 @@
       "SKILL.md",
       "scripts/"
     ],
-    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/xlsx"
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/xlsx",
+    "logo": "/logos/skill-anthropics.png",
+    "logo_webp": "/logos/skill-anthropics.webp",
+    "logo_source": "https://github.com/anthropics.png?size=128"
   },
   {
     "slug": "jupyter-notebook",
@@ -530,7 +602,10 @@
       "references/",
       "scripts/"
     ],
-    "install_command": "npx skills add https://github.com/openai/skills/tree/main/skills/.curated/jupyter-notebook"
+    "install_command": "npx skills add https://github.com/openai/skills/tree/main/skills/.curated/jupyter-notebook",
+    "logo": "/logos/skill-openai.png",
+    "logo_webp": "/logos/skill-openai.webp",
+    "logo_source": "https://github.com/openai.png?size=128"
   },
   {
     "slug": "academy-guide",
@@ -549,7 +624,10 @@
       "LICENSE.txt",
       "SKILL.md"
     ],
-    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/academy-guide"
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/academy-guide",
+    "logo": "/logos/skill-anthropics.png",
+    "logo_webp": "/logos/skill-anthropics.webp",
+    "logo_source": "https://github.com/anthropics.png?size=128"
   },
   {
     "slug": "discernment-nudge",
@@ -568,6 +646,346 @@
       "LICENSE.txt",
       "SKILL.md"
     ],
-    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/discernment-nudge"
+    "install_command": "npx skills add https://github.com/anthropics/skills/tree/main/skills/discernment-nudge",
+    "logo": "/logos/skill-anthropics.png",
+    "logo_webp": "/logos/skill-anthropics.webp",
+    "logo_source": "https://github.com/anthropics.png?size=128"
+  },
+  {
+    "slug": "brainstorming",
+    "name": "Brainstorming",
+    "group": "development",
+    "summary_en": "Turn a rough idea into a design before any code is written.",
+    "summary_zh": "先把粗略想法写成设计，再开始写代码。",
+    "author": "obra",
+    "repo": "https://github.com/obra/superpowers",
+    "path": "skills/brainstorming/SKILL.md",
+    "source_url": "https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/obra/superpowers/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/brainstorming\ngit clone --depth 1 https://github.com/obra/superpowers.git /tmp/superpowers\ncp -R /tmp/superpowers/skills/brainstorming ~/.claude/skills/brainstorming\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md",
+      "builder-check-prompt.md",
+      "scripts/",
+      "visual-companion.md"
+    ],
+    "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/brainstorming",
+    "logo": "/logos/skill-obra.png",
+    "logo_webp": "/logos/skill-obra.webp",
+    "logo_source": "https://github.com/obra.png?size=128"
+  },
+  {
+    "slug": "dispatching-parallel-agents",
+    "name": "Dispatching Parallel Agents",
+    "group": "development",
+    "summary_en": "Run independent tasks at the same time.",
+    "summary_zh": "把互不依赖的任务同时交给不同 Agent。",
+    "author": "obra",
+    "repo": "https://github.com/obra/superpowers",
+    "path": "skills/dispatching-parallel-agents/SKILL.md",
+    "source_url": "https://github.com/obra/superpowers/blob/main/skills/dispatching-parallel-agents/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/obra/superpowers/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/dispatching-parallel-agents\ngit clone --depth 1 https://github.com/obra/superpowers.git /tmp/superpowers\ncp -R /tmp/superpowers/skills/dispatching-parallel-agents ~/.claude/skills/dispatching-parallel-agents\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/dispatching-parallel-agents",
+    "logo": "/logos/skill-obra.png",
+    "logo_webp": "/logos/skill-obra.webp",
+    "logo_source": "https://github.com/obra.png?size=128"
+  },
+  {
+    "slug": "executing-plans",
+    "name": "Executing Plans",
+    "group": "development",
+    "summary_en": "Carry out a written plan in small reviewed steps.",
+    "summary_zh": "按书面计划分成小步执行，并在步与步之间检查。",
+    "author": "obra",
+    "repo": "https://github.com/obra/superpowers",
+    "path": "skills/executing-plans/SKILL.md",
+    "source_url": "https://github.com/obra/superpowers/blob/main/skills/executing-plans/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/obra/superpowers/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/executing-plans\ngit clone --depth 1 https://github.com/obra/superpowers.git /tmp/superpowers\ncp -R /tmp/superpowers/skills/executing-plans ~/.claude/skills/executing-plans\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md",
+      "scripts/"
+    ],
+    "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/executing-plans",
+    "logo": "/logos/skill-obra.png",
+    "logo_webp": "/logos/skill-obra.webp",
+    "logo_source": "https://github.com/obra.png?size=128"
+  },
+  {
+    "slug": "finishing-a-development-branch",
+    "name": "Finishing A Development Branch",
+    "group": "development",
+    "summary_en": "Close a branch only after tests and a review decision.",
+    "summary_zh": "测试和审查结论出来之后再结束这个分支。",
+    "author": "obra",
+    "repo": "https://github.com/obra/superpowers",
+    "path": "skills/finishing-a-development-branch/SKILL.md",
+    "source_url": "https://github.com/obra/superpowers/blob/main/skills/finishing-a-development-branch/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/obra/superpowers/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/finishing-a-development-branch\ngit clone --depth 1 https://github.com/obra/superpowers.git /tmp/superpowers\ncp -R /tmp/superpowers/skills/finishing-a-development-branch ~/.claude/skills/finishing-a-development-branch\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/finishing-a-development-branch",
+    "logo": "/logos/skill-obra.png",
+    "logo_webp": "/logos/skill-obra.webp",
+    "logo_source": "https://github.com/obra.png?size=128"
+  },
+  {
+    "slug": "receiving-code-review",
+    "name": "Receiving Code Review",
+    "group": "development",
+    "summary_en": "Respond to review comments without dropping the original task.",
+    "summary_zh": "回应审查意见，同时不丢掉原来的任务。",
+    "author": "obra",
+    "repo": "https://github.com/obra/superpowers",
+    "path": "skills/receiving-code-review/SKILL.md",
+    "source_url": "https://github.com/obra/superpowers/blob/main/skills/receiving-code-review/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/obra/superpowers/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/receiving-code-review\ngit clone --depth 1 https://github.com/obra/superpowers.git /tmp/superpowers\ncp -R /tmp/superpowers/skills/receiving-code-review ~/.claude/skills/receiving-code-review\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/receiving-code-review",
+    "logo": "/logos/skill-obra.png",
+    "logo_webp": "/logos/skill-obra.webp",
+    "logo_source": "https://github.com/obra.png?size=128"
+  },
+  {
+    "slug": "requesting-code-review",
+    "name": "Requesting Code Review",
+    "group": "development",
+    "summary_en": "Ask for a review that checks the diff against the plan.",
+    "summary_zh": "请对方按计划检查这次代码差异。",
+    "author": "obra",
+    "repo": "https://github.com/obra/superpowers",
+    "path": "skills/requesting-code-review/SKILL.md",
+    "source_url": "https://github.com/obra/superpowers/blob/main/skills/requesting-code-review/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/obra/superpowers/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/requesting-code-review\ngit clone --depth 1 https://github.com/obra/superpowers.git /tmp/superpowers\ncp -R /tmp/superpowers/skills/requesting-code-review ~/.claude/skills/requesting-code-review\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md",
+      "code-reviewer.md"
+    ],
+    "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/requesting-code-review",
+    "logo": "/logos/skill-obra.png",
+    "logo_webp": "/logos/skill-obra.webp",
+    "logo_source": "https://github.com/obra.png?size=128"
+  },
+  {
+    "slug": "subagent-driven-development",
+    "name": "Subagent Driven Development",
+    "group": "development",
+    "summary_en": "Split a plan across subagents and review between them.",
+    "summary_zh": "把计划分给子 Agent，并在交接时检查。",
+    "author": "obra",
+    "repo": "https://github.com/obra/superpowers",
+    "path": "skills/subagent-driven-development/SKILL.md",
+    "source_url": "https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/obra/superpowers/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/subagent-driven-development\ngit clone --depth 1 https://github.com/obra/superpowers.git /tmp/superpowers\ncp -R /tmp/superpowers/skills/subagent-driven-development ~/.claude/skills/subagent-driven-development\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md",
+      "implementer-prompt.md",
+      "re-review-prompt.md",
+      "references/",
+      "scripts/",
+      "task-reviewer-prompt.md"
+    ],
+    "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/subagent-driven-development",
+    "logo": "/logos/skill-obra.png",
+    "logo_webp": "/logos/skill-obra.webp",
+    "logo_source": "https://github.com/obra.png?size=128"
+  },
+  {
+    "slug": "systematic-debugging",
+    "name": "Systematic Debugging",
+    "group": "development",
+    "summary_en": "Find the cause of a bug before changing the code.",
+    "summary_zh": "先找到故障原因，再改代码。",
+    "author": "obra",
+    "repo": "https://github.com/obra/superpowers",
+    "path": "skills/systematic-debugging/SKILL.md",
+    "source_url": "https://github.com/obra/superpowers/blob/main/skills/systematic-debugging/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/obra/superpowers/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/systematic-debugging\ngit clone --depth 1 https://github.com/obra/superpowers.git /tmp/superpowers\ncp -R /tmp/superpowers/skills/systematic-debugging ~/.claude/skills/systematic-debugging\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md",
+      "condition-based-waiting-example.ts",
+      "condition-based-waiting.md",
+      "defense-in-depth.md",
+      "find-polluter.sh",
+      "root-cause-tracing.md"
+    ],
+    "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/systematic-debugging",
+    "logo": "/logos/skill-obra.png",
+    "logo_webp": "/logos/skill-obra.webp",
+    "logo_source": "https://github.com/obra.png?size=128"
+  },
+  {
+    "slug": "test-driven-development",
+    "name": "Test Driven Development",
+    "group": "development",
+    "summary_en": "Write a failing test before the implementation.",
+    "summary_zh": "先写一个失败的测试，再写实现。",
+    "author": "obra",
+    "repo": "https://github.com/obra/superpowers",
+    "path": "skills/test-driven-development/SKILL.md",
+    "source_url": "https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/obra/superpowers/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/test-driven-development\ngit clone --depth 1 https://github.com/obra/superpowers.git /tmp/superpowers\ncp -R /tmp/superpowers/skills/test-driven-development ~/.claude/skills/test-driven-development\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md",
+      "writing-good-tests.md"
+    ],
+    "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/test-driven-development",
+    "logo": "/logos/skill-obra.png",
+    "logo_webp": "/logos/skill-obra.webp",
+    "logo_source": "https://github.com/obra.png?size=128"
+  },
+  {
+    "slug": "using-git-worktrees",
+    "name": "Using Git Worktrees",
+    "group": "development",
+    "summary_en": "Do the work in a separate git worktree so the main checkout stays as it is.",
+    "summary_zh": "在单独的 git worktree 里工作，主目录保持原样。",
+    "author": "obra",
+    "repo": "https://github.com/obra/superpowers",
+    "path": "skills/using-git-worktrees/SKILL.md",
+    "source_url": "https://github.com/obra/superpowers/blob/main/skills/using-git-worktrees/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/obra/superpowers/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/using-git-worktrees\ngit clone --depth 1 https://github.com/obra/superpowers.git /tmp/superpowers\ncp -R /tmp/superpowers/skills/using-git-worktrees ~/.claude/skills/using-git-worktrees\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/using-git-worktrees",
+    "logo": "/logos/skill-obra.png",
+    "logo_webp": "/logos/skill-obra.webp",
+    "logo_source": "https://github.com/obra.png?size=128"
+  },
+  {
+    "slug": "verification-before-completion",
+    "name": "Verification Before Completion",
+    "group": "development",
+    "summary_en": "Check the result before saying the task is finished.",
+    "summary_zh": "在宣布完成之前先核对结果。",
+    "author": "obra",
+    "repo": "https://github.com/obra/superpowers",
+    "path": "skills/verification-before-completion/SKILL.md",
+    "source_url": "https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/obra/superpowers/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/verification-before-completion\ngit clone --depth 1 https://github.com/obra/superpowers.git /tmp/superpowers\ncp -R /tmp/superpowers/skills/verification-before-completion ~/.claude/skills/verification-before-completion\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/verification-before-completion",
+    "logo": "/logos/skill-obra.png",
+    "logo_webp": "/logos/skill-obra.webp",
+    "logo_source": "https://github.com/obra.png?size=128"
+  },
+  {
+    "slug": "writing-plans",
+    "name": "Writing Plans",
+    "group": "development",
+    "summary_en": "Write an implementation plan another agent can follow.",
+    "summary_zh": "写出另一位 Agent 可以照着做的实现计划。",
+    "author": "obra",
+    "repo": "https://github.com/obra/superpowers",
+    "path": "skills/writing-plans/SKILL.md",
+    "source_url": "https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/obra/superpowers/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/writing-plans\ngit clone --depth 1 https://github.com/obra/superpowers.git /tmp/superpowers\ncp -R /tmp/superpowers/skills/writing-plans ~/.claude/skills/writing-plans\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/writing-plans",
+    "logo": "/logos/skill-obra.png",
+    "logo_webp": "/logos/skill-obra.webp",
+    "logo_source": "https://github.com/obra.png?size=128"
+  },
+  {
+    "slug": "writing-skills",
+    "name": "Writing Skills",
+    "group": "development",
+    "summary_en": "Write a SKILL.md so another agent can reuse the task.",
+    "summary_zh": "写一份 SKILL.md，让其他 Agent 能复用这项任务。",
+    "author": "obra",
+    "repo": "https://github.com/obra/superpowers",
+    "path": "skills/writing-skills/SKILL.md",
+    "source_url": "https://github.com/obra/superpowers/blob/main/skills/writing-skills/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/obra/superpowers/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/writing-skills\ngit clone --depth 1 https://github.com/obra/superpowers.git /tmp/superpowers\ncp -R /tmp/superpowers/skills/writing-skills ~/.claude/skills/writing-skills\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md",
+      "references/",
+      "render-graphs.js"
+    ],
+    "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/writing-skills",
+    "logo": "/logos/skill-obra.png",
+    "logo_webp": "/logos/skill-obra.webp",
+    "logo_source": "https://github.com/obra.png?size=128"
+  },
+  {
+    "slug": "diagnosing-superpowers",
+    "name": "Diagnosing Superpowers",
+    "group": "development",
+    "summary_en": "Find why a skill in this set did not run.",
+    "summary_zh": "查出这一组里的某项技能为什么没有运行。",
+    "author": "obra",
+    "repo": "https://github.com/obra/superpowers",
+    "path": "skills/diagnosing-superpowers/SKILL.md",
+    "source_url": "https://github.com/obra/superpowers/blob/main/skills/diagnosing-superpowers/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/obra/superpowers/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/diagnosing-superpowers\ngit clone --depth 1 https://github.com/obra/superpowers.git /tmp/superpowers\ncp -R /tmp/superpowers/skills/diagnosing-superpowers ~/.claude/skills/diagnosing-superpowers\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md",
+      "prompts/",
+      "references/",
+      "templates/"
+    ],
+    "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/diagnosing-superpowers",
+    "logo": "/logos/skill-obra.png",
+    "logo_webp": "/logos/skill-obra.webp",
+    "logo_source": "https://github.com/obra.png?size=128"
+  },
+  {
+    "slug": "using-superpowers",
+    "name": "Using Superpowers",
+    "group": "development",
+    "summary_en": "Decide which skill in this set applies before starting a task.",
+    "summary_zh": "开始任务前，先判断这一组里该用哪一项技能。",
+    "author": "obra",
+    "repo": "https://github.com/obra/superpowers",
+    "path": "skills/using-superpowers/SKILL.md",
+    "source_url": "https://github.com/obra/superpowers/blob/main/skills/using-superpowers/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/obra/superpowers/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/using-superpowers\ngit clone --depth 1 https://github.com/obra/superpowers.git /tmp/superpowers\ncp -R /tmp/superpowers/skills/using-superpowers ~/.claude/skills/using-superpowers\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md",
+      "references/"
+    ],
+    "install_command": "npx skills add https://github.com/obra/superpowers/tree/main/skills/using-superpowers",
+    "logo": "/logos/skill-obra.png",
+    "logo_webp": "/logos/skill-obra.webp",
+    "logo_source": "https://github.com/obra.png?size=128"
   }
 ]

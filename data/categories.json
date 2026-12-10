@@ -89,5 +89,12 @@
     "name_zh": "媒体、美食与兴趣",
     "blurb_en": "MCP servers in this category look up games, film, music, recipes, and sports.",
     "blurb_zh": "这一类 MCP 能做：游戏、影视、音乐、食谱、体育资料查询。"
+  },
+  {
+    "slug": "other",
+    "name_en": "Other",
+    "name_zh": "其他",
+    "blurb_en": "MCP servers in this category do a task that does not fit the other groups.",
+    "blurb_zh": "这一类 MCP 做的事放不进上面的分组。"
   }
 ]

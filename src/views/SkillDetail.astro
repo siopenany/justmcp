@@ -54,7 +54,19 @@ const jsonLd = compactJsonLd([
     { name: folder.split("/").pop() || skill.slug, href: skillDetailPath(locale, skill.slug) },
   ]}
 >
-  <h1>{skill.name}</h1>
+  <div class="detail-title">
+    <span class="logo" data-hue={[...skill.author].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 6}>
+      {skill.logo ? (
+        <picture>
+          {skill.logo_webp && <source srcset={skill.logo_webp} type="image/webp" />}
+          <img src={skill.logo} alt="" width="48" height="48" loading="lazy" decoding="async" data-letter={skill.name.trim().charAt(0).toUpperCase()} />
+        </picture>
+      ) : (
+        <span class="logo-fallback">{skill.name.trim().charAt(0).toUpperCase()}</span>
+      )}
+    </span>
+    <h1>{skill.name}</h1>
+  </div>
   <p class="lede">{summary}</p>
 
   <p class="install-label">{zh ? "安装" : "Install"}</p>

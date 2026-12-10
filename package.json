@@ -17,7 +17,9 @@
     "validate": "node scripts/validate.mjs",
     "validate:online": "node scripts/validate.mjs --online",
     "seed:first-party": "node scripts/seed-first-party.mjs",
-    "import:registry": "node scripts/import-registry.mjs",
+    "import:registry": "node scripts/import-registry.mjs && node scripts/fetch-logos.mjs",
+    "import:skills": "node scripts/import-skills.mjs && node scripts/fetch-logos.mjs",
+    "import:logos": "node scripts/fetch-logos.mjs",
     "check": "npm run validate && npm test"
   },
   "dependencies": {

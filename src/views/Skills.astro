@@ -60,8 +60,15 @@ function repoName(repo: string): string {
         <div class="grid dir-cards">
           {items.map((skill) => (
             <article class="mcp-card">
-              <span class="logo" data-hue={hue(skill.name)}>
-                <span class="logo-fallback">{skill.name.trim().charAt(0).toUpperCase()}</span>
+              <span class="logo" data-hue={hue(skill.author || skill.name)}>
+                {skill.logo ? (
+                  <picture>
+                    {skill.logo_webp && <source srcset={skill.logo_webp} type="image/webp" />}
+                    <img src={skill.logo} alt="" width="36" height="36" loading="lazy" decoding="async" data-letter={skill.name.trim().charAt(0).toUpperCase()} />
+                  </picture>
+                ) : (
+                  <span class="logo-fallback">{skill.name.trim().charAt(0).toUpperCase()}</span>
+                )}
               </span>
               <a class="mcp-card-name" href={skillDetailPath(locale, skill.slug)}>{skill.name}</a>
               <p class="mcp-card-summary">{zh ? skill.summary_zh : skill.summary_en}</p>

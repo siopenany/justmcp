@@ -24,7 +24,13 @@ const when = server.added ? relativeTime(server.added, Date.now(), locale === "z
 ---
 
 <a class:list={["server-card", compact && "compact", embedded && "embedded"]} href={href}>
-  <Logo owner={server.owner} letter={letter} />
+  <Logo
+    owner={server.owner}
+    letter={letter}
+    src={server.logo}
+    webp={server.logo_webp}
+    localOnly={server.source === "community"}
+  />
   <span class="server-card-id">
     <span class="server-card-name">{name}</span>
   </span>
@@ -33,5 +39,6 @@ const when = server.added ? relativeTime(server.added, Date.now(), locale === "z
     <Views id={id} />
     {when && <time data-added={server.added} datetime={server.added}>{when}</time>}
     {!hideThin && server.tier === "L0" && <span class="thin-mark">{locale === "zh" ? "资料较少" : "Thin"}</span>}
+    {server.source === "community" && <span class="thin-mark">{locale === "zh" ? "社区" : "Community"}</span>}
   </span>
 </a>

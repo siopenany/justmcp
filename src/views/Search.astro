@@ -22,7 +22,7 @@ const directory = allListings().map((server) => {
     owner: server.owner,
     added: server.added || "",
     letter: (name.trim().charAt(0) || "?").toUpperCase(),
-    avatar: `https://github.com/${server.owner}.png?size=96`,
+    avatar: server.logo || (server.source === "community" ? "" : `https://github.com/${server.owner}.png?size=96`),
     haystack: [server.name, server.name_zh, server.summary_en, server.summary_zh, server.owner, server.slug, ...(server.tasks ?? [])]
       .filter(Boolean)
       .join(" ")
@@ -75,14 +75,21 @@ const payload = JSON.stringify(directory).replace(/</g, "\\u003c");
       link.href = item.href;
       const logo = document.createElement("span");
       logo.className = "logo";
-      const img = document.createElement("img");
-      img.src = item.avatar;
-      img.alt = "";
-      img.width = 40;
-      img.height = 40;
-      img.loading = "lazy";
-      img.dataset.letter = item.letter;
-      logo.append(img);
+      if (!item.avatar) {
+        const fallback = document.createElement("span");
+        fallback.className = "logo-fallback";
+        fallback.textContent = item.letter;
+        logo.append(fallback);
+      } else {
+        const img = document.createElement("img");
+        img.src = item.avatar;
+        img.alt = "";
+        img.width = 40;
+        img.height = 40;
+        img.loading = "lazy";
+        img.dataset.letter = item.letter;
+        logo.append(img);
+      }
       const id = document.createElement("span");
       id.className = "server-card-id";
       const name = document.createElement("span");
