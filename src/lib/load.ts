@@ -10,7 +10,11 @@ import { sortServers, type Ranked } from "./rank.ts";
 export interface EnvVar {
   name: string;
   secret?: boolean;
+  /** True when the registry marks the variable required, or our listing says so. */
+  required?: boolean;
   required_for?: string;
+  /** Non-secret default from the registry. Omitted when empty or secret. */
+  default?: string;
   description: string;
   description_zh?: string;
 }
@@ -69,6 +73,11 @@ export interface ServerFile {
   added?: string;
   /** Registry updatedAt or publishedAt for an imported server. Day precision. */
   registry_updated?: string;
+  last_updated?: string;
+  /** Short first paragraph from the repository README. Not the full file. */
+  readme_excerpt?: string;
+  readme_url?: string;
+  website?: string;
 }
 
 export interface Listing extends ServerFile, Ranked {

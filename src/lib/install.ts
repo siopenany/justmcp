@@ -1,3 +1,4 @@
+import { envPlaceholder } from "./env.ts";
 import type { Listing } from "./load.ts";
 
 export interface Snippet {
@@ -10,7 +11,7 @@ export interface Snippet {
 function serverConfig(server: Listing): Record<string, unknown> {
   const env: Record<string, string> = {};
   for (const variable of server.install.env ?? []) {
-    env[variable.name] = `YOUR_${variable.name}`;
+    env[variable.name] = envPlaceholder(variable);
   }
   if (server.install.url && !server.install.command) {
     return { url: server.install.url };
@@ -30,6 +31,17 @@ function commandLine(server: Listing): string {
   return [command, ...args].join(" ");
 }
 
+/** The single command or remote URL shown above the client tabs. */
+export function primaryInstallCommand(server: Listing): string {
+  const line = commandLine(server);
+  if (line) return line;
+  if (server.install.npm) return `npx -y ${server.install.npm}`;
+  if (server.install.pypi) return `uvx ${server.install.pypi}`;
+  if (server.install.docker) return `docker run -i ${server.install.docker}`;
+  if (server.install.url) return server.install.url;
+  return server.slug;
+}
+
 export function installSnippets(server: Listing, locale: "en" | "zh"): Snippet[] {
   const config = serverConfig(server);
   const json = JSON.stringify({ mcpServers: { [server.slug]: config } }, null, 2);
@@ -39,8 +51,8 @@ export function installSnippets(server: Listing, locale: "en" | "zh"): Snippet[]
 
   const claudeCode = command
     ? `claude mcp add --transport stdio ${server.slug} -- ${command}`
-    : `# ${remote ?? server.slug}`;
-  const codex = command ? `codex mcp add ${server.slug} -- ${command}` : `# ${remote ?? server.slug}`;
+    : remote || server.slug;
+  const codex = command ? `codex mcp add ${server.slug} -- ${command}` : remote || server.slug;
 
   return [
     {

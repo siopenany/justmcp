@@ -76,6 +76,8 @@
               "name": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" },
               "secret": { "type": "boolean" },
               "required_for": { "type": "string", "maxLength": 80 },
+              "required": { "type": "boolean" },
+              "default": { "type": "string", "minLength": 1, "maxLength": 200 },
               "description": { "type": "string", "minLength": 1, "maxLength": 240 },
               "description_zh": { "type": "string", "maxLength": 240 }
             }

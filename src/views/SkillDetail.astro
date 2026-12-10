@@ -72,7 +72,11 @@ const jsonLd = compactJsonLd([
   <p class="install-label">{zh ? "安装" : "Install"}</p>
   <div class="install-line">
     <code id={`install-${skill.slug}`}>{command}</code>
-    <button type="button" class="copy-agent" data-copy={`install-${skill.slug}`} data-copied={zh ? "已复制" : "Copied"}>
+    <button type="button" class="copy-code" data-copy={`install-${skill.slug}`} data-copied={zh ? "已复制" : "Copied"} aria-label={zh ? "复制" : "Copy"}>
+      <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.75"></rect>
+        <path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="1.75"></path>
+      </svg>
       <span>{zh ? "复制" : "Copy"}</span>
     </button>
   </div>
@@ -118,25 +122,3 @@ const jsonLd = compactJsonLd([
     </aside>
   </div>
 </Base>
-
-<script>
-  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
-    button.addEventListener("click", async () => {
-      const node = document.getElementById(button.dataset.copy || "");
-      const text = node?.textContent?.trim() || "";
-      if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch {
-        return;
-      }
-      const label = button.querySelector("span");
-      if (!label) return;
-      const previous = label.textContent;
-      label.textContent = button.dataset.copied || "Copied";
-      window.setTimeout(() => {
-        label.textContent = previous;
-      }, 1600);
-    });
-  });
-</script>

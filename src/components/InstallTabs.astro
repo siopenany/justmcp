@@ -1,4 +1,5 @@
 ---
+import CodeBlock from "./CodeBlock.astro";
 import { installSnippets } from "../lib/install.ts";
 import type { Listing } from "../lib/load.ts";
 import type { Locale } from "../site.config.ts";
@@ -8,6 +9,7 @@ interface Props {
   locale: Locale;
 }
 const { server, locale } = Astro.props;
+const zh = locale === "zh";
 const snippets = installSnippets(server, locale);
 const ids = ["claude", "cursor", "claude-code", "codex"] as const;
 ---
@@ -24,7 +26,7 @@ const ids = ["claude", "cursor", "claude-code", "codex"] as const;
     {snippets.map((snippet, index) => (
       <div class={`tab-panel panel-${ids[index]}`}>
         <p class="muted">{snippet.note}</p>
-        <pre><code>{snippet.code}</code></pre>
+        <CodeBlock id={`cfg-${server.slug}-${ids[index]}`} code={snippet.code} zh={zh} />
       </div>
     ))}
   </div>

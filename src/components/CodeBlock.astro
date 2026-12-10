@@ -1,0 +1,15 @@
+---
+import CopyButton from "./CopyButton.astro";
+
+interface Props {
+  id: string;
+  code: string;
+  zh?: boolean;
+}
+const { id, code, zh = false } = Astro.props;
+---
+
+<div class="code-block">
+  <pre><code id={id}>{code}</code></pre>
+  <CopyButton target={id} zh={zh} />
+</div>
