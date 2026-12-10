@@ -1,0 +1,30 @@
+import raw from "./skills.json";
+
+export interface Skill {
+  slug: string;
+  name: string;
+  group: "documents" | "design" | "development" | "data" | "practice";
+  summary_en: string;
+  summary_zh: string;
+  author: string;
+  repo: string;
+  path: string;
+  source_url: string;
+  license: string;
+  license_url: string;
+  install: string;
+}
+
+export const SKILLS: Skill[] = raw;
+
+export const SKILL_GROUPS: { id: Skill["group"]; en: string; zh: string }[] = [
+  { id: "documents", en: "Documents", zh: "文档" },
+  { id: "design", en: "Design", zh: "设计" },
+  { id: "development", en: "Development", zh: "开发" },
+  { id: "data", en: "Data", zh: "数据" },
+  { id: "practice", en: "Working with the agent", zh: "和 Agent 一起工作" },
+];
+
+export function skillBySlug(slug: string): Skill | undefined {
+  return SKILLS.find((skill) => skill.slug === slug);
+}

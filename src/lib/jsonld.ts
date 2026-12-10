@@ -90,6 +90,27 @@ export function faqJsonLd(faqs: FaqEntry[]): Record<string, unknown> | null {
   };
 }
 
+export function sourceCodeJsonLd(input: {
+  name: string;
+  description: string;
+  url: string;
+  repository: string;
+  license: string;
+  author: string;
+}): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: input.name,
+    description: input.description,
+    url: input.url,
+    codeRepository: input.repository,
+    programmingLanguage: "Markdown",
+    license: input.license,
+    author: { "@type": "Organization", name: input.author },
+  };
+}
+
 export function howToJsonLd(input: {
   name: string;
   description: string;

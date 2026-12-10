@@ -1,0 +1,73 @@
+---
+import Base from "../layouts/Base.astro";
+import type { Skill } from "../data/skills.ts";
+import { SKILL_GROUPS } from "../data/skills.ts";
+import { compactJsonLd, sourceCodeJsonLd } from "../lib/jsonld.ts";
+import { skillDetailPath, skillPath, withLocale } from "../lib/paths.ts";
+import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+  skill: Skill;
+}
+const { locale, skill } = Astro.props;
+const zh = locale === "zh";
+const summary = zh ? skill.summary_zh : skill.summary_en;
+const group = SKILL_GROUPS.find((item) => item.id === skill.group);
+const pagePath = `/skills/${skill.slug}/`;
+const pageUrl = absolute(skillDetailPath(locale, skill.slug));
+const jsonLd = compactJsonLd([
+  sourceCodeJsonLd({
+    name: skill.name,
+    description: summary,
+    url: pageUrl,
+    repository: skill.repo,
+    license: skill.license_url,
+    author: skill.author,
+  }),
+]);
+---
+
+<Base
+  locale={locale}
+  title={`${skill.name} — JustMCP`}
+  description={summary}
+  canonical={canonicalFor(locale, pagePath)}
+  alternates={alternatesFor(pagePath, true)}
+  alternateHref={switchHref(locale, pagePath, true)}
+  indexable={true}
+  jsonLd={jsonLd}
+  crumbs={[
+    { name: "JustMCP", href: zh ? "/zh/" : "/" },
+    { name: "Skills", href: skillPath(locale) },
+    { name: skill.name, href: skillDetailPath(locale, skill.slug) },
+  ]}
+>
+  <p class="kicker">{group ? (zh ? group.zh : group.en) : skill.group}</p>
+  <h1>{skill.name}</h1>
+  <p class="lede">{summary}</p>
+  <p class="meta">
+    <span>{skill.author}</span>
+    <a href={skill.license_url}>{skill.license}</a>
+  </p>
+  <h2>{zh ? "来源" : "Source"}</h2>
+  <p>
+    <a href={skill.source_url}>{skill.path}</a>
+  </p>
+  <p class="muted">
+    <a href={skill.repo}>{skill.repo.replace("https://github.com/", "")}</a>
+  </p>
+  <h2 id="install">{zh ? "安装" : "Install"}</h2>
+  <p>
+    {zh
+      ? "把含有 SKILL.md 的文件夹复制到客户端读取的技能目录。Claude Code 读取 ~/.claude/skills/。装好后重启客户端。"
+      : "Copy the folder that contains SKILL.md into the skills directory your client reads. Claude Code reads ~/.claude/skills/. Restart the client after copying."}
+  </p>
+  <pre><code>{skill.install}</code></pre>
+  <p>
+    <a href={skillPath(locale)}>{zh ? "返回 Skills" : "Back to Skills"}</a>
+    {" · "}
+    <a href={withLocale(locale, "/submit/")}>{zh ? "提交一个 Skill" : "Submit a skill"}</a>
+  </p>
+</Base>

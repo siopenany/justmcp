@@ -23,6 +23,10 @@ export function skillPath(locale: Locale): string {
   return withLocale(locale, "/skills/");
 }
 
+export function skillDetailPath(locale: Locale, slug: string): string {
+  return withLocale(locale, `/skills/${slug}/`);
+}
+
 export function connectPath(locale: Locale): string {
   return withLocale(locale, "/connect/");
 }
