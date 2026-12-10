@@ -1,0 +1,50 @@
+---
+import { presentEnv } from "../lib/env.ts";
+import type { EnvVar } from "../lib/load.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  env: EnvVar[];
+  locale: Locale;
+}
+const { env, locale } = Astro.props;
+const zh = locale === "zh";
+const rows = env
+  .filter((variable) => variable.name)
+  .map((variable) => ({ variable, ...presentEnv(variable) }));
+---
+
+{rows.length > 0 && (
+  <div class="env-block">
+    <h3>{zh ? "环境变量" : "Environment variables"}</h3>
+    <div class="table-wrap">
+      <table class="env-table">
+        <thead>
+          <tr>
+            <th>{zh ? "名称" : "Name"}</th>
+            <th>{zh ? "要求" : "Use"}</th>
+            <th>{zh ? "说明" : "Description"}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ variable, description, defaultValue, required }) => (
+            <tr>
+              <td><code>{variable.name}</code></td>
+              <td>
+                <span class="tag">{required ? (zh ? "必填" : "Required") : (zh ? "可选" : "Optional")}</span>
+                {variable.secret && <span class="tag">{zh ? "密钥" : "Secret"}</span>}
+                {variable.required_for && <span class="muted env-for">{zh ? `用于${variable.required_for}` : `For ${variable.required_for}`}</span>}
+              </td>
+              <td>
+                {zh && variable.description_zh ? variable.description_zh : description}
+                {defaultValue && (
+                  <span class="env-default">{zh ? "默认值" : "Default"}:{` ${defaultValue}`}</span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+)}

@@ -258,6 +258,30 @@ const crumbLd =
         fetch(`/api/views/${id}`, { method: "POST", keepalive: true }).catch(() => undefined);
       }
 
+      document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
+        if (button.dataset.copyBound === "1") return;
+        button.dataset.copyBound = "1";
+        button.addEventListener("click", async () => {
+          const target = document.getElementById(button.dataset.copy || "");
+          const text = target?.textContent?.replace(/\n$/, "").trim() || "";
+          if (!text) return;
+          const label = button.querySelector("span");
+          const idle = label?.textContent || "Copy";
+          const copied = button.dataset.copied || "Copied";
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch {
+            return;
+          }
+          if (label) label.textContent = copied;
+          button.setAttribute("aria-label", copied);
+          window.setTimeout(() => {
+            if (label) label.textContent = idle;
+            button.setAttribute("aria-label", idle);
+          }, 1500);
+        });
+      });
+
       window.justmcpRefresh = refresh;
       refresh();
       countThisPage();

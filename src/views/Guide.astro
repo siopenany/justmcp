@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import CodeBlock from "../components/CodeBlock.astro";
 import { GUIDES, type GuideDef } from "../content/guides.ts";
 import { collectionPath, guidePath } from "../lib/paths.ts";
 import { compactJsonLd, faqJsonLd } from "../lib/jsonld.ts";
@@ -40,8 +41,8 @@ const jsonLd = compactJsonLd([faqJsonLd(faqs)]);
     {steps.map((step) => <li>{step}</li>)}
   </ol>
   <h2>{zh ? "配置片段" : "Config"}</h2>
-  <pre><code>{guide.config}</code></pre>
-  {guide.cli && <pre><code>{guide.cli}</code></pre>}
+  <CodeBlock id={`guide-${guide.slug}-config`} code={guide.config} zh={zh} />
+  {guide.cli && <CodeBlock id={`guide-${guide.slug}-cli`} code={guide.cli} zh={zh} />}
   <h2>{zh ? "验证" : "Check"}</h2>
   <p>{zh ? guide.verify_zh : guide.verify_en}</p>
   <h2>{zh ? "常见问题" : "Questions"}</h2>

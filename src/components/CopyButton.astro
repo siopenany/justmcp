@@ -1,0 +1,16 @@
+---
+interface Props {
+  target: string;
+  zh?: boolean;
+}
+const { target, zh = false } = Astro.props;
+const label = zh ? "复制" : "Copy";
+---
+
+<button type="button" class="copy-code" data-copy={target} data-copied={zh ? "已复制" : "Copied"} aria-label={label}>
+  <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.75"></rect>
+    <path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="1.75"></path>
+  </svg>
+  <span>{label}</span>
+</button>

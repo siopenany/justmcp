@@ -306,6 +306,44 @@ pre {
   font-size: 13px;
   line-height: 1.5;
 }
+.code-block { position: relative; }
+.code-block pre { margin: 0; padding: 16px 112px 16px 16px; }
+.copy-code {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+}
+.copy-code:hover, .copy-code:focus-visible { background: rgba(255, 255, 255, 0.3); }
+.copy-icon { width: 14px; height: 14px; display: block; }
+.install-line .copy-code {
+  position: static;
+  flex: none;
+  border-color: #c5ceda;
+  background: #fff;
+  color: #111;
+}
+.install-line .copy-code:hover, .install-line .copy-code:focus-visible { background: #f4f6f8; }
+.env-block { margin-top: 22px; }
+.env-block h3 { margin: 0 0 10px; font-size: 16px; }
+.env-table .tag { margin: 0 6px 4px 0; }
+.env-for, .env-default { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
+.server-doc section { margin-top: 28px; }
+.server-doc section:first-child { margin-top: 0; }
 .agent-prompt {
   display: flex;
   align-items: center;
@@ -315,6 +353,7 @@ pre {
   margin: 0 0 12px;
   padding-right: 12px;
 }
+.agent-prompt .copy-code { position: static; margin-right: 4px; }
 .agent-prompt pre {
   flex: 1;
   min-width: 0;

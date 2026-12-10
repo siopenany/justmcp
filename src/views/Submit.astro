@@ -35,7 +35,13 @@ const description = zh
   <h2>{zh ? "交给 Agent 的一句话" : "One sentence for your agent"}</h2>
   <div class="agent-prompt">
     <pre><code id="agent-prompt">{prompt}</code></pre>
-    <button type="button" class="copy-agent" data-copy={prompt}>Copy to agent</button>
+    <button type="button" class="copy-code" data-copy="agent-prompt" data-copied={zh ? "已复制" : "Copied"} aria-label={zh ? "复制" : "Copy"}>
+      <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.75"></rect>
+        <path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="1.75"></path>
+      </svg>
+      <span>{zh ? "复制" : "Copy"}</span>
+    </button>
   </div>
   <p>
     <a href="/submit.md">submit.md</a>
@@ -89,21 +95,4 @@ const description = zh
     {" · "}
     <a href={site.issues}>{site.issues}</a>
   </p>
-  <script>
-    const button = document.querySelector<HTMLButtonElement>(".copy-agent");
-    button?.addEventListener("click", async () => {
-      const text = button.dataset.copy || "";
-      if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch {
-        return;
-      }
-      const previous = button.textContent;
-      button.textContent = "Copied";
-      window.setTimeout(() => {
-        if (previous) button.textContent = previous;
-      }, 1600);
-    });
-  </script>
 </Base>

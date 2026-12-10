@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import CodeBlock from "../components/CodeBlock.astro";
 import { compactJsonLd, faqJsonLd, howToJsonLd } from "../lib/jsonld.ts";
 import { guidePath, withLocale } from "../lib/paths.ts";
 import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
@@ -99,7 +100,7 @@ const jsonLd = compactJsonLd([
   <p class="lede">{description}</p>
 
   <h2>{zh ? "贴给 Agent 的提示" : "Prompt to paste into your agent"}</h2>
-  <pre><code>{prompt}</code></pre>
+  <CodeBlock id="connect-prompt" code={prompt} zh={zh} />
 
   <h2>{zh ? "目录文件" : "Directory files"}</h2>
   <ul class="list">
@@ -141,7 +142,7 @@ const jsonLd = compactJsonLd([
       ? "打开 Settings → Developer → Edit Config，把下面的条目合并进 mcpServers，然后重启。这是 OpenAny 公布的远程服务器地址；Claude Desktop 用同一份 mcpServers 文件保存它。"
       : "Open Settings → Developer → Edit Config, merge this entry into mcpServers, then restart. This is the remote server URL OpenAny publishes; Claude Desktop keeps it in the same mcpServers file."}
   </p>
-  <pre><code>{remoteConfig}</code></pre>
+  <CodeBlock id="connect-claude" code={remoteConfig} zh={zh} />
 
   <h3>Cursor</h3>
   <p>
@@ -149,7 +150,7 @@ const jsonLd = compactJsonLd([
       ? "合并到 ~/.cursor/mcp.json。项目级配置用 .cursor/mcp.json。保留已经添加的服务器。默认这份不需要密钥。"
       : "Merge this into ~/.cursor/mcp.json. For a project, use .cursor/mcp.json. Keep servers you already added. This default entry needs no key."}
   </p>
-  <pre><code>{remoteConfig}</code></pre>
+  <CodeBlock id="connect-cursor" code={remoteConfig} zh={zh} />
 
   <h3>Codex</h3>
   <p>
@@ -157,7 +158,7 @@ const jsonLd = compactJsonLd([
       ? "远程地址不要用 stdio 的 codex mcp add。在客户端的 HTTP MCP 设置里加入同一个地址。"
       : "Do not register this remote URL with the stdio codex mcp add command. Add the same URL in the client's HTTP MCP settings."}
   </p>
-  <pre><code>{remoteConfig}</code></pre>
+  <CodeBlock id="connect-codex" code={remoteConfig} zh={zh} />
 
   <h3>{zh ? "需要密钥时" : "When a call needs a key"}</h3>
   <p>
@@ -165,7 +166,7 @@ const jsonLd = compactJsonLd([
       ? `执行调用才需要密钥。Cursor 从进程环境读取 ${envRef}。不要把密钥写进仓库。`
       : `Only execution needs a key. Cursor reads ${envRef} from its process environment. Do not commit the key.`}
   </p>
-  <pre><code>{authConfig}</code></pre>
+  <CodeBlock id="connect-auth" code={authConfig} zh={zh} />
 
   <h2>{zh ? "常见问题" : "Questions"}</h2>
   {faqs.map((item) => (

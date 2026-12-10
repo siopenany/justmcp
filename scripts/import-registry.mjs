@@ -89,18 +89,64 @@ function cleanUrl(raw) {
   }
 }
 
+function envDefault(variable) {
+  if (typeof variable?.default === "string" && variable.default.trim()) return variable.default.trim();
+  const match = String(variable?.description || "").match(/\bDefault:\s*(.+)$/i);
+  if (!match) return "";
+  return match[1].trim().replace(/[.\s]+$/, "");
+}
+
 function envList(variables) {
   if (!Array.isArray(variables) || variables.length === 0) return undefined;
   const env = [];
   for (const variable of variables) {
     if (!variable?.name || !/^[A-Z][A-Z0-9_]*$/.test(variable.name)) continue;
-    env.push({
+    const secret = Boolean(variable.isSecret);
+    const description = clamp(
+      strip(String(variable.description || "").replace(/\s*\bDefault:\s*.+$/i, "")) ||
+        "Set this in the client. Do not commit the value.",
+      240,
+    );
+    const item = {
       name: variable.name,
-      secret: Boolean(variable.isSecret),
-      description: clamp(strip(variable.description) || "Set this in the client. Do not commit the value.", 240),
-    });
+      secret,
+      required: Boolean(variable.isRequired),
+      description,
+    };
+    const fallback = envDefault(variable);
+    if (!secret && fallback) item.default = fallback;
+    env.push(item);
   }
   return env.length ? env : undefined;
+}
+
+function readmeExcerpt(markdown) {
+  const chunks = [];
+  let buffer = [];
+  const flush = () => {
+    if (buffer.length) chunks.push(buffer.join(" "));
+    buffer = [];
+  };
+  for (const line of String(markdown || "").split("\n")) {
+    const trimmed = line.trim();
+    if (!trimmed || /^#{1,6}\s/.test(trimmed) || trimmed.startsWith("```") || trimmed.startsWith("|") || trimmed.startsWith("![")) {
+      flush();
+      continue;
+    }
+    if (/^[-*>]\s/.test(trimmed)) continue;
+    buffer.push(trimmed);
+  }
+  flush();
+  let text = chunks.find((item) => item.length > 40) || "";
+  text = text
+    .replace(/\[([^\]]+)]\([^)]*\)/g, "$1")
+    .replace(/[`*_>#]/g, "")
+    .replace(/\bmarketplace\b/gi, "directory")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (text.length < 40) return "";
+  if (text.length > 280) text = `${text.slice(0, 280).replace(/\s+\S*$/, "")}…`;
+  return text;
 }
 
 function buildInstall(server) {
@@ -212,6 +258,7 @@ while (pages < maxPages) {
 const headers = githubHeaders();
 const repoCache = new Map();
 const readmeCache = new Map();
+const readmeNotes = new Map();
 const overrides = loadOverrides();
 const previous = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, "utf8")) : [];
 const previousByName = new Map(previous.map((item) => [item.registry_name, item]));
@@ -250,6 +297,8 @@ async function headingsFor(owner, name) {
   if (readme.kind === "ok" && readme.body?.content) {
     const raw = Buffer.from(String(readme.body.content), "base64").toString("utf8");
     text = readmeHeadings(raw);
+    const note = readmeExcerpt(raw);
+    if (note) readmeNotes.set(key, note);
   }
   readmeCache.set(key, text);
   return text;
@@ -394,6 +443,11 @@ for (const server of [...byName.values()].sort((a, b) => a.name.localeCompare(b.
   if (icons.length) entry.icon_urls = icons;
   if (website && website.startsWith("https://")) entry.website = website;
   const prior = previousByName.get(server.name);
+  const note = readmeNotes.get(`${parts.owner}/${parts.name}`.toLowerCase());
+  if (note) {
+    entry.readme_excerpt = note;
+    entry.readme_url = `${canonicalRepo}#readme`;
+  }
   if (prior?.logo) {
     entry.logo = prior.logo;
     if (prior.logo_webp) entry.logo_webp = prior.logo_webp;
