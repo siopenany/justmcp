@@ -1,56 +1,24 @@
 /**
  * Import a deterministic batch from the official MCP Registry.
  *
- *   node scripts/import-registry.mjs --limit 40 --max-pages 25
+ *   node scripts/import-registry.mjs --limit 2000 --max-pages 25
  *
  * Writes src/data/imported-servers.json. Does not touch servers/ or workflows.
  * GitHub checks use GITHUB_TOKEN or GH_TOKEN when set.
+ * Category overrides live in src/data/category-overrides.json.
  */
 import fs from "node:fs";
 import path from "node:path";
-import { fetchGithubRepo } from "./lib/github.mjs";
+import { classifySignals, loadOverrides, readmeHeadings } from "./lib/classify.mjs";
+import { fetchGithubReadme, fetchGithubRepo } from "./lib/github.mjs";
 import { ROOT, checkSummary, repoParts, walkListings } from "./lib/rules.mjs";
 
-const limit = numberArg("--limit", 40);
+const limit = numberArg("--limit", 2000);
 const maxPages = numberArg("--max-pages", 25);
 const OUT = path.join(ROOT, "src/data/imported-servers.json");
 const REGISTRY = "https://registry.modelcontextprotocol.io/v0/servers";
 const CUTOFF = Date.now() - 366 * 24 * 60 * 60 * 1000;
 const PERMISSIVE = new Set(["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "0BSD", "Unlicense"]);
-
-const CATEGORY_RULES = [
-  [/postgres|mysql|sqlite|bigquery|snowflake|mongodb|database|\bsql\b/i, "databases-analytics"],
-  [/playwright|puppeteer|browser automation|selenium|chrome devtools/i, "browser-automation"],
-  [/scrap(e|ing)|crawler|firecrawl|webpage|web page|page content/i, "search-scraping"],
-  [/web search|tavily|brave search|\bserp\b|search engine/i, "search-scraping"],
-  [/\bseo\b|keyword research|backlink|lighthouse/i, "seo-keywords"],
-  [/slack|notion|google calendar|gmail|jira|linear\b|todoist|obsidian|airtable/i, "productivity"],
-  [/xiaohongshu|rednote|douyin|tiktok|bilibili|reddit|youtube|instagram|weibo/i, "social-content"],
-  [/amazon|shopify|ebay|ecommerce|taobao|product listing/i, "ecommerce-sourcing"],
-  [/hubspot|salesforce|linkedin|email finder|job listing|company data/i, "leads-companies-jobs"],
-  [/crypto|bitcoin|ethereum|solana|defi|token price|stock market/i, "finance-crypto"],
-  [/flight|hotel|airbnb|zillow|weather|google maps|mapbox/i, "travel-maps-property"],
-  [/arxiv|pubmed|wikipedia|kaggle|scholarly|news api/i, "research-knowledge"],
-  [/spotify|movie|recipe|game review|musicbrainz/i, "media-food-hobby"],
-  [/github|gitlab|docker|kubernetes|npm package|pypi/i, "developer-tools"],
-];
-
-const TASKS = {
-  "databases-analytics": ["database query", "sql"],
-  "browser-automation": ["browser automation"],
-  "search-scraping": ["web search", "page extraction"],
-  "seo-keywords": ["keyword research"],
-  "productivity": ["documents and calendar"],
-  "social-content": ["social content research"],
-  "ecommerce-sourcing": ["product research"],
-  "leads-companies-jobs": ["company research"],
-  "finance-crypto": ["market data"],
-  "travel-maps-property": ["travel search"],
-  "research-knowledge": ["reference lookup"],
-  "media-food-hobby": ["media lookup"],
-  "developer-tools": ["developer tools"],
-  other: ["developer tools"],
-};
 
 const skips = {
   no_repo: 0,
@@ -83,6 +51,7 @@ function strip(text) {
     .replace(/\[([^\]]+)]\([^)]*\)/g, "$1")
     .replace(/https?:\/\/\S+/g, "")
     .replace(/[`*_>#]/g, "")
+    .replace(/\bmarketplace\b/gi, "directory")
     .replace(/\b(best|#1|number one|guaranteed|guarantee)\b/gi, "")
     .replace(/最好|第一|保证/g, "")
     .replace(/\s+/g, " ")
@@ -105,27 +74,6 @@ function slugify(value) {
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-function classify(server) {
-  const hay = `${server.title || ""} ${server.description || ""} ${server.name || ""}`;
-  for (const [pattern, category] of CATEGORY_RULES) {
-    if (pattern.test(hay)) return category;
-  }
-  return "other";
-}
-
-function collectionFor(category, text) {
-  if (category === "seo-keywords") return "seo";
-  if (category === "finance-crypto") return "crypto";
-  if (category === "databases-analytics") return "databases";
-  if (category === "browser-automation") return "browser";
-  if (category === "ecommerce-sourcing") return "sourcing";
-  if (category === "search-scraping") return /scrap|crawl|extract/i.test(text) ? "scraping" : "web-search";
-  if (category === "social-content" && /xiaohongshu|rednote|小红书/i.test(text)) return "xiaohongshu";
-  if (category === "social-content" && /douyin|tiktok/i.test(text)) return "douyin-tiktok";
-  if (category === "leads-companies-jobs" && /email/i.test(text)) return "email";
-  return "";
 }
 
 function cleanUrl(raw) {
@@ -258,7 +206,49 @@ while (pages < maxPages) {
 
 const headers = githubHeaders();
 const repoCache = new Map();
+const readmeCache = new Map();
+const overrides = loadOverrides();
+const previous = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, "utf8")) : [];
+const previousByName = new Map(previous.map((item) => [item.registry_name, item]));
+const takenPaths = new Set(walkListings().map((item) => `${item.owner}/${item.slug}`.toLowerCase()));
 const accepted = [];
+const signalCache = [];
+
+function iconUrls(server) {
+  const icons = Array.isArray(server.icons) ? server.icons : [];
+  const urls = [];
+  for (const icon of icons) {
+    const src = typeof icon === "string" ? icon : icon?.src || icon?.url || "";
+    if (src.startsWith("https://")) urls.push(src);
+  }
+  return [...new Set(urls)].slice(0, 4);
+}
+
+function toolText(server) {
+  const lists = [server.tools, server.capabilities?.tools].filter(Array.isArray);
+  return lists
+    .flat()
+    .map((tool) => `${tool?.name || ""} ${tool?.title || ""} ${tool?.description || ""}`)
+    .join(" ");
+}
+
+async function headingsFor(owner, name) {
+  const key = `${owner}/${name}`.toLowerCase();
+  if (readmeCache.has(key)) return readmeCache.get(key);
+  await sleep(80);
+  const readme = await fetchGithubReadme(owner, name, headers);
+  if (readme.kind === "rate_limit") {
+    console.error("GitHub rate limit. Stopped before writing a partial guess.");
+    process.exit(1);
+  }
+  let text = "";
+  if (readme.kind === "ok" && readme.body?.content) {
+    const raw = Buffer.from(String(readme.body.content), "base64").toString("utf8");
+    text = readmeHeadings(raw);
+  }
+  readmeCache.set(key, text);
+  return text;
+}
 
 for (const server of [...byName.values()].sort((a, b) => a.name.localeCompare(b.name))) {
   const description = strip(server.description);
@@ -326,15 +316,42 @@ for (const server of [...byName.values()].sort((a, b) => a.name.localeCompare(b.
     continue;
   }
   const slugSource = server.repository?.subfolder?.split("/").filter(Boolean).pop() || server.name.split("/").pop();
-  const slug = slugify(slugSource);
+  let slug = slugify(slugSource);
   const owner = parts.owner.toLowerCase();
   if (!slug || !/^[a-z0-9][a-z0-9-]*$/.test(owner)) {
     skips.not_github += 1;
     continue;
   }
-  const category = classify(server);
-  const hay = `${title} ${description}`;
-  const collection = collectionFor(category, hay);
+  let pathKey = `${owner}/${slug}`;
+  if (takenPaths.has(pathKey)) {
+    slug = slugify(`${slug}-${server.name.split("/").pop()}`).slice(0, 80);
+    pathKey = `${owner}/${slug}`;
+  }
+  if (!slug || takenPaths.has(pathKey)) {
+    skips.duplicate += 1;
+    continue;
+  }
+  takenPaths.add(pathKey);
+  const headings = await headingsFor(parts.owner, parts.name);
+  const packages = (server.packages || []).map((pkg) => pkg.identifier || "").join(" ");
+  const website = server.websiteUrl || body.homepage || "";
+  const text = [
+    title,
+    description,
+    server.name,
+    body.description,
+    (body.topics || []).join(" "),
+    headings,
+    packages,
+    toolText(server),
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const primary = [title, description, server.name, body.description, (body.topics || []).join(" "), packages, toolText(server)]
+    .filter(Boolean)
+    .join(" ");
+  signalCache.push({ registry_name: server.name, text, primary });
+  const classified = classifySignals({ registryName: server.name, text, primary, overrides });
   const entry = {
     owner,
     slug,
@@ -342,8 +359,8 @@ for (const server of [...byName.values()].sort((a, b) => a.name.localeCompare(b.
     repo: canonicalRepo,
     summary_en: copy.summary,
     description_en: copy.description_en,
-    categories: [category],
-    tasks: TASKS[category],
+    categories: [classified.category],
+    tasks: classified.tasks,
     transport: built.transport,
     install: built.install,
     registry_name: server.name,
@@ -364,7 +381,16 @@ for (const server of [...byName.values()].sort((a, b) => a.name.localeCompare(b.
     ],
   };
   if (server.repository?.subfolder) entry.subfolder = server.repository.subfolder;
-  if (collection) entry.collection = collection;
+  if (classified.collection) entry.collection = classified.collection;
+  const icons = iconUrls(server);
+  if (icons.length) entry.icon_urls = icons;
+  if (website && website.startsWith("https://")) entry.website = website;
+  const prior = previousByName.get(server.name);
+  if (prior?.logo) {
+    entry.logo = prior.logo;
+    if (prior.logo_webp) entry.logo_webp = prior.logo_webp;
+    if (prior.logo_source) entry.logo_source = prior.logo_source;
+  }
   accepted.push(entry);
 }
 
@@ -399,6 +425,13 @@ for (const entry of batch) {
   seenPaths.add(key);
   unique.push(entry);
 }
+unique.sort((a, b) => a.registry_name.localeCompare(b.registry_name) || a.slug.localeCompare(b.slug));
+const distribution = {};
+for (const entry of unique) {
+  const key = entry.categories[0];
+  distribution[key] = (distribution[key] || 0) + 1;
+}
+fs.writeFileSync("/tmp/justmcp-classify-cache.json", `${JSON.stringify(signalCache)}\n`);
 fs.writeFileSync(OUT, `${JSON.stringify(unique, null, 2)}\n`);
 console.log(
   JSON.stringify(
@@ -408,6 +441,7 @@ console.log(
       pages,
       passed_filters: accepted.length,
       written: unique.length,
+      distribution,
       skips,
     },
     null,

@@ -1,0 +1,33 @@
+{
+  "registry": {
+    "ai.augmentev/fabric-verify": "developer-tools",
+    "ai.betterpost/server": "social-content",
+    "ai.boolsai/signals": "finance-crypto",
+    "ai.botpolis/botpolis": "developer-tools",
+    "ai.clelp/clelp": "developer-tools",
+    "ai.cloudcrane/workspace": "developer-tools",
+    "ai.cueapi/mcp": "productivity",
+    "ai.dropslop/dropslop": "developer-tools",
+    "ai.dxpert/uns-tools": "developer-tools",
+    "ai.everpod/everpod": "developer-tools",
+    "ai.forumtrust/forum": "developer-tools",
+    "ai.gavelin/mcp": "research-knowledge",
+    "ai.grupr/grupr": "productivity",
+    "ai.hline/hline": "productivity",
+    "ai.hypotize/hypotize": "productivity",
+    "ai.in-parallel/in-parallel": "productivity",
+    "ai.justpublish/just-publish": "developer-tools",
+    "ai.lanesra/mcp": "seo-keywords",
+    "ai.latticenet/latticenet": "social-content",
+    "ai.llmbenchmark/llmbenchmark": "developer-tools",
+    "ai.llmintel/llmintel": "developer-tools",
+    "ai.llmintel/model-lifecycle": "developer-tools",
+    "ai.nauro/nauro": "developer-tools",
+    "ai.open-kanvas/kanvas": "productivity",
+    "ai.outfitmaker/outfit-assistant": "media-food-hobby",
+    "ai.outset/mcp": "research-knowledge",
+    "ai.pariter/connector": "developer-tools",
+    "ai.pilot5/pilot5": "research-knowledge",
+    "ai.plugmcp/directory": "developer-tools"
+  }
+}
