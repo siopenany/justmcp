@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import CollectionMark from "../components/CollectionMark.astro";
 import { COLLECTIONS } from "../content/collections.ts";
 import { compactJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
 import { allListings, displayName } from "../lib/load.ts";
@@ -58,6 +59,7 @@ const jsonLd = compactJsonLd([
   <div class="grid dir-cards">
     {COLLECTIONS.map((collection) => (
       <a class="collection-index-card" href={collectionPath(locale, collection.slug)}>
+        <span class="collection-icon"><CollectionMark slug={collection.slug} /></span>
         <h2>{zh ? collection.title_zh : collection.title_en}</h2>
         <p>{zh ? collection.card_zh : collection.card_en}</p>
         <p class="collection-examples">
