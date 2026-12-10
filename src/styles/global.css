@@ -558,6 +558,18 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
   .header-cta { height: 44px; padding: 0 16px; }
   .search { flex-direction: column; }
   .footer-inner { align-items: flex-start; flex-direction: column; }
-  .agent-prompt { flex-wrap: wrap; padding-bottom: 12px; }
-  .copy-agent { margin-left: auto; }
+  .agent-prompt {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-right: 0;
+    padding-bottom: 12px;
+  }
+  .agent-prompt pre {
+    flex: none;
+    width: 100%;
+    white-space: pre-wrap;
+    overflow: visible;
+  }
+  .copy-agent { margin: 0 12px 0 auto; }
 }
