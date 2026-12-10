@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import ServerCard from "../components/ServerCard.astro";
 import { type CollectionDef } from "../content/collections.ts";
 import { allListings, type Listing } from "../lib/load.ts";
 import { collectionPath, guidePath, serverPath } from "../lib/paths.ts";
@@ -95,10 +96,8 @@ function needsKey(server: Listing): string {
   <section class="section">
     <h2>{zh ? "逐条说明" : "Each server"}</h2>
     {ordered.map(({ member, server }) => (
-      <article class="panel" style="margin-bottom: 0.8rem;">
-        <h3>
-          <a href={serverPath(zh && server.hasZh ? "zh" : "en", server)}>{zh && server.name_zh ? server.name_zh : server.name}</a>
-        </h3>
+      <article class="panel server-note">
+        <ServerCard server={server} locale={zh ? "zh" : "en"} embedded />
         {server.first_party && <p class="tag">{zh ? "OpenAny 出品" : "By OpenAny"}</p>}
         <p>{zh ? member.note_zh : member.note_en}</p>
       </article>

@@ -4,9 +4,20 @@
   "compatibility_date": "2026-12-10",
   "workers_dev": false,
   "preview_urls": false,
+  "main": "worker/index.ts",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "VIEWS_DB",
+      "database_name": "justmcp-views",
+      "database_id": "b387ff64-7fc3-4b5e-9c8a-bb233fab2c1a",
+      "migrations_dir": "migrations"
+    }
+  ]
 }

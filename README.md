@@ -68,14 +68,36 @@ Leaving the variable unset, or setting any value other than `false`, keeps noind
 
 ## Deploy
 
-The site is a static build in `dist/`, deployed to the existing Cloudflare Worker named `justmcp` as [Workers static assets](https://developers.cloudflare.com/workers/static-assets/). `wrangler.jsonc` does not declare routes or a custom domain, so a scripts-only token is enough and DNS is left as it is. The custom domain `justmcp.openany.si` should stay attached to that Worker in the dashboard.
+The site is a static build in `dist/`, deployed to the existing Cloudflare Worker named `justmcp`. Static files are [Workers static assets](https://developers.cloudflare.com/workers/static-assets/). `worker/index.ts` runs only for `/api/*` (`assets.run_worker_first`) and records view counts in D1. `wrangler.jsonc` does not declare routes or a custom domain, so DNS is left as it is. `workers_dev` and `preview_urls` stay false. The custom domain `justmcp.openany.si` should stay attached to that Worker in the dashboard.
+
+View counts use one D1 database. Create it in this account only, then paste the id into `wrangler.jsonc`:
+
+```sh
+npx wrangler d1 create justmcp-views
+npx wrangler d1 execute justmcp-views --remote --file=migrations/0001_listing_views.sql
+```
+
+Expected binding:
+
+```jsonc
+"d1_databases": [
+  {
+    "binding": "VIEWS_DB",
+    "database_name": "justmcp-views",
+    "database_id": "<id printed by wrangler d1 create>",
+    "migrations_dir": "migrations"
+  }
+]
+```
+
+`database_id` is `b387ff64-7fc3-4b5e-9c8a-bb233fab2c1a` (`justmcp-views`). The `listing_views` table is already created. Do not bind `alephant_*`, `comunion-dev`, or `image-versions`.
 
 Do this once, as the account owner:
 
 1. Create an API token on the Cloudflare account that owns the `justmcp` Worker.
    - Permission: **Account → Workers Scripts → Edit**
    - Scope: that account only
-   - Do not add zone DNS, Workers KV, or account-wide admin permissions
+   - A Workers Scripts Edit token can upload the script. Attaching the `VIEWS_DB` binding may also require **Account → D1 → Edit**. If deploy reports an authentication or binding error, add that D1 permission on the same token. Do not add zone DNS or account-wide admin permissions.
 2. In this GitHub repository, add Actions secrets:
    - `CLOUDFLARE_API_TOKEN` — the token
    - `CLOUDFLARE_ACCOUNT_ID` — the account id (Workers overview, or the dashboard URL)

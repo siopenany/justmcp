@@ -1,7 +1,7 @@
 import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT } from "./lib/rules.mjs";
+import { ROOT, walkListings } from "./lib/rules.mjs";
 
 const dist = path.join(ROOT, "dist");
 const noindex = process.env.SITE_NOINDEX !== "false";
@@ -70,6 +70,12 @@ const robots = fs.readFileSync(path.join(dist, "robots.txt"), "utf8");
 if (noindex && !robots.includes("Disallow: /")) throw new Error("robots.txt should disallow while noindex is on");
 if (!fs.existsSync(path.join(dist, "submit.md"))) throw new Error("submit.md missing from the build");
 if (!fs.existsSync(path.join(dist, "schema/server.v1.json"))) throw new Error("schema missing from the build");
+
+const listingIds = walkListings()
+  .filter((item) => item.data)
+  .map((item) => `${item.owner}/${item.slug}`)
+  .sort();
+fs.writeFileSync(path.join(ROOT, "worker/listing-ids.json"), `${JSON.stringify(listingIds)}\n`);
 
 const stats = {
   staticFiles: files,

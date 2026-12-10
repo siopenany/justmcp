@@ -1,24 +1,38 @@
 ---
+import Logo from "./Logo.astro";
+import Views from "./Views.astro";
 import { displayName, displaySummary, type Listing } from "../lib/load.ts";
 import { serverPath } from "../lib/paths.ts";
+import { relativeTime } from "../lib/views.ts";
 import type { Locale } from "../site.config.ts";
 
 interface Props {
   server: Listing;
   locale: Locale;
+  compact?: boolean;
+  embedded?: boolean;
+  hideThin?: boolean;
 }
-const { server, locale } = Astro.props;
-const href = server.hasZh || locale === "en" ? serverPath(locale === "zh" && server.hasZh ? "zh" : "en", server) : serverPath("en", server);
-const name = displayName(server, locale === "zh" && server.hasZh ? "zh" : "en");
-const summary = displaySummary(server, locale === "zh" && server.hasZh ? "zh" : "en");
+const { server, locale, compact = false, embedded = false, hideThin = false } = Astro.props;
+const shown = locale === "zh" && server.hasZh ? "zh" : "en";
+const href = serverPath(shown, server);
+const name = displayName(server, shown);
+const summary = displaySummary(server, shown);
+const letter = (name.trim().charAt(0) || "?").toUpperCase();
+const id = `${server.owner}/${server.slug}`;
+const when = server.added ? relativeTime(server.added, Date.now(), locale === "zh") : "";
 ---
 
-<a class="card" href={href}>
-  <h3>{name}</h3>
-  <p>{summary}</p>
-  <p class="meta">
-    <span>{server.owner}</span>
-    {server.added && <span>{server.added}</span>}
-    {server.tier === "L0" && <span>{locale === "zh" ? "资料较少" : "Thin listing"}</span>}
-  </p>
+<a class:list={["server-card", compact && "compact", embedded && "embedded"]} href={href}>
+  <Logo owner={server.owner} letter={letter} />
+  <span class="server-card-id">
+    <span class="server-card-name">{name}</span>
+    <span class="server-card-owner">{server.owner}</span>
+  </span>
+  {!compact && <p class="server-card-summary">{summary}</p>}
+  <span class="server-card-foot">
+    <Views id={id} />
+    {when && <time data-added={server.added} datetime={server.added}>{when}</time>}
+    {!hideThin && server.tier === "L0" && <span class="thin-mark">{locale === "zh" ? "资料较少" : "Thin"}</span>}
+  </span>
 </a>
