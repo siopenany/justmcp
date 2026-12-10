@@ -3,6 +3,7 @@ import path from "node:path";
 import { execSync } from "node:child_process";
 import Ajv from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
+import { fetchGithubReadme, fetchGithubRepo } from "./lib/github.mjs";
 import {
   ROOT,
   checkLinks,
@@ -202,16 +203,16 @@ async function checkOnline(items) {
 async function checkRepo(entry, headers) {
   const { owner, name } = entry.parts;
   const label = entry.items.map((item) => `${item.owner}/${item.slug}`).join(", ");
-  const response = await fetch(`https://api.github.com/repos/${owner}/${name}`, { headers });
-  if (response.status === 404) {
+  const repo = await fetchGithubRepo(owner, name, headers);
+  if (repo.kind === "not_found") {
     fail(`${label}: GitHub repository not found: ${owner}/${name}`);
     return;
   }
-  if (!response.ok) {
-    warn(`${label}: GitHub API ${response.status} for ${owner}/${name}; repository check skipped`);
+  if (repo.kind !== "ok") {
+    warn(`${label}: GitHub API ${repo.kind}${repo.status ? ` (${repo.status})` : ""} for ${owner}/${name}; repository check skipped`);
     return;
   }
-  const body = await response.json();
+  const body = repo.body || {};
   if (body.private) fail(`${label}: repository is private`);
   if (body.archived) fail(`${label}: repository is archived`);
   const created = body.created_at ? new Date(body.created_at) : null;
@@ -221,8 +222,11 @@ async function checkRepo(entry, headers) {
   if ((body.size ?? 1) === 0) {
     warn(`${label}: repository reports no content. Review manually.`);
   }
-  const readme = await fetch(`https://api.github.com/repos/${owner}/${name}/readme`, { headers });
-  if (readme.status === 404) fail(`${label}: repository has no README`);
+  const readme = await fetchGithubReadme(owner, name, headers);
+  if (readme.kind === "not_found") fail(`${label}: repository has no README`);
+  else if (readme.kind !== "ok") {
+    warn(`${label}: GitHub README check ${readme.kind}${readme.status ? ` (${readme.status})` : ""} for ${owner}/${name}; skipped`);
+  }
 }
 
 async function npmExists(name) {

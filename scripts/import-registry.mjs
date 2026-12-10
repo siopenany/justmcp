@@ -9,6 +9,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fetchGithubReadme, fetchGithubRepo } from "./lib/github.mjs";
 import { SERVERS_DIR, checkSummary, dedupeKeyRepo, repoParts, walkListings } from "./lib/rules.mjs";
 
 const limit = numberArg("--limit", 3000);
@@ -211,6 +212,34 @@ function toEntry(server, meta) {
   return { owner, slug, entry };
 }
 
+async function verifyPublicRepo(repoUrl) {
+  const parts = repoParts(repoUrl);
+  if (!parts) return "skip";
+  const headers = {
+    accept: "application/vnd.github+json",
+    "user-agent": "justmcp-import",
+  };
+  const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
+  if (token) headers.authorization = `Bearer ${token}`;
+  const repo = await fetchGithubRepo(parts.owner, parts.name, headers);
+  if (repo.kind === "rate_limit" || repo.kind === "network" || repo.kind === "transient") {
+    console.error(
+      `\nGitHub ${repo.kind}${repo.status ? ` (${repo.status})` : ""} while checking ${parts.owner}/${parts.name}. Stopped so unverified listings are not written.`,
+    );
+    return "stop";
+  }
+  if (repo.kind !== "ok" || repo.body?.private || repo.body?.archived) return "skip";
+  const readme = await fetchGithubReadme(parts.owner, parts.name, headers);
+  if (readme.kind === "rate_limit" || readme.kind === "network" || readme.kind === "transient") {
+    console.error(
+      `\nGitHub README check ${readme.kind}${readme.status ? ` (${readme.status})` : ""} for ${parts.owner}/${parts.name}. Stopped.`,
+    );
+    return "stop";
+  }
+  if (readme.kind !== "ok") return "skip";
+  return "ok";
+}
+
 async function reachable(entry) {
   const npm = entry.install.npm;
   const pypi = entry.install.pypi;
@@ -248,8 +277,9 @@ let cursor = "";
 let pages = 0;
 let written = 0;
 let seen = 0;
+let stopped = false;
 
-while (pages < maxPages && written < limit) {
+while (pages < maxPages && written < limit && !stopped) {
   const url = new URL("https://registry.modelcontextprotocol.io/v0/servers");
   url.searchParams.set("version", "latest");
   url.searchParams.set("limit", "100");
@@ -273,6 +303,12 @@ while (pages < maxPages && written < limit) {
     if (existing.has(repoKey) || existing.has(regKey) || (npmKey && existing.has(npmKey)) || takenPaths.has(pathKey)) {
       continue;
     }
+    const repoCheck = await verifyPublicRepo(built.entry.repo);
+    if (repoCheck === "stop") {
+      stopped = true;
+      break;
+    }
+    if (repoCheck !== "ok") continue;
     if (!(await reachable(built.entry))) continue;
     const dir = path.join(SERVERS_DIR, built.owner);
     fs.mkdirSync(dir, { recursive: true });

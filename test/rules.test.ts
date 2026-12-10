@@ -1,6 +1,19 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { classifyGithubResponse } from "../scripts/lib/github.mjs";
 import { checkLinks, checkSummary, findDuplicates } from "../scripts/lib/rules.mjs";
+
+test("a GitHub 404 is not a rate limit", () => {
+  assert.equal(classifyGithubResponse({ status: 404, remaining: "50", message: "Not Found" }), "not_found");
+  assert.equal(classifyGithubResponse({ status: 404, remaining: "0", message: "Not Found" }), "rate_limit");
+  assert.equal(
+    classifyGithubResponse({ status: 403, remaining: "12", message: "API rate limit exceeded" }),
+    "rate_limit",
+  );
+  assert.equal(classifyGithubResponse({ status: 429, remaining: "40", message: "" }), "rate_limit");
+  assert.equal(classifyGithubResponse({ status: 200, remaining: "40", message: "" }), "ok");
+  assert.equal(classifyGithubResponse({ status: 502, remaining: "40", message: "Bad gateway" }), "transient");
+});
 
 test("summaries reject marketing and URLs", () => {
   assert.equal(checkSummary("Pull ranked keywords for a competitor gap analysis.", "en").length, 0);
