@@ -20,6 +20,7 @@ interface Props {
   alternateHref: string;
   crumbs?: Crumb[];
   wide?: boolean;
+  jsonLd?: Record<string, unknown>[];
 }
 const {
   locale,
@@ -31,14 +32,16 @@ const {
   alternateHref,
   crumbs = [],
   wide = false,
+  jsonLd = [],
 } = Astro.props;
-const robots = site.noindex || !indexable ? "noindex, nofollow" : "index, follow";
+const robots = site.noindex ? "noindex, nofollow" : indexable ? "index, follow" : "noindex, follow";
+const hasZhAlt = alternates.some((item) => item.hreflang === "zh-Hans");
 const home = locale === "zh" ? "/zh/" : "/";
 const prefix = locale === "zh" ? "/zh" : "";
 const here = Astro.url.pathname;
 const nav = [
   { href: `${home}#categories`, label: locale === "zh" ? "分类" : "Categories" },
-  { href: `${home}#collections`, label: locale === "zh" ? "合集" : "Collections" },
+  { href: `${prefix}/collections/`, label: locale === "zh" ? "合集" : "Collections" },
   { href: `${prefix}/about/`, label: locale === "zh" ? "关于" : "About" },
 ];
 const submitHref = `${prefix}/submit/`;
@@ -66,8 +69,19 @@ const crumbLd =
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={locale === "zh" ? "zh_CN" : "en_US"} />
+    {hasZhAlt && <meta property="og:locale:alternate" content={locale === "zh" ? "en_US" : "zh_CN"} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
-    {crumbLd && <script type="application/ld+json" set:html={JSON.stringify(crumbLd)} />}
+    {crumbLd && <script type="application/ld+json" set:html={JSON.stringify(crumbLd).replace(/</g, "\\u003c")} />}
+    {jsonLd.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj).replace(/</g, "\\u003c")} />)}
   </head>
   <body class={wide ? "wide" : undefined} data-pagefind-filter={`lang:${locale === "zh" ? "zh" : "en"}`}>
     <header class="site-header" data-pagefind-ignore>
@@ -83,6 +97,7 @@ const crumbLd =
             <a href={item.href} aria-current={here === item.href ? "page" : undefined}>{item.label}</a>
           ))}
         </nav>
+        <a class="header-cta" href={submitHref}>{locale === "zh" ? "提交" : "Submit"}</a>
       </div>
     </header>
     <div class="frame page">
@@ -112,6 +127,8 @@ const crumbLd =
           <a href={submitHref}>{locale === "zh" ? "提交" : "Submit"}</a>
           {" · "}
           <a href={site.repo}>GitHub</a>
+          {" · "}
+          <a href="/llms.txt">llms.txt</a>
           {" · "}
           <a href={alternateHref} hreflang={locale === "zh" ? "en" : "zh-Hans"}>
             {locale === "zh" ? "EN" : "中文"}

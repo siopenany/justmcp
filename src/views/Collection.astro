@@ -2,10 +2,11 @@
 import Base from "../layouts/Base.astro";
 import ServerCard from "../components/ServerCard.astro";
 import { type CollectionDef } from "../content/collections.ts";
-import { allListings, type Listing } from "../lib/load.ts";
-import { collectionPath, guidePath, serverPath } from "../lib/paths.ts";
+import { allListings, displayName, type Listing } from "../lib/load.ts";
+import { compactJsonLd, faqJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
+import { collectionPath, guidePath, serverPath, withLocale } from "../lib/paths.ts";
 import { sortServers } from "../lib/rank.ts";
-import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import type { Locale } from "../site.config.ts";
 
 interface Props {
@@ -30,6 +31,16 @@ const title = zh ? collection.title_zh : collection.title_en;
 const lede = zh ? collection.lede_zh : collection.lede_en;
 const faqs = zh ? collection.faq_zh : collection.faq_en;
 const criteria = zh ? collection.criteria_zh : collection.criteria_en;
+const jsonLd = compactJsonLd([
+  itemListJsonLd(
+    title,
+    ordered.map(({ server }) => ({
+      name: displayName(server, zh && server.hasZh ? "zh" : "en"),
+      url: absolute(serverPath(zh && server.hasZh ? "zh" : "en", server)),
+    })),
+  ),
+  faqJsonLd(faqs),
+]);
 
 function needsKey(server: Listing): string {
   const secret = (server.install.env ?? []).some((item) => item.secret);
@@ -47,8 +58,10 @@ function needsKey(server: Listing): string {
   alternates={alternatesFor(path, true)}
   alternateHref={switchHref(locale, path, true)}
   indexable={true}
+  jsonLd={jsonLd}
   crumbs={[
     { name: "JustMCP", href: zh ? "/zh/" : "/" },
+    { name: zh ? "合集" : "Collections", href: withLocale(locale, "/collections/") },
     { name: title, href: collectionPath(locale, collection.slug) },
   ]}
 >

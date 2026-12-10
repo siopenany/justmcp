@@ -55,16 +55,13 @@ node scripts/import-registry.mjs --limit 40 --max-pages 20
 
 Imported listings set `"thin": true`. Those pages are `noindex` and stay out of the sitemap until someone completes the summary, tools, and prompts and removes `thin`. The site build also refuses to emit more than 3,000 detail pages.
 
-## Search engines before launch
+## Search engines
 
-**Site-wide `noindex` is on by default.** Every HTML page gets a noindex meta tag, `robots.txt` disallows crawling, and the Worker `_headers` file sends `X-Robots-Tag: noindex`.
+Real pages are indexable. `robots.txt` allows crawlers and points at `/sitemap.xml`. Thin registry imports stay `noindex` and out of the sitemap. `/search/` and `/submit.md` stay `noindex`.
 
-To allow indexing at launch:
+Set the Actions variable `SITE_NOINDEX` to `true` only to put the whole site back behind `noindex`. Any other value, including leaving it unset, keeps indexing on.
 
-1. In the GitHub repository, add an Actions variable named `SITE_NOINDEX` with the value `false` (Settings → Secrets and variables → Actions → Variables).
-2. Re-run the Deploy workflow.
-
-Leaving the variable unset, or setting any value other than `false`, keeps noindex on. Thin listings stay noindex either way. `/search/` and `/submit.md` stay noindex either way.
+Cloudflare can still block crawlers outside this repository: AI Crawl Control, “Block AI bots”, a custom WAF rule, or a managed robots.txt. Those are dashboard settings, not files in this repo.
 
 ## Deploy
 

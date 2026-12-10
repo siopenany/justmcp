@@ -5,7 +5,8 @@ import ServerCard from "../components/ServerCard.astro";
 import Views from "../components/Views.astro";
 import { categoryBySlug, displayName, relatedListings, type Listing } from "../lib/load.ts";
 import { categoryPath, serverPath, withLocale } from "../lib/paths.ts";
-import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import { compactJsonLd, faqJsonLd, softwareAppJsonLd } from "../lib/jsonld.ts";
+import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import { relativeTime } from "../lib/views.ts";
 import { site, type Locale } from "../site.config.ts";
 
@@ -31,6 +32,21 @@ const crumbs = [
   { name, href: serverPath(locale, server) },
 ];
 const title = `${name} — JustMCP`;
+const pageUrl = absolute(serverPath(locale, server));
+const jsonLd = compactJsonLd([
+  softwareAppJsonLd({
+    name,
+    description: summary,
+    url: pageUrl,
+    author: server.owner,
+  }),
+  faqJsonLd(
+    (server.faq ?? []).map((item) => ({
+      q: zh && item.q_zh ? item.q_zh : item.q,
+      a: zh && item.a_zh ? item.a_zh : item.a,
+    })),
+  ),
+]);
 const listingId = `${server.owner}/${server.slug}`;
 const listed = server.added ? relativeTime(server.added, Date.now(), zh) : "";
 const repoLabel = server.subfolder ? `${server.repo} (${server.subfolder})` : server.repo;
@@ -44,10 +60,12 @@ const repoLabel = server.subfolder ? `${server.repo} (${server.subfolder})` : se
   alternates={alternatesFor(path, server.hasZh)}
   alternateHref={switchHref(locale, path, server.hasZh)}
   indexable={server.indexable}
+  jsonLd={jsonLd}
   crumbs={crumbs}
 >
   <p class="kicker">{server.owner}/{server.slug}</p>
   <h1>{name}</h1>
+  <p class="lede">{summary}</p>
   <p class="meta detail-stats" data-count-view={listingId}>
     <Views id={listingId} />
     {listed && <time data-added={server.added} datetime={server.added}>{listed}</time>}
@@ -58,8 +76,7 @@ const repoLabel = server.subfolder ? `${server.repo} (${server.subfolder})` : se
     {server.status === "deprecated" && <span class="tag plain">{zh ? "已标记停用" : "Deprecated"}</span>}
     {server.tier === "L0" && <span class="tag plain">{zh ? "资料较少，不进入搜索引擎" : "Thin listing, not indexed"}</span>}
   </div>
-  <p class="lede">{summary}</p>
-  {description && <p>{description}</p>}
+  {description && description !== summary && <p>{description}</p>}
 
   {prompts.length > 0 && (
     <section class="section">

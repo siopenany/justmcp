@@ -30,6 +30,7 @@ function urls(enPath: string, hasZh: boolean): string {
 export const GET: APIRoute = () => {
   const blocks = [
     urls("/", true),
+    urls("/collections/", true),
     urls("/submit/", true),
     urls("/about/", true),
     ...CATEGORIES.filter((item) => categoryIndexable(item.slug)).map((item) => urls(`/category/${item.slug}/`, true)),

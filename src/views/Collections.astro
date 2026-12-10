@@ -1,0 +1,69 @@
+---
+import Base from "../layouts/Base.astro";
+import { COLLECTIONS } from "../content/collections.ts";
+import { compactJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
+import { allListings, displayName } from "../lib/load.ts";
+import { collectionPath, withLocale } from "../lib/paths.ts";
+import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const zh = locale === "zh";
+const path = "/collections/";
+const title = zh ? "合集 — JustMCP" : "Collections — JustMCP";
+const description = zh
+  ? "合集把做同一件事的 MCP 放在一起，例如关键词研究、小红书、邮箱查找或代币价格。点开一张卡片查看这一组服务器。"
+  : "Collections group MCP servers for one task, such as keyword research, Xiaohongshu, email lookup, or token prices. Open a card to see that group.";
+
+function examples(members: { id: string }[]): string[] {
+  return members.slice(0, 3).map((member) => {
+    const [owner, slug] = member.id.split("/");
+    const server = allListings().find((item) => item.owner === owner && item.slug === slug);
+    if (!server) return member.id;
+    return displayName(server, zh && server.hasZh ? "zh" : "en");
+  });
+}
+
+const jsonLd = compactJsonLd([
+  itemListJsonLd(
+    zh ? "JustMCP 合集" : "JustMCP collections",
+    COLLECTIONS.map((collection) => ({
+      name: zh ? collection.title_zh : collection.title_en,
+      url: absolute(collectionPath(locale, collection.slug)),
+    })),
+  ),
+]);
+---
+
+<Base
+  locale={locale}
+  title={title}
+  description={description}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, true)}
+  alternateHref={switchHref(locale, path, true)}
+  indexable={true}
+  wide={true}
+  jsonLd={jsonLd}
+  crumbs={[
+    { name: "JustMCP", href: zh ? "/zh/" : "/" },
+    { name: zh ? "合集" : "Collections", href: withLocale(locale, "/collections/") },
+  ]}
+>
+  <h1>{zh ? "合集" : "Collections"}</h1>
+  <p class="lede">{description}</p>
+  <div class="grid dir-cards">
+    {COLLECTIONS.map((collection) => (
+      <a class="collection-index-card" href={collectionPath(locale, collection.slug)}>
+        <h2>{zh ? collection.title_zh : collection.title_en}</h2>
+        <p>{zh ? collection.card_zh : collection.card_en}</p>
+        <p class="collection-examples">
+          {examples(collection.members).map((name) => <span>{name}</span>)}
+        </p>
+      </a>
+    ))}
+  </div>
+</Base>

@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { GUIDES, type GuideDef } from "../content/guides.ts";
 import { collectionPath, guidePath } from "../lib/paths.ts";
+import { compactJsonLd, faqJsonLd } from "../lib/jsonld.ts";
 import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import type { Locale } from "../site.config.ts";
 
@@ -16,6 +17,7 @@ const title = zh ? guide.title_zh : guide.title_en;
 const lede = zh ? guide.lede_zh : guide.lede_en;
 const steps = zh ? guide.steps_zh : guide.steps_en;
 const faqs = zh ? guide.faq_zh : guide.faq_en;
+const jsonLd = compactJsonLd([faqJsonLd(faqs)]);
 ---
 
 <Base
@@ -26,6 +28,7 @@ const faqs = zh ? guide.faq_zh : guide.faq_en;
   alternates={alternatesFor(path, true)}
   alternateHref={switchHref(locale, path, true)}
   indexable={true}
+  jsonLd={jsonLd}
   crumbs={[
     { name: "JustMCP", href: zh ? "/zh/" : "/" },
     { name: title, href: guidePath(locale, guide.slug) },
