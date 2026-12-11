@@ -163,7 +163,7 @@ function firstPageSource(items: DirectoryEntry[]): DirectoryEntry[] {
       <button type="submit">{zh ? "搜索" : "Search"}</button>
     </form>
     <div class="task-row" role="toolbar" aria-label={zh ? "按任务筛选" : "Filter by task"}>
-      <a class="task-chip" href={allHref} aria-pressed={newestFirst ? "true" : "false"}>{zh ? "全部 MCP" : "All MCP"}</a>
+      <a class="task-chip" href={allHref} aria-pressed="true">{zh ? "全部 MCP" : "All MCP"}</a>
       {chips.map((task, index) =>
         newestFirst ? (
           <a class="task-chip" data-task={task} href={`${home}?task=${encodeURIComponent(task)}`} hidden={index >= 8}>{taskLabel(task, zh)}</a>
@@ -340,6 +340,8 @@ function firstPageSource(items: DirectoryEntry[]): DirectoryEntry[] {
         for (const chip of chips.querySelectorAll<HTMLButtonElement>("button[data-task]")) {
           chip.setAttribute("aria-pressed", chip.dataset.task === state.task ? "true" : "false");
         }
+        const allChip = chips.querySelector<HTMLAnchorElement>("a.task-chip:not([data-task])");
+        if (allChip && !showDates) allChip.setAttribute("aria-pressed", state.task ? "false" : "true");
       }
       if (more) more.hidden = state.shown >= matches.length;
       if (loadingEl && state.shown >= matches.length) loadingEl.hidden = true;
