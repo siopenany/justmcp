@@ -1,0 +1,70 @@
+{
+  "name": "Leadsets",
+  "repo": "https://github.com/leadsets/leadsets-mcp",
+  "summary_en": "B2B people and company search, contact enrichment and work-email verification for AI agents, plus company site and jobs scraping.",
+  "description_en": "Leadsets is a hosted remote MCP server that gives AI agents B2B data: people and company search, enrichment, email verification and company website scraping. Add one URL to your client and your agent gets eight tools. Nothing to install or run locally. Authenticate with OAuth sign-in (Claude, ChatGPT) or an API key header (Cursor, Claude Code).",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "find b2b leads",
+    "enrich a contact",
+    "verify work emails",
+    "enrich a company by domain",
+    "list a company's open jobs"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.leadsets.ai",
+    "env": [
+      {
+        "name": "LEADSETS_KEY",
+        "secret": true,
+        "required_for": "API key header clients (Cursor, Claude Code)",
+        "description": "Leadsets API key (starts with ls_live_), from API keys in the dashboard. OAuth clients do not need it."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_people",
+      "description": "Find people by title, seniority, function, company, company size, industry and country. Each result says why it matched."
+    },
+    {
+      "name": "search_companies",
+      "description": "Find companies by industry, headcount, country and technology."
+    },
+    {
+      "name": "enrich_person",
+      "description": "A person from a LinkedIn URL, an email, or a name and company domain, with their work email when found."
+    },
+    {
+      "name": "enrich_company",
+      "description": "A company profile from a domain or LinkedIn URL."
+    },
+    {
+      "name": "verify_email",
+      "description": "Verify one email or up to 100: verified, catch-all, unknown or invalid, with a confidence score."
+    },
+    {
+      "name": "scrape_company",
+      "description": "Read a company's website and return structured content."
+    },
+    {
+      "name": "scrape_jobs",
+      "description": "Open roles at a company from its website: careers page, job board and LinkedIn."
+    },
+    {
+      "name": "get_usage",
+      "description": "What you've used and what's left on every limit."
+    }
+  ],
+  "limits_en": [
+    "Free plan: 1,000 free enrichments plus 100 free search records, no card. Paid plans from $29/mo.",
+    "scrape_company and scrape_jobs use scrape units."
+  ],
+  "license": "MIT",
+  "registry_name": "io.github.leadsets/leadsets",
+  "docs_url": "https://www.leadsets.ai/docs/mcp",
+  "added": "2026-12-11"
+}
