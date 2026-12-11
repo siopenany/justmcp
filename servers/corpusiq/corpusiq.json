@@ -1,0 +1,27 @@
+{
+  "name": "CorpusIQ",
+  "repo": "https://github.com/CorpusIQ/corpusiq-docs",
+  "summary_en": "Read live revenue, orders, ad and CRM data from QuickBooks, Shopify, Stripe, HubSpot and GA4 inside your AI assistant.",
+  "description_en": "CorpusIQ is a hosted, read-only MCP server that connects an AI assistant to 40+ business data sources: QuickBooks, Shopify, Stripe, HubSpot, GA4, Google Ads, Meta Ads, Klaviyo, Slack and more. Each provider is authorized by the customer through its own OAuth flow, and the assistant answers plain-English questions across sources in one request, with the source cited for every figure. External retrieval is read-only and data is not stored. Works with any MCP-compatible client (ChatGPT, Claude, and other assistants that accept a remote MCP connector). Includes a Prompt Library of ready questions and a 30-day free trial that needs no credit card.",
+  "categories": [
+    "databases-analytics",
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "compare Shopify and Stripe revenue",
+    "pull QuickBooks profit and loss",
+    "check GA4 traffic by campaign",
+    "review HubSpot deal pipeline"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp2.corpusiq.io/mcp"
+  },
+  "example_prompts": [
+    "How much did we make last month across Shopify and Stripe?"
+  ],
+  "docs_url": "https://www.corpusiq.io/docs/",
+  "license": "Proprietary",
+  "status": "active",
+  "added": "2026-12-10"
+}
