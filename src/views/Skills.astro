@@ -118,8 +118,8 @@ function haystack(skill: (typeof skills)[number]): string {
     <h2>{zh ? "提交一个 Skill" : "Submit a skill"}</h2>
     <p>
       {zh
-        ? "如果公开仓库里已有一份许可明确的 SKILL.md，可以按提交服务器的方式发 Pull Request 或 Issue。"
-        : "If a public repository already publishes a clearly licensed SKILL.md, send it the same way as a server: a pull request or an issue."}
+        ? "如果公开仓库里已有一份许可明确的 SKILL.md，按提交服务器的方式处理：先 Star 并 Fork siopenany/justmcp，再从你的 Fork 发 Pull Request，或开一个 Issue。"
+        : "If a public repository already publishes a clearly licensed SKILL.md, submit it the same way as a server: star and fork siopenany/justmcp, then open a pull request from your fork, or open an issue."}
     </p>
     <a class="button" href={withLocale(locale, "/submit/")}>{zh ? "去提交" : "Go to submit"}</a>
   </section>

@@ -276,6 +276,7 @@ main { padding: 8px var(--gutter) 56px; }
 .search button:hover, .button:hover { background: var(--accent-hover); color: #fff; text-decoration: none; }
 .button.secondary { background: #fff; color: var(--ink); border: 1px solid var(--control-line); }
 .button.secondary:hover { background: #f1f4f9; color: var(--ink); }
+.submit-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 8px; }
 a.arrow { font-weight: 500; }
 a.arrow::after { content: " →"; }
 

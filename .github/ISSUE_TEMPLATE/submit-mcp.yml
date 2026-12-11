@@ -6,9 +6,12 @@ body:
   - type: markdown
     attributes:
       value: |
+        Star [siopenany/justmcp](https://github.com/siopenany/justmcp) before review.
+        A pull request you open yourself must come from your [fork](https://github.com/siopenany/justmcp/fork).
         JustMCP opens a pull request from this issue. It does not merge it.
         Merges usually happen within 2 days. That is a target, not a guarantee.
         The data file is licensed Apache-2.0.
+        The same steps apply to a skill.
   - type: input
     id: repo
     attributes:
@@ -115,6 +118,10 @@ body:
     attributes:
       label: License
       options:
+        - label: I starred siopenany/justmcp (https://github.com/siopenany/justmcp).
+          required: true
+        - label: If I open a pull request myself, it comes from my fork of siopenany/justmcp.
+          required: true
         - label: I agree that this data file is licensed Apache-2.0.
           required: true
         - label: I did not write star counts, user counts, or a promise of results.

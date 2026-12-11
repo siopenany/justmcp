@@ -13,8 +13,8 @@ const path = "/submit/";
 const prompt = "Submit the MCP in this repo to JustMCP, following the instructions at https://justmcp.openany.si/submit.md.";
 const title = zh ? "提交一个 MCP 服务器" : "Submit an MCP server";
 const description = zh
-  ? "用 Pull Request、Issue 或你自己的 Agent 提交。通常 2 天内合并，这是目标，不是保证。"
-  : "Submit by pull request, issue, or your own agent. Merges usually happen within 2 days — a target, not a guarantee.";
+  ? "提交 MCP 或 Skill 前，先 Star 并 Fork siopenany/justmcp，再从你的 Fork 开 Pull Request。通常 2 天内合并，这是目标，不是保证。"
+  : "To submit an MCP server or a skill, star and fork siopenany/justmcp, then open the pull request from your fork. Merges usually happen within 2 days — a target, not a guarantee.";
 ---
 
 <Base
@@ -32,6 +32,16 @@ const description = zh
 >
   <h1>{title}</h1>
   <p class="lede">{description}</p>
+  <h2>{zh ? "提交前要做的两件事" : "Two steps before you submit"}</h2>
+  <p>
+    {zh
+      ? "MCP 服务器和 Skill 一样。审核前请先 Star 仓库，并从你自己的 Fork 打开 Pull Request。"
+      : "An MCP server and a skill follow the same rule. Star the repository, and open the pull request from your own fork, before review."}
+  </p>
+  <p class="submit-actions">
+    <a class="button" href="https://github.com/siopenany/justmcp" target="_blank" rel="noopener noreferrer">{zh ? "Star 仓库" : "Star the repo"}</a>
+    <a class="button secondary" href="https://github.com/siopenany/justmcp/fork" target="_blank" rel="noopener noreferrer">{zh ? "Fork 仓库" : "Fork the repo"}</a>
+  </p>
   <h2>{zh ? "交给 Agent 的一句话" : "One sentence for your agent"}</h2>
   <div class="agent-prompt">
     <pre><code id="agent-prompt">{prompt}</code></pre>
@@ -51,8 +61,14 @@ const description = zh
   <h2>Pull request</h2>
   <ol class="list">
     <li>
+      {zh ? "给 " : "Star "}
+      <a href="https://github.com/siopenany/justmcp" target="_blank" rel="noopener noreferrer">siopenany/justmcp</a>
+      {zh ? " 加 Star。" : " first."}
+    </li>
+    <li>
       Fork{" "}
-      <a href="https://github.com/siopenany/justmcp/fork" target="_blank" rel="noopener noreferrer">siopenany/justmcp</a>.
+      <a href="https://github.com/siopenany/justmcp/fork" target="_blank" rel="noopener noreferrer">siopenany/justmcp</a>
+      {zh ? "，并从该 Fork 打开 Pull Request。" : " and open the pull request from that fork."}
     </li>
     <li>
       {zh ? "新增 " : "Add "}
@@ -78,6 +94,7 @@ const description = zh
 
   <h2>{zh ? "审核" : "Review"}</h2>
   <ul class="list">
+    <li>{zh ? "来自 Fork 的 Pull Request 会检查作者是否已 Star siopenany/justmcp。频率限制时检查会跳过，不会因此失败。维护者和机器人除外。" : "A pull request from a fork checks that the author has starred siopenany/justmcp. A rate limit skips the check instead of failing it. Maintainer and bot pull requests are exempt."}</li>
     <li>{zh ? "CI 检查 JSON、仓库是否存在、是否重复，以及垃圾链接。CI 不运行 PR 里的代码。" : "CI checks the JSON, that the repository exists, duplicates, and spammy links. CI does not run code from the pull request."}</li>
     <li>{zh ? "维护者合并。通常 2 天内合并。这是目标，不是保证。" : "A maintainer merges. Merges usually happen within 2 days. That is a target, not a guarantee."}</li>
     <li>{zh ? "拒绝时会在 PR 里写原因，改好后可以再提交。" : "A rejection says why in the pull request. You can resubmit after fixing it."}</li>

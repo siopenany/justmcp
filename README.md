@@ -8,11 +8,13 @@ The site does not proxy MCP servers and does not call them. Third-party pages do
 
 Star counts, user counts, and ratings are not invented. A star count appears only when a build has fetched it and it is at least 10. This MVP does not fetch stars, so the pages do not show them.
 
-## Submit a server
+## Submit a server or a skill
 
 Three ways, same review. Nothing merges automatically. Merges usually happen within 2 days. That is a target, not a guarantee.
 
-**Pull request.** Fork the repo, add `servers/<owner>/<slug>.json`, and open a pull request. `<owner>` is the GitHub owner of the source repository, in lowercase. The schema is [`schema/server.v1.json`](schema/server.v1.json). Use the pull request template checklist. Do not set `first_party`.
+Before review, star [siopenany/justmcp](https://github.com/siopenany/justmcp) and open the pull request from your [fork](https://github.com/siopenany/justmcp/fork). The same two steps apply to an MCP server and to a skill. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+**Pull request.** Star the repository, fork it, add `servers/<owner>/<slug>.json`, and open the pull request from that fork. `<owner>` is the GitHub owner of the source repository, in lowercase. The schema is [`schema/server.v1.json`](schema/server.v1.json). Use the pull request template checklist. Do not set `first_party`.
 
 **Issue.** If you cannot open a pull request, use the [Submit an MCP server](https://github.com/siopenany/justmcp/issues/new?choose) form. A workflow opens a pull request labeled `from-issue` and does not merge it.
 
