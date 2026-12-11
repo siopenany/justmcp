@@ -7,6 +7,11 @@ export default defineConfig({
     format: "directory",
     inlineStylesheets: "always",
   },
+  vite: {
+    ssr: {
+      external: ["@resvg/resvg-js"],
+    },
+  },
   i18n: {
     defaultLocale: "en",
     locales: ["en", "zh"],
