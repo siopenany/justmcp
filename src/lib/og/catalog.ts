@@ -131,8 +131,8 @@ export function ogCards(): OgCard[] {
         kind: "page",
         title: zh ? "提交一个 MCP 服务器" : "Submit an MCP server",
         description: zh
-          ? "用 Pull Request、Issue 或你自己的 Agent 提交。"
-          : "Submit by pull request, issue, or your own agent.",
+          ? "提交前先 Star 并 Fork siopenany/justmcp，再从你的 Fork 打开 Pull Request。"
+          : "Star and fork siopenany/justmcp, then open the pull request from your fork.",
         pills: [zh ? "MCP 服务" : "MCP Server"],
         alt: zh ? "向 JustMCP 提交一个 MCP 服务器" : "Submit an MCP server to JustMCP",
       }),

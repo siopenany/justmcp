@@ -6,6 +6,8 @@
 
 ## 自查 Checklist
 
+- [ ] 我已 Fork [siopenany/justmcp](https://github.com/siopenany/justmcp/fork)，这个 Pull Request 来自该 Fork
+- [ ] 我已 Star [siopenany/justmcp](https://github.com/siopenany/justmcp)
 - [ ] 我是该仓库的所有者或维护者（否则请在此说明）
 - [ ] summary 第一句说明交付物，没有营销词
 - [ ] 我用 install 里的配置在本机实际启动过一次

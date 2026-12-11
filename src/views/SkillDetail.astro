@@ -118,7 +118,10 @@ const jsonLd = compactJsonLd([
           </ul>
         </>
       )}
-      <p><a href={withLocale(locale, "/submit/")}>{zh ? "提交一个 Skill" : "Submit a skill"}</a></p>
+      <p>
+        <a href={withLocale(locale, "/submit/")}>{zh ? "提交一个 Skill" : "Submit a skill"}</a>
+        {zh ? "。先 Star 并 Fork siopenany/justmcp。" : ". Star and fork siopenany/justmcp first."}
+      </p>
     </aside>
   </div>
 </Base>

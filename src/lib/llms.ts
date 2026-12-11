@@ -48,7 +48,7 @@ ${link("Cursor", `${site.url}/use-with/cursor/`)}
 ${link("Codex", `${site.url}/use-with/codex/`)}
 
 ## Submit a server
-Open a pull request, a GitHub issue, or hand one sentence to an agent. Data files are Apache-2.0. Do not invent star counts, download counts, or ratings.
+Star and fork siopenany/justmcp, then open a pull request from that fork. A GitHub issue or one sentence to an agent is also accepted. Data files are Apache-2.0. Do not invent star counts, download counts, or ratings.
 ${link("Submit page", `${site.url}/submit/`)}
 ${link("Instructions for agents", `${site.url}/submit.md`, "noindex instruction file")}
 ${link("Listing schema", `${site.url}/schema/server.v1.json`)}
