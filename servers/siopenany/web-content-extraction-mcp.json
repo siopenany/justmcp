@@ -1,0 +1,90 @@
+{
+  "name": "Web Content Extraction MCP",
+  "name_zh": "网页正文提取 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/web-content-extraction-mcp",
+  "summary_en": "Fetch a URL and extract the page text or structured fields returned.",
+  "summary_zh": "抓取一个 URL，并提取返回的正文或结构化字段。",
+  "description_en": "Fetch a page, scrape page content, or extract structured fields from a URL. The result is that response, not a crawl of the whole site. This server does not log into accounts.",
+  "description_zh": "抓取页面、提取页面内容，或从 URL 抽出结构化字段。结果是该次响应，不是整站爬取。本服务不登录账号。",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "fetch a url",
+    "page text",
+    "structured extract"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/web-content-extraction-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/web-content-extraction-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息和任务指南不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "fetch_page",
+      "description": "Fetch page"
+    },
+    {
+      "name": "extract_structured_content",
+      "description": "Extract structured content"
+    },
+    {
+      "name": "scrape_page",
+      "description": "Scrape page"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a research or evidence-brief guide"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without calling them"
+    }
+  ],
+  "example_prompts": [
+    "Inspect get_tool_info before the first data call, then make one scoped request.",
+    "If a field is missing, leave it blank. Do not fill it from memory."
+  ],
+  "example_prompts_zh": [
+    "第一次数据调用前先看 get_tool_info，然后只发一次范围明确的请求。",
+    "缺字段就留空，不要凭记忆补上。"
+  ],
+  "limits_en": [
+    "One URL read is not a site crawl."
+  ],
+  "limits_zh": [
+    "读取一个 URL 不是整站爬取。"
+  ],
+  "faq": [
+    {
+      "q": "Does this server need an API key?",
+      "a": "Data tools need OPENANY_API_KEY. Utility tools that read parameters or a workflow guide run without it.",
+      "q_zh": "需要 API 密钥吗？",
+      "a_zh": "数据工具需要 OPENANY_API_KEY。读取参数或任务指南的辅助工具不需要。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/web-content-extraction-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/web-content-extraction-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-12"
+}

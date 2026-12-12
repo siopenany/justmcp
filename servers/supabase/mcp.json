@@ -1,0 +1,23 @@
+{
+  "name": "Supabase MCP",
+  "repo": "https://github.com/supabase/mcp",
+  "summary_en": "Connect an MCP client to the hosted Supabase MCP server.",
+  "description_en": "The README documents a hosted MCP server for Supabase projects, plus a local endpoint when the Supabase CLI is already running.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "supabase project"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.supabase.com/mcp"
+  },
+  "limits_en": [
+    "This directory has not called the server. The address is the one in the README."
+  ],
+  "license": "Apache-2.0",
+  "docs_url": "https://github.com/supabase/mcp",
+  "status": "active",
+  "added": "2026-12-12"
+}

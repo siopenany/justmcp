@@ -1,0 +1,23 @@
+{
+  "name": "Context7 MCP",
+  "repo": "https://github.com/upstash/context7",
+  "summary_en": "Connect an MCP client to the Context7 documentation server.",
+  "description_en": "The README documents a remote Context7 MCP server for current library docs. A setup command, npx ctx7 setup, writes the client config.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "library docs"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.context7.com/mcp"
+  },
+  "limits_en": [
+    "This directory has not called the server. The address is the one in the README."
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/upstash/context7",
+  "status": "active",
+  "added": "2026-12-12"
+}

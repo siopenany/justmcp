@@ -1,0 +1,38 @@
+{
+  "name": "Grafana MCP",
+  "repo": "https://github.com/grafana/mcp-grafana",
+  "summary_en": "Run the Grafana MCP server against a Grafana URL.",
+  "description_en": "The README recommends uvx mcp-grafana and also documents a Docker image. Grafana Cloud uses the instance URL.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "grafana dashboards"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "mcp-grafana",
+    "command": "uvx",
+    "args": [
+      "mcp-grafana"
+    ],
+    "env": [
+      {
+        "name": "GRAFANA_URL",
+        "description": "Grafana base URL, including a Grafana Cloud instance URL."
+      },
+      {
+        "name": "GRAFANA_SERVICE_ACCOUNT_TOKEN",
+        "secret": true,
+        "description": "Service account token named in the README."
+      }
+    ]
+  },
+  "limits_en": [
+    "This directory has not called the server. The command is copied from the README."
+  ],
+  "license": "Apache-2.0",
+  "docs_url": "https://github.com/grafana/mcp-grafana",
+  "status": "active",
+  "added": "2026-12-12"
+}

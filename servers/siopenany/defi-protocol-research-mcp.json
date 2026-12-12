@@ -1,0 +1,94 @@
+{
+  "name": "DeFi Protocol Research MCP",
+  "name_zh": "DeFi 协议与 TVL 研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/defi-protocol-research-mcp",
+  "summary_en": "List DeFi protocols and read one protocol's metadata and TVL observation.",
+  "summary_zh": "列出 DeFi 协议，并读取单个协议的资料和 TVL 观察值。",
+  "description_en": "List protocols, then read metadata and a TVL observation for one named protocol. TVL is an observation from the source, not a tradable balance. This server does not swap, deposit, or sign.",
+  "description_zh": "先列出协议，再读取某个具名协议的资料和 TVL 观察值。TVL 是来源给出的观察值，不是可交易余额。本服务不兑换、不存入、不签名。",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "defi protocol",
+    "protocol tvl",
+    "protocol metadata"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/defi-protocol-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/defi-protocol-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息和任务指南不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "list_protocols",
+      "description": "List protocols"
+    },
+    {
+      "name": "get_protocol_tvl",
+      "description": "Get protocol tvl"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a research or evidence-brief guide"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without calling them"
+    }
+  ],
+  "example_prompts": [
+    "Use defi protocol only with the identifiers I supply, and keep the source next to each row.",
+    "Inspect get_tool_info before the first data call, then make one scoped request.",
+    "If a field is missing, leave it blank. Do not fill it from memory."
+  ],
+  "example_prompts_zh": [
+    "只用我提供的标识做defi protocol，每一行旁边保留来源。",
+    "第一次数据调用前先看 get_tool_info，然后只发一次范围明确的请求。",
+    "缺字段就留空，不要凭记忆补上。"
+  ],
+  "limits_en": [
+    "A TVL figure is the source observation at request time, not proof of solvency."
+  ],
+  "limits_zh": [
+    "TVL 数字是查询当时来源的观察值，不能当作偿付能力证明。"
+  ],
+  "faq": [
+    {
+      "q": "Which input should I confirm first?",
+      "a": "Use the required fields on the data tool you call. If an identifier is missing, ask for it instead of guessing from a name.",
+      "q_zh": "最先要确认哪个输入？",
+      "a_zh": "以所调用数据工具的必填字段为准。缺标识时向用户补充，不要按名称猜测。"
+    },
+    {
+      "q": "Does this server need an API key?",
+      "a": "Data tools need OPENANY_API_KEY. Utility tools that read parameters or a workflow guide run without it. Check get_tool_info for the current price before a data call.",
+      "q_zh": "需要 API 密钥吗？",
+      "a_zh": "数据工具需要 OPENANY_API_KEY。读取参数或任务指南的辅助工具不需要。数据调用前用 get_tool_info 看当前价格。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/defi-protocol-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/defi-protocol-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-12"
+}

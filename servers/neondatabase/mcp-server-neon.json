@@ -1,0 +1,23 @@
+{
+  "name": "Neon MCP Server",
+  "repo": "https://github.com/neondatabase/mcp-server-neon",
+  "summary_en": "Connect an MCP client to Neon's hosted MCP server.",
+  "description_en": "The README documents Neon's hosted MCP server for projects, branches, and queries. Stdio clients can bridge to it with mcp-remote.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "neon postgres"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.neon.tech/mcp"
+  },
+  "limits_en": [
+    "This directory has not called the server. The address is the one in the README."
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/neondatabase/mcp-server-neon",
+  "status": "active",
+  "added": "2026-12-12"
+}

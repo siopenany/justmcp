@@ -1,0 +1,24 @@
+{
+  "name": "AWS Knowledge MCP",
+  "repo": "https://github.com/awslabs/mcp",
+  "summary_en": "Read AWS documentation through the hosted AWS Knowledge MCP server.",
+  "description_en": "The README in awslabs/mcp documents a remote MCP server for AWS documentation and knowledge. The listing points at that subfolder.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "aws documentation"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://knowledge-mcp.global.api.aws"
+  },
+  "limits_en": [
+    "This directory has not called the server. The address is the one in the README."
+  ],
+  "license": "Apache-2.0",
+  "docs_url": "https://github.com/awslabs/mcp/tree/main/src/aws-knowledge-mcp-server",
+  "status": "active",
+  "added": "2026-12-12",
+  "subfolder": "src/aws-knowledge-mcp-server"
+}

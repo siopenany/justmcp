@@ -1,0 +1,27 @@
+{
+  "name": "Qdrant MCP Server",
+  "repo": "https://github.com/qdrant/mcp-server-qdrant",
+  "summary_en": "Run the Qdrant MCP server with uvx for vector search.",
+  "description_en": "The README shows uvx mcp-server-qdrant for stdio and a Docker image for an HTTP transport.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "vector search"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "mcp-server-qdrant",
+    "command": "uvx",
+    "args": [
+      "mcp-server-qdrant"
+    ]
+  },
+  "limits_en": [
+    "This directory has not called the server. The command is copied from the README."
+  ],
+  "license": "Apache-2.0",
+  "docs_url": "https://github.com/qdrant/mcp-server-qdrant",
+  "status": "active",
+  "added": "2026-12-12"
+}

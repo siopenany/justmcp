@@ -1,0 +1,90 @@
+{
+  "name": "eBay Listing Research MCP",
+  "name_zh": "eBay 商品与卖家研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/ebay-marketplace-research-mcp",
+  "summary_en": "Search eBay listings and read a product page and seller record.",
+  "summary_zh": "搜索 eBay 在售商品，并读取商品页和卖家记录。",
+  "description_en": "Search listings by query, open one product URL, and read the seller record the source returns. This server does not bid, buy, or message sellers.",
+  "description_zh": "按查询搜索在售商品，打开一个商品 URL，并读取来源返回的卖家记录。本服务不出价、不购买、不给卖家发消息。",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "ebay listings",
+    "product details",
+    "seller lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/ebay-marketplace-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/ebay-marketplace-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息和任务指南不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_products",
+      "description": "Search products"
+    },
+    {
+      "name": "get_product",
+      "description": "Get product"
+    },
+    {
+      "name": "get_seller",
+      "description": "Get seller"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a research or evidence-brief guide"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without calling them"
+    }
+  ],
+  "example_prompts": [
+    "Inspect get_tool_info before the first data call, then make one scoped request.",
+    "If a field is missing, leave it blank. Do not fill it from memory."
+  ],
+  "example_prompts_zh": [
+    "第一次数据调用前先看 get_tool_info，然后只发一次范围明确的请求。",
+    "缺字段就留空，不要凭记忆补上。"
+  ],
+  "limits_en": [
+    "A listing sample is not sold-history coverage."
+  ],
+  "limits_zh": [
+    "在售样本不是完整成交史。"
+  ],
+  "faq": [
+    {
+      "q": "Does this server need an API key?",
+      "a": "Data tools need OPENANY_API_KEY. Utility tools that read parameters or a workflow guide run without it.",
+      "q_zh": "需要 API 密钥吗？",
+      "a_zh": "数据工具需要 OPENANY_API_KEY。读取参数或任务指南的辅助工具不需要。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/ebay-marketplace-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/ebay-marketplace-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-12"
+}

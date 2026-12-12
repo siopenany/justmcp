@@ -1,0 +1,90 @@
+{
+  "name": "Facebook Page Research MCP",
+  "name_zh": "Facebook 公开主页研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/facebook-page-research-mcp",
+  "summary_en": "Search public Facebook pages and read post and comment samples.",
+  "summary_zh": "搜索公开 Facebook 主页，并读取帖子和评论样本。",
+  "description_en": "Search public pages, list posts from a page, and read a comment sample for one post. This server does not publish or access private profiles.",
+  "description_zh": "搜索公开主页，列出主页帖子，并读取单条帖子的评论样本。本服务不发帖，也不读取私人主页。",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "facebook pages",
+    "page posts",
+    "comment samples"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/facebook-page-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/facebook-page-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息和任务指南不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_pages",
+      "description": "Search pages"
+    },
+    {
+      "name": "list_page_posts",
+      "description": "List page posts"
+    },
+    {
+      "name": "get_post_comments",
+      "description": "Get post comments"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a research or evidence-brief guide"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without calling them"
+    }
+  ],
+  "example_prompts": [
+    "Inspect get_tool_info before the first data call, then make one scoped request.",
+    "If a field is missing, leave it blank. Do not fill it from memory."
+  ],
+  "example_prompts_zh": [
+    "第一次数据调用前先看 get_tool_info，然后只发一次范围明确的请求。",
+    "缺字段就留空，不要凭记忆补上。"
+  ],
+  "limits_en": [
+    "A comment sample is not every comment on the post."
+  ],
+  "limits_zh": [
+    "评论样本不是该帖的全部评论。"
+  ],
+  "faq": [
+    {
+      "q": "Does this server need an API key?",
+      "a": "Data tools need OPENANY_API_KEY. Utility tools that read parameters or a workflow guide run without it.",
+      "q_zh": "需要 API 密钥吗？",
+      "a_zh": "数据工具需要 OPENANY_API_KEY。读取参数或任务指南的辅助工具不需要。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/facebook-page-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/facebook-page-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-12"
+}

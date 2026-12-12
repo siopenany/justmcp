@@ -1,0 +1,29 @@
+{
+  "name": "Confluent MCP",
+  "repo": "https://github.com/confluentinc/mcp-confluent",
+  "summary_en": "Run the Confluent MCP server against Cloud, Platform, or Kafka.",
+  "description_en": "The README shows npx @confluentinc/mcp-confluent with a config file created by --init-config. A managed remote server is also documented.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "kafka topics",
+    "confluent cloud"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@confluentinc/mcp-confluent",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@confluentinc/mcp-confluent"
+    ]
+  },
+  "limits_en": [
+    "This directory has not called the server. The command is copied from the README."
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/confluentinc/mcp-confluent",
+  "status": "active",
+  "added": "2026-12-12"
+}

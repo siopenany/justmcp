@@ -1,0 +1,28 @@
+{
+  "name": "Atlassian MCP",
+  "repo": "https://github.com/sooperset/mcp-atlassian",
+  "summary_en": "Run the community Atlassian MCP server for Jira and Confluence.",
+  "description_en": "The README shows uvx mcp-atlassian. Cloud uses an API token. Server or Data Center uses a personal access token instead.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "jira issues",
+    "confluence pages"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "mcp-atlassian",
+    "command": "uvx",
+    "args": [
+      "mcp-atlassian"
+    ]
+  },
+  "limits_en": [
+    "This directory has not called the server. The command is copied from the README."
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/sooperset/mcp-atlassian",
+  "status": "active",
+  "added": "2026-12-12"
+}
