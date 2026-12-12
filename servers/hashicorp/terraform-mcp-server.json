@@ -1,0 +1,23 @@
+{
+  "name": "Terraform MCP Server",
+  "repo": "https://github.com/hashicorp/terraform-mcp-server",
+  "summary_en": "Connect an MCP client to the hosted Terraform MCP server.",
+  "description_en": "The README documents a hosted Terraform MCP server and a local Docker image, hashicorp/terraform-mcp-server, for stdio clients.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "terraform docs"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.terraform.io/mcp"
+  },
+  "limits_en": [
+    "This directory has not called the server. The address is the one in the README."
+  ],
+  "license": "MPL-2.0",
+  "docs_url": "https://github.com/hashicorp/terraform-mcp-server",
+  "status": "active",
+  "added": "2026-12-12"
+}

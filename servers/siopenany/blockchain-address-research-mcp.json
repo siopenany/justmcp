@@ -1,0 +1,99 @@
+{
+  "name": "Blockchain Address Research MCP",
+  "name_zh": "链上地址、交易与余额研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/blockchain-address-research-mcp",
+  "summary_en": "Read a public address, its transactions, and token balances on a named chain.",
+  "summary_zh": "按指定链读取公开地址、交易列表和代币余额。",
+  "description_en": "Read public address metadata, a transaction list, and token balances. Each call needs an explicit chain id and the exact address. Results are time-dependent explorer records. This server does not sign transactions or move funds.",
+  "description_zh": "读取公开地址资料、交易列表和代币余额。每次调用都要给出链 ID 和精确地址。结果来自浏览器在当时返回的记录。本服务不签名，也不转账。",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "blockchain address",
+    "token balances",
+    "public transactions",
+    "chain explorer"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/blockchain-address-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/blockchain-address-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息和任务指南不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_address",
+      "description": "Get address"
+    },
+    {
+      "name": "list_transactions",
+      "description": "List transactions"
+    },
+    {
+      "name": "get_token_balances",
+      "description": "Get token balances"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a research or evidence-brief guide"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without calling them"
+    }
+  ],
+  "example_prompts": [
+    "Use blockchain address only with the identifiers I supply, and keep the source next to each row.",
+    "Inspect get_tool_info before the first data call, then make one scoped request.",
+    "If a field is missing, leave it blank. Do not fill it from memory."
+  ],
+  "example_prompts_zh": [
+    "只用我提供的标识做blockchain address，每一行旁边保留来源。",
+    "第一次数据调用前先看 get_tool_info，然后只发一次范围明确的请求。",
+    "缺字段就留空，不要凭记忆补上。"
+  ],
+  "limits_en": [
+    "An address is not a verified person. Balances and transactions are whatever the explorer returned at request time."
+  ],
+  "limits_zh": [
+    "地址不等于已核验的自然人。余额和交易以查询当时浏览器返回的记录为准。"
+  ],
+  "faq": [
+    {
+      "q": "Which input should I confirm first?",
+      "a": "Use the required fields on the data tool you call. If an identifier is missing, ask for it instead of guessing from a name.",
+      "q_zh": "最先要确认哪个输入？",
+      "a_zh": "以所调用数据工具的必填字段为准。缺标识时向用户补充，不要按名称猜测。"
+    },
+    {
+      "q": "Does this server need an API key?",
+      "a": "Data tools need OPENANY_API_KEY. Utility tools that read parameters or a workflow guide run without it. Check get_tool_info for the current price before a data call.",
+      "q_zh": "需要 API 密钥吗？",
+      "a_zh": "数据工具需要 OPENANY_API_KEY。读取参数或任务指南的辅助工具不需要。数据调用前用 get_tool_info 看当前价格。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/blockchain-address-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/blockchain-address-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-12"
+}

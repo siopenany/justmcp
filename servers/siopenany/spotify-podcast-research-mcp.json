@@ -1,0 +1,90 @@
+{
+  "name": "Spotify Podcast Research MCP",
+  "name_zh": "Spotify 播客与单集研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/spotify-podcast-research-mcp",
+  "summary_en": "Search Spotify and read a podcast show and its episode metadata.",
+  "summary_zh": "搜索 Spotify，并读取播客节目和单集元数据。",
+  "description_en": "Search Spotify, then read a podcast show and list episode metadata. Records are public catalog metadata. This server does not play audio or change a library.",
+  "description_zh": "搜索 Spotify，再读取播客节目并列出单集元数据。记录是公开目录元数据。本服务不播放音频，也不改资料库。",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "spotify search",
+    "podcast shows",
+    "episode metadata"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/spotify-podcast-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/spotify-podcast-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息和任务指南不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_podcast",
+      "description": "Get podcast"
+    },
+    {
+      "name": "list_podcast_episodes",
+      "description": "List podcast episodes"
+    },
+    {
+      "name": "search_spotify",
+      "description": "Search spotify"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a research or evidence-brief guide"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without calling them"
+    }
+  ],
+  "example_prompts": [
+    "Inspect get_tool_info before the first data call, then make one scoped request.",
+    "If a field is missing, leave it blank. Do not fill it from memory."
+  ],
+  "example_prompts_zh": [
+    "第一次数据调用前先看 get_tool_info，然后只发一次范围明确的请求。",
+    "缺字段就留空，不要凭记忆补上。"
+  ],
+  "limits_en": [
+    "Episode metadata is not a transcript."
+  ],
+  "limits_zh": [
+    "单集元数据不是文稿。"
+  ],
+  "faq": [
+    {
+      "q": "Does this server need an API key?",
+      "a": "Data tools need OPENANY_API_KEY. Utility tools that read parameters or a workflow guide run without it.",
+      "q_zh": "需要 API 密钥吗？",
+      "a_zh": "数据工具需要 OPENANY_API_KEY。读取参数或任务指南的辅助工具不需要。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/spotify-podcast-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/spotify-podcast-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-12"
+}

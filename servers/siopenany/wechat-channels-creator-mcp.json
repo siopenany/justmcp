@@ -1,0 +1,90 @@
+{
+  "name": "WeChat Channels Research MCP",
+  "name_zh": "微信视频号视频与账号研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/wechat-channels-creator-mcp",
+  "summary_en": "Search WeChat Channels videos and accounts, and read one account.",
+  "summary_zh": "搜索微信视频号的视频和账号，并读取单个账号。",
+  "description_en": "Search accounts, search videos, and read one account by the finder username the source uses. This server does not publish or message.",
+  "description_zh": "搜索账号、搜索视频，并按来源使用的 finder 用户名读取单个账号。本服务不发布，也不发消息。",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "wechat channels",
+    "channel videos",
+    "channel accounts"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/wechat-channels-creator-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/wechat-channels-creator-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息和任务指南不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_accounts",
+      "description": "Search accounts"
+    },
+    {
+      "name": "get_account",
+      "description": "Get account"
+    },
+    {
+      "name": "search_videos",
+      "description": "Search videos"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a research or evidence-brief guide"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without calling them"
+    }
+  ],
+  "example_prompts": [
+    "Inspect get_tool_info before the first data call, then make one scoped request.",
+    "If a field is missing, leave it blank. Do not fill it from memory."
+  ],
+  "example_prompts_zh": [
+    "第一次数据调用前先看 get_tool_info，然后只发一次范围明确的请求。",
+    "缺字段就留空，不要凭记忆补上。"
+  ],
+  "limits_en": [
+    "A search hit is a public sample, not private creator analytics."
+  ],
+  "limits_zh": [
+    "搜索命中是公开样本，不是创作者的私密数据。"
+  ],
+  "faq": [
+    {
+      "q": "Does this server need an API key?",
+      "a": "Data tools need OPENANY_API_KEY. Utility tools that read parameters or a workflow guide run without it.",
+      "q_zh": "需要 API 密钥吗？",
+      "a_zh": "数据工具需要 OPENANY_API_KEY。读取参数或任务指南的辅助工具不需要。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/wechat-channels-creator-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/wechat-channels-creator-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-12"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Browserbase MCP",
+  "repo": "https://github.com/browserbase/mcp-server-browserbase",
+  "summary_en": "Connect an MCP client to the hosted Browserbase MCP server.",
+  "description_en": "The README recommends the hosted Browserbase MCP server and also documents a self-hosted package for the same browser tools.",
+  "categories": [
+    "browser-automation"
+  ],
+  "tasks": [
+    "cloud browser"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.browserbase.com/mcp"
+  },
+  "limits_en": [
+    "This directory has not called the server. The address is the one in the README."
+  ],
+  "license": "Apache-2.0",
+  "docs_url": "https://github.com/browserbase/mcp-server-browserbase",
+  "status": "active",
+  "added": "2026-12-12"
+}

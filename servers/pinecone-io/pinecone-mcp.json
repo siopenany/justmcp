@@ -1,0 +1,35 @@
+{
+  "name": "Pinecone MCP",
+  "repo": "https://github.com/pinecone-io/pinecone-mcp",
+  "summary_en": "Run the Pinecone MCP server with an API key.",
+  "description_en": "The README shows npx @pinecone-database/mcp with PINECONE_API_KEY for connecting a project to an MCP client.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "vector index"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@pinecone-database/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@pinecone-database/mcp"
+    ],
+    "env": [
+      {
+        "name": "PINECONE_API_KEY",
+        "secret": true,
+        "description": "Pinecone API key named in the README."
+      }
+    ]
+  },
+  "limits_en": [
+    "This directory has not called the server. The command is copied from the README."
+  ],
+  "license": "Apache-2.0",
+  "docs_url": "https://github.com/pinecone-io/pinecone-mcp",
+  "status": "active",
+  "added": "2026-12-12"
+}

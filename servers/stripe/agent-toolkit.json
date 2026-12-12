@@ -1,0 +1,23 @@
+{
+  "name": "Stripe MCP",
+  "repo": "https://github.com/stripe/agent-toolkit",
+  "summary_en": "Connect an MCP client to Stripe's hosted MCP server.",
+  "description_en": "The agent toolkit README points clients at Stripe's hosted MCP server, which uses OAuth. It also names the npm packages for a local connection.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "stripe account"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.stripe.com"
+  },
+  "limits_en": [
+    "This directory has not called the server. The address is the one in the README."
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/stripe/agent-toolkit",
+  "status": "active",
+  "added": "2026-12-12"
+}

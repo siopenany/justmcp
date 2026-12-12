@@ -1,0 +1,29 @@
+{
+  "name": "Redis MCP Server",
+  "repo": "https://github.com/redis/mcp-redis",
+  "summary_en": "Run the official Redis MCP server against a Redis URL.",
+  "description_en": "The README publishes redis-mcp-server on PyPI and shows uvx --from redis-mcp-server@latest redis-mcp-server, plus a Docker image.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "redis data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "redis-mcp-server",
+    "command": "uvx",
+    "args": [
+      "--from",
+      "redis-mcp-server@latest",
+      "redis-mcp-server"
+    ]
+  },
+  "limits_en": [
+    "This directory has not called the server. The command is copied from the README."
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/redis/mcp-redis",
+  "status": "active",
+  "added": "2026-12-12"
+}

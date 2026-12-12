@@ -1,0 +1,90 @@
+{
+  "name": "Shopee Product Research MCP",
+  "name_zh": "Shopee 商品与评论研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/shopee-product-research-mcp",
+  "summary_en": "Search a Shopee site and read one product's details and reviews.",
+  "summary_zh": "在指定 Shopee 站点搜索商品，并读取详情和评论。",
+  "description_en": "Search products on a named Shopee site, then read details and a review sample with the site, shop id, and item id. This server does not check out.",
+  "description_zh": "在指定的 Shopee 站点搜索商品，再用站点、店铺 ID 和商品 ID 读取详情和评论样本。本服务不结算。",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "shopee search",
+    "product details",
+    "product reviews"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/shopee-product-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/shopee-product-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息和任务指南不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_products",
+      "description": "Search products"
+    },
+    {
+      "name": "get_product",
+      "description": "Read Shopee product details"
+    },
+    {
+      "name": "get_product_reviews",
+      "description": "Read Shopee product review samples"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a research or evidence-brief guide"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without calling them"
+    }
+  ],
+  "example_prompts": [
+    "Inspect get_tool_info before the first data call, then make one scoped request.",
+    "If a field is missing, leave it blank. Do not fill it from memory."
+  ],
+  "example_prompts_zh": [
+    "第一次数据调用前先看 get_tool_info，然后只发一次范围明确的请求。",
+    "缺字段就留空，不要凭记忆补上。"
+  ],
+  "limits_en": [
+    "Results belong to the site code you pass."
+  ],
+  "limits_zh": [
+    "结果属于你传入的站点代码。"
+  ],
+  "faq": [
+    {
+      "q": "Does this server need an API key?",
+      "a": "Data tools need OPENANY_API_KEY. Utility tools that read parameters or a workflow guide run without it.",
+      "q_zh": "需要 API 密钥吗？",
+      "a_zh": "数据工具需要 OPENANY_API_KEY。读取参数或任务指南的辅助工具不需要。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/shopee-product-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/shopee-product-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-12"
+}

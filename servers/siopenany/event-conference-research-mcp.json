@@ -1,0 +1,86 @@
+{
+  "name": "Event And Conference Research MCP",
+  "name_zh": "会议展会与活动研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/event-conference-research-mcp",
+  "summary_en": "Search public conferences and events, then read one event's details.",
+  "summary_zh": "搜索公开会议和活动，再读取单个活动的详情。",
+  "description_en": "Search conferences and public events, then read the detail record for one event. This server does not register attendees or sell tickets.",
+  "description_zh": "搜索会议和公开活动，再读取单个活动的详情。本服务不报名，也不售票。",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "conference search",
+    "public events",
+    "event details"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/event-conference-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/event-conference-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息和任务指南不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_events",
+      "description": "Search events"
+    },
+    {
+      "name": "get_event",
+      "description": "Get event"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a research or evidence-brief guide"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without calling them"
+    }
+  ],
+  "example_prompts": [
+    "Inspect get_tool_info before the first data call, then make one scoped request.",
+    "If a field is missing, leave it blank. Do not fill it from memory."
+  ],
+  "example_prompts_zh": [
+    "第一次数据调用前先看 get_tool_info，然后只发一次范围明确的请求。",
+    "缺字段就留空，不要凭记忆补上。"
+  ],
+  "limits_en": [
+    "An event record is the source listing, not proof tickets are still on sale."
+  ],
+  "limits_zh": [
+    "活动记录是来源上的条目，不能证明门票仍在发售。"
+  ],
+  "faq": [
+    {
+      "q": "Does this server need an API key?",
+      "a": "Data tools need OPENANY_API_KEY. Utility tools that read parameters or a workflow guide run without it.",
+      "q_zh": "需要 API 密钥吗？",
+      "a_zh": "数据工具需要 OPENANY_API_KEY。读取参数或任务指南的辅助工具不需要。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/event-conference-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/event-conference-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-12"
+}

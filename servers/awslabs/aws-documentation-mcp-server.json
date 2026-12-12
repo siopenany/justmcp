@@ -1,0 +1,28 @@
+{
+  "name": "AWS Documentation MCP",
+  "repo": "https://github.com/awslabs/mcp",
+  "summary_en": "Run the AWS documentation MCP server from the awslabs package.",
+  "description_en": "The README in awslabs/mcp shows uvx awslabs.aws-documentation-mcp-server@latest for the documentation server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "aws documentation"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "awslabs.aws-documentation-mcp-server",
+    "command": "uvx",
+    "args": [
+      "awslabs.aws-documentation-mcp-server@latest"
+    ]
+  },
+  "limits_en": [
+    "This directory has not called the server. The command is copied from the README."
+  ],
+  "license": "Apache-2.0",
+  "docs_url": "https://github.com/awslabs/mcp/tree/main/src/aws-documentation-mcp-server",
+  "status": "active",
+  "added": "2026-12-12",
+  "subfolder": "src/aws-documentation-mcp-server"
+}

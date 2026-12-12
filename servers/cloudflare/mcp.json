@@ -1,0 +1,23 @@
+{
+  "name": "Cloudflare API MCP",
+  "repo": "https://github.com/cloudflare/mcp",
+  "summary_en": "Connect an MCP client to Cloudflare's remote API server.",
+  "description_en": "The README documents a remote MCP server for the Cloudflare API. Clients that already use code mode can turn that mode off with a query parameter on the same host.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "cloudflare api"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.cloudflare.com/mcp"
+  },
+  "limits_en": [
+    "This directory has not called the server. The address is the one in the README."
+  ],
+  "license": "Apache-2.0",
+  "docs_url": "https://github.com/cloudflare/mcp",
+  "status": "active",
+  "added": "2026-12-12"
+}

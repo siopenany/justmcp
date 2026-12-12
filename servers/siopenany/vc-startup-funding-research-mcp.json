@@ -1,0 +1,90 @@
+{
+  "name": "Startup Funding Research MCP",
+  "name_zh": "初创公司融资轮次研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/vc-startup-funding-research-mcp",
+  "summary_en": "Search funding rounds and read one company's history and round investors.",
+  "summary_zh": "搜索融资轮次，并读取公司的融资历史和该轮投资人。",
+  "description_en": "Search funding rounds, read one company's funding history, and read investors for a round id. Figures are the source's disclosed records. This server does not contact investors.",
+  "description_zh": "搜索融资轮次，读取一家公司的融资历史，并按轮次 ID 读取投资人。数字是来源披露的记录。本服务不联系投资人。",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "funding rounds",
+    "company funding",
+    "round investors"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/vc-startup-funding-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/vc-startup-funding-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息和任务指南不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_company_funding",
+      "description": "Get company funding"
+    },
+    {
+      "name": "get_round_investors",
+      "description": "Get round investors"
+    },
+    {
+      "name": "search_funding_rounds",
+      "description": "Search funding rounds"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a research or evidence-brief guide"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without calling them"
+    }
+  ],
+  "example_prompts": [
+    "Inspect get_tool_info before the first data call, then make one scoped request.",
+    "If a field is missing, leave it blank. Do not fill it from memory."
+  ],
+  "example_prompts_zh": [
+    "第一次数据调用前先看 get_tool_info，然后只发一次范围明确的请求。",
+    "缺字段就留空，不要凭记忆补上。"
+  ],
+  "limits_en": [
+    "A disclosed round is not proof of cash received or current runway."
+  ],
+  "limits_zh": [
+    "披露的轮次不能证明已到账金额或当前现金流。"
+  ],
+  "faq": [
+    {
+      "q": "Does this server need an API key?",
+      "a": "Data tools need OPENANY_API_KEY. Utility tools that read parameters or a workflow guide run without it.",
+      "q_zh": "需要 API 密钥吗？",
+      "a_zh": "数据工具需要 OPENANY_API_KEY。读取参数或任务指南的辅助工具不需要。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/vc-startup-funding-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/vc-startup-funding-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-12"
+}

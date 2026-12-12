@@ -1,0 +1,28 @@
+{
+  "name": "MongoDB MCP Server",
+  "repo": "https://github.com/mongodb-js/mongodb-mcp-server",
+  "summary_en": "Run the MongoDB MCP server locally against a database or Atlas.",
+  "description_en": "The README shows npx mongodb-mcp-server for a local server, including a read-only flag. A Docker image is also documented.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "mongodb queries"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "mongodb-mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "mongodb-mcp-server@latest"
+    ]
+  },
+  "limits_en": [
+    "This directory has not called the server. The command is copied from the README."
+  ],
+  "license": "Apache-2.0",
+  "docs_url": "https://github.com/mongodb-js/mongodb-mcp-server",
+  "status": "active",
+  "added": "2026-12-12"
+}

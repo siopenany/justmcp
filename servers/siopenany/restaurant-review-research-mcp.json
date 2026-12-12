@@ -1,0 +1,90 @@
+{
+  "name": "Restaurant Review Research MCP",
+  "name_zh": "餐厅发现与评价研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/restaurant-review-research-mcp",
+  "summary_en": "Search restaurants in a place and read review samples and availability.",
+  "summary_zh": "在某个地点搜索餐厅，并读取评价样本和可订情况。",
+  "description_en": "Search restaurants with a location and query, then read a review sample and an availability lookup when the source supports it. This server does not book a table.",
+  "description_zh": "用地点和查询搜索餐厅，再读取评价样本，以及来源支持时的可订查询。本服务不代订座位。",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "restaurant search",
+    "review samples",
+    "reservation lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/restaurant-review-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/restaurant-review-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息和任务指南不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_restaurants",
+      "description": "Search restaurants"
+    },
+    {
+      "name": "get_business_reviews",
+      "description": "Get business reviews"
+    },
+    {
+      "name": "search_restaurant_availability",
+      "description": "Search restaurant availability"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a research or evidence-brief guide"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without calling them"
+    }
+  ],
+  "example_prompts": [
+    "Inspect get_tool_info before the first data call, then make one scoped request.",
+    "If a field is missing, leave it blank. Do not fill it from memory."
+  ],
+  "example_prompts_zh": [
+    "第一次数据调用前先看 get_tool_info，然后只发一次范围明确的请求。",
+    "缺字段就留空，不要凭记忆补上。"
+  ],
+  "limits_en": [
+    "Availability is the source's answer at request time, not a held reservation."
+  ],
+  "limits_zh": [
+    "可订结果是查询当时来源的答复，不是已保留的座位。"
+  ],
+  "faq": [
+    {
+      "q": "Does this server need an API key?",
+      "a": "Data tools need OPENANY_API_KEY. Utility tools that read parameters or a workflow guide run without it.",
+      "q_zh": "需要 API 密钥吗？",
+      "a_zh": "数据工具需要 OPENANY_API_KEY。读取参数或任务指南的辅助工具不需要。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/restaurant-review-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/restaurant-review-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-12"
+}

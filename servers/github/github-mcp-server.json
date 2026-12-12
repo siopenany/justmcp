@@ -1,0 +1,24 @@
+{
+  "name": "GitHub MCP Server",
+  "repo": "https://github.com/github/github-mcp-server",
+  "summary_en": "Connect an MCP client to GitHub's hosted MCP server.",
+  "description_en": "The README documents GitHub's hosted MCP server. A local Docker image is also published for clients that cannot open a remote server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "github repositories",
+    "github issues"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.githubcopilot.com/mcp/"
+  },
+  "limits_en": [
+    "This directory has not called the server. The address is the one in the README."
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/github/github-mcp-server",
+  "status": "active",
+  "added": "2026-12-12"
+}

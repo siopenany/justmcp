@@ -1,0 +1,30 @@
+{
+  "name": "Amazon ECS MCP Server",
+  "repo": "https://github.com/awslabs/mcp",
+  "summary_en": "Run the Amazon ECS MCP server from the awslabs package.",
+  "description_en": "The README shows uvx --from awslabs-ecs-mcp-server ecs-mcp-server. AWS region and profile are optional and come from the local AWS config when omitted.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "ecs tasks"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "awslabs-ecs-mcp-server",
+    "command": "uvx",
+    "args": [
+      "--from",
+      "awslabs-ecs-mcp-server",
+      "ecs-mcp-server"
+    ]
+  },
+  "limits_en": [
+    "This directory has not called the server. The command is copied from the README."
+  ],
+  "license": "Apache-2.0",
+  "docs_url": "https://github.com/awslabs/mcp/tree/main/src/ecs-mcp-server",
+  "status": "active",
+  "added": "2026-12-12",
+  "subfolder": "src/ecs-mcp-server"
+}

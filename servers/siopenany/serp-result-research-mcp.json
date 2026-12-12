@@ -1,0 +1,90 @@
+{
+  "name": "Search Results Research MCP",
+  "name_zh": "搜索结果页研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/serp-result-research-mcp",
+  "summary_en": "Read organic, Brave, and video search-result pages for a query.",
+  "summary_zh": "读取某个查询的自然结果、Brave 结果和视频结果页。",
+  "description_en": "Read organic results, Brave results, and video results for a query. Each response is that engine's result page. This server does not click ads or submit forms.",
+  "description_zh": "读取某个查询的自然结果、Brave 结果和视频结果。每次返回是该引擎的结果页。本服务不点击广告，也不提交表单。",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "organic results",
+    "brave results",
+    "video results"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/serp-result-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/serp-result-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息和任务指南不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_video_results",
+      "description": "Search video results"
+    },
+    {
+      "name": "search_organic_results",
+      "description": "Search organic results"
+    },
+    {
+      "name": "search_brave_results",
+      "description": "Search brave results"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a research or evidence-brief guide"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without calling them"
+    }
+  ],
+  "example_prompts": [
+    "Inspect get_tool_info before the first data call, then make one scoped request.",
+    "If a field is missing, leave it blank. Do not fill it from memory."
+  ],
+  "example_prompts_zh": [
+    "第一次数据调用前先看 get_tool_info，然后只发一次范围明确的请求。",
+    "缺字段就留空，不要凭记忆补上。"
+  ],
+  "limits_en": [
+    "A result page is a ranked sample from that engine."
+  ],
+  "limits_zh": [
+    "结果页是该引擎的排序样本。"
+  ],
+  "faq": [
+    {
+      "q": "Does this server need an API key?",
+      "a": "Data tools need OPENANY_API_KEY. Utility tools that read parameters or a workflow guide run without it.",
+      "q_zh": "需要 API 密钥吗？",
+      "a_zh": "数据工具需要 OPENANY_API_KEY。读取参数或任务指南的辅助工具不需要。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/serp-result-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/serp-result-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-12"
+}

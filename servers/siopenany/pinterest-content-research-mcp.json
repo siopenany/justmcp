@@ -1,0 +1,90 @@
+{
+  "name": "Pinterest Content Research MCP",
+  "name_zh": "Pinterest Pin 与画板研究 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/pinterest-content-research-mcp",
+  "summary_en": "Search Pinterest pins and read one pin or board from its URL.",
+  "summary_zh": "搜索 Pinterest Pin，并按 URL 读取单个 Pin 或画板。",
+  "description_en": "Search pins by query, then read a pin or a board from its URL. This server does not save pins or post.",
+  "description_zh": "按查询搜索 Pin，再按 URL 读取单个 Pin 或画板。本服务不收藏，也不发布。",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "pinterest pins",
+    "pin details",
+    "board lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/pinterest-content-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/pinterest-content-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息和任务指南不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_pins",
+      "description": "Search pins"
+    },
+    {
+      "name": "get_pin",
+      "description": "Get pin"
+    },
+    {
+      "name": "get_board",
+      "description": "Get board"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a research or evidence-brief guide"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without calling them"
+    }
+  ],
+  "example_prompts": [
+    "Inspect get_tool_info before the first data call, then make one scoped request.",
+    "If a field is missing, leave it blank. Do not fill it from memory."
+  ],
+  "example_prompts_zh": [
+    "第一次数据调用前先看 get_tool_info，然后只发一次范围明确的请求。",
+    "缺字段就留空，不要凭记忆补上。"
+  ],
+  "limits_en": [
+    "A pin read is that URL's public record."
+  ],
+  "limits_zh": [
+    "读取的是该 URL 的公开记录。"
+  ],
+  "faq": [
+    {
+      "q": "Does this server need an API key?",
+      "a": "Data tools need OPENANY_API_KEY. Utility tools that read parameters or a workflow guide run without it.",
+      "q_zh": "需要 API 密钥吗？",
+      "a_zh": "数据工具需要 OPENANY_API_KEY。读取参数或任务指南的辅助工具不需要。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/pinterest-content-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/pinterest-content-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-12"
+}

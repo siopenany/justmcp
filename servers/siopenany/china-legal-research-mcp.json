@@ -1,0 +1,98 @@
+{
+  "name": "China Legal Research MCP",
+  "name_zh": "中国法律条文与公开案例检索 MCP",
+  "repo": "https://github.com/siopenany/just-mcps",
+  "subfolder": "packages/china-legal-research-mcp",
+  "summary_en": "Search Chinese laws and public case text, and keep the source with the hit.",
+  "summary_zh": "检索中国法律条文和公开案例文本，并保留来源。",
+  "description_en": "Search laws by query, and search public cases by keywords or similarity. Use the returned source and jurisdiction context when you compare hits. This server does not file cases or give a legal opinion.",
+  "description_zh": "按查询检索法律条文，并按关键词或相似度检索公开案例。比较结果时保留返回的来源和管辖信息。本服务不立案，也不提供法律意见。",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "chinese law search",
+    "public case search",
+    "legal source lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@openanysi/china-legal-research-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@openanysi/china-legal-research-mcp"
+    ],
+    "env": [
+      {
+        "name": "OPENANY_API_KEY",
+        "secret": true,
+        "required_for": "data tools",
+        "description": "Needed for the data tools. Utility tools run without it.",
+        "description_zh": "数据工具需要此密钥。工具信息和任务指南不需要密钥。"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_similar_cases",
+      "description": "Search similar cases"
+    },
+    {
+      "name": "search_case_keywords",
+      "description": "Search case keywords"
+    },
+    {
+      "name": "search_laws",
+      "description": "Search laws"
+    },
+    {
+      "name": "get_tool_info",
+      "description": "Read current parameters, pricing and limits"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Return a research or evidence-brief guide"
+    },
+    {
+      "name": "search_openany_capabilities",
+      "description": "Search related capabilities without calling them"
+    }
+  ],
+  "example_prompts": [
+    "Use chinese law search only with the identifiers I supply, and keep the source next to each row.",
+    "Inspect get_tool_info before the first data call, then make one scoped request.",
+    "If a field is missing, leave it blank. Do not fill it from memory."
+  ],
+  "example_prompts_zh": [
+    "只用我提供的标识做chinese law search，每一行旁边保留来源。",
+    "第一次数据调用前先看 get_tool_info，然后只发一次范围明确的请求。",
+    "缺字段就留空，不要凭记忆补上。"
+  ],
+  "limits_en": [
+    "Hits are source text, not a determination of how a court would rule."
+  ],
+  "limits_zh": [
+    "命中的是来源文本，不是法院会如何裁判的结论。"
+  ],
+  "faq": [
+    {
+      "q": "Which input should I confirm first?",
+      "a": "Use the required fields on the data tool you call. If an identifier is missing, ask for it instead of guessing from a name.",
+      "q_zh": "最先要确认哪个输入？",
+      "a_zh": "以所调用数据工具的必填字段为准。缺标识时向用户补充，不要按名称猜测。"
+    },
+    {
+      "q": "Does this server need an API key?",
+      "a": "Data tools need OPENANY_API_KEY. Utility tools that read parameters or a workflow guide run without it. Check get_tool_info for the current price before a data call.",
+      "q_zh": "需要 API 密钥吗？",
+      "a_zh": "数据工具需要 OPENANY_API_KEY。读取参数或任务指南的辅助工具不需要。数据调用前用 get_tool_info 看当前价格。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "io.github.siopenany/china-legal-research-mcp",
+  "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/china-legal-research-mcp",
+  "first_party": true,
+  "status": "active",
+  "added": "2026-12-12"
+}

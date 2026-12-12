@@ -1,0 +1,42 @@
+{
+  "name": "ClickHouse MCP",
+  "repo": "https://github.com/ClickHouse/mcp-clickhouse",
+  "summary_en": "Run the ClickHouse MCP server with uv against a ClickHouse host.",
+  "description_en": "The README shows a uv run command for the mcp-clickhouse package and environment variables for the host and port.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "clickhouse sql"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "mcp-clickhouse",
+    "command": "uv",
+    "args": [
+      "run",
+      "--with",
+      "mcp-clickhouse",
+      "--python",
+      "3.12",
+      "mcp-clickhouse"
+    ],
+    "env": [
+      {
+        "name": "CLICKHOUSE_HOST",
+        "description": "ClickHouse host name from the README config."
+      },
+      {
+        "name": "CLICKHOUSE_PORT",
+        "description": "ClickHouse port from the README config."
+      }
+    ]
+  },
+  "limits_en": [
+    "This directory has not called the server. The command is copied from the README."
+  ],
+  "license": "Apache-2.0",
+  "docs_url": "https://github.com/ClickHouse/mcp-clickhouse",
+  "status": "active",
+  "added": "2026-12-12"
+}

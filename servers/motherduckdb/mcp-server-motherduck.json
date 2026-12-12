@@ -1,0 +1,27 @@
+{
+  "name": "MotherDuck MCP Server",
+  "repo": "https://github.com/motherduckdb/mcp-server-motherduck",
+  "summary_en": "Run the DuckDB and MotherDuck MCP server with uvx.",
+  "description_en": "The README shows uvx mcp-server-motherduck with a local DuckDB path or an md: path for MotherDuck.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "duckdb queries"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "mcp-server-motherduck",
+    "command": "uvx",
+    "args": [
+      "mcp-server-motherduck"
+    ]
+  },
+  "limits_en": [
+    "This directory has not called the server. The command is copied from the README."
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/motherduckdb/mcp-server-motherduck",
+  "status": "active",
+  "added": "2026-12-12"
+}
