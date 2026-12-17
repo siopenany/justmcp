@@ -1,0 +1,56 @@
+{
+  "name": "Privacy Auditor",
+  "repo": "https://github.com/ron-hs/privacy-auditor-mcp",
+  "summary_en": "Create Account Codes and manage tracker blocking, app blocks, and parental filters over Private DNS.",
+  "description_en": "Remote MCP for Privacy Auditor Institute. Create an anonymous Account Code, enable tracker blocking, block or unblock catalog services such as YouTube or TikTok, set parental filters, and read tracker report summaries. Auth is a Bearer API key.",
+  "categories": [
+    "developer-tools",
+    "productivity"
+  ],
+  "tasks": [
+    "create Account Code",
+    "enable tracker blocking",
+    "block catalog apps",
+    "set parental filters",
+    "read tracker report"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.privacyauditor.institute/mcp"
+  },
+  "tools": [
+    {
+      "name": "create_account_code",
+      "description": "Create a free anonymous Account Code and DNS hostname"
+    },
+    {
+      "name": "set_trackers",
+      "description": "Enable or disable tracker blocking for an Account Code"
+    },
+    {
+      "name": "block_service",
+      "description": "Block a catalog service such as youtube or tiktok"
+    },
+    {
+      "name": "report_summary",
+      "description": "Return a tracker report summary for an Account Code"
+    },
+    {
+      "name": "get_me",
+      "description": "Show API key status, tier, and scopes"
+    }
+  ],
+  "example_prompts": [
+    "Create a free Privacy Auditor Account Code for me.",
+    "Enable tracker blocking for my Account Code",
+    "Block youtube on Privacy Auditor then show my report summary"
+  ],
+  "license": "MIT",
+  "registry_name": "institute.privacyauditor/privacy-auditor",
+  "docs_url": "https://www.privacyauditor.institute/llm-api/",
+  "added": "2026-12-17",
+  "limits_en": [
+    "Requires a Privacy Auditor API key (Bearer).",
+    "Remote Streamable HTTP only; no local stdio process."
+  ]
+}
