@@ -1,0 +1,25 @@
+{
+  "name": "LinkedCamp MCP",
+  "repo": "https://github.com/LinkedCamp/linkedcamp-mcp",
+  "summary_en": "Run LinkedIn and email outreach campaigns, leads, unified inbox replies and reports in LinkedCamp from an MCP client.",
+  "description_en": "LinkedCamp's hosted MCP server connects ChatGPT, Claude, Cursor and any Streamable HTTP MCP client to a LinkedCamp workspace: build LinkedIn and email campaigns and sequences, import and manage leads, triage the unified inbox, and pull analytics and reports. 133 tools in 15 groups. Sign in with OAuth 2.1 + PKCE or send an API key in X-Api-Key or Authorization: Bearer. Requires a LinkedCamp plan with Pro features (Pro or Agency).",
+  "categories": [
+    "leads-companies-jobs",
+    "social-content"
+  ],
+  "tasks": [
+    "linkedin outreach campaigns",
+    "cold email sequences",
+    "triage outreach replies",
+    "outreach analytics reports"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.linkedcamp.com/mcp"
+  },
+  "docs_url": "https://docs.linkedcamp.com/mcp/overview",
+  "registry_name": "com.linkedcamp/mcp",
+  "status": "active",
+  "added": "2026-12-17",
+  "license": "MIT"
+}
