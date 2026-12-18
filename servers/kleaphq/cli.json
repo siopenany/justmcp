@@ -1,0 +1,26 @@
+{
+  "name": "Kleap",
+  "repo": "https://github.com/kleaphq/cli",
+  "summary_en": "Build a website from a plain-language description, edit it, publish it and check it is live, from Claude, ChatGPT or Cursor.",
+  "description_en": "Kleap builds a live website or app from a plain-language description, then hosts it. The hosted MCP connector lets an AI assistant create and edit sites, read and change site files, publish with a check that the page is really serving, look at domains, read form submissions and traffic, and work with the site database. Sign in with OAuth, or use an API key with the local CLI. Made by a two-person team in Martigny, Switzerland.",
+  "categories": [
+    "productivity",
+    "developer-tools"
+  ],
+  "tasks": [
+    "build a website from a prompt",
+    "edit a live site",
+    "publish a website",
+    "read form submissions",
+    "check site traffic"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://kleap.co/api/mcp",
+    "npm": "kleap-cli"
+  },
+  "license": "MIT",
+  "registry_name": "io.github.kleaphq/kleap",
+  "docs_url": "https://kleap.co/mcp",
+  "added": "2026-12-16"
+}
