@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/server.v1.json",
+  "name": "WOHUICAI Turf MCP",
+  "repo": "https://github.com/wohuicai/wohuicai-turf-mcp",
+  "subfolder": "wohuicai-turf-mcp",
+  "summary_en": "Wholesale artificial grass sourcing tools: browse 22 turf series (10–50mm), estimate 20ft container loads, and prepare a B2B inquiry.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "browse turf series",
+    "estimate container loads",
+    "prepare B2B inquiries",
+    "check trade terms",
+    "search artificial grass products"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "type": "url",
+    "url": "https://mcp.wohuicai.com/mcp"
+  },
+  "homepage": "https://www.wohuicai.com",
+  "official": true,
+  "free": true,
+  "auth": "none",
+  "added": "2026-12-19",
+  "language": "en",
+  "tags": [
+    "artificial-grass",
+    "wholesale",
+    "b2b",
+    "sourcing",
+    "container-loading"
+  ]
+}
