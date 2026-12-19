@@ -1,0 +1,53 @@
+{
+  "name": "Health Vietnam MCP",
+  "repo": "https://github.com/healthvietnam/healthvietnam.com",
+  "summary_en": "Search multilingual medical guides and run WHO Asia-Pacific clinical calculators via zero-auth remote MCP.",
+  "description_en": "Public read-only Streamable HTTP MCP server providing search across 8-language medical reference guides, 28 clinical specialties, WHO Asia-Pacific calculators, clinical/quiz methodology, and Vietnam healthcare career data under CC-BY-4.0 (educational health reference, not medical advice).",
+  "categories": [
+    "research-knowledge",
+    "search-scraping"
+  ],
+  "tasks": [
+    "medical guide search",
+    "health calculator",
+    "knowledge graph lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://healthvietnam.com/mcp"
+  },
+  "tools": [
+    {
+      "name": "search_medical_guides",
+      "description": "Search evidence-based health reference guides across 8 languages and 28 clinical specialties."
+    },
+    {
+      "name": "calculate_health_metric",
+      "description": "Run WHO Asia-Pacific and international clinical calculators (BMI, eGFR, PREVENT, FIB-4, BHYT)."
+    },
+    {
+      "name": "get_clinical_methodology",
+      "description": "Inspect formulas, references, and interpretation criteria behind Health Vietnam clinical calculators."
+    },
+    {
+      "name": "list_health_topics",
+      "description": "Browse 961 A-Z medical topics and clinical specialty hubs."
+    },
+    {
+      "name": "get_medical_knowledge_graph",
+      "description": "Retrieve structured topic and specialty relationship graphs for medical reference navigation."
+    }
+  ],
+  "example_prompts": [
+    "Calculate WHO Asia-Pacific BMI and daily protein targets for a 38-year-old adult in Vietnam.",
+    "Search Health Vietnam medical guides on HbA1c and chronic kidney disease screening."
+  ],
+  "limits_en": [
+    "Read-only educational health reference only; outputs are not medical advice or diagnosis.",
+    "Remote HTTP requests leave the caller machine, so do not include identifiable patient PHI."
+  ],
+  "license": "CC-BY-4.0",
+  "docs_url": "https://healthvietnam.com/en/mcp",
+  "status": "active",
+  "added": "2026-12-18"
+}
