@@ -1,0 +1,23 @@
+{
+  "name": "Aident Loadout",
+  "repo": "https://github.com/Aident-AI/aident-skill",
+  "summary_en": "Lets an agent search connected apps and 400+ Skills and run actions through one remote MCP server.",
+  "description_en": "Aident Loadout connects AI agents such as Claude Code, Cursor and ChatGPT to connected apps and 400+ Skills through one remote MCP server. Agents search capabilities, run actions, and reuse the same setup across clients. MCP clients sign in with OAuth on first use.",
+  "categories": [
+    "developer-tools",
+    "productivity"
+  ],
+  "tasks": [
+    "search connected apps",
+    "run app actions",
+    "use Aident Skills"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://loadout.aident.ai/mcp"
+  },
+  "license": "MIT",
+  "registry_name": "io.github.Aident-AI/loadout",
+  "docs_url": "https://docs.aident.ai/loadout/overview",
+  "added": "2026-12-18"
+}
