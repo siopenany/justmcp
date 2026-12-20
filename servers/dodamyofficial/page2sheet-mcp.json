@@ -1,0 +1,84 @@
+{
+  "name": "Page2Sheet MCP",
+  "repo": "https://github.com/dodamyofficial/page2sheet-mcp",
+  "summary_en": "Fetch a web page URL and return HTML tables, product prices, contacts, links and SEO metadata as Markdown, CSV or JSON.",
+  "description_en": "Page2Sheet MCP is a hosted Model Context Protocol server over Streamable HTTP; nothing to install, and the free tier needs no account or API key. Every tool accepts a public page url or raw html, plus an optional page_url for relative links. Seven read-only tools: extract_page (one-call overview), extract_tables (Markdown, CSV or JSON, table_index picks one table), extract_prices (product cards and JSON-LD Product offers), extract_contacts (emails, phones, social profiles), extract_meta (title, description, canonical, Open Graph, Twitter cards, JSON-LD types and the H1-H3 outline), extract_links (links and images) and batch_extract (Pro, up to 10 URLs per call). The free tier returns 10-row previews per table and list. A lifetime Pro license key (US$19 one-time, P2SMCP- prefix, appended to the endpoint URL as ?key=) unlocks every row (caps: 500 rows per table, 400 per list) and batch extraction. The README says it is stateless, stores no page content, blocks private, loopback, link-local and cloud-metadata addresses before and after DNS lookup, and caps a fetch at 2 MB, 12 seconds and 3 redirects. JavaScript-rendered pages can be sent as html. JustMCP has not run this server.",
+  "categories": [
+    "search-scraping",
+    "research-knowledge"
+  ],
+  "tasks": [
+    "web scraping",
+    "page extraction",
+    "table extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://page2sheet-mcp.dodamy-official.workers.dev/mcp"
+  },
+  "tools": [
+    {
+      "name": "extract_page",
+      "description": "One-call overview of a page: tables, product items and prices, emails, phones, social profiles, links, images and SEO metadata (markdown or json)."
+    },
+    {
+      "name": "extract_tables",
+      "description": "Every HTML table with header rows and merged cells expanded, as markdown, csv or json; table_index selects one table."
+    },
+    {
+      "name": "extract_prices",
+      "description": "Product cards and JSON-LD Product offers: title, price text, currency, numeric amount, link and image."
+    },
+    {
+      "name": "extract_contacts",
+      "description": "Emails, phone numbers (international, Korean and US) and social profiles from X to Instagram, GitHub and Naver Blog."
+    },
+    {
+      "name": "extract_meta",
+      "description": "Title, description, canonical, language, robots, Open Graph, Twitter cards, JSON-LD types, word count and the H1-H3 outline."
+    },
+    {
+      "name": "extract_links",
+      "description": "Internal and external links with anchor text, plus image URLs with alt text; kind picks links, images or all."
+    },
+    {
+      "name": "batch_extract",
+      "description": "Pro tool: fetch up to 10 public URLs in one call and return a compact summary for each. Requires a Pro license key on the endpoint URL."
+    }
+  ],
+  "example_prompts": [
+    "Extract the pricing table from a product page as CSV",
+    "List every product and price on a shop page",
+    "Find the emails, phone numbers and social profiles on a contact page",
+    "Summarize the SEO metadata and heading outline of a page",
+    "Compare the pricing tables of these competitor pages"
+  ],
+  "limits_en": [
+    "Free tier returns 10-row previews per table and list; Pro unlocks every row (caps: 500 rows per table, 400 per list) and batch extraction.",
+    "A fetch is capped at 2 MB, 12 seconds and 3 redirects; output is capped at 52,000 characters per call.",
+    "Pages rendered only by client-side JavaScript may be missing; send the page HTML as the html argument instead (up to 2 MB).",
+    "Login-only or bot-protected pages cannot be fetched.",
+    "Private, loopback, link-local and cloud-metadata addresses are blocked before and after DNS lookup.",
+    "Pro license key: US$19 one-time, lifetime, P2SMCP- prefix, appended to the endpoint URL as ?key=.",
+    "JustMCP has not run this server."
+  ],
+  "faq": [
+    {
+      "q": "How does a client connect?",
+      "a": "Add the endpoint URL on this page as a remote Streamable HTTP MCP server in Claude, ChatGPT, Cursor, Claude Code or any MCP client. Nothing is installed, and the free tier asks for no sign-in."
+    },
+    {
+      "q": "Does it cost anything?",
+      "a": "The free tier needs no account or API key and returns 10-row previews. The Pro license key is US$19 one-time, lifetime, and is appended to the endpoint URL as ?key=P2SMCP-..."
+    },
+    {
+      "q": "Is page content stored?",
+      "a": "The README says the server is stateless: a page is fetched, parsed in memory and returned to the client. No page content is written to a database or logged."
+    }
+  ],
+  "license": "MIT",
+  "registry_name": "dev.workers.dodamy-official.page2sheet-mcp/page2sheet-mcp",
+  "docs_url": "https://github.com/dodamyofficial/page2sheet-mcp",
+  "status": "active",
+  "added": "2026-12-21"
+}
