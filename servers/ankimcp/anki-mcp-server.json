@@ -1,0 +1,235 @@
+{
+  "name": "Anki MCP Server",
+  "name_zh": "Anki MCP 服务器",
+  "repo": "https://github.com/ankimcp/anki-mcp-server",
+  "summary_en": "Review Anki cards, create notes, and manage decks through AnkiConnect from an MCP client.",
+  "summary_zh": "通过 AnkiConnect，让 MCP 客户端复习 Anki 卡片、创建笔记并管理牌组。",
+  "description_en": "The README starts the stdio server with npx -y @ankimcp/anki-mcp-server --stdio. Anki must be running with the AnkiConnect add-on on the local AnkiConnect port. Tools cover review, decks, notes, tags, media, note types, and GUI actions. get_due_cards and get_cards omit answers unless include_answer is true. The README lists 53 tools: 42 essential tools and 11 GUI tools. Node.js 22.12.0 or newer is required. Registry name ai.ankimcp/anki-mcp-server. JustMCP has not run this server.",
+  "description_zh": "README 用 npx -y @ankimcp/anki-mcp-server --stdio 启动 stdio 服务器。Anki 需要已打开，并安装 AnkiConnect 插件，使用本机 AnkiConnect 端口。工具覆盖复习、牌组、笔记、标签、媒体、笔记类型和图形界面操作。get_due_cards 和 get_cards 默认不返回背面，除非 include_answer 为 true。README 列出 53 个工具：42 个常用工具和 11 个图形界面工具。需要 Node.js 22.12.0 或更新版本。注册名是 ai.ankimcp/anki-mcp-server。本目录没有运行过这个服务器。",
+  "categories": [
+    "productivity",
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "review Anki cards",
+    "create flashcards",
+    "manage Anki decks"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@ankimcp/anki-mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@ankimcp/anki-mcp-server",
+      "--stdio"
+    ],
+    "env": [
+      {
+        "name": "ANKI_CONNECT_URL",
+        "description": "AnkiConnect URL. The README default is the local AnkiConnect port 8765."
+      },
+      {
+        "name": "ANKI_CONNECT_API_KEY",
+        "secret": true,
+        "description": "AnkiConnect API key, only if one is configured in AnkiConnect."
+      },
+      {
+        "name": "READ_ONLY",
+        "description": "Set true or 1 to block content changes and rescheduling. Rating, suspend, and sync still work."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "sync",
+      "description": "Sync with AnkiWeb to pull the latest data and push local changes.",
+      "description_zh": "与 AnkiWeb 同步，拉取最新数据并推送本地更改。"
+    },
+    {
+      "name": "get_due_cards",
+      "description": "Get cards due for review, optionally filtered by deck. Answers stay hidden unless include_answer is true.",
+      "description_zh": "获取到期复习的卡片，可按牌组过滤。除非 include_answer 为 true，否则不返回背面。"
+    },
+    {
+      "name": "get_cards",
+      "description": "Get cards filtered by state and deck. Answers stay hidden unless include_answer is true.",
+      "description_zh": "按状态和牌组获取卡片。除非 include_answer 为 true，否则不返回背面。"
+    },
+    {
+      "name": "present_card",
+      "description": "Show a card for review with its question or front side.",
+      "description_zh": "展示一张待复习卡片的问题或正面。"
+    },
+    {
+      "name": "rate_card",
+      "description": "Rate a card Again, Hard, Good, or Easy and schedule the next review.",
+      "description_zh": "把卡片评为 Again、Hard、Good 或 Easy，并安排下次复习。"
+    },
+    {
+      "name": "forgetCards",
+      "description": "Reset cards to new and discard scheduling without recording a review.",
+      "description_zh": "把卡片重置为新卡片，丢弃排程且不记一次复习。"
+    },
+    {
+      "name": "setDueDate",
+      "description": "Reschedule cards to become due in N days without recording a review.",
+      "description_zh": "把卡片改到若干天后到期，且不记一次复习。"
+    },
+    {
+      "name": "suspend",
+      "description": "Suspend cards so review skips them until they are unsuspended.",
+      "description_zh": "暂停卡片，复习时跳过，直到取消暂停。"
+    },
+    {
+      "name": "unsuspend",
+      "description": "Unsuspend cards so they return to normal review.",
+      "description_zh": "取消暂停，让卡片回到正常复习。"
+    },
+    {
+      "name": "listDecks",
+      "description": "List decks, optionally with per-deck study-queue statistics.",
+      "description_zh": "列出牌组，可选附带各牌组的学习队列统计。"
+    },
+    {
+      "name": "deckStats",
+      "description": "Get study-queue counts and true card-state counts for one deck.",
+      "description_zh": "获取一个牌组的学习队列计数和真实卡片状态计数。"
+    },
+    {
+      "name": "createDeck",
+      "description": "Create an empty deck and any missing parent decks.",
+      "description_zh": "创建空牌组，并补上缺失的上级牌组。"
+    },
+    {
+      "name": "changeDeck",
+      "description": "Move cards to another deck, creating the deck if it does not exist.",
+      "description_zh": "把卡片移到另一个牌组；牌组不存在时会创建。"
+    },
+    {
+      "name": "addNote",
+      "description": "Create one note with the given fields and tags.",
+      "description_zh": "用给定字段和标签创建一条笔记。"
+    },
+    {
+      "name": "addNotes",
+      "description": "Batch-create up to 100 notes that share a deck and note type.",
+      "description_zh": "批量创建最多 100 条共用牌组和笔记类型的笔记。"
+    },
+    {
+      "name": "findNotes",
+      "description": "Search notes with Anki query syntax such as deck:, tag:, or is:due.",
+      "description_zh": "用 Anki 查询语法搜索笔记，例如 deck:、tag: 或 is:due。"
+    },
+    {
+      "name": "notesInfo",
+      "description": "Get fields, tags, note type, and card IDs for notes.",
+      "description_zh": "获取笔记的字段、标签、笔记类型和卡片 ID。"
+    },
+    {
+      "name": "updateNoteFields",
+      "description": "Update fields on an existing note, including HTML content.",
+      "description_zh": "更新已有笔记的字段，包括 HTML 内容。"
+    },
+    {
+      "name": "deleteNotes",
+      "description": "Delete notes and their cards. The README marks this as destructive and requiring confirmation.",
+      "description_zh": "删除笔记及其卡片。README 标明这是破坏性操作，需要确认。"
+    },
+    {
+      "name": "getTags",
+      "description": "List tags in the collection.",
+      "description_zh": "列出收藏库中的标签。"
+    },
+    {
+      "name": "addTags",
+      "description": "Add space-separated tags to specified notes.",
+      "description_zh": "给指定笔记加上以空格分隔的标签。"
+    },
+    {
+      "name": "storeMediaFile",
+      "description": "Upload media from a file path, a URL, or base64 data.",
+      "description_zh": "从文件路径、URL 或 base64 数据上传媒体。"
+    },
+    {
+      "name": "retrieveMediaFile",
+      "description": "Download a media file as base64 content.",
+      "description_zh": "以 base64 内容下载媒体文件。"
+    },
+    {
+      "name": "modelNames",
+      "description": "List available note types.",
+      "description_zh": "列出可用的笔记类型。"
+    },
+    {
+      "name": "createModel",
+      "description": "Create a note type with custom fields, card templates, and CSS.",
+      "description_zh": "创建带自定义字段、卡片模板和 CSS 的笔记类型。"
+    },
+    {
+      "name": "collection_stats",
+      "description": "Return collection-wide statistics with a per-deck breakdown.",
+      "description_zh": "返回整个收藏库的统计，并按牌组拆分。"
+    },
+    {
+      "name": "review_stats",
+      "description": "Analyze review history, including retention and study streaks.",
+      "description_zh": "分析复习历史，包括记忆保持和学习连续天数。"
+    },
+    {
+      "name": "guiBrowse",
+      "description": "Open the Card Browser and search for cards.",
+      "description_zh": "打开卡片浏览器并搜索卡片。"
+    },
+    {
+      "name": "guiCurrentCard",
+      "description": "Get the current review card, including the answer. Errors outside review mode.",
+      "description_zh": "获取当前复习卡片，包括背面。不在复习模式时会报错。"
+    }
+  ],
+  "example_prompts": [
+    "Help me review my Spanish deck.",
+    "Create 10 Arabic vocab cards with RTL styling.",
+    "Import this image from my Downloads folder into the front of the selected note."
+  ],
+  "example_prompts_zh": [
+    "帮我复习西班牙语牌组。",
+    "创建 10 张带从右到左样式的阿拉伯语词汇卡。",
+    "把下载文件夹里的这张图放到当前选中笔记的正面。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "Anki must be open with AnkiConnect installed.",
+    "The README prefers the AnkiMCP add-on for HTTP and tunnel setups; this package is the stdio path."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "需要打开 Anki 并安装 AnkiConnect。",
+    "README 建议 HTTP 和隧道场景使用 AnkiMCP 插件；这个包用于 stdio。"
+  ],
+  "faq": [
+    {
+      "q": "How does the stdio server start?",
+      "a": "npx -y @ankimcp/anki-mcp-server --stdio. AnkiConnect should already be reachable on the local default port.",
+      "q_zh": "stdio 服务器怎么启动？",
+      "a_zh": "npx -y @ankimcp/anki-mcp-server --stdio。AnkiConnect 需要已经可访问，默认使用本机端口。"
+    },
+    {
+      "q": "Do due-card tools return the answer?",
+      "a": "No, unless include_answer is true. The README default is false.",
+      "q_zh": "到期卡片工具会返回背面吗？",
+      "a_zh": "不会，除非 include_answer 为 true。README 的默认值是 false。"
+    },
+    {
+      "q": "What does read-only mode block?",
+      "a": "The README says --read-only or READ_ONLY blocks content changes and rescheduling. Rating, suspend, and sync still work.",
+      "q_zh": "只读模式会拦住什么？",
+      "a_zh": "README 说 --read-only 或 READ_ONLY 会拦住内容更改和重新排程。评分、暂停和同步仍然可用。"
+    }
+  ],
+  "license": "MIT",
+  "registry_name": "ai.ankimcp/anki-mcp-server",
+  "docs_url": "https://github.com/ankimcp/anki-mcp-server",
+  "status": "active",
+  "added": "2026-11-29"
+}

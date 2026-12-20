@@ -1,0 +1,230 @@
+{
+  "name": "Chronary",
+  "name_zh": "Chronary",
+  "repo": "https://github.com/Chronary/chronary-mcp",
+  "summary_en": "List calendars, find meeting times, and create events through the Chronary calendar API.",
+  "summary_zh": "通过 Chronary 日历 API 列出日历、查找会议时间并创建日程。",
+  "description_en": "The README starts the stdio server with npx -y @chronary/mcp. CHRONARY_API_KEY is optional: without a key the server offers sign_up_anonymous, which creates a claimable calendar that expires after 72 hours if nobody claims it. With a key, the README lists 65 calendar tools for agents, calendars, events, availability, proposals, webhooks, iCal subscriptions, scoped keys, and billing status. --tools can whitelist a subset. Node.js 18 or newer is required. Registry name ai.chronary/mcp. JustMCP has not run this server.",
+  "description_zh": "README 用 npx -y @chronary/mcp 启动 stdio 服务器。CHRONARY_API_KEY 可选：没有密钥时，服务器提供 sign_up_anonymous，会创建一个可认领的日历；若 72 小时内无人认领，该日历会过期。有密钥时，README 列出 65 个日历工具，覆盖 Agent、日历、日程、空闲时间、提案、webhook、iCal 订阅、范围密钥和账单状态。可用 --tools 只开放一部分工具。需要 Node.js 18 或更新版本。注册名是 ai.chronary/mcp。本目录没有运行过这个服务器。",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar",
+    "find a meeting time",
+    "create a calendar event"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@chronary/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@chronary/mcp"
+    ],
+    "env": [
+      {
+        "name": "CHRONARY_API_KEY",
+        "secret": true,
+        "description": "Chronary API key. Optional: without it the server offers sign_up_anonymous."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "sign_up_anonymous",
+      "description": "Create a claimable calendar organization when no API key is set. Available only in keyless setup mode.",
+      "description_zh": "在未设置 API 密钥时创建可认领的日历组织。仅在无密钥设置模式下可用。"
+    },
+    {
+      "name": "list_calendars",
+      "description": "List calendars in the organization.",
+      "description_zh": "列出组织中的日历。"
+    },
+    {
+      "name": "get_calendar",
+      "description": "Fetch one calendar by ID.",
+      "description_zh": "按 ID 获取一个日历。"
+    },
+    {
+      "name": "create_calendar",
+      "description": "Create a calendar.",
+      "description_zh": "创建一个日历。"
+    },
+    {
+      "name": "list_events",
+      "description": "List events on a calendar.",
+      "description_zh": "列出一个日历上的日程。"
+    },
+    {
+      "name": "get_event",
+      "description": "Fetch one event.",
+      "description_zh": "获取一条日程。"
+    },
+    {
+      "name": "create_event",
+      "description": "Create an event.",
+      "description_zh": "创建一条日程。"
+    },
+    {
+      "name": "update_event",
+      "description": "Update an event.",
+      "description_zh": "更新一条日程。"
+    },
+    {
+      "name": "cancel_event",
+      "description": "Cancel an event.",
+      "description_zh": "取消一条日程。"
+    },
+    {
+      "name": "get_availability",
+      "description": "Read availability for a calendar.",
+      "description_zh": "读取一个日历的空闲时间。"
+    },
+    {
+      "name": "find_meeting_time",
+      "description": "Find a meeting time from availability.",
+      "description_zh": "根据空闲时间查找会议时段。"
+    },
+    {
+      "name": "get_calendar_context",
+      "description": "Return calendar context used for scheduling.",
+      "description_zh": "返回用于排期的日历上下文。"
+    },
+    {
+      "name": "list_agents",
+      "description": "List Chronary agents.",
+      "description_zh": "列出 Chronary Agent。"
+    },
+    {
+      "name": "create_agent",
+      "description": "Create a Chronary agent.",
+      "description_zh": "创建一个 Chronary Agent。"
+    },
+    {
+      "name": "list_proposals",
+      "description": "List scheduling proposals.",
+      "description_zh": "列出排期提案。"
+    },
+    {
+      "name": "create_proposal",
+      "description": "Create a scheduling proposal.",
+      "description_zh": "创建一条排期提案。"
+    },
+    {
+      "name": "respond_to_proposal",
+      "description": "Respond to a scheduling proposal.",
+      "description_zh": "回复一条排期提案。"
+    },
+    {
+      "name": "get_availability_rules",
+      "description": "Read availability rules.",
+      "description_zh": "读取空闲规则。"
+    },
+    {
+      "name": "set_availability_rules",
+      "description": "Set availability rules.",
+      "description_zh": "设置空闲规则。"
+    },
+    {
+      "name": "list_webhooks",
+      "description": "List webhook endpoints.",
+      "description_zh": "列出 webhook 端点。"
+    },
+    {
+      "name": "create_webhook",
+      "description": "Create a webhook endpoint.",
+      "description_zh": "创建一个 webhook 端点。"
+    },
+    {
+      "name": "list_ical_subscriptions",
+      "description": "List iCal subscriptions.",
+      "description_zh": "列出 iCal 订阅。"
+    },
+    {
+      "name": "subscribe_ical",
+      "description": "Subscribe to an iCal feed.",
+      "description_zh": "订阅一个 iCal 源。"
+    },
+    {
+      "name": "get_connection_link",
+      "description": "Read a human Google or Microsoft setup link.",
+      "description_zh": "读取给人用的 Google 或 Microsoft 设置链接。"
+    },
+    {
+      "name": "create_connection_link",
+      "description": "Create a human Google or Microsoft setup link.",
+      "description_zh": "创建给人用的 Google 或 Microsoft 设置链接。"
+    },
+    {
+      "name": "list_booking_pages",
+      "description": "List booking pages.",
+      "description_zh": "列出预约页。"
+    },
+    {
+      "name": "get_usage",
+      "description": "Read current usage.",
+      "description_zh": "读取当前用量。"
+    },
+    {
+      "name": "get_billing",
+      "description": "Read billing status.",
+      "description_zh": "读取账单状态。"
+    },
+    {
+      "name": "request_upgrade",
+      "description": "Ask a human to upgrade the plan.",
+      "description_zh": "请人升级套餐。"
+    },
+    {
+      "name": "get_audit_log",
+      "description": "Read the audit log.",
+      "description_zh": "读取审计日志。"
+    }
+  ],
+  "example_prompts": [
+    "List my calendars and show today's events.",
+    "Find a 30-minute meeting time this week.",
+    "Create an event tomorrow at 10:00 and invite the listed attendees."
+  ],
+  "example_prompts_zh": [
+    "列出我的日历，并显示今天的日程。",
+    "查找本周一个 30 分钟的会议时间。",
+    "创建明天 10:00 的日程，并邀请列出的出席人。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "Without CHRONARY_API_KEY only sign_up_anonymous is offered until a claimable calendar is created.",
+    "A claimable calendar sends no email, cannot create webhook endpoints, and expires after 72 hours if unclaimed."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "没有 CHRONARY_API_KEY 时，在创建可认领日历之前只提供 sign_up_anonymous。",
+    "可认领日历不发邮件、不能创建 webhook，且 72 小时内无人认领就会过期。"
+  ],
+  "faq": [
+    {
+      "q": "How does the server start?",
+      "a": "npx -y @chronary/mcp. Set CHRONARY_API_KEY in the client env block when an account already exists.",
+      "q_zh": "服务器怎么启动？",
+      "a_zh": "npx -y @chronary/mcp。已有账户时，在客户端的 env 里设置 CHRONARY_API_KEY。"
+    },
+    {
+      "q": "What happens without an API key?",
+      "a": "The server starts with sign_up_anonymous. After that tool runs, the README says the other calendar tools load in the same session.",
+      "q_zh": "没有 API 密钥会怎样？",
+      "a_zh": "服务器先提供 sign_up_anonymous。README 说这个工具运行后，同一会话会加载其余日历工具。"
+    },
+    {
+      "q": "How can I expose fewer tools?",
+      "a": "Pass --tools with a comma-separated whitelist, for example list_events,find_meeting_time,create_event.",
+      "q_zh": "怎样少暴露一些工具？",
+      "a_zh": "传入 --tools 和逗号分隔的白名单，例如 list_events,find_meeting_time,create_event。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "ai.chronary/mcp",
+  "docs_url": "https://github.com/Chronary/chronary-mcp",
+  "status": "active",
+  "added": "2026-11-26"
+}
