@@ -1,0 +1,114 @@
+{
+  "name": "Platen",
+  "repo": "https://github.com/giovannirco/platen",
+  "summary_en": "Print a document, scan a page, and file the scan through a local printer MCP server.",
+  "description_en": "The README runs a local print and scan server, then exposes MCP over stdio with platen mcp -config platen.yaml or over Streamable HTTP at the /mcp path of the running process. Tools named in the README include list_devices, printer_status, print_document, scan_document, file_scan_in_paperless, and search_paperless. email_scan appears when email is configured. The server talks IPP to a printer and eSCL to a scanner. A non-loopback listen address needs PLATEN_AUTH_TOKENS or a trusted network. JustMCP has not run this server.",
+  "categories": [
+    "productivity",
+    "developer-tools"
+  ],
+  "tasks": [
+    "print a PDF",
+    "scan a document",
+    "file a scan in Paperless"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "platen",
+    "args": [
+      "mcp",
+      "-config",
+      "platen.yaml"
+    ],
+    "env": [
+      {
+        "name": "PLATEN_PRINTER_URI",
+        "description": "IPP printer address on the local printer."
+      },
+      {
+        "name": "PLATEN_SCANNER_URL",
+        "description": "eSCL scanner address on the local scanner."
+      },
+      {
+        "name": "PLATEN_AUTH_TOKENS",
+        "secret": true,
+        "description": "Bearer token required before the server listens beyond loopback."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "list_devices",
+      "description": "List printers and scanners, and whether Paperless is connected."
+    },
+    {
+      "name": "printer_status",
+      "description": "Read printer state, ink levels, paper, and the queue."
+    },
+    {
+      "name": "print_document",
+      "description": "Print from a URL, Paperless, a scan, text, a file, or inline content. dry_run reports pages and sheets."
+    },
+    {
+      "name": "print_test_page",
+      "description": "Print one sheet with nozzle patterns, colour bars, and alignment lines."
+    },
+    {
+      "name": "list_print_jobs",
+      "description": "Show print history."
+    },
+    {
+      "name": "cancel_print_job",
+      "description": "Cancel a print job."
+    },
+    {
+      "name": "scan_document",
+      "description": "Scan a page and return it as a picture and a PDF. scan_id adds a page to the same document."
+    },
+    {
+      "name": "adjust_scan_page",
+      "description": "Crop, trim, straighten, rotate, or brighten a scanned page. The change can be undone."
+    },
+    {
+      "name": "file_scan_in_paperless",
+      "description": "File a scan with title, tags, correspondent, type, and date."
+    },
+    {
+      "name": "search_paperless",
+      "description": "Find Paperless documents to print."
+    },
+    {
+      "name": "email_scan",
+      "description": "Email a scan PDF to an allowed recipient. Listed when email is configured."
+    }
+  ],
+  "example_prompts": [
+    "Scan the page on the printer and tell me what it is",
+    "File it in Paperless",
+    "Print my last electricity bill, two-sided"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "Office documents are not converted. Print them to PDF beforehand.",
+    "The README marks the project as early and checked on few real devices.",
+    "A job above the sheet threshold needs confirmation from the person at the client."
+  ],
+  "faq": [
+    {
+      "q": "How does an MCP client start Platen?",
+      "a": "stdio uses platen mcp -config platen.yaml. HTTP clients use the /mcp path of a running platen serve process."
+    },
+    {
+      "q": "Does the printer need to accept PDF?",
+      "a": "No. The README says Platen renders PDFs itself and sends raster to printers that reject PDF."
+    },
+    {
+      "q": "Can an agent print without limits?",
+      "a": "No. Sheet limits and a confirmation step exist so a job cannot empty the tray unchecked."
+    }
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/giovannirco/platen",
+  "status": "active",
+  "added": "2026-12-21"
+}

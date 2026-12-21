@@ -1,20 +1,103 @@
 {
   "name": "SaveSlot",
   "repo": "https://github.com/fluxvita/saveslot",
-  "summary_en": "Read a shared database for AI agents to query and write records, with sources and change history.",
+  "summary_en": "Query and write shared agent records with SQL, source evidence, and change history.",
+  "description_en": "The README documents two MCP paths. Local mode installs @fluxvita/saveslot, then agents connect over stdio with saveslot mcp. Hosted mode uses the remote endpoint at api.saveslot.ai. Tools named in the integration guide and surfaces spec include slot_list, record_read, record_write, record_sql, history_show, pending_resolve, deletion_preview, and deletion_apply. Writes keep a source quote. Conflicting updates pause for confirmation. Local mode needs Node 24.22.1 or later on the 24 line, or 26.12.1 or later, on macOS or Linux with glibc. JustMCP has not run this server.",
   "categories": [
-    "databases-analytics"
+    "databases-analytics",
+    "productivity"
   ],
   "tasks": [
-    "database query",
-    "sql"
+    "query a shared agent database",
+    "write a sourced record",
+    "review record history"
   ],
   "transport": "streamable-http",
   "install": {
-    "url": "https://api.saveslot.ai/mcp"
+    "npm": "@fluxvita/saveslot",
+    "url": "https://api.saveslot.ai/mcp",
+    "command": "saveslot",
+    "args": [
+      "mcp"
+    ]
   },
+  "tools": [
+    {
+      "name": "slot_list",
+      "description": "List slots the current credential can read."
+    },
+    {
+      "name": "slot_describe",
+      "description": "Describe one slot table from the catalog."
+    },
+    {
+      "name": "record_read",
+      "description": "Query rows from a table with filters and paging."
+    },
+    {
+      "name": "record_sql",
+      "description": "Run a restricted SQL read against the current slot data."
+    },
+    {
+      "name": "record_write",
+      "description": "Insert, update, correct, or revoke rows, with source evidence."
+    },
+    {
+      "name": "record_undo",
+      "description": "Undo what one write changed on one row or entity."
+    },
+    {
+      "name": "history_show",
+      "description": "Show the timeline for a stored record."
+    },
+    {
+      "name": "history_as_of",
+      "description": "Read what a record looked like at an earlier operation or time."
+    },
+    {
+      "name": "pending_list",
+      "description": "List writes waiting for confirmation after a conflict."
+    },
+    {
+      "name": "pending_resolve",
+      "description": "Confirm or reject a pending write, schema change, or deletion."
+    },
+    {
+      "name": "deletion_preview",
+      "description": "Preview a privacy deletion before it is applied."
+    },
+    {
+      "name": "deletion_apply",
+      "description": "Apply a previewed privacy deletion. Needs the delete permission."
+    }
+  ],
+  "example_prompts": [
+    "Lunch today was 45 yuan",
+    "How much have I spent this month?"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "Local mode and hosted server mode do not synchronize.",
+    "Local mode supports macOS and Linux with glibc. Alpine and other musl hosts are unsupported.",
+    "A write can return pending when it conflicts with an earlier value."
+  ],
+  "faq": [
+    {
+      "q": "How does a local agent connect?",
+      "a": "Install @fluxvita/saveslot, run saveslot setup, and let the host start saveslot mcp over stdio."
+    },
+    {
+      "q": "How does a hosted client connect?",
+      "a": "The README points hosted clients at the remote MCP endpoint and uses OAuth, or a token from saveslot connect http."
+    },
+    {
+      "q": "What happens when two agents write the same field?",
+      "a": "The README says conflicting updates pause in a pending queue instead of silently replacing the earlier value."
+    }
+  ],
+  "license": "Apache-2.0",
   "registry_name": "ai.saveslot/saveslot",
-  "thin": true,
+  "docs_url": "https://github.com/fluxvita/saveslot",
   "status": "active",
   "added": "2026-12-04",
   "subfolder": "packages/server"

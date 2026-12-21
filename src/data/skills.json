@@ -12868,5 +12868,26 @@
     "updated": "2026-12-13T06:42:45Z",
     "added": "2026-12-20",
     "logo_source": "https://github.com/jqit-pty-ltd.png?size=128"
+  },
+  {
+    "slug": "kite-memory",
+    "name": "KITE memory",
+    "group": "data",
+    "summary_en": "Save and recall shared project notes across coding agents, with local memory rules.",
+    "summary_zh": "在多个编程 Agent 之间保存和召回项目笔记，并按本地记忆规则读取。",
+    "author": "memoket",
+    "repo": "https://github.com/memoket/memoket-kite",
+    "path": "src/memoket_kite/agent/hosts/skill/SKILL.md",
+    "source_url": "https://github.com/memoket/memoket-kite/blob/main/src/memoket_kite/agent/hosts/skill/SKILL.md",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/memoket/memoket-kite/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/kite-memory\ngit clone --depth 1 https://github.com/memoket/memoket-kite.git /tmp/memoket-kite\ncp -R /tmp/memoket-kite/src/memoket_kite/agent/hosts/skill ~/.claude/skills/kite-memory\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/memoket/memoket-kite/tree/main/src/memoket_kite/agent/hosts/skill",
+    "updated": "2026-12-21T03:18:12Z",
+    "added": "2026-12-21",
+    "logo_source": "https://github.com/memoket.png?size=128"
   }
 ]
