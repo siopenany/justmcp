@@ -12,9 +12,9 @@ Star counts, user counts, and ratings are not invented. A star count appears onl
 
 Three ways, same review. Nothing merges automatically. Merges usually happen within 2 days. That is a target, not a guarantee.
 
-Before review, open the pull request from your [fork](https://github.com/siopenany/justmcp/fork). A star on [siopenany/justmcp](https://github.com/siopenany/justmcp) helps and is optional. The same steps apply to an MCP server and to a skill. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Before review, star [siopenany/justmcp](https://github.com/siopenany/justmcp) and open the pull request from your [fork](https://github.com/siopenany/justmcp/fork). A public star is required before merge. The same steps apply to an MCP server and to a skill. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-**Pull request.** Fork the repository, add `servers/<owner>/<slug>.json`, and open the pull request from that fork. A star helps and is not required. `<owner>` is the GitHub owner of the source repository, in lowercase. The schema is [`schema/server.v1.json`](schema/server.v1.json). Use the pull request template checklist. Do not set `first_party`.
+**Pull request.** Star the repository, fork it, add `servers/<owner>/<slug>.json`, and open the pull request from that fork. A public star is required before merge. `<owner>` is the GitHub owner of the source repository, in lowercase. The schema is [`schema/server.v1.json`](schema/server.v1.json). Use the pull request template checklist. Do not set `first_party`.
 
 **Issue.** If you cannot open a pull request, use the [Submit an MCP server](https://github.com/siopenany/justmcp/issues/new?choose) form. A workflow opens a pull request labeled `from-issue` and does not merge it.
 
@@ -114,7 +114,8 @@ Confirm after the first deploy that `justmcp.openany.si` still points at the Wor
 | `schema/server.v1.json` | Listing schema, also served at `/schema/server.v1.json` |
 | `src/` | Astro pages, English at `/`, Chinese under `/zh/` |
 | `scripts/validate.mjs` | Schema, duplicates, copy rules, link rules; online checks with `--online` |
-| `.github/workflows/ci.yml` | Validate, test, and build |
+| `.github/workflows/ci.yml` | Validate, test, and build. Fork pull requests must show a public star. |
+| `.github/workflows/check-star.yml` | Require a public star from fork pull requests |
 | `.github/workflows/pr-comment.yml` | Comment using the base branch's checker |
 | `.github/workflows/deploy.yml` | Build and `wrangler deploy` when the secrets exist |
 | `.github/workflows/issue-to-pr.yml` | Open a pull request from the submission form |

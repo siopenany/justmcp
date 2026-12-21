@@ -13,8 +13,8 @@ const path = "/submit/";
 const prompt = "Submit the MCP in this repo to JustMCP, following the instructions at https://justmcp.openany.si/submit.md.";
 const title = zh ? "提交一个 MCP 服务器" : "Submit an MCP server";
 const description = zh
-  ? "提交 MCP 或 Skill 时，Fork siopenany/justmcp，再从你的 Fork 开 Pull Request。Star 有帮助，但不是门槛。通常 2 天内合并，这是目标，不是保证。"
-  : "To submit an MCP server or a skill, fork siopenany/justmcp and open the pull request from your fork. A star helps, and it is not required. Merges usually happen within 2 days — a target, not a guarantee.";
+  ? "提交 MCP 或 Skill 时，先 Star 并 Fork siopenany/justmcp，再从你的 Fork 开 Pull Request。合并前必须公开 Star。通常 2 天内合并，这是目标，不是保证。"
+  : "To submit an MCP server or a skill, star and fork siopenany/justmcp and open the pull request from your fork. A public star is required before merge. Merges usually happen within 2 days — a target, not a guarantee.";
 ---
 
 <Base
@@ -48,8 +48,8 @@ const description = zh
   <h2>{zh ? "提交前" : "Before you submit"}</h2>
   <p>
     {zh
-      ? "MCP 服务器和 Skill 一样。请从你自己的 Fork 打开 Pull Request。给仓库加 Star 有帮助，不是审核门槛。"
-      : "An MCP server and a skill follow the same rule. Open the pull request from your own fork. Starring the repository is a helpful signal, not a gate."}
+      ? "MCP 服务器和 Skill 一样。请先 Star 仓库，并从你自己的 Fork 打开 Pull Request。合并前必须公开 Star。"
+      : "An MCP server and a skill follow the same rule. Star the repository, then open the pull request from your own fork. A public star is required before merge."}
   </p>
   <p class="submit-actions">
     <a class="button" href="https://github.com/siopenany/justmcp" target="_blank" rel="noopener noreferrer">{zh ? "Star 仓库" : "Star the repo"}</a>
@@ -74,9 +74,9 @@ const description = zh
   <h2>Pull request</h2>
   <ol class="list">
     <li>
-      {zh ? "可选：给 " : "Optional: star "}
+      {zh ? "给 " : "Star "}
       <a href="https://github.com/siopenany/justmcp" target="_blank" rel="noopener noreferrer">siopenany/justmcp</a>
-      {zh ? " 加 Star。这有帮助，但不是必须。" : ". It helps, and it is not required."}
+      {zh ? " 加 Star。合并前必须 Star，且 Star 列表必须公开。" : ". A public star is required before merge."}
     </li>
     <li>
       Fork{" "}
@@ -107,7 +107,7 @@ const description = zh
 
   <h2>{zh ? "审核" : "Review"}</h2>
   <ul class="list">
-    <li>{zh ? "Star 是有用的信号，不是提交门槛。Fork 仍然需要：Pull Request 从你自己的 Fork 打开。" : "A star is a useful signal, not a submission gate. A fork is still required: open the pull request from your own fork."}</li>
+    <li>{zh ? "合并前必须公开 Star。Fork 仍然需要：Pull Request 从你自己的 Fork 打开。" : "A public star is required before merge. A fork is still required: open the pull request from your own fork."}</li>
     <li>{zh ? "CI 检查 JSON、仓库是否存在、是否重复，以及垃圾链接。CI 不运行 PR 里的代码。" : "CI checks the JSON, that the repository exists, duplicates, and spammy links. CI does not run code from the pull request."}</li>
     <li>{zh ? "维护者合并。通常 2 天内合并。这是目标，不是保证。" : "A maintainer merges. Merges usually happen within 2 days. That is a target, not a guarantee."}</li>
     <li>{zh ? "拒绝时会在 PR 里写原因，改好后可以再提交。" : "A rejection says why in the pull request. You can resubmit after fixing it."}</li>

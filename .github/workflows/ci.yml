@@ -2,6 +2,7 @@ name: CI
 
 on:
   pull_request:
+    types: [opened, reopened, synchronize, edited]
   push:
     branches: [main]
 
@@ -23,6 +24,22 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Require a public star from fork pull requests
+        if: github.event_name == 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_AUTHOR_TYPE: ${{ github.event.pull_request.user.type }}
+          PR_IS_FORK: ${{ github.event.pull_request.head.repo.fork }}
+          PR_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          BASE_REF="origin/${{ github.base_ref }}"
+          if git cat-file -e "${BASE_REF}:scripts/check-star.mjs" 2>/dev/null; then
+            git show "${BASE_REF}:scripts/check-star.mjs" > "${RUNNER_TEMP}/check-star.mjs"
+            node "${RUNNER_TEMP}/check-star.mjs"
+          else
+            node scripts/check-star.mjs
+          fi
       - run: npm ci
       - name: Validate listings
         env:

@@ -28,10 +28,10 @@ The one-line prompt a user may give you is:
 - Categories: one or two of `search-scraping`, `seo-keywords`, `social-content`, `ecommerce-sourcing`, `leads-companies-jobs`, `finance-crypto`, `developer-tools`, `databases-analytics`, `browser-automation`, `productivity`, `research-knowledge`, `travel-maps-property`, `media-food-hobby`.
 - Tasks: 1 to 5 short phrases, each at most 40 characters.
 - `transport` is `stdio`, `streamable-http`, or `sse`.
-- A star on https://github.com/siopenany/justmcp is a helpful signal, not a requirement. Do not star it for them, and do not block the pull request when `gh api user/starred/siopenany/justmcp` returns HTTP 404. You may mention the star once. HTTP 204 means they already starred it.
+- A star on https://github.com/siopenany/justmcp is required before merge. Ask the human to star it. Do not star it on their behalf. If `gh api user/starred/siopenany/justmcp` returns HTTP 404, they have not starred it and the pull request will not be merged until they star. HTTP 204 means they already starred it. The star list must be public.
 - The pull request must come from that person's fork of `siopenany/justmcp` (`https://github.com/siopenany/justmcp/fork`), not from a branch on `siopenany/justmcp`.
 - The pull request author must be the GitHub owner of the source repository. If you are submitting for someone else, say so in the pull request body. A JustMCP maintainer has to add the `on-behalf` label or CI rejects the pull request.
-- A skill uses the same fork rule. A star is optional for a skill too. The file is still one JSON listing when the submission is an MCP server.
+- A skill uses the same fork and star rule. A public star is required before merge for a skill too. The file is still one JSON listing when the submission is an MCP server.
 - Prose must not contain short links, affiliate links, or `utm_` parameters. A documentation link has to be the source repository or its docs site. The install URL for a remote server belongs in `install.url`, not in the summary.
 
 ## 1. Read the repo
@@ -90,7 +90,7 @@ CI does not execute code from the pull request. It only reads the JSON.
 
 ## 5. Open the pull request
 
-A star on https://github.com/siopenany/justmcp helps the project. It is optional. Continue when they have not starred it.
+A star on https://github.com/siopenany/justmcp is required before merge. Ask the human to star it, and do not star it for them. If they have not starred it, the pull request will not be merged.
 
 If `./justmcp` already exists, `cd justmcp` and `git fetch origin`. Otherwise:
 
@@ -114,7 +114,7 @@ gh pr create --repo siopenany/justmcp --title "Add <owner>/<slug>" --body "$(cat
 
 ## 自查 Checklist
 - [ ] 我已 Fork siopenany/justmcp，这个 Pull Request 来自该 Fork
-- [ ] 我已 Star siopenany/justmcp（可选，有帮助，不是门槛）
+- [ ] 我已 Star siopenany/justmcp（必需，未 Star 不予合并）
 - [ ] 我是该仓库的所有者或维护者（否则请在此说明）
 - [ ] summary 第一句说明交付物，没有营销词
 - [ ] 我用 install 里的配置在本机实际启动过一次
