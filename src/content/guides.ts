@@ -106,12 +106,12 @@ export const GUIDES: GuideDef[] = [
   },
   {
     slug: "codex",
-    title_en: "Add an MCP server to Codex",
-    title_zh: "把 MCP 服务器加到 Codex",
+    title_en: "Add an MCP server to OpenAI Codex",
+    title_zh: "把 MCP 服务器加到 OpenAI Codex",
     lede_en:
-      "Add MCP to Codex: codex mcp add <name> -- <command>, or codex mcp add <name> --url <url>. Config is [mcp_servers] in ~/.codex/config.toml.",
+      "Add MCP to OpenAI Codex: codex mcp add <name> -- <command>, or codex mcp add <name> --url <url>. Config is [mcp_servers] in ~/.codex/config.toml.",
     lede_zh:
-      "把 MCP 加到 Codex：codex mcp add <名字> -- <命令>，或 codex mcp add <名字> --url <url>。配置写在 ~/.codex/config.toml 的 [mcp_servers]。",
+      "把 MCP 加到 OpenAI Codex：codex mcp add <名字> -- <命令>，或 codex mcp add <名字> --url <url>。配置写在 ~/.codex/config.toml 的 [mcp_servers]。",
     steps_en: [
       "Install the CLI and Node.js 22 or newer for npx servers.",
       "Export any required secret in the shell first.",

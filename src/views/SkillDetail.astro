@@ -9,7 +9,7 @@ import ReactPractices from "../components/ReactPractices.astro";
 import { worktreeAnswer, worktreeFaqs } from "../content/git-worktree.ts";
 import { WORKTREE_SKILL_SOURCE } from "../content/worktree-skill.ts";
 import { SPEC_INSTALL_COPY, SPEC_INSTALL_NPX, SPEC_RELATED, specUseCases } from "../content/spec-skill.ts";
-import { skillIntro, skillPageDescription, skillPageHeading, skillPageLead, skillPageTitle, skillTitlePlain } from "../lib/titles.ts";
+import { skillIntro, skillPageDescription, skillPageHeading, skillPageLead, skillPageTitle } from "../lib/titles.ts";
 import { relatedMcpForSkill } from "../content/skill-mcp-links.ts";
 import { allListings, displayName } from "../lib/load.ts";
 import HubLinks from "../components/HubLinks.astro";
@@ -97,6 +97,31 @@ const showPdfCallout = skill.slug === "pdf" && relatedMcp.length > 0;
 const showDocxCallout = skill.slug === "docx" && relatedMcp.length > 0;
 const cloudflareServer = relatedMcp.find((item) => item.owner === "cloudflare" && item.slug === "mcp");
 const showCloudflareCallout = skill.slug === "frameworks-on-cloudflare" && Boolean(cloudflareServer);
+const supabaseServer = relatedMcp.find((item) => item.owner === "supabase" && item.slug === "mcp");
+const showSupabaseCallout = skill.slug === "supabase-postgres-best-practices" && Boolean(supabaseServer);
+const supabaseFaqs =
+  skill.slug === "supabase-postgres-best-practices"
+    ? [
+        {
+          q: zh ? "这是 Supabase MCP 服务器吗？" : "Is this a Supabase MCP server?",
+          a: zh
+            ? "不是。这是一份 SKILL.md，写的是 Postgres 实践：表结构、迁移、RLS、索引和查询性能。目录里另有托管的 Supabase MCP 服务器。"
+            : "No. This is a SKILL.md of Postgres practices: schema, migrations, RLS, indexes, and query performance. The catalog also lists a hosted Supabase MCP server.",
+        },
+      ]
+    : [];
+const spannerFaqs =
+  skill.slug === "spanner-basics"
+    ? [
+        {
+          q: zh ? "这份技能覆盖什么？" : "What does this skill cover?",
+          a: zh
+            ? "SKILL.md 写的是在 Google Cloud 上创建 Cloud Spanner 实例和数据库、设计 schema、查询数据，以及排查性能问题。它提醒不要把连续递增或递减的值放在主键最前面。"
+            : "The SKILL.md covers provisioning Cloud Spanner instances and databases, designing schemas, querying data, and diagnosing performance issues. It warns against monotonically increasing or decreasing values as the first part of a primary key.",
+        },
+      ]
+    : [];
+skillFaqs.push(...supabaseFaqs, ...spannerFaqs);
 const jsonLd = compactJsonLd([
   sourceCodeJsonLd({
     name: skill.name,
@@ -127,7 +152,6 @@ const jsonLd = compactJsonLd([
         ],
       }),
 ]);
-const enTitle = skillTitlePlain(skill.slug, skill.name);
 const hubLinks = hubsForSkill(skill);
 ---
 
@@ -149,7 +173,7 @@ const hubLinks = hubsForSkill(skill);
 >
   {zh && (
     <p>
-      English: <a href={skillDetailPath("en", skill.slug)}>{enTitle} →</a>
+      <a href={skillDetailPath("en", skill.slug)}>查看英文原版 →</a>
     </p>
   )}
   <div class="detail-title">
@@ -257,6 +281,16 @@ const hubLinks = hubsForSkill(skill);
         : ` is at ${cloudflareServer.install.url}. That listing is the Cloudflare API, not a Cloudflare Workers MCP server. This page is the Agent Skill for deploying a web framework onto Workers.`}
     </p>
   )}
+  {showSupabaseCallout && supabaseServer && (
+    <p>
+      {zh ? "要找 Supabase MCP 服务器？" : "Looking for a Supabase MCP server?"}
+      {" "}
+      <a href={serverPath(locale, supabaseServer)}>{displayName(supabaseServer, locale)}</a>
+      {zh
+        ? ` 的远程地址是 ${supabaseServer.install.url}。本页是 Postgres 实践的 Agent Skill，不是那台 MCP 服务器。`
+        : ` is at ${supabaseServer.install.url}. This page is the Postgres practices Agent Skill, not that MCP server.`}
+    </p>
+  )}
   <HubLinks locale={locale} services={hubLinks.services} author={hubLinks.author} />
   {showPdfCallout && (
     <p>
@@ -356,7 +390,7 @@ const hubLinks = hubsForSkill(skill);
         {!embedEnglishDoc && (
           <>
             {" "}
-            <a href={skillDetailPath("en", skill.slug)}>{enTitle}</a>
+            <a href={skillDetailPath("en", skill.slug)}>英文版</a>
           </>
         )}
       </p>

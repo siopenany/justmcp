@@ -72,7 +72,7 @@ test("compare, alternatives, and client titles match the query patterns", () => 
   const alts = alternativesTitle("Firecrawl", "en");
   assert.match(alts, /Firecrawl MCP Alternatives/);
   assert.ok(alts.length <= 60, alts);
-  assert.equal(clientTitle("codex", "en", "Codex"), "Add MCP Servers to Codex (codex mcp add) | JustMCP");
+  assert.equal(clientTitle("codex", "en", "Codex"), "OpenAI Codex MCP: codex mcp add | JustMCP");
   assert.equal(clientTitle("claude-code", "en", "Claude Code"), "Best MCP Servers for Claude Code | JustMCP");
   assert.equal(clientTitle("cursor", "en", "Cursor"), "Best MCP Servers for Cursor | JustMCP");
   const answer = serverAnswer({
@@ -192,6 +192,9 @@ test("query titles stay within 60 characters without totals or banned words", ()
     serverPageTitle("siopenany", "stackoverflow-question-research-mcp", "Stackoverflow Question Research MCP", "en", "Search Stack Overflow questions by tag."),
     serverPageTitle("tavily-ai", "tavily-mcp", "Tavily MCP Server", "en"),
     serverPageTitle("modelcontextprotocol", "fetch", "Fetch", "en"),
+    serverPageTitle("graphify-labs", "graphify", "graphify", "en"),
+    skillPageTitle("supabase-postgres-best-practices", "Postgres practices", "en"),
+    skillPageTitle("spanner-basics", "Cloud Spanner", "en"),
     categoryPageTitle("leads-companies-jobs", "Companies, leads, and jobs", "en"),
     homeTitle("en"),
   ];
@@ -204,7 +207,7 @@ test("query titles stay within 60 characters without totals or banned words", ()
   assert.equal(titles[0], "React Best Practices for React and Next.js | JustMCP");
   assert.equal(titles[1], "Git List Worktrees: Using Git Worktrees Skill | JustMCP");
   assert.equal(titles[3], "Stripe MCP Server (mcp.stripe.com): Setup & OAuth | JustMCP");
-  assert.equal(titles[4], "Stack Overflow MCP: Search Questions by Tag | JustMCP");
+  assert.equal(titles[4], "Stack Overflow MCP: Tag Search with npx | JustMCP");
   assert.equal(homeTitle("en"), "JustMCP (Just MCP): Find an MCP Server by Task");
   const descriptions = [
     skillPageDescription("react-best-practices", "Apply Vercel's React and Next.js performance guidelines while writing or reviewing UI code.", "en"),
@@ -212,6 +215,9 @@ test("query titles stay within 60 characters without totals or banned words", ()
     serverPageDescription("stripe", "agent-toolkit", "en") || "",
     serverPageDescription("siopenany", "stackoverflow-question-research-mcp", "en") || "",
     serverPageDescription("tavily-ai", "tavily-mcp", "en") || "",
+    serverPageDescription("graphify-labs", "graphify", "en") || "",
+    skillPageDescription("supabase-postgres-best-practices", "Apply Postgres practices when changing tables, indexes, or queries.", "en"),
+    skillPageDescription("spanner-basics", "Provision a Cloud Spanner database and query it.", "en"),
   ];
   for (const description of descriptions) {
     assert.ok(description.length > 0 && description.length <= 155, description);
@@ -276,6 +282,9 @@ test("skill to MCP links stay indexable and capped", () => {
   const skill = (slug: string) => SKILLS.find((item) => item.slug === slug);
   const stripe = relatedMcpForSkill(skill("stripe-docs")!, listings);
   assert.ok(stripe.some((item) => item.owner === "stripe" && item.slug === "agent-toolkit"));
+  const supabaseSkill = relatedMcpForSkill(skill("supabase-postgres-best-practices")!, listings);
+  assert.ok(supabaseSkill.some((item) => item.owner === "supabase" && item.slug === "mcp"));
+  assert.ok(supabaseSkill.length <= 4);
   assert.ok(stripe.length <= 4);
   const pdf = relatedMcpForSkill(skill("pdf")!, listings);
   assert.ok(pdf.length > 0 && pdf.length <= 4);
@@ -350,7 +359,23 @@ test("query skill and server leads answer from listing text", () => {
   assert.match(so, /Stack Overflow MCP/);
   assert.match(so, /npx -y @openanysi\/stackoverflow-question-research-mcp/);
   assert.match(so, /OPENANY_API_KEY/);
+  assert.match(so, /Keyless utilities/);
   assert.ok(so.length <= 155, so);
+  const graphify = serverPageLead({
+    owner: "graphify-labs",
+    slug: "graphify",
+    locale: "en",
+    command: "https://api.graphify.com/mcp",
+  }) || "";
+  assert.equal(serverPageDescription("graphify-labs", "graphify", "en"), graphify);
+  assert.match(graphify, /https:\/\/api\.graphify\.com\/mcp/);
+  assert.match(graphify, /Streamable HTTP/);
+  assert.match(graphify, /graphifyy mcp extra/);
+  assert.match(graphify, /graphify-mcp/);
+  assert.ok(graphify.length <= 155, graphify);
+  assert.match(skillPageLead("supabase-postgres-best-practices", "en") || "", /not a Supabase MCP server/);
+  assert.match(skillPageLead("spanner-basics", "en") || "", /Cloud Spanner/);
+  assert.match(skillPageLead("spanner-basics", "en") || "", /not an MCP server/);
   const gate = serverPageLead({ owner: "fortisil", slug: "gateco", locale: "en", command: "uvx gateco" }) || "";
   assert.match(gate, /permission-aware retrieval/);
   assert.match(gate, /uvx gateco/);
@@ -423,7 +448,7 @@ test("site schema names Just MCP", () => {
 test("Codex page lede answers how to add an MCP server", () => {
   const codex = GUIDES.find((guide) => guide.slug === "codex");
   assert.ok(codex);
-  assert.equal(codex.title_en, "Add an MCP server to Codex");
+  assert.equal(codex.title_en, "Add an MCP server to OpenAI Codex");
   assert.match(codex.lede_en, /codex mcp add/);
   assert.match(codex.lede_en, /--url/);
   assert.match(codex.lede_en, /codex mcp add <name> -- <command>/);

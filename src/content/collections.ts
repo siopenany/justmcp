@@ -886,11 +886,11 @@ bash ./easy-install.sh
   },
   {
     slug: "sourcing",
-    title_en: "Commerce sourcing and product-data MCP servers",
-    title_zh: "电商选品与平台数据 MCP",
+    title_en: "Sourcing MCP servers for product and supplier samples",
+    title_zh: "选品 MCP：商品与供应商样本",
     lede_en:
-      "These servers read product, review, or supplier samples from Taobao, 1688, Amazon, AliExpress, a known Shopify store, or TikTok Shop. They do not place orders.",
-    lede_zh: "这些服务器读取淘宝、1688、亚马逊、AliExpress、已知 Shopify 店铺或 TikTok Shop 的商品、评论或供应商样本。它们不下单。",
+      "Sourcing MCP servers on this page read product, review, factory, or showcase samples from Taobao, 1688, Amazon, AliExpress, a known Shopify store, or TikTok Shop. They do not place orders.",
+    lede_zh: "这一页的选品 MCP 读取淘宝、1688、亚马逊、AliExpress、已知 Shopify 店铺或 TikTok Shop 的商品、评论、工厂或橱窗样本。它们不下单。",
     card_en: "Read product, review, or supplier samples from Taobao, 1688, Amazon, and other shops.",
     card_zh: "读取淘宝、1688、亚马逊等平台的商品、评论或供应商样本。",
     updated: "2026-12-10",
@@ -953,11 +953,35 @@ bash ./easy-install.sh
         q: "Can these place an order?",
         a: "No. The tools read product, review, factory, or showcase samples.",
       },
+      {
+        q: "Which sources do the curated rows cover?",
+        a: "Taobao and Tmall, 1688, Amazon, AliExpress, a known Shopify store, and TikTok Shop. Community rows also appear when an imported listing's task matches sourcing.",
+      },
+      {
+        q: "Does the 1688 listing place a purchase order?",
+        a: "No. search_products and search_factories cover 1688 product and factory results. get_product reads one product. It does not place a purchase order.",
+      },
+      {
+        q: "Does the Amazon listing return every review?",
+        a: "No. get_product, get_reviews, and get_top_reviews read one product and one review sample. The listing limits say this is not every review and not a defect-rate estimate.",
+      },
     ],
     faq_zh: [
       {
         q: "这些能下单吗？",
         a: "不能。工具读取的是商品、评论、工厂或橱窗样本。",
+      },
+      {
+        q: "精选行列出哪些来源？",
+        a: "淘宝和天猫、1688、亚马逊、AliExpress、已知 Shopify 店铺，以及 TikTok Shop。导入条目的任务对得上选品时，社区行也会出现。",
+      },
+      {
+        q: "1688 条目会下采购单吗？",
+        a: "不会。search_products 和 search_factories 覆盖 1688 的商品和工厂结果。get_product 读取一条商品。它不会下采购单。",
+      },
+      {
+        q: "亚马逊条目会返回全部评论吗？",
+        a: "不会。get_product、get_reviews 和 get_top_reviews 读取一个商品和一条评论样本。条目限制写明这不是全部评论，也不是缺陷率估计。",
       },
     ],
   },
