@@ -12816,5 +12816,57 @@
     "updated": "2026-12-04T04:59:13Z",
     "added": "2026-12-20",
     "logo_source": "https://github.com/blotato.png?size=128"
+  },
+  {
+    "slug": "blue-pencil",
+    "name": "Blue Pencil",
+    "group": "design",
+    "summary_en": "Edit prose in the writer's voice, keep facts, and flag gaps instead of inventing details.",
+    "summary_zh": "按作者语气改稿，保留事实；缺信息时标出缺口，不编造细节。",
+    "author": "danjdewhurst",
+    "repo": "https://github.com/danjdewhurst/blue-pencil",
+    "path": "skills/blue-pencil/SKILL.md",
+    "source_url": "https://github.com/danjdewhurst/blue-pencil/blob/main/skills/blue-pencil/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/danjdewhurst/blue-pencil/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/blue-pencil\ngit clone --depth 1 https://github.com/danjdewhurst/blue-pencil.git /tmp/blue-pencil\ncp -R /tmp/blue-pencil/skills/blue-pencil ~/.claude/skills/blue-pencil\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "LICENSE",
+      "SKILL.md",
+      "agents/",
+      "assets/",
+      "references/",
+      "scripts/"
+    ],
+    "install_command": "npx skills add https://github.com/danjdewhurst/blue-pencil/tree/main/skills/blue-pencil",
+    "updated": "2026-12-13T12:02:16Z",
+    "added": "2026-12-20",
+    "logo_source": "https://github.com/danjdewhurst.png?size=128"
+  },
+  {
+    "slug": "my-secure-by-design",
+    "name": "My Secure by Design",
+    "group": "development",
+    "summary_en": "Draft a Secure by Design assessment from a solution design, with named fallback standards.",
+    "summary_zh": "根据方案设计起草 Secure by Design 评估；缺少参考文件时使用点名的后备标准。",
+    "author": "JQiT",
+    "repo": "https://github.com/jqit-pty-ltd/my-secure-by-design",
+    "path": "SKILL.md",
+    "source_url": "https://github.com/jqit-pty-ltd/my-secure-by-design/blob/main/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/jqit-pty-ltd/my-secure-by-design/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/my-secure-by-design\ngit clone --depth 1 https://github.com/jqit-pty-ltd/my-secure-by-design.git /tmp/my-secure-by-design-src\ncp -R /tmp/my-secure-by-design-src/SKILL.md /tmp/my-secure-by-design-src/references /tmp/my-secure-by-design-src/scripts /tmp/my-secure-by-design-src/packs /tmp/my-secure-by-design-src/agents /tmp/my-secure-by-design-src/page ~/.claude/skills/my-secure-by-design\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md",
+      "references/",
+      "scripts/",
+      "packs/",
+      "agents/",
+      "page/"
+    ],
+    "install_command": "npx skills add https://github.com/jqit-pty-ltd/my-secure-by-design",
+    "updated": "2026-12-13T06:42:45Z",
+    "added": "2026-12-20",
+    "logo_source": "https://github.com/jqit-pty-ltd.png?size=128"
   }
 ]

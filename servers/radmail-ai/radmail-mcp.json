@@ -2,6 +2,7 @@
   "name": "radmail-mcp",
   "repo": "https://github.com/radmail-ai/radmail-mcp",
   "summary_en": "Manage email OS for agents - real-inbox search, triage, commitments, and a verifiable BEC hard-stop.",
+  "description_en": "The listing points at https://github.com/radmail-ai/radmail-mcp. GitHub returns 404 for that repository. The npm package radmail-mcp and registry name ai.radmail/radmail-mcp still resolve. This listing is deprecated because the public source is gone.",
   "categories": [
     "productivity"
   ],
@@ -18,7 +19,7 @@
     ]
   },
   "thin": true,
-  "status": "active",
+  "status": "deprecated",
   "added": "2026-12-15",
   "registry_name": "ai.radmail/radmail-mcp"
 }

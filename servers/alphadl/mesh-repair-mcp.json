@@ -1,0 +1,166 @@
+{
+  "name": "Mesh Repair MCP",
+  "name_zh": "Mesh Repair MCP",
+  "repo": "https://github.com/alphadl/mesh-repair-mcp",
+  "summary_en": "Check CAD STL exports, preview mesh repairs on a copy, and verify the saved file before delivery.",
+  "summary_zh": "检查 CAD 导出的 STL，在副本上预览网格修复，并在交付前核验保存的文件。",
+  "description_en": "The README starts a CAD-oriented stdio server with uvx mesh-repair-mcp and --cad plus a workspace path. Python 3.10 or newer is required. uvx needs uv on PATH. The CAD tools named in the README are mesh_check, mesh_fix, mesh_compare, and mesh_deliver. The full server exposes 46 tools by default; mesh_build_from_code is a 47th tool that runs only when code execution is enabled. STL checks need no Blender or API key. Blender sessions are optional for caps, seams, and scene edits. Registry name io.github.alphadl/mesh-repair-mcp. JustMCP has not run this server.",
+  "description_zh": "README 用 uvx mesh-repair-mcp 加上 --cad 和工作区路径启动面向 CAD 的 stdio 服务器。需要 Python 3.10 或更新版本。uvx 需要 PATH 上有 uv。README 点名的 CAD 工具是 mesh_check、mesh_fix、mesh_compare 和 mesh_deliver。完整服务器默认提供 46 个工具；第 47 个 mesh_build_from_code 仅在启用代码执行时运行。STL 检查不需要 Blender 或 API 密钥。补洞、缝合和场景编辑可选 Blender 会话。注册名是 io.github.alphadl/mesh-repair-mcp。本目录没有运行过这个服务器。",
+  "categories": [
+    "developer-tools",
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "check a CAD STL export",
+    "repair a triangle mesh",
+    "compare mesh revisions"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "mesh-repair-mcp",
+    "command": "uvx",
+    "args": [
+      "mesh-repair-mcp@0.3.1",
+      "--cad",
+      "--workspace",
+      "~/.mesh-repair-workspace"
+    ]
+  },
+  "tools": [
+    {
+      "name": "mesh_check",
+      "description": "Check an exported STL against acceptance rules such as hole spacing. The README example leaves the file unchanged.",
+      "description_zh": "按孔距等验收规则检查导出的 STL。README 示例不会改动原文件。"
+    },
+    {
+      "name": "mesh_fix",
+      "description": "Attempt cleanup and orientation on a copy and return a candidate branch with its own verdict.",
+      "description_zh": "在副本上尝试清理和定向，并返回带独立判定的候选分支。"
+    },
+    {
+      "name": "mesh_compare",
+      "description": "Compare two mesh sessions or revisions.",
+      "description_zh": "比较两个网格会话或修订。"
+    },
+    {
+      "name": "mesh_deliver",
+      "description": "Export a reviewed version to a fresh STL path and read the decoded fingerprint.",
+      "description_zh": "把已审阅版本导出到新的 STL 路径，并读取解码后的指纹。"
+    },
+    {
+      "name": "mesh_open",
+      "description": "Open a local mesh file and return a session ID at revision 0.",
+      "description_zh": "打开本地网格文件，并返回修订 0 的会话 ID。"
+    },
+    {
+      "name": "mesh_inspect",
+      "description": "Inspect a session for defects such as duplicate triangles and non-manifold edges.",
+      "description_zh": "检查会话中的缺陷，例如重复三角面和非流形边。"
+    },
+    {
+      "name": "mesh_propose",
+      "description": "Preview an edit such as clean without changing the committed revision.",
+      "description_zh": "预览 clean 等编辑，不改动已提交的修订。"
+    },
+    {
+      "name": "mesh_accept",
+      "description": "Accept a pending proposal and advance the revision.",
+      "description_zh": "接受待处理提案并推进修订。"
+    },
+    {
+      "name": "mesh_reject",
+      "description": "Reject a pending proposal and keep the current revision.",
+      "description_zh": "拒绝待处理提案，并保留当前修订。"
+    },
+    {
+      "name": "mesh_undo",
+      "description": "Undo the last accepted edit and restore the previous geometry.",
+      "description_zh": "撤销上一次已接受的编辑，并恢复先前几何。"
+    },
+    {
+      "name": "mesh_file_inspect",
+      "description": "Inspect a mesh file without opening a long-lived session.",
+      "description_zh": "在不打开长期会话的情况下检查网格文件。"
+    },
+    {
+      "name": "mesh_repair",
+      "description": "Run a one-shot repair such as cleanup and write an output file.",
+      "description_zh": "执行一次性修复，例如清理，并写出输出文件。"
+    },
+    {
+      "name": "mesh_session_open",
+      "description": "Open a repair session, including for a solid STL workflow.",
+      "description_zh": "打开修复会话，也可用于实体 STL 流程。"
+    },
+    {
+      "name": "mesh_apply",
+      "description": "Apply a geometry operation such as fill_holes on a session branch.",
+      "description_zh": "在会话分支上执行 fill_holes 等几何操作。"
+    },
+    {
+      "name": "mesh_verify",
+      "description": "Verify a candidate against options such as require_closed, expected_components, and expected_genus.",
+      "description_zh": "按 require_closed、expected_components、expected_genus 等选项核验候选网格。"
+    },
+    {
+      "name": "mesh_session_export",
+      "description": "Export a reviewed session revision. STL export reloads the staged file and rechecks geometry.",
+      "description_zh": "导出会话中已审阅的修订。STL 导出会重新加载暂存文件并再次检查几何。"
+    },
+    {
+      "name": "blender_open",
+      "description": "Open a saved Blender scene object into a preview session.",
+      "description_zh": "把已保存的 Blender 场景对象打开到预览会话。"
+    },
+    {
+      "name": "mesh_build_from_code",
+      "description": "Run trusted Blender Python. The README says this tool registers only when --allow-code-execution is set.",
+      "description_zh": "运行受信任的 Blender Python。README 说只有设置 --allow-code-execution 时才会注册这个工具。"
+    }
+  ],
+  "example_prompts": [
+    "Resolve plate-demo/offset.stl and plate-demo/plate.json to absolute paths, pass the JSON as acceptance to mesh_check, and report the actual spacing.",
+    "Inspect this STL and say whether it is ready, failed, or needs review.",
+    "Preview a cleanup on a copy, then compare the candidate with the original."
+  ],
+  "example_prompts_zh": [
+    "把 plate-demo/offset.stl 和 plate-demo/plate.json 解析成绝对路径，把 JSON 作为 acceptance 传给 mesh_check，并报告实际孔距。",
+    "检查这个 STL，说明结果是 ready、failed 还是 needs_review。",
+    "在副本上预览一次清理，再把候选结果和原件对比。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "CAD --cad mode exposes four tools; the full server exposes more.",
+    "The first bore check covers straight circular through-holes along Z on a single flat plate."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "CAD 的 --cad 模式只开放四个工具；完整服务器会开放更多。",
+    "第一种孔检查覆盖单块平板上沿 Z 轴的竖直圆通孔。"
+  ],
+  "faq": [
+    {
+      "q": "How does the CAD server start?",
+      "a": "uvx mesh-repair-mcp@0.3.1 --cad --workspace ~/.mesh-repair-workspace. uv must be on PATH.",
+      "q_zh": "CAD 服务器怎么启动？",
+      "a_zh": "uvx mesh-repair-mcp@0.3.1 --cad --workspace ~/.mesh-repair-workspace。PATH 上需要有 uv。"
+    },
+    {
+      "q": "Does an STL check need Blender?",
+      "a": "No. The README says STL checks need no Blender or API key. Blender is for scene and advanced mesh edits.",
+      "q_zh": "检查 STL 需要 Blender 吗？",
+      "a_zh": "不需要。README 说 STL 检查不需要 Blender 或 API 密钥。Blender 用于场景和高级网格编辑。"
+    },
+    {
+      "q": "Does mesh_check change the file?",
+      "a": "The README CAD example says the checker leaves CAD files unchanged and reports the measured spacing.",
+      "q_zh": "mesh_check 会改文件吗？",
+      "a_zh": "README 的 CAD 示例说检查器不改 CAD 文件，只报告测到的间距。"
+    }
+  ],
+  "license": "MIT",
+  "registry_name": "io.github.alphadl/mesh-repair-mcp",
+  "docs_url": "https://github.com/alphadl/mesh-repair-mcp",
+  "status": "active",
+  "added": "2026-12-20"
+}

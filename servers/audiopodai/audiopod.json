@@ -1,0 +1,158 @@
+{
+  "name": "AudioPod AI",
+  "name_zh": "AudioPod AI",
+  "repo": "https://github.com/AudiopodAI/audiopod-mcp",
+  "summary_en": "Transcribe audio, split stems, and generate speech or music through the hosted AudioPod MCP endpoint.",
+  "summary_zh": "通过托管的 AudioPod MCP 端点转写音频、分离音轨，并生成语音或音乐。",
+  "description_en": "The README points clients at the remote Streamable HTTP endpoint in install.url. The full endpoint lists 18 tools, including transcription, stem split, denoise, speaker split, MIDI, conversion, speech, voice clone, and music. Long-running tools return a job_id; check_job_status polls the result. Auth is OAuth 2.1 on first use, or an X-API-Key header for headless clients. A smaller core endpoint is listed separately as a thin page. Registry name ai.audiopod/audiopod. JustMCP has not run this server.",
+  "description_zh": "README 让客户端连接 install.url 中的远程 Streamable HTTP 端点。完整端点列出 18 个工具，包括转写、分轨、降噪、说话人分离、MIDI、格式转换、语音、声音克隆和音乐。耗时工具会返回 job_id，再用 check_job_status 查询结果。首次使用走 OAuth 2.1；无界面客户端可改用 X-API-Key 请求头。更小的 core 端点仍作为未完成页单独列出。注册名是 ai.audiopod/audiopod。本目录没有运行过这个服务器。",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "transcribe audio",
+    "split audio stems",
+    "generate speech"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.audiopod.ai"
+  },
+  "tools": [
+    {
+      "name": "transcribe_audio",
+      "description": "Transcribe with word-level timestamps, speaker labels, and SRT/VTT subtitles.",
+      "description_zh": "转写音频，带词级时间戳、说话人标签和 SRT/VTT 字幕。"
+    },
+    {
+      "name": "separate_stems",
+      "description": "Split a track into stems such as vocals, drums, and bass. Two-stem mode is karaoke.",
+      "description_zh": "把音轨拆成人声、鼓、贝斯等分轨。两轨模式即卡拉 OK。"
+    },
+    {
+      "name": "denoise_audio",
+      "description": "Remove background noise while preserving voice character.",
+      "description_zh": "去掉背景噪声，同时保留人声特征。"
+    },
+    {
+      "name": "separate_speakers",
+      "description": "Put each speaker on their own track.",
+      "description_zh": "把每位说话人放到单独音轨。"
+    },
+    {
+      "name": "convert_media",
+      "description": "Convert audio or video formats such as mp3, wav, flac, ogg, m4a, mp4, and mov.",
+      "description_zh": "转换 mp3、wav、flac、ogg、m4a、mp4、mov 等音视频格式。"
+    },
+    {
+      "name": "audio_to_midi",
+      "description": "Convert a recording to MIDI.",
+      "description_zh": "把录音转成 MIDI。"
+    },
+    {
+      "name": "check_job_status",
+      "description": "Poll the status or result of a long-running job. The README says this call is free.",
+      "description_zh": "查询耗时任务的状态或结果。README 说这次调用免费。"
+    },
+    {
+      "name": "get_account",
+      "description": "Check the account and remaining credits.",
+      "description_zh": "查看账户和剩余额度。"
+    },
+    {
+      "name": "get_profile",
+      "description": "Identify the connected account.",
+      "description_zh": "识别当前连接的账户。"
+    },
+    {
+      "name": "text_to_speech",
+      "description": "Generate speech. The README lists 200+ languages, 500+ voices, and custom clones.",
+      "description_zh": "生成语音。README 列出 200 多种语言、500 多种声音和自定义克隆。"
+    },
+    {
+      "name": "clone_voice",
+      "description": "Clone a voice from a 5-30 second reference clip, with consent.",
+      "description_zh": "在获得同意后，用 5 到 30 秒参考片段克隆声音。"
+    },
+    {
+      "name": "change_voice",
+      "description": "Convert a recording to a different target voice.",
+      "description_zh": "把录音转换成另一种目标声音。"
+    },
+    {
+      "name": "generate_music",
+      "description": "Generate songs, instrumentals, rap, or vocal stems from a text prompt.",
+      "description_zh": "根据文本提示生成歌曲、纯音乐、说唱或人声分轨。"
+    },
+    {
+      "name": "compose_music",
+      "description": "Compose a song score.",
+      "description_zh": "编写歌曲乐谱。"
+    },
+    {
+      "name": "revise_music_score",
+      "description": "Revise a song score.",
+      "description_zh": "修改歌曲乐谱。"
+    },
+    {
+      "name": "record_music_score",
+      "description": "Record a song score to audio.",
+      "description_zh": "把歌曲乐谱录成音频。"
+    },
+    {
+      "name": "get_music_score",
+      "description": "Read a song score.",
+      "description_zh": "读取歌曲乐谱。"
+    },
+    {
+      "name": "edit_music_score",
+      "description": "Deprecated alias of revise_music_score.",
+      "description_zh": "revise_music_score 的已弃用别名。"
+    }
+  ],
+  "example_prompts": [
+    "Transcribe this interview and return speaker labels.",
+    "Split this song into vocals and accompaniment.",
+    "Read this paragraph aloud in a calm voice."
+  ],
+  "example_prompts_zh": [
+    "转写这段访谈，并返回说话人标签。",
+    "把这首歌拆成人声和伴奏。",
+    "用平静的声音朗读这段话。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "Long-running tools return a job_id that must be polled with check_job_status.",
+    "Voice cloning requires consent and a short reference clip."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "耗时工具会返回 job_id，需要用 check_job_status 查询。",
+    "声音克隆需要同意，并提供一段短参考音频。"
+  ],
+  "faq": [
+    {
+      "q": "How does a client connect?",
+      "a": "Add the install URL on this page as a remote Streamable HTTP server. Claude Code can add that same URL with the http transport.",
+      "q_zh": "客户端怎么连接？",
+      "a_zh": "把本页的安装 URL 加成远程 Streamable HTTP 服务器。Claude Code 可用 http 传输添加同一个 URL。"
+    },
+    {
+      "q": "How does authentication work?",
+      "a": "The README says the client opens an OAuth 2.1 sign-in window on first use. Headless clients can send X-API-Key instead.",
+      "q_zh": "认证怎么做？",
+      "a_zh": "README 说客户端首次使用会打开 OAuth 2.1 登录窗口。无界面客户端可改发 X-API-Key。"
+    },
+    {
+      "q": "What is the core endpoint?",
+      "a": "The core endpoint exposes 9 tools that work on audio you already have and do not create new audio. This page lists the full endpoint.",
+      "q_zh": "core 端点是什么？",
+      "a_zh": "core 端点提供 9 个处理已有音频、不生成新音频的工具。本页收录的是完整端点。"
+    }
+  ],
+  "license": "MIT",
+  "registry_name": "ai.audiopod/audiopod",
+  "docs_url": "https://docs.audiopod.ai/agents",
+  "status": "active",
+  "added": "2026-10-14"
+}

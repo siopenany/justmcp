@@ -1,0 +1,138 @@
+{
+  "name": "ChainHilt Wallet",
+  "name_zh": "ChainHilt 钱包",
+  "repo": "https://github.com/bancorprotocol/chainhilt-wallet",
+  "summary_en": "Sign ChainHilt API actions, pay per call in USDC, and check wallet status from an MCP client.",
+  "summary_zh": "让 MCP 客户端签署 ChainHilt API 操作、按次用 USDC 付款，并查看钱包状态。",
+  "description_en": "The registry starts the stdio server with npx -y chainhilt mcp. The README setup path is npx -y chainhilt@latest init, then wallet setup. Tools named in the README are mcp_status, wallet_setup, wallet_balance, get_chain_info, describe_api, call_api, authorize_request, and process_action. The private key stays in the OS keychain; no MCP tool returns the key except a new key's one-time backup on the local setup page. call_api pays x402 charges from the same wallet, with a default limit of 0.05 USDC per call. Node.js 22.19.0 or newer is required. Registry name ai.chainhilt/wallet. JustMCP has not run this server.",
+  "description_zh": "注册表用 npx -y chainhilt mcp 启动 stdio 服务器。README 的设置路径是 npx -y chainhilt@latest init，然后做 wallet setup。README 点名的工具是 mcp_status、wallet_setup、wallet_balance、get_chain_info、describe_api、call_api、authorize_request 和 process_action。私钥留在操作系统钥匙串里；除本地设置页上新密钥的一次性备份外，MCP 工具不会返回私钥。call_api 用同一钱包支付 x402 费用，默认每次上限 0.05 USDC。需要 Node.js 22.19.0 或更新版本。注册名是 ai.chainhilt/wallet。本目录没有运行过这个服务器。",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "sign a wallet action",
+    "pay an API call",
+    "check a wallet balance"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "chainhilt",
+    "command": "npx",
+    "args": [
+      "-y",
+      "chainhilt",
+      "mcp"
+    ],
+    "env": [
+      {
+        "name": "PAYMENT_LIMIT_PER_CALL_USDC",
+        "default": "0.05",
+        "description": "Per-call USDC payment limit. The README default is 0.05. Set 0 to turn payments off."
+      },
+      {
+        "name": "CHAINHILT_HOME",
+        "description": "Wallet directory. The README default is the .chainhilt folder in the user home directory."
+      },
+      {
+        "name": "CHAINHILT_KEY_STORAGE",
+        "description": "Set file to keep the key in a user-only file when no OS keychain is available."
+      },
+      {
+        "name": "API_BASE_URL",
+        "description": "ChainHilt API URL. A non-local URL must use HTTPS."
+      },
+      {
+        "name": "WALLET_PRIVATE_KEY",
+        "secret": true,
+        "description": "Optional wallet key. The README warns when this is set; prefer wallet setup and the OS keychain."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "mcp_status",
+      "description": "Report configuration, wallet address, key storage, and payment limit. Works without a wallet.",
+      "description_zh": "报告配置、钱包地址、密钥存储和付款上限。没有钱包时也能用。"
+    },
+    {
+      "name": "wallet_setup",
+      "description": "Open the private setup and receive page. Never takes or returns keys.",
+      "description_zh": "打开本地的设置和收款页。不会接收或返回密钥。"
+    },
+    {
+      "name": "wallet_balance",
+      "description": "Read a native or ERC-20 balance for the wallet or another address.",
+      "description_zh": "读取钱包或其他地址的原生币或 ERC-20 余额。"
+    },
+    {
+      "name": "get_chain_info",
+      "description": "List supported chains and tokens.",
+      "description_zh": "列出支持的链和代币。"
+    },
+    {
+      "name": "describe_api",
+      "description": "Return API routes and prices, one route's schemas, or the usage guide. Free and needs no wallet.",
+      "description_zh": "返回 API 路由和价格、单条路由的结构，或使用说明。免费且不需要钱包。"
+    },
+    {
+      "name": "call_api",
+      "description": "Send an API request under this wallet's authorization and pay its x402 charge.",
+      "description_zh": "以该钱包的授权发送 API 请求，并支付其 x402 费用。"
+    },
+    {
+      "name": "authorize_request",
+      "description": "Authorize the exact method, URL, and JSON body of a request another x402 client will send.",
+      "description_zh": "授权另一 x402 客户端将要发送的请求方法、URL 和 JSON 正文。"
+    },
+    {
+      "name": "process_action",
+      "description": "Execute the verified actions an authorized request returned.",
+      "description_zh": "执行已授权请求返回的、经过核验的操作。"
+    }
+  ],
+  "example_prompts": [
+    "Check wallet status and tell me whether a wallet is already set up.",
+    "Show the supported chains and the current USDC payment limit.",
+    "Describe the API routes and prices before calling a paid endpoint."
+  ],
+  "example_prompts_zh": [
+    "检查钱包状态，告诉我是否已经完成设置。",
+    "列出支持的链，以及当前的 USDC 付款上限。",
+    "在调用付费接口前，先说明 API 路由和价格。"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "Never paste a private key into chat. Setup happens on a local page.",
+    "Authorization and execution state lives in the MCP process and is lost after a restart."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "不要把私钥贴进聊天。设置在本地页面完成。",
+    "授权和执行状态保存在 MCP 进程里，重启后会丢失。"
+  ],
+  "faq": [
+    {
+      "q": "How does the MCP server start?",
+      "a": "The registry package starts stdio with npx -y chainhilt mcp. The README also documents npx -y chainhilt@latest init to register the server with detected clients.",
+      "q_zh": "MCP 服务器怎么启动？",
+      "a_zh": "注册表软件包用 npx -y chainhilt mcp 启动 stdio。README 还写了用 npx -y chainhilt@latest init 把服务器登记到检测到的客户端。"
+    },
+    {
+      "q": "Where is the private key stored?",
+      "a": "The README says the key stays in the OS keychain. Headless machines without a keychain can fall back to a user-only file.",
+      "q_zh": "私钥存在哪里？",
+      "a_zh": "README 说私钥留在操作系统钥匙串。没有钥匙串的无界面机器可以退回到仅当前用户可读的文件。"
+    },
+    {
+      "q": "How are API calls paid?",
+      "a": "call_api pays x402 charges in USDC on Base from the same wallet. The README default limit is 0.05 USDC per call.",
+      "q_zh": "API 调用怎么付款？",
+      "a_zh": "call_api 用同一钱包在 Base 上以 USDC 支付 x402 费用。README 的默认上限是每次 0.05 USDC。"
+    }
+  ],
+  "license": "Apache-2.0",
+  "registry_name": "ai.chainhilt/wallet",
+  "docs_url": "https://github.com/bancorprotocol/chainhilt-wallet",
+  "status": "active",
+  "added": "2026-12-08"
+}
