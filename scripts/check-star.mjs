@@ -4,7 +4,7 @@
  * Bots, maintainers, and pull requests that are not from a fork are skipped.
  * Rate limits, API errors, and incomplete star lists fail after retries.
  *
- *   PR_AUTHOR, PR_AUTHOR_TYPE, PR_IS_FORK, PR_HEAD_REPO, GITHUB_TOKEN
+ *   PR_AUTHOR, PR_AUTHOR_TYPE, PR_IS_FORK, PR_HEAD_REPO, PR_CREATED_AT, GITHUB_TOKEN
  */
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -12,13 +12,21 @@ import { pathToFileURL } from "node:url";
 export const REPO = "siopenany/justmcp";
 export const PAGE_CAP = 30;
 export const ATTEMPTS = 3;
+export const STAR_RULE_EFFECTIVE_AT = "2026-12-21T00:40:00Z";
 
-export function skipReason({ author = "", authorType = "", isFork = "", headRepo = "" }) {
+export function openedBeforeStarRule(createdAt = "") {
+  const created = Date.parse(createdAt);
+  const cutoff = Date.parse(STAR_RULE_EFFECTIVE_AT);
+  return Number.isFinite(created) && created < cutoff;
+}
+
+export function skipReason({ author = "", authorType = "", isFork = "", headRepo = "", createdAt = "" }) {
   const login = author.toLowerCase();
   if (authorType === "Bot" || login.endsWith("[bot]")) return "bot";
   if (login === "siopenany") return "maintainer";
   if (String(headRepo).toLowerCase() === REPO || String(isFork) === "false") return "maintainer-branch";
   if (String(isFork) !== "true") return "unknown-fork";
+  if (openedBeforeStarRule(createdAt)) return "opened before the star rule took effect";
   return "";
 }
 
@@ -118,6 +126,7 @@ export async function main(env = process.env, fetchImpl = fetch, sleep = default
     authorType: env.PR_AUTHOR_TYPE || "",
     isFork: env.PR_IS_FORK || "",
     headRepo: env.PR_HEAD_REPO || "",
+    createdAt: env.PR_CREATED_AT || "",
   });
   if (reason) {
     note(`Star check skipped (${reason}).`);

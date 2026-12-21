@@ -32,6 +32,7 @@ jobs:
           PR_AUTHOR_TYPE: ${{ github.event.pull_request.user.type }}
           PR_IS_FORK: ${{ github.event.pull_request.head.repo.fork }}
           PR_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          PR_CREATED_AT: ${{ github.event.pull_request.created_at }}
         run: |
           BASE_REF="origin/${{ github.base_ref }}"
           if git cat-file -e "${BASE_REF}:scripts/check-star.mjs" 2>/dev/null; then
