@@ -1,0 +1,20 @@
+{
+  "name": "Miak",
+  "repo": "https://github.com/miak-ai/miak",
+  "summary_en": "GPU compute for AI agents, with a public receipt for every job. Built on Hedera.",
+  "description_en": "GPU compute for AI agents, with a public receipt for every job. Built on Hedera.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "Run GPU compute jobs",
+    "Verify public job receipts"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://miak.ai/mcp"
+  },
+  "docs_url": "https://miak.ai",
+  "status": "active",
+  "added": "2026-12-19"
+}
