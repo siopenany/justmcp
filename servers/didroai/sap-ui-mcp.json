@@ -1,0 +1,96 @@
+{
+  "name": "SAP UI MCP",
+  "repo": "https://github.com/DidroAI/sap-ui-mcp",
+  "summary_en": "Read an SAP GUI, Web GUI, or Fiori screen and act on its named controls.",
+  "description_en": "The README starts the stdio server with npx -y sap-ui-automation after Node.js 22 or later is installed. Setup can use the SAP UI MCP Chrome extension, or the server can open its own Chrome window. Tools listed by default are sap_sessions, sap_use, sap_look, sap_act, and sap_screenshot. Record and workflow tools appear only when SAP_RECORD_TOOLS or SAP_CODE_TOOLS is on. SAP_WRITE=off makes the server read-only. SAP GUI for Java is not supported. JustMCP has not run this server.",
+  "categories": [
+    "browser-automation",
+    "developer-tools"
+  ],
+  "tasks": [
+    "read an SAP screen",
+    "act on an SAP control",
+    "list open SAP sessions"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "sap-ui-automation",
+    "command": "npx",
+    "args": [
+      "-y",
+      "sap-ui-automation"
+    ],
+    "env": [
+      {
+        "name": "SAP_BROWSER",
+        "description": "Set to extension to use the person's Chrome with the SAP UI MCP extension."
+      },
+      {
+        "name": "SAP_WRITE",
+        "description": "Set to off to make the server read-only."
+      },
+      {
+        "name": "SAP_RECORD_TOOLS",
+        "description": "Set to on to list the record, replay, and history tools."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "sap_sessions",
+      "description": "List the SAP sessions open on this machine."
+    },
+    {
+      "name": "sap_use",
+      "description": "Make one SAP session the active session."
+    },
+    {
+      "name": "sap_look",
+      "description": "Return the current SAP screen as text, with ids, labels, and values."
+    },
+    {
+      "name": "sap_act",
+      "description": "Run one SAP action, or several actions, then return the new screen."
+    },
+    {
+      "name": "sap_screenshot",
+      "description": "Return a PNG of the SAP window or tab."
+    },
+    {
+      "name": "sap_record",
+      "description": "Record the run as a test. Listed when SAP_RECORD_TOOLS is on."
+    },
+    {
+      "name": "sap_replay",
+      "description": "Replay a recorded test with no model. Listed when SAP_RECORD_TOOLS is on."
+    }
+  ],
+  "example_prompts": [
+    "Look at my SAP screen and tell me which fields are required.",
+    "Display a sales order in VA03 with writes off."
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The README says SAP GUI for Java, Firefox, and Safari are not supported.",
+    "The agent never receives an SAP password. Logon stays in the browser or the OS keychain.",
+    "Record and workflow tools stay unlisted until their environment flags are turned on."
+  ],
+  "faq": [
+    {
+      "q": "How does an MCP client start SAP UI MCP?",
+      "a": "The README runs npx -y sap-ui-automation as a stdio server after Node.js 22 or later is installed."
+    },
+    {
+      "q": "Which SAP surfaces can it read?",
+      "a": "The README lists Web GUI, Fiori, Web Dynpro, and SAP GUI for Windows. SAP GUI for Java is not supported."
+    },
+    {
+      "q": "Can writes be turned off?",
+      "a": "Yes. SAP_WRITE=off makes the server read-only."
+    }
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/DidroAI/sap-ui-mcp",
+  "status": "active",
+  "added": "2026-12-21"
+}

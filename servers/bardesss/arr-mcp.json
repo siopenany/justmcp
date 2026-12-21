@@ -1,0 +1,94 @@
+{
+  "name": "arr-mcp",
+  "repo": "https://github.com/bardesss/arr-mcp",
+  "summary_en": "Diagnose a self-hosted media stack and read queues, libraries, and indexer health.",
+  "description_en": "The README runs the Docker image ghcr.io/bardesss/arr-mcp, then points an MCP client at the local /mcp path with a token created on the Access page. A client that launches child processes can also run the same server over stdio with --stdio; that connection is read-only. The tools document lists 44 tools, including diagnose_media, get_queue, get_library, get_stack_health, search_media, and get_indexers. Writes stay off until they are enabled per service, and each write is previewed before it is confirmed. Node 24 or newer is required to run from source. JustMCP has not run this server.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "diagnose a media title",
+    "read the download queue",
+    "check indexer health"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "docker": "ghcr.io/bardesss/arr-mcp",
+    "command": "docker",
+    "args": [
+      "run",
+      "-i",
+      "--rm",
+      "-p",
+      "6060:6060",
+      "-v",
+      "./config:/config",
+      "ghcr.io/bardesss/arr-mcp:latest"
+    ]
+  },
+  "tools": [
+    {
+      "name": "diagnose_media",
+      "description": "Walk the request, download, import, and scan chain for one title."
+    },
+    {
+      "name": "get_stack_health",
+      "description": "Report service health, disk, and scan problems across the stack."
+    },
+    {
+      "name": "search_media",
+      "description": "Search what the library has and what can be added."
+    },
+    {
+      "name": "get_library",
+      "description": "List library items joined across the configured media services."
+    },
+    {
+      "name": "get_queue",
+      "description": "Show downloads across the arr queues and download clients."
+    },
+    {
+      "name": "get_calendar",
+      "description": "Show titles that are due and titles that just aired."
+    },
+    {
+      "name": "get_indexers",
+      "description": "Show indexer health and recent rejections."
+    },
+    {
+      "name": "get_history",
+      "description": "Show grab, import, fail, and delete history for the stack."
+    }
+  ],
+  "example_prompts": [
+    "What's downloading right now, and is anything stuck?",
+    "What aired this week that I haven't watched?",
+    "Which of my indexers are failing, and what did they say?",
+    "Why isn't the film I requested on Tuesday showing up in Jellyfin?"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The README says arr-mcp is not designed to be exposed to the internet.",
+    "Writes stay off until they are enabled per service.",
+    "stdio mode is read-only. Writes need the /mcp endpoint and a token."
+  ],
+  "faq": [
+    {
+      "q": "How does an MCP client connect to arr-mcp?",
+      "a": "The README starts the Docker image, then points the client at the local /mcp path with a token from the Access page."
+    },
+    {
+      "q": "Can a stdio client change the library?",
+      "a": "No. The README says the stdio connection is read-only, and writes need /mcp and a token."
+    },
+    {
+      "q": "What does diagnose_media answer?",
+      "a": "The README says it walks the chain from request through download and import, and names the first step that explains why a title is not playable."
+    }
+  ],
+  "license": "MIT",
+  "registry_name": "io.github.bardesss/arr-mcp",
+  "docs_url": "https://github.com/bardesss/arr-mcp",
+  "status": "active",
+  "added": "2026-12-21"
+}

@@ -1,8 +1,8 @@
 {
   "name": "Clockify MCP",
   "repo": "https://github.com/condensetech/clockify-mcp-server",
-  "summary_en": "List Clockify projects and write time entries in the account profile timezone.",
-  "description_en": "The README starts the server with npx -y @condensetech/clockify-mcp-server@1 and reads CLOCKIFY_API_KEY from the environment. The @1 pin follows the current 1.x release.",
+  "summary_en": "List Clockify projects, log time entries, and read this week's hours in the profile timezone.",
+  "description_en": "The README starts a local stdio server with npx -y @condensetech/clockify-mcp-server@latest and reads CLOCKIFY_API_KEY from the environment. Tools named in the README are list_projects, log_time, list_time_entries, update_time_entries, and delete_time_entries. Times such as 09:00 are read in the Clockify profile time zone and converted to UTC. CLOCKIFY_READ_ONLY=1 offers only the read-only list tools. Node 20 or later is required. JustMCP has not run this server.",
   "categories": [
     "productivity"
   ],
@@ -17,25 +17,75 @@
     "command": "npx",
     "args": [
       "-y",
-      "@condensetech/clockify-mcp-server@1"
+      "@condensetech/clockify-mcp-server@latest"
     ],
     "env": [
       {
         "name": "CLOCKIFY_API_KEY",
         "secret": true,
         "required": true,
-        "description": "Clockify API key for the account whose projects and time entries this server reads and writes."
+        "description": "Clockify API key from Preferences, Advanced, Manage API keys."
+      },
+      {
+        "name": "CLOCKIFY_API_BASE",
+        "description": "Optional regional API host, such as the EU, UK, US, or AU Clockify endpoint."
+      },
+      {
+        "name": "CLOCKIFY_READ_ONLY",
+        "description": "Set to 1 or true to offer only the read-only list tools."
       }
     ]
   },
+  "tools": [
+    {
+      "name": "list_projects",
+      "description": "Show active projects the account can log time to."
+    },
+    {
+      "name": "log_time",
+      "description": "Create time entries in bulk."
+    },
+    {
+      "name": "list_time_entries",
+      "description": "Show time entries between two dates."
+    },
+    {
+      "name": "update_time_entries",
+      "description": "Change existing time entries."
+    },
+    {
+      "name": "delete_time_entries",
+      "description": "Delete time entries. The README marks this tool destructive."
+    }
+  ],
   "example_prompts": [
     "list my clockify projects",
     "log 2 hours on a project today from 09:00 to 11:00, description test",
-    "show my clockify entries for this week"
+    "show my clockify entries for this week",
+    "delete that entry"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The server uses the Clockify workspace currently selected in the account.",
+    "A regional workspace needs CLOCKIFY_API_BASE, or every call returns 404.",
+    "Anything the API key can do, the tools can do, unless CLOCKIFY_READ_ONLY is set."
+  ],
+  "faq": [
+    {
+      "q": "How does an MCP client start Clockify MCP?",
+      "a": "The README registers npx -y @condensetech/clockify-mcp-server@latest and puts CLOCKIFY_API_KEY in the client env."
+    },
+    {
+      "q": "Which time zone do the tools use?",
+      "a": "The README says times are read in the Clockify profile time zone, then converted to UTC."
+    },
+    {
+      "q": "Can the agent be limited to reads?",
+      "a": "Yes. CLOCKIFY_READ_ONLY=1 offers only the read-only list tools."
+    }
   ],
   "license": "MIT",
   "docs_url": "https://github.com/condensetech/clockify-mcp-server",
-  "thin": true,
   "status": "active",
   "added": "2026-12-17"
 }

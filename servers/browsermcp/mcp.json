@@ -1,13 +1,15 @@
 {
-  "name": "Browsermcp",
+  "name": "Browser MCP",
   "repo": "https://github.com/BrowserMCP/mcp",
-  "summary_en": "Let an MCP client use the signed-in Chrome profile on this machine.",
-  "description_en": "Let an MCP client use the signed-in Chrome profile on this machine. The README starts it with npx and the package @browsermcp/mcp. This directory has not run the server.",
+  "summary_en": "Drive the signed-in Chrome profile on this computer through one browser tool.",
+  "description_en": "The README starts the MCP server with npx @browsermcp/mcp@latest. The packages/mcp README says the server exposes one browser tool and drives Chrome, Edge, or Brave through the Browser MCP extension. The first connection waits until the person clicks Allow in the extension popup and checks that the six-digit code matches. Node.js 20 or later is required for the published server. Firefox is not supported. JustMCP has not run this server.",
   "categories": [
     "browser-automation"
   ],
   "tasks": [
-    "browser automation"
+    "open a page in Chrome",
+    "use a signed-in browser profile",
+    "control browser tabs"
   ],
   "transport": "stdio",
   "install": {
@@ -15,12 +17,41 @@
     "command": "npx",
     "args": [
       "-y",
-      "@browsermcp/mcp"
+      "@browsermcp/mcp@latest"
     ]
   },
+  "tools": [
+    {
+      "name": "browser",
+      "description": "Drive the paired Chrome profile: open tabs, read pages, and send browser actions."
+    }
+  ],
+  "example_prompts": [
+    "Ask the agent to open a page.",
+    "Open a page in the signed-in Chrome profile and report the tab title."
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The Chrome, Edge, or Brave extension must be installed and allowed once per computer.",
+    "Firefox has no debugger API, so Browser MCP does not work there.",
+    "Incognito tabs stay closed unless Allow in Incognito is turned on for the extension."
+  ],
+  "faq": [
+    {
+      "q": "How does an MCP client start Browser MCP?",
+      "a": "The README runs npx @browsermcp/mcp@latest after the Browser MCP extension is installed."
+    },
+    {
+      "q": "Does the agent use a fresh browser profile?",
+      "a": "No. The README says it uses the signed-in Chrome profile on this computer, in tabs of its own."
+    },
+    {
+      "q": "What happens on the first connection?",
+      "a": "The extension popup asks the person to click Allow after checking that its six-digit code matches the one the AI app shows."
+    }
+  ],
+  "license": "Apache-2.0",
   "docs_url": "https://github.com/BrowserMCP/mcp",
-  "thin": true,
   "status": "active",
-  "added": "2026-12-16",
-  "license": "Apache-2.0"
+  "added": "2026-12-16"
 }
