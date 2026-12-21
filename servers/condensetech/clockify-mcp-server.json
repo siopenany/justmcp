@@ -1,8 +1,8 @@
 {
   "name": "Clockify MCP",
   "repo": "https://github.com/condensetech/clockify-mcp-server",
-  "summary_en": "List Clockify projects, log time entries, and review hours in the profile timezone.",
-  "description_en": "The README starts a local stdio server with npx -y @condensetech/clockify-mcp-server@latest and reads CLOCKIFY_API_KEY from the environment. Tools named in the README are list_projects, log_time, list_time_entries, update_time_entries, and delete_time_entries. Times use the Clockify profile time zone. CLOCKIFY_READ_ONLY=1 keeps the read tools. Regional workspaces need CLOCKIFY_API_BASE. Node 20 or later is required. JustMCP has not run this server.",
+  "summary_en": "List Clockify projects and write time entries in the account profile timezone.",
+  "description_en": "The README starts the server with npx -y @condensetech/clockify-mcp-server@1 and reads CLOCKIFY_API_KEY from the environment. The @1 pin follows the current 1.x release.",
   "categories": [
     "productivity"
   ],
@@ -17,7 +17,7 @@
     "command": "npx",
     "args": [
       "-y",
-      "@condensetech/clockify-mcp-server@latest"
+      "@condensetech/clockify-mcp-server@1"
     ],
     "env": [
       {
@@ -25,67 +25,17 @@
         "secret": true,
         "required": true,
         "description": "Clockify API key for the account whose projects and time entries this server reads and writes."
-      },
-      {
-        "name": "CLOCKIFY_API_BASE",
-        "description": "Optional regional API host, such as the EU, UK, US, or AU Clockify API base."
-      },
-      {
-        "name": "CLOCKIFY_READ_ONLY",
-        "description": "Set 1 or true to offer the read tools. Set 0 or false to offer every tool."
       }
     ]
   },
-  "tools": [
-    {
-      "name": "list_projects",
-      "description": "Show active projects that can receive time entries."
-    },
-    {
-      "name": "log_time",
-      "description": "Create time entries in bulk."
-    },
-    {
-      "name": "list_time_entries",
-      "description": "Show time entries between two dates."
-    },
-    {
-      "name": "update_time_entries",
-      "description": "Change existing time entries."
-    },
-    {
-      "name": "delete_time_entries",
-      "description": "Delete time entries. The README marks this tool as destructive."
-    }
-  ],
   "example_prompts": [
     "list my clockify projects",
     "log 2 hours on a project today from 09:00 to 11:00, description test",
-    "show my clockify entries for this week",
-    "delete that entry"
-  ],
-  "limits_en": [
-    "JustMCP has not run this server.",
-    "Times follow the Clockify profile time zone.",
-    "The server logs time to the active Clockify workspace.",
-    "CLOCKIFY_READ_ONLY=1 hides the write and delete tools."
-  ],
-  "faq": [
-    {
-      "q": "How does the server start?",
-      "a": "npx -y @condensetech/clockify-mcp-server@latest, with CLOCKIFY_API_KEY in the client environment."
-    },
-    {
-      "q": "Why did an entry land at the wrong hour?",
-      "a": "The README says times use the Clockify profile time zone. Check that preference if 09:00 does not match the UI."
-    },
-    {
-      "q": "What if every call returns 404?",
-      "a": "The workspace may be on a regional host. Set CLOCKIFY_API_BASE to that API base."
-    }
+    "show my clockify entries for this week"
   ],
   "license": "MIT",
   "docs_url": "https://github.com/condensetech/clockify-mcp-server",
+  "thin": true,
   "status": "active",
   "added": "2026-12-17"
 }
