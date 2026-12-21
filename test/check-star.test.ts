@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ATTEMPTS, PAGE_CAP, decideStars, main, pageHasRepo, readStars, skipReason } from "../scripts/check-star.mjs";
+import { ATTEMPTS, PAGE_CAP, STAR_RULE_EFFECTIVE_AT, decideStars, main, openedBeforeStarRule, pageHasRepo, readStars, skipReason } from "../scripts/check-star.mjs";
 
 const forkEnv = {
   PR_AUTHOR: "ada",
@@ -39,6 +39,34 @@ test("fork pull requests from other people are checked, maintainers and bots are
   assert.equal(skipReason({ author: "dependabot[bot]", authorType: "Bot", isFork: "true", headRepo: "x/y" }), "bot");
   assert.equal(skipReason({ author: "ada", authorType: "User", isFork: "false", headRepo: "siopenany/justmcp" }), "maintainer-branch");
   assert.equal(skipReason({ author: "ada", authorType: "User", isFork: "true", headRepo: "ada/justmcp" }), "");
+  assert.equal(
+    skipReason({
+      author: "ada",
+      authorType: "User",
+      isFork: "true",
+      headRepo: "ada/justmcp",
+      createdAt: "2026-12-21T00:39:59Z",
+    }),
+    "opened before the star rule took effect",
+  );
+  assert.equal(
+    skipReason({
+      author: "ada",
+      authorType: "User",
+      isFork: "true",
+      headRepo: "ada/justmcp",
+      createdAt: STAR_RULE_EFFECTIVE_AT,
+    }),
+    "",
+  );
+});
+
+test("pull requests opened before the star rule took effect are grandfathered", () => {
+  assert.equal(openedBeforeStarRule("2026-12-20T15:17:10Z"), true);
+  assert.equal(openedBeforeStarRule("2026-12-21T00:39:59Z"), true);
+  assert.equal(openedBeforeStarRule(STAR_RULE_EFFECTIVE_AT), false);
+  assert.equal(openedBeforeStarRule("2026-12-21T00:40:01Z"), false);
+  assert.equal(openedBeforeStarRule(""), false);
 });
 
 test("a public star is found only on a finished list", () => {
@@ -61,6 +89,28 @@ test("a missing public star fails with English and Chinese errors", async () => 
   assert.ok(logs.some((line) => line.includes("::error::") && line.includes("尚未") && line.includes("必须公开")));
   assert.ok(logs.some((line) => line.includes("re-run this check")));
   assert.equal(logs.some((line) => line.includes("optional")), false);
+});
+
+test("a fork pull request opened before the star rule is skipped and does not fail", async () => {
+  let called = 0;
+  const { logs, exitCode } = await withCapturedMain(
+    { ...forkEnv, PR_CREATED_AT: "2026-12-20T12:00:00Z" },
+    async () => {
+      called += 1;
+      return jsonResponse([{ full_name: "other/repo" }]);
+    },
+  );
+  assert.equal(called, 0);
+  assert.equal(exitCode, 0);
+  assert.ok(logs.some((line) => line.includes("Star check skipped (opened before the star rule took effect).")));
+});
+
+test("a fork pull request opened when the star rule took effect is still checked", async () => {
+  const { exitCode } = await withCapturedMain(
+    { ...forkEnv, PR_CREATED_AT: STAR_RULE_EFFECTIVE_AT },
+    async () => jsonResponse([{ full_name: "other/repo" }]),
+  );
+  assert.equal(exitCode, 1);
 });
 
 test("bots, the maintainer, and same-repo branches skip the star check", async () => {

@@ -24,4 +24,5 @@ jobs:
           PR_AUTHOR_TYPE: ${{ github.event.pull_request.user.type }}
           PR_IS_FORK: ${{ github.event.pull_request.head.repo.fork }}
           PR_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          PR_CREATED_AT: ${{ github.event.pull_request.created_at }}
         run: node scripts/check-star.mjs
