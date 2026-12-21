@@ -1,28 +1,109 @@
 {
-  "name": "ComfyUI",
+  "name": "ComfyUI MCP",
   "repo": "https://github.com/artokun/comfyui-mcp",
-  "summary_en": "Run ComfyUI workflows from an agent to generate images, video, or audio.",
-  "description_en": "This server drives a local ComfyUI install: run a workflow and generate images, video, or audio. JustMCP has not run this server.",
+  "summary_en": "Generate images, video, or audio by running ComfyUI workflows from an MCP client.",
+  "description_en": "The README starts the stdio server with npx -y comfyui-mcp. ComfyUI should already be running, or the server can target a remote COMFYUI_URL or Comfy Cloud with COMFYUI_API_KEY. Tools named in the README include generate_image, enqueue_workflow, queue, get_image, create_workflow, download_model, list_local_models, and get_system_stats. Node 22.14 or later on the 22 line, or Node 24 or later, is required. JustMCP has not run this server.",
   "categories": [
-    "media-food-hobby"
+    "media-food-hobby",
+    "developer-tools"
   ],
   "tasks": [
-    "run ComfyUI workflows",
-    "generate images"
+    "generate a ComfyUI image",
+    "run a ComfyUI workflow",
+    "download a generation model"
   ],
   "transport": "stdio",
   "install": {
-    "command": "npx",
     "npm": "comfyui-mcp",
+    "command": "npx",
     "args": [
       "-y",
       "comfyui-mcp"
+    ],
+    "env": [
+      {
+        "name": "COMFYUI_URL",
+        "description": "Full ComfyUI URL. Overrides host, port, and SSL detection."
+      },
+      {
+        "name": "COMFYUI_API_KEY",
+        "secret": true,
+        "description": "Comfy Cloud API key. When set, the server talks to Comfy Cloud."
+      },
+      {
+        "name": "CIVITAI_API_TOKEN",
+        "secret": true,
+        "description": "CivitAI API token used for model downloads."
+      }
     ]
   },
+  "tools": [
+    {
+      "name": "generate_image",
+      "description": "Generate an image, video, audio clip, upscale, or background removal from a prompt or staged asset."
+    },
+    {
+      "name": "enqueue_workflow",
+      "description": "Submit a workflow in API format and return a prompt id."
+    },
+    {
+      "name": "queue",
+      "description": "List, inspect, move, cancel, or clear jobs in the execution queue."
+    },
+    {
+      "name": "get_image",
+      "description": "View a generated asset, list outputs, or read asset metadata."
+    },
+    {
+      "name": "create_workflow",
+      "description": "Create, modify, or validate a workflow, or look up node types."
+    },
+    {
+      "name": "get_workflow",
+      "description": "List, read, analyze, or extract a saved workflow."
+    },
+    {
+      "name": "download_model",
+      "description": "Search for and download model weights, then track the transfer."
+    },
+    {
+      "name": "list_local_models",
+      "description": "List installed models and the folders ComfyUI searches."
+    },
+    {
+      "name": "get_system_stats",
+      "description": "Read GPU, VRAM, Python, and OS details, or fetch server logs."
+    },
+    {
+      "name": "clear_vram",
+      "description": "Unload cached models and free GPU memory."
+    }
+  ],
+  "example_prompts": [
+    "Generate an image of a sunset over mountains"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "A local ComfyUI install is the main target. Remote and cloud modes need their own URL or API key.",
+    "Cloud mode routes HTTP calls through Comfy Cloud. Local tools that need the machine throw CLOUD_UNSUPPORTED."
+  ],
+  "faq": [
+    {
+      "q": "How does the server start?",
+      "a": "npx -y comfyui-mcp. The README says there is no need to clone the repository for a normal install."
+    },
+    {
+      "q": "Does ComfyUI need to be running?",
+      "a": "Yes for a local or remote install. The server auto-detects a local ComfyUI port, or uses COMFYUI_URL."
+    },
+    {
+      "q": "Can it generate video or audio?",
+      "a": "The README lists generate_image actions for video and audio, using local models when those workflows are available."
+    }
+  ],
   "license": "MIT",
   "registry_name": "io.github.artokun/comfyui-mcp",
   "docs_url": "https://github.com/artokun/comfyui-mcp",
-  "thin": true,
   "status": "active",
   "added": "2026-12-16"
 }

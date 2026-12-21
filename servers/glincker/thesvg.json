@@ -1,0 +1,76 @@
+{
+  "name": "theSVG MCP",
+  "repo": "https://github.com/glincker/thesvg",
+  "subfolder": "packages/mcp",
+  "summary_en": "Search brand SVG icons, fetch markup, and return a CDN URL for a named logo.",
+  "description_en": "The MCP package README starts the stdio server with npx -y @thesvg/mcp-server. No API key is required. Tools named in that README are search_icons, get_icon, list_variants, get_icon_url, and list_categories. Each tool accepts kind brand or ui. get_icon fetches SVG markup from the jsDelivr CDN. Search and URL tools can run from the bundled registry. Node.js 18 or newer is required. JustMCP has not run this server.",
+  "categories": [
+    "developer-tools",
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "search a brand SVG icon",
+    "fetch SVG markup",
+    "get an icon CDN URL"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@thesvg/mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@thesvg/mcp-server"
+    ]
+  },
+  "tools": [
+    {
+      "name": "search_icons",
+      "description": "Fuzzy search icons by brand name or slug."
+    },
+    {
+      "name": "get_icon",
+      "description": "Fetch raw SVG markup and metadata for one icon variant."
+    },
+    {
+      "name": "list_variants",
+      "description": "List available variants for one icon."
+    },
+    {
+      "name": "get_icon_url",
+      "description": "Return a jsDelivr CDN URL for embedding, without fetching the SVG."
+    },
+    {
+      "name": "list_categories",
+      "description": "List icon categories with counts."
+    }
+  ],
+  "example_prompts": [
+    "Find the GitHub SVG icon and return its default markup.",
+    "Get a CDN URL for the Stripe logo.",
+    "List the variants available for the OpenAI icon."
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "get_icon needs network access to fetch SVG files from the CDN.",
+    "Brand logos remain the property of their owners and follow each brand's usage guidelines.",
+    "UI icons use a separate index that loads on the UI request."
+  ],
+  "faq": [
+    {
+      "q": "How does the server start?",
+      "a": "npx -y @thesvg/mcp-server. The README says no API key is required."
+    },
+    {
+      "q": "Does search need the network?",
+      "a": "The package README says the registry is bundled, so search and URL queries can run without a network request. get_icon fetches the SVG from the CDN."
+    },
+    {
+      "q": "Can it return UI icons as well as brand logos?",
+      "a": "Yes. Each tool accepts kind ui. UI get_icon calls can also take a look such as outline or fill."
+    }
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/glincker/thesvg",
+  "status": "active",
+  "added": "2026-12-21"
+}

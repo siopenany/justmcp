@@ -1,0 +1,117 @@
+{
+  "name": "UniFi Network MCP",
+  "repo": "https://github.com/sirkirby/unifi-mcp",
+  "subfolder": "apps/network",
+  "summary_en": "List UniFi clients and devices, inspect firewall rules, and preview network changes.",
+  "description_en": "The Network README starts the stdio server with uvx unifi-network-mcp or pip install unifi-network-mcp. It talks to a local UniFi Network console named in UNIFI_NETWORK_HOST, with a local admin username and password. Representative tools include unifi_list_clients, unifi_list_devices, unifi_list_firewall_policies, unifi_get_network_health, and unifi_get_traffic_flows. Mutations use a preview-then-confirm flow. Python 3.13 or newer is required. Registry name io.github.sirkirby/unifi-network-mcp. JustMCP has not run this server.",
+  "categories": [
+    "developer-tools",
+    "productivity"
+  ],
+  "tasks": [
+    "list UniFi clients",
+    "audit firewall rules",
+    "check network health"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "unifi-network-mcp",
+    "command": "uvx",
+    "args": [
+      "unifi-network-mcp"
+    ],
+    "env": [
+      {
+        "name": "UNIFI_NETWORK_HOST",
+        "required": true,
+        "description": "UniFi Network controller IP or hostname. UNIFI_HOST is the shared fallback."
+      },
+      {
+        "name": "UNIFI_NETWORK_USERNAME",
+        "required": true,
+        "description": "Local admin username for the Network console. A Ubiquiti SSO cloud account is not used."
+      },
+      {
+        "name": "UNIFI_NETWORK_PASSWORD",
+        "secret": true,
+        "required": true,
+        "description": "Local admin password for the Network console."
+      },
+      {
+        "name": "UNIFI_NETWORK_API_KEY",
+        "secret": true,
+        "description": "Optional UniFi API key for inventory reads and explicit Integration API tools."
+      },
+      {
+        "name": "UNIFI_NETWORK_SITE",
+        "default": "default",
+        "description": "UniFi site name. The README default is default."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "unifi_list_clients",
+      "description": "List connected clients on the UniFi site."
+    },
+    {
+      "name": "unifi_list_devices",
+      "description": "List adopted devices, including category, firmware, and uplink fields."
+    },
+    {
+      "name": "unifi_list_firewall_policies",
+      "description": "List firewall policies on the Network console."
+    },
+    {
+      "name": "unifi_get_network_health",
+      "description": "Read WAN, LAN, WLAN, and VPN health for the site."
+    },
+    {
+      "name": "unifi_get_traffic_flows",
+      "description": "Query historical traffic flows with time, client, host, and application filters."
+    },
+    {
+      "name": "unifi_list_wlans",
+      "description": "List wireless LANs on the site."
+    },
+    {
+      "name": "unifi_list_networks",
+      "description": "List LAN, WAN, and VLAN networks."
+    },
+    {
+      "name": "unifi_block_client",
+      "description": "Block a client by MAC after the preview-then-confirm flow."
+    }
+  ],
+  "example_prompts": [
+    "Show me all clients on the Guest VLAN with their signal strength and data usage",
+    "Create a firewall rule that blocks IoT devices from reaching the internet between midnight and 6 AM",
+    "Audit my firewall policies — are there any redundant or conflicting rules?",
+    "Show me the top traffic flows from the last hour and group them by destination"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The server talks to a local UniFi Network console. It needs a local admin account.",
+    "Accounts that require SSO MFA or local 2FA are not supported through configuration.",
+    "Mutation tools stay behind permission gates and a preview-then-confirm step."
+  ],
+  "faq": [
+    {
+      "q": "How does the Network server start?",
+      "a": "uvx unifi-network-mcp, with the controller host and a local admin login in the environment."
+    },
+    {
+      "q": "Can an API key replace the admin login?",
+      "a": "An API key can cover inventory reads marked either. Historical clients, many writes, and the websocket still need session credentials."
+    },
+    {
+      "q": "Do writes apply immediately?",
+      "a": "The README says mutations use a preview-then-confirm flow so the change is shown before it is applied."
+    }
+  ],
+  "license": "MIT",
+  "registry_name": "io.github.sirkirby/unifi-network-mcp",
+  "docs_url": "https://github.com/sirkirby/unifi-mcp",
+  "status": "active",
+  "added": "2026-12-21"
+}
