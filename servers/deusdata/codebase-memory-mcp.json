@@ -1,13 +1,15 @@
 {
   "name": "codebase-memory-mcp",
   "repo": "https://github.com/DeusData/codebase-memory-mcp",
-  "summary_en": "Index a local codebase and query it from an MCP client with the codebase-memory-mcp package.",
-  "description_en": "The README installs the server with npm install -g codebase-memory-mcp or pip install codebase-memory-mcp, and runs a pinned release with npx -y codebase-memory-mcp. It is a local index for code, docs, and infrastructure, queried through MCP tools. This directory has not run the server.",
+  "summary_en": "Index a local repository into a code graph, then search symbols and trace call paths.",
+  "description_en": "The README installs a native binary, and also documents npm install -g codebase-memory-mcp and pip install codebase-memory-mcp. The MCP tools table lists 17 tools, including index_repository, search_graph, trace_path, query_graph, get_code_snippet, get_architecture, detect_changes, and search_code. Indexing and graph queries run on the local machine and need no API key. A large index can be started with async true and polled with status true. JustMCP has not run this server.",
   "categories": [
     "developer-tools"
   ],
   "tasks": [
-    "code graph query"
+    "index a local repository",
+    "search a code graph",
+    "trace a call path"
   ],
   "transport": "stdio",
   "install": {
@@ -19,9 +21,83 @@
       "codebase-memory-mcp"
     ]
   },
-  "docs_url": "https://github.com/DeusData/codebase-memory-mcp",
+  "tools": [
+    {
+      "name": "index_repository",
+      "description": "Index a repository into the local graph. async true starts the job and returns at once."
+    },
+    {
+      "name": "list_projects",
+      "description": "List indexed projects, with optional node and edge counts."
+    },
+    {
+      "name": "index_status",
+      "description": "Check indexing status of a project."
+    },
+    {
+      "name": "search_graph",
+      "description": "Search the graph by structure, BM25 text, or semantic query."
+    },
+    {
+      "name": "trace_path",
+      "description": "Trace callers, callees, data flow, or cross-service paths."
+    },
+    {
+      "name": "query_graph",
+      "description": "Run a read-only Cypher-like query against the graph."
+    },
+    {
+      "name": "get_code_snippet",
+      "description": "Read source for a function by qualified name."
+    },
+    {
+      "name": "get_architecture",
+      "description": "Return a codebase overview of languages, packages, routes, and hotspots."
+    },
+    {
+      "name": "detect_changes",
+      "description": "Map a git diff to affected symbols and a blast radius."
+    },
+    {
+      "name": "search_code",
+      "description": "Run a grep-like text search inside indexed project files."
+    },
+    {
+      "name": "check_index_coverage",
+      "description": "Check whether exact paths or a scope are indexed and fresh."
+    },
+    {
+      "name": "get_file_outline",
+      "description": "Return the declaration outline of one repository-relative file."
+    }
+  ],
+  "example_prompts": [
+    "Index this project",
+    "Who calls ProcessOrder, and what does it call?",
+    "Show the architecture overview for this repository."
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The graph is a local index. It does not replace reading the source when coverage is incomplete.",
+    "A synchronous index of a large repository can exceed an MCP client call deadline.",
+    "Smart CI test narrowing currently supports the C and C++ family with this repository's test conventions."
+  ],
+  "faq": [
+    {
+      "q": "How does an MCP client start codebase-memory-mcp?",
+      "a": "The README installs the native binary, or the npm and PyPI packages named codebase-memory-mcp, then points the client at that command."
+    },
+    {
+      "q": "Does indexing need a hosted service?",
+      "a": "No. The README says indexing and graph queries run on the local machine and need no API key."
+    },
+    {
+      "q": "What should a client do if a large index times out?",
+      "a": "The README says to call index_repository with async true, then poll with status true."
+    }
+  ],
   "license": "MIT",
-  "thin": true,
+  "docs_url": "https://github.com/DeusData/codebase-memory-mcp",
   "status": "active",
   "added": "2026-12-16"
 }

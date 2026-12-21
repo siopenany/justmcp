@@ -12889,5 +12889,28 @@
     "updated": "2026-12-21T03:18:12Z",
     "added": "2026-12-21",
     "logo_source": "https://github.com/memoket.png?size=128"
+  },
+  {
+    "slug": "ste80-humanizer",
+    "name": "STE80 Humanizer",
+    "group": "practice",
+    "summary_en": "Rewrite AI-sounding drafts into plainer sentences while keeping the source facts.",
+    "summary_zh": "把带有机器腔的草稿改写成更清楚的句子，并保留原文事实。",
+    "author": "Dodaios",
+    "repo": "https://github.com/Dodaios/ste80-humanizer",
+    "path": "SKILL.md",
+    "source_url": "https://github.com/Dodaios/ste80-humanizer/blob/main/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/Dodaios/ste80-humanizer/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/ste80-humanizer/references\ngit clone --depth 1 https://github.com/Dodaios/ste80-humanizer.git /tmp/ste80-humanizer\ncp /tmp/ste80-humanizer/SKILL.md ~/.claude/skills/ste80-humanizer/SKILL.md\ncp -R /tmp/ste80-humanizer/references/. ~/.claude/skills/ste80-humanizer/references/\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md",
+      "references/",
+      "scripts/"
+    ],
+    "install_command": "npx skills add https://github.com/Dodaios/ste80-humanizer",
+    "updated": "2026-12-21T11:11:13Z",
+    "added": "2026-12-21",
+    "logo_source": "https://github.com/Dodaios.png?size=128"
   }
 ]

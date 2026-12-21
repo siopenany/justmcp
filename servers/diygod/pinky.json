@@ -1,0 +1,88 @@
+{
+  "name": "Pinky",
+  "repo": "https://github.com/DIYgod/pinky",
+  "summary_en": "Operate a connected iPhone or Android phone, with the person approving risky steps.",
+  "description_en": "The README installs the Pinky desktop app, then connects an agent over stdio with pinkyctl mcp. The MCP reference lists phone tools such as phone_connect, phone_observe, phone_tap, phone_type, phone_swipe, phone_launch, and phone_release. Payments wait for a click in Pinky's window. Banking, wallet, and password-manager apps stay hidden from agents by default. Android 10 to 17 and iOS 16 or later are supported, with extra setup on some iOS versions. The README marks the project pre-alpha. JustMCP has not run this server.",
+  "categories": [
+    "browser-automation",
+    "productivity"
+  ],
+  "tasks": [
+    "operate a connected phone",
+    "read the phone screen",
+    "launch a phone app"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "pinkyctl",
+    "args": [
+      "mcp"
+    ]
+  },
+  "tools": [
+    {
+      "name": "phone_connect",
+      "description": "Lease a phone for a named task and return its first screen."
+    },
+    {
+      "name": "phone_observe",
+      "description": "Return the current phone screen, with an optional screenshot."
+    },
+    {
+      "name": "phone_tap",
+      "description": "Tap an element ref or a screen point."
+    },
+    {
+      "name": "phone_type",
+      "description": "Type into a field on the phone."
+    },
+    {
+      "name": "phone_swipe",
+      "description": "Swipe in a direction, optionally inside a list."
+    },
+    {
+      "name": "phone_launch",
+      "description": "Open an app or a link on the phone."
+    },
+    {
+      "name": "phone_apps",
+      "description": "List installed apps inside the agent's scope."
+    },
+    {
+      "name": "phone_release",
+      "description": "Release the phone and record the task outcome."
+    },
+    {
+      "name": "phone_handoff",
+      "description": "Wait while the person takes over the phone."
+    }
+  ],
+  "example_prompts": [
+    "Open Messages on my phone and tell Sam I'm running late.",
+    "Read the current phone screen and list the visible buttons."
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The README marks Pinky as pre-alpha.",
+    "The desktop app must be installed and the phone connected before pinkyctl mcp can drive it.",
+    "Payments wait for the person. Agents never see the phone PIN."
+  ],
+  "faq": [
+    {
+      "q": "How does an MCP client start Pinky?",
+      "a": "After the Pinky app is installed, the README adds a stdio server that runs pinkyctl mcp."
+    },
+    {
+      "q": "Can an agent approve a payment itself?",
+      "a": "No. The README says approvals are enforced by Pinky's gateway, and payments wait for a click in Pinky's window."
+    },
+    {
+      "q": "Which phones does Pinky support?",
+      "a": "The README lists Android 10 to 17 and iPhone or iPad on iOS 16 or later, with extra setup on some iOS versions."
+    }
+  ],
+  "license": "Apache-2.0",
+  "docs_url": "https://github.com/DIYgod/pinky",
+  "status": "active",
+  "added": "2026-12-21"
+}
