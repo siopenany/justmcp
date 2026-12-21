@@ -93,6 +93,9 @@ export function serverPageHeading(
   if (owner === "siopenany" && slug === "stackoverflow-question-research-mcp") {
     return locale === "zh" ? "Stack Overflow MCP：按标签搜索问题" : "Stack Overflow MCP: Question Research";
   }
+  if (owner === "graphify-labs" && slug === "graphify") {
+    return locale === "zh" ? "Graphify MCP 服务器" : "Graphify MCP Server";
+  }
   return serverHeading(name, listingText);
 }
 
@@ -107,11 +110,19 @@ const EN_QUERY_TITLES: Record<string, { titles: string[]; description?: string }
   },
   "siopenany/stackoverflow-question-research-mcp": {
     titles: [
+      `Stack Overflow MCP: Tag Search with npx${BRAND}`,
       `Stack Overflow MCP: Search Questions by Tag${BRAND}`,
-      `Stack Overflow MCP Server: Search Questions by Tag${BRAND}`,
     ],
     description:
-      "Stack Overflow MCP searches questions by tag and keeps links. npx -y @openanysi/stackoverflow-question-research-mcp. Data tools need OPENANY_API_KEY.",
+      "Stack Overflow MCP searches by tag. npx -y @openanysi/stackoverflow-question-research-mcp. Keyless utilities; data tools need OPENANY_API_KEY.",
+  },
+  "graphify-labs/graphify": {
+    titles: [
+      `Graphify MCP: Hosted Code Graph Query${BRAND}`,
+      `Graphify MCP Server: Hosted Graph Query${BRAND}`,
+    ],
+    description:
+      "Graphify MCP queries a code graph at https://api.graphify.com/mcp (Streamable HTTP). Local stdio: uv tool install graphifyy mcp extra, then graphify-mcp.",
   },
   "tavily-ai/tavily-mcp": {
     titles: [`Tavily MCP Server (tavily-mcp): Setup & API Key${BRAND}`],
@@ -249,6 +260,16 @@ const ZH_SKILL_QUERY: Record<string, { title: string; describe: (summary: string
     describe: () =>
       "Cloudflare One 是一份 Agent Skill，用来设计或复查零信任与 SASE 部署，包括 Access、Gateway 和远程托管的 Tunnel。它不是 MCP 服务器。",
   },
+  "supabase-postgres-best-practices": {
+    title: `Supabase Postgres 实践（SKILL.md）${BRAND}`,
+    describe: () =>
+      "Supabase 维护的 Postgres 实践 Agent Skill，覆盖表结构、迁移、RLS、索引和查询性能。它不是 Supabase MCP 服务器。",
+  },
+  "spanner-basics": {
+    title: `Cloud Spanner：实例、schema 与查询${BRAND}`,
+    describe: () =>
+      "Spanner Basics 是一份 Agent Skill，用来在 Google Cloud 上创建 Cloud Spanner 实例和数据库、设计 schema 并查询数据。它不是 MCP 服务器。",
+  },
 };
 
 const EN_SKILL_QUERY: Record<string, { titles: string[]; description: string }> = {
@@ -297,6 +318,22 @@ const EN_SKILL_QUERY: Record<string, { titles: string[]; description: string }> 
     description:
       "Cloudflare One is an Agent Skill for Zero Trust and SASE, including Access, Gateway, and remotely managed tunnels. It is not an MCP server.",
   },
+  "supabase-postgres-best-practices": {
+    titles: [
+      `Supabase Best Practices: Postgres Skill${BRAND}`,
+      `Supabase Postgres Practices Skill${BRAND}`,
+    ],
+    description:
+      "Supabase Postgres best practices is an Agent Skill for schema, migrations, RLS, indexes, and query performance. It is not a Supabase MCP server.",
+  },
+  "spanner-basics": {
+    titles: [
+      `Spanner Basics: Cloud Spanner Skill${BRAND}`,
+      `Cloud Spanner Skill: Schema and Queries${BRAND}`,
+    ],
+    description:
+      "Spanner Basics is an Agent Skill for Cloud Spanner instances, schemas, primary keys, and queries on Google Cloud. It is not an MCP server.",
+  },
 };
 
 const EN_SKILL_HEADING: Record<string, string> = {
@@ -308,6 +345,8 @@ const EN_SKILL_HEADING: Record<string, string> = {
   docx: "DOCX skill for Word documents",
   "frameworks-on-cloudflare": "Frameworks on Cloudflare Workers",
   "cloudflare-one": "Cloudflare One Zero Trust and SASE",
+  "supabase-postgres-best-practices": "Supabase Postgres best practices",
+  "spanner-basics": "Cloud Spanner schema, keys, and queries",
 };
 
 const ZH_SKILL_HEADING: Record<string, string> = {
@@ -319,6 +358,8 @@ const ZH_SKILL_HEADING: Record<string, string> = {
   docx: "DOCX Skill：Word 文档",
   "frameworks-on-cloudflare": "Cloudflare Workers 上的框架",
   "cloudflare-one": "Cloudflare One：零信任与 SASE",
+  "supabase-postgres-best-practices": "Supabase Postgres 实践",
+  "spanner-basics": "Cloud Spanner：schema、主键与查询",
 };
 
 export function skillPageTitle(slug: string, name: string, locale: "en" | "zh"): string {
@@ -366,6 +407,8 @@ const SKILL_LEADS = new Set([
   "docx",
   "frameworks-on-cloudflare",
   "cloudflare-one",
+  "supabase-postgres-best-practices",
+  "spanner-basics",
 ]);
 
 /** First paragraph for a skill page when the summary alone does not answer the query. */
@@ -390,9 +433,12 @@ export function serverPageLead(input: {
   const command = input.command.replace(/\s+/g, " ").trim();
   if (id === "siopenany/stackoverflow-question-research-mcp") {
     if (input.locale === "zh") {
-      return `Stack Overflow MCP 按标签搜索公开问题，用来做有来源的技术研究。用 stdio 连接：${command}。数据工具需要 OPENANY_API_KEY。`;
+      return `Stack Overflow MCP 按标签搜索公开问题，用来做有来源的技术研究。用 stdio 连接：${command}。辅助工具不需要密钥。数据工具需要 OPENANY_API_KEY。`;
     }
-    return `Stack Overflow MCP searches questions by tag and keeps links. ${command}. Data tools need OPENANY_API_KEY.`;
+    return `Stack Overflow MCP searches by tag. ${command}. Keyless utilities; data tools need OPENANY_API_KEY.`;
+  }
+  if (id === "graphify-labs/graphify" && input.locale === "en") {
+    return `Graphify MCP queries a code graph at ${command} (Streamable HTTP). Local stdio: uv tool install graphifyy mcp extra, then graphify-mcp.`;
   }
   if (id === "fortisil/gateco" && input.locale === "en") {
     return `Gateco is an MCP server for permission-aware retrieval for AI systems. Connect with ${command}. It requires GATECO_API_KEY.`;
@@ -518,8 +564,8 @@ const CLIENT_TITLES: Record<string, { en: string; zh: string }> = {
     zh: "Cursor 的 MCP 配置（mcp.json）| JustMCP",
   },
   codex: {
-    en: "Add MCP Servers to Codex (codex mcp add) | JustMCP",
-    zh: "Codex 接入 MCP（codex mcp add）| JustMCP",
+    en: "OpenAI Codex MCP: codex mcp add | JustMCP",
+    zh: "OpenAI Codex MCP（codex mcp add）| JustMCP",
   },
   claude: {
     en: "Add MCP Servers to Claude Desktop | JustMCP",

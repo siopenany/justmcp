@@ -14,6 +14,7 @@ export const SKILL_MCP_KEYWORDS: Record<string, string | string[]> = {
   firecrawl: "firecrawl",
   "frameworks-on-cloudflare": "cloudflare",
   supabase: "supabase",
+  "supabase-postgres-best-practices": "supabase",
 };
 
 function githubOwner(repo: string | undefined): string {

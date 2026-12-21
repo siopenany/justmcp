@@ -85,6 +85,8 @@ test("git worktree English answer comes from the skill and hreflang points at it
   assert.match(view, /embedEnglishDoc = !\(zh && skillDocumentIsEnglish\(markdown\)\)/);
   assert.match(view, /skill\.source_url/);
   assert.match(view, /skillDetailPath\("en", skill\.slug\)/);
+  assert.match(view, /查看英文原版/);
+  assert.doesNotMatch(view, /English: <a href=\{skillDetailPath\("en", skill\.slug\)\}>\{enTitle\}/);
   assert.doesNotMatch(view, /lang=\{zh \? "en"/);
   for (const slug of ["expo-native-ui", "spec-driven-development", "browser-testing-with-devtools"]) {
     const alts = alternatesFor(`/skills/${slug}/`, true);
@@ -107,7 +109,13 @@ test("codex, fetch, and songwriter pages cite their sources", () => {
   assert.match(CODEX_REMOTE_EXAMPLE, /codex mcp add example --url https:\/\/mcp\.example\.com/);
   assert.match(CODEX_STDIO_TOML, /\[mcp_servers\.context7\]/);
   assert.match(CODEX_HTTP_TOML, /\[mcp_servers\.figma\]/);
-  assert.deepEqual(CODEX_LISTING_IDS, ["modelcontextprotocol/fetch", "tavily-ai/tavily-mcp", "stripe/agent-toolkit"]);
+  assert.deepEqual(CODEX_LISTING_IDS, [
+    "modelcontextprotocol/fetch",
+    "tavily-ai/tavily-mcp",
+    "stripe/agent-toolkit",
+    "siopenany/stackoverflow-question-research-mcp",
+    "graphify-labs/graphify",
+  ]);
   assert.equal(FETCH_UVX, "uvx mcp-server-fetch");
   assert.equal(FETCH_PIP, "pip install mcp-server-fetch");
   assert.equal(FETCH_PYTHON, "python -m mcp_server_fetch");

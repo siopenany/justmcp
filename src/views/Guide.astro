@@ -31,8 +31,8 @@ const path = guidePath("en", guide.slug);
 const heading =
   guide.slug === "codex"
     ? zh
-      ? "把 MCP 加到 Codex（codex mcp add）"
-      : "Add MCP to Codex (codex mcp add)"
+      ? "OpenAI Codex MCP：用 codex mcp add 接入"
+      : "OpenAI Codex MCP: add servers with codex mcp add"
     : zh
       ? guide.title_zh
       : guide.title_en;
@@ -186,6 +186,12 @@ const codexToml = CODEX_JUSTMCP_TOML;
     <a href={withLocale(locale, "/alternatives/firecrawl/")}>{zh ? "Firecrawl 的其他选择" : "Firecrawl alternatives"}</a>
     {" · "}
     <a href={withLocale(locale, "/use-with/claude-code/")}>{zh ? "Claude Code 的配置" : "Claude Code setup"}</a>
+    {guide.slug === "codex" && (
+      <>
+        {" · "}
+        <a href={withLocale(locale, "/category/developer-tools/")}>{zh ? "开发工具 MCP" : "Developer tools MCP servers"}</a>
+      </>
+    )}
   </p>
   {relatedTasks.length > 0 && (
     <ul class="list">

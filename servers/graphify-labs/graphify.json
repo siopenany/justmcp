@@ -74,16 +74,20 @@
   ],
   "faq": [
     {
-      "q": "How does Claude Code connect?",
+      "q": "Is the hosted Graphify MCP different from the local server?",
+      "a": "Yes. The listing install URL is the hosted Streamable HTTP endpoint. The README also describes a local stdio server: uv tool install of the graphifyy mcp extra, then graphify-mcp against your own graph file. A local server still needs a Graphify install and a graph. The hosted connection can serve a graph that is not in the client working directory."
+    },
+    {
+      "q": "What do query_graph, affected, and the pull-request tools do?",
+      "a": "query_graph answers a natural-language question with the relevant subgraph, and seeds starts from known nodes. affected reverse-traverses what breaks if you change a node, symbol, or file. list_prs, get_pr_impact, and triage_prs use graph context on pull requests."
+    },
+    {
+      "q": "How does Claude Code or Codex connect?",
       "a": "The README uses claude mcp add --transport http with the hosted URL in the install block. Codex uses codex mcp add with that same URL."
     },
     {
-      "q": "Is there a local server?",
-      "a": "Yes. The README says to install the graphifyy mcp extra and run graphify-mcp against your own graph file. A local server still needs a Graphify install and a graph. The hosted connection can serve a graph that is not in the client working directory."
-    },
-    {
-      "q": "What does query_graph take?",
-      "a": "The README says it answers a natural-language question with the relevant subgraph, and that seeds starts the search from known nodes."
+      "q": "What license does the listing name?",
+      "a": "Apache-2.0. This directory has not called the server."
     }
   ],
   "limits_en": [

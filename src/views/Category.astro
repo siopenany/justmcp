@@ -26,6 +26,10 @@ const lede =
     ? `${blurbSentence} ${zh ? `分类名称是${name}。` : `The category name is ${name}.`}`
     : blurb;
 const stripe = listings.find((server) => server.owner === "stripe" && server.slug === "agent-toolkit" && server.indexable);
+const stackoverflow = listings.find(
+  (server) => server.owner === "siopenany" && server.slug === "stackoverflow-question-research-mcp" && server.indexable,
+);
+const graphify = listings.find((server) => server.owner === "graphify-labs" && server.slug === "graphify" && server.indexable);
 const related = siteCollections().filter((collection) =>
   collection.members.some((member) => listings.some((item) => `${item.owner}/${item.slug}` === member.id)),
 );
@@ -63,6 +67,20 @@ const jsonLd = compactJsonLd([
       <a href={serverPath(locale, stripe)}>{displayName(stripe, locale)}</a>
       {zh ? "：" : ": "}
       {zh && stripe.summary_zh ? stripe.summary_zh : stripe.summary_en}
+    </p>
+  )}
+  {category.slug === "developer-tools" && stackoverflow && (
+    <p>
+      <a href={serverPath(locale, stackoverflow)}>{displayName(stackoverflow, locale)}</a>
+      {zh ? "：" : ": "}
+      {zh && stackoverflow.summary_zh ? stackoverflow.summary_zh : stackoverflow.summary_en}
+    </p>
+  )}
+  {category.slug === "developer-tools" && graphify && (
+    <p>
+      <a href={serverPath(locale, graphify)}>{displayName(graphify, locale)}</a>
+      {zh ? "：" : ": "}
+      {zh && graphify.summary_zh ? graphify.summary_zh : graphify.summary_en}
     </p>
   )}
   <EnglishSkills locale={locale} />

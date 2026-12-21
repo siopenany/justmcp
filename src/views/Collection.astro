@@ -38,7 +38,11 @@ const documentTitle =
     ? zh
       ? "联网搜索 MCP 服务器 | JustMCP"
       : "Web Search MCP Servers | JustMCP"
-    : `${title} — JustMCP`;
+    : collection.slug === "sourcing"
+      ? zh
+        ? "选品 MCP：1688、淘宝、亚马逊 | JustMCP"
+        : "Sourcing MCP: 1688, Taobao, Amazon | JustMCP"
+      : `${title} — JustMCP`;
 const lede = zh ? collection.lede_zh : collection.lede_en;
 const relatedPairs = pairsTouching(collection.members.map((member) => member.id));
 const faqs = zh ? collection.faq_zh : collection.faq_en;

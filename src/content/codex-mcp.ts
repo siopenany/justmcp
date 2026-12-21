@@ -26,4 +26,6 @@ export const CODEX_LISTING_IDS = [
   "modelcontextprotocol/fetch",
   "tavily-ai/tavily-mcp",
   "stripe/agent-toolkit",
+  "siopenany/stackoverflow-question-research-mcp",
+  "graphify-labs/graphify",
 ] as const;
