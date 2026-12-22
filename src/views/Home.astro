@@ -1,6 +1,7 @@
 ---
 import EnglishSkills from "../components/EnglishSkills.astro";
 import Base from "../layouts/Base.astro";
+import CategoryMark from "../components/CategoryMark.astro";
 import McpCard from "../components/McpCard.astro";
 import { siteCollections } from "../content/collections.ts";
 import { applyDirectory, PAGE_SIZE, taskChipIds, taskLabel, type DirectoryEntry } from "../lib/directory.ts";
@@ -14,6 +15,7 @@ import {
   displayName,
   displaySummary,
   listedServerCount,
+  listingsInCategory,
 } from "../lib/load.ts";
 import { allMcpPath, categoryPath, collectionPath, serverPath, submitDirectoriesPath, withLocale } from "../lib/paths.ts";
 import { FEED_PATH } from "../lib/digest.ts";
@@ -141,51 +143,71 @@ const jsonLd = compactJsonLd([
   feed={variant === "home" ? { href: absolute(FEED_PATH), title: zh ? "新收录" : "New listings" } : undefined}
 >
   <section class="hero hero-home">
-    <div class="hero-top">
-      <div>
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>{zh ? "中立目录" : "A neutral directory"}</p>
-        <h1>
-          {isAllPage ? (
-            zh ? "全部 MCP" : "All MCP"
-          ) : zh ? (
-            <>JustMCP：按<span class="accent">任务</span>找 MCP</>
-          ) : (
-            <>JustMCP (Just MCP): Find an MCP <span class="accent">by the task</span></>
-          )}
-        </h1>
-        {!isAllPage && (
-          <p class="lede">
-            {zh
-              ? "JustMCP（也写作 Just MCP）是一个中立、公开的 MCP 服务器目录。"
-              : "JustMCP (also written Just MCP) is a neutral, open directory of MCP servers."}
-          </p>
+    <div class="hero-panel">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>{zh ? "中立目录" : "A neutral directory"}</p>
+      <h1>
+        {isAllPage ? (
+          zh ? "全部 MCP" : "All MCP"
+        ) : zh ? (
+          <>JustMCP：按<span class="accent">任务</span>找 MCP</>
+        ) : (
+          <>JustMCP (Just MCP): Find an MCP <span class="accent">by the task</span></>
         )}
-      </div>
+      </h1>
+      {!isAllPage && (
+        <p class="lede">
+          {zh
+            ? "JustMCP（也写作 Just MCP）是一个中立、公开的 MCP 服务器目录。"
+            : "JustMCP (also written Just MCP) is a neutral, open directory of MCP servers."}
+        </p>
+      )}
       {!isAllPage && (
         <a class="hero-stat" href={allHref}>
-          <span class="hero-stat-rule" aria-hidden="true"></span>
           <span class="hero-stat-num">{listedCount}</span>
           <span class="hero-stat-label">{zh ? "已收录 MCP" : "MCP servers listed"}</span>
         </a>
       )}
-    </div>
-    <form class="search" action={withLocale(locale, "/search/")} method="get" role="search">
-      <label class="visually-hidden" for="home-q">{zh ? "搜索" : "Search"}</label>
-      <input id="home-q" type="search" name="q" placeholder={zh ? "搜索名称、任务或作者" : "Search name, task, or author"} autocomplete="off" />
-      <button type="submit">{zh ? "搜索" : "Search"}</button>
-    </form>
-    <div class="task-row" role="toolbar" aria-label={zh ? "按任务筛选" : "Filter by task"}>
-      <a class="task-chip" href={allHref} aria-pressed="true">{zh ? "全部 MCP" : "All MCP"}</a>
-      {chips.map((task, index) =>
-        isAllPage ? (
-          <a class="task-chip" data-task={task} href={`${home}?task=${encodeURIComponent(task)}`} hidden={index >= 8}>{taskLabel(task, zh)}</a>
-        ) : (
-          <button type="button" class="task-chip" data-task={task} aria-pressed="false" hidden={index >= 8}>{taskLabel(task, zh)}</button>
-        ),
-      )}
-      <button type="button" class="task-chip task-more" id="task-more" aria-expanded="false">{zh ? "更多任务" : "More tasks"}</button>
+      <form class="search" action={withLocale(locale, "/search/")} method="get" role="search">
+        <label class="visually-hidden" for="home-q">{zh ? "搜索" : "Search"}</label>
+        <input id="home-q" type="search" name="q" placeholder={zh ? "搜索名称或任务" : "Search name or task"} autocomplete="off" />
+        <button type="submit">{zh ? "搜索" : "Search"}</button>
+      </form>
+      <div class="task-row" role="toolbar" aria-label={zh ? "按任务筛选" : "Filter by task"}>
+        <a class="task-chip" href={allHref} aria-pressed="true">{zh ? "全部 MCP" : "All MCP"}</a>
+        {chips.map((task, index) =>
+          isAllPage ? (
+            <a class="task-chip" data-task={task} href={`${home}?task=${encodeURIComponent(task)}`} hidden={index >= 8}>{taskLabel(task, zh)}</a>
+          ) : (
+            <button type="button" class="task-chip" data-task={task} aria-pressed="false" hidden={index >= 8}>{taskLabel(task, zh)}</button>
+          ),
+        )}
+        <button type="button" class="task-chip task-more" id="task-more" aria-expanded="false">{zh ? "更多任务" : "More tasks"}</button>
+      </div>
     </div>
   </section>
+
+  {!isAllPage && (
+    <section class="home-links" id="categories" aria-labelledby="categories-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="categories-heading">{zh ? "分类" : "Categories"}</h2>
+          <p>{zh ? "按服务器能完成的工作浏览。" : "Browse servers by the work they do."}</p>
+        </div>
+        <a href={allHref}>{zh ? "查看全部 →" : "View all →"}</a>
+      </div>
+      <div class="cat-tiles">
+        {CATEGORIES.map((category, index) => (
+          <a class="cat-tile" data-tone={String(index % 5)} href={categoryPath(locale, category.slug)}>
+            <span>
+              <strong>{zh ? category.name_zh : category.name_en}</strong>
+              <span>{listingsInCategory(category.slug).length}{zh ? " 个服务器" : " servers"}</span>
+            </span>
+            <span class="cat-bubble"><CategoryMark slug={category.slug} /></span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
 
   <EnglishSkills locale={locale} />
 
@@ -227,14 +249,16 @@ const jsonLd = compactJsonLd([
       </script>
   </section>
 
-  <section class="home-links" id="categories" aria-labelledby="categories-heading">
-    <h2 id="categories-heading">MCP</h2>
-    <nav>
-      {CATEGORIES.map((category) => (
-        <a href={categoryPath(locale, category.slug)}>{zh ? category.name_zh : category.name_en}</a>
-      ))}
-    </nav>
-  </section>
+  {isAllPage && (
+    <section class="home-links" id="categories" aria-labelledby="categories-heading">
+      <h2 id="categories-heading">MCP</h2>
+      <nav>
+        {CATEGORIES.map((category) => (
+          <a href={categoryPath(locale, category.slug)}>{zh ? category.name_zh : category.name_en}</a>
+        ))}
+      </nav>
+    </section>
+  )}
   <section class="home-links" id="collections" aria-labelledby="collections-heading">
     <h2 id="collections-heading">{zh ? "按任务" : "By Task"}</h2>
     <nav>
@@ -272,14 +296,14 @@ const jsonLd = compactJsonLd([
     </ul>
   </section>
 
-  <section class="section panel">
+  <section class="cta-panel">
     <h2>{zh ? "收录你的服务器" : "List your server"}</h2>
     <p>
       {zh
         ? "先 Star 并 Fork siopenany/justmcp，再从你的 Fork 提 Pull Request。也可以开 Issue，或把一句话交给你的 Agent。数据文件使用 Apache-2.0。"
         : "Star and fork siopenany/justmcp, then open a pull request from your fork. You can also file an issue, or hand one sentence to your agent. Data files are Apache-2.0."}
     </p>
-    <a class="arrow" href={withLocale(locale, "/submit/")}>{zh ? "如何提交" : "How to submit"}</a>
+    <a class="button" href={withLocale(locale, "/submit/")}>{zh ? "如何提交" : "How to submit"}</a>
   </section>
 
   <script id="home-directory" type="application/json" data-pagefind-ignore set:html={payload} />
@@ -341,18 +365,24 @@ const jsonLd = compactJsonLd([
         const img = document.createElement("img");
         img.src = item.logo || `https://github.com/${item.owner}.png?size=64`;
         img.alt = "";
-        img.width = 36;
-        img.height = 36;
+        img.width = 48;
+        img.height = 48;
         img.loading = "lazy";
         img.decoding = "async";
         img.dataset.letter = item.letter;
         logo.append(img);
       }
+      const idBlock = document.createElement("span");
+      idBlock.className = "mcp-card-id";
       const name = document.createElement("a");
       name.className = "mcp-card-name";
       name.href = item.href;
       name.title = item.name;
       name.textContent = item.name;
+      const author = document.createElement("span");
+      author.className = "mcp-card-author";
+      author.textContent = item.owner;
+      idBlock.append(name, author);
       const summary = document.createElement("p");
       summary.className = "mcp-card-summary";
       summary.title = item.summary;
@@ -375,11 +405,11 @@ const jsonLd = compactJsonLd([
         time.dataset.added = item.added;
         time.dateTime = item.added;
         time.textContent = relativeTime(item.added, Date.now(), zhUi);
-        meta.append(views, time, details, install);
+        meta.append(views, details, install, time);
       } else {
         meta.append(views, details, install);
       }
-      article.append(logo, name, summary, meta);
+      article.append(logo, idBlock, summary, meta);
       return article;
     }
 
@@ -448,13 +478,13 @@ const jsonLd = compactJsonLd([
       return directorySearch(directory, state);
     }
 
-    function runQuery(value: string) {
+    function runQuery(value: string, scroll = false) {
       state.q = value;
       state.shown = PAGE_SIZE;
       if (input) input.value = value;
       observer?.disconnect();
       if (sentinel && observer) observer.observe(sentinel);
-      paint(false);
+      paint(scroll);
       writeUrl();
     }
 
@@ -472,7 +502,7 @@ const jsonLd = compactJsonLd([
         button.type = "button";
         button.className = "task-chip";
         button.textContent = label;
-        button.addEventListener("click", () => runQuery(label));
+        button.addEventListener("click", () => runQuery(label, true));
         retryChips.append(button);
       }
     }
@@ -486,8 +516,8 @@ const jsonLd = compactJsonLd([
       paintQuery(result);
       window.justmcpRefresh?.();
       if (!scroll) return;
-      const top = grid.getBoundingClientRect().top + window.scrollY - 72;
-      if (window.scrollY > top) window.scrollTo({ top, behavior: "smooth" });
+      const top = grid.getBoundingClientRect().top + window.scrollY - 120;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
     }
 
     function writeUrl() {
@@ -594,7 +624,7 @@ const jsonLd = compactJsonLd([
 
     form?.addEventListener("submit", (event) => {
       event.preventDefault();
-      runQuery(input?.value || "");
+      runQuery(input?.value || "", true);
     });
 
     more?.addEventListener("click", () => {
