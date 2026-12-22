@@ -7,6 +7,7 @@ import {
   clientTitle,
   compareTitle,
   fetchLead,
+  homeDescription,
   homeTitle,
   listingContrast,
   serverAnswer,
@@ -193,6 +194,8 @@ test("query titles stay within 60 characters without totals or banned words", ()
     serverPageTitle("tavily-ai", "tavily-mcp", "Tavily MCP Server", "en"),
     serverPageTitle("modelcontextprotocol", "fetch", "Fetch", "en"),
     serverPageTitle("graphify-labs", "graphify", "graphify", "en"),
+    serverPageTitle("automindz-solutions", "hyreflow", "Hyreflow", "en"),
+    serverPageTitle("mergetai", "merget", "Merget", "en"),
     skillPageTitle("supabase-postgres-best-practices", "Postgres practices", "en"),
     skillPageTitle("spanner-basics", "Cloud Spanner", "en"),
     categoryPageTitle("leads-companies-jobs", "Companies, leads, and jobs", "en"),
@@ -209,6 +212,10 @@ test("query titles stay within 60 characters without totals or banned words", ()
   assert.equal(titles[3], "Stripe MCP Server (mcp.stripe.com): Setup & OAuth | JustMCP");
   assert.equal(titles[4], "Stack Overflow MCP: Tag Search with npx | JustMCP");
   assert.equal(homeTitle("en"), "JustMCP (Just MCP): Find an MCP Server by Task");
+  assert.match(homeDescription("en"), /JustMCP \(Just MCP\)/);
+  assert.ok(homeDescription("en").length <= 155, homeDescription("en"));
+  assert.equal(serverPageTitle("automindz-solutions", "hyreflow", "Hyreflow", "en"), "Hyreflow MCP: Recruiting Tools & OAuth | JustMCP");
+  assert.equal(serverPageTitle("mergetai", "merget", "Merget", "en"), "Merget MCP: Semantic Merge Queue | JustMCP");
   const descriptions = [
     skillPageDescription("react-best-practices", "Apply Vercel's React and Next.js performance guidelines while writing or reviewing UI code.", "en"),
     skillPageDescription("using-git-worktrees", "Do the work in a separate git worktree so the main checkout stays as it is.", "en"),
@@ -216,6 +223,8 @@ test("query titles stay within 60 characters without totals or banned words", ()
     serverPageDescription("siopenany", "stackoverflow-question-research-mcp", "en") || "",
     serverPageDescription("tavily-ai", "tavily-mcp", "en") || "",
     serverPageDescription("graphify-labs", "graphify", "en") || "",
+    serverPageDescription("automindz-solutions", "hyreflow", "en") || "",
+    serverPageDescription("mergetai", "merget", "en") || "",
     skillPageDescription("supabase-postgres-best-practices", "Apply Postgres practices when changing tables, indexes, or queries.", "en"),
     skillPageDescription("spanner-basics", "Provision a Cloud Spanner database and query it.", "en"),
   ];
@@ -238,6 +247,9 @@ test("server H1 contains MCP", () => {
   );
   assert.match(serverPageTitle("siopenany", "stackoverflow-question-research-mcp", "按标签搜索", "zh"), /Stack Overflow MCP/);
   assert.equal(serverPageHeading("stripe", "agent-toolkit", "Stripe MCP", ""), "Stripe MCP Server");
+  assert.equal(serverPageHeading("j-acks0n", "mcp", "Clip Studio MCP", ""), "Clip Studio MCP Server");
+  assert.equal(serverPageHeading("automindz-solutions", "hyreflow", "Hyreflow", ""), "Hyreflow MCP Server");
+  assert.equal(serverPageHeading("mergetai", "merget", "Merget", ""), "Merget MCP Server");
   assert.equal(serverPageHeading("just-done", "just", "Just.", ""), "Just. MCP Server");
   for (const server of allListings()) {
     const text = [server.summary_en, server.description_en].filter(Boolean).join(" ");
@@ -282,6 +294,9 @@ test("skill to MCP links stay indexable and capped", () => {
   const skill = (slug: string) => SKILLS.find((item) => item.slug === slug);
   const stripe = relatedMcpForSkill(skill("stripe-docs")!, listings);
   assert.ok(stripe.some((item) => item.owner === "stripe" && item.slug === "agent-toolkit"));
+  const cloudflareOne = relatedMcpForSkill(skill("cloudflare-one")!, listings);
+  assert.ok(cloudflareOne.some((item) => item.owner === "cloudflare" && item.slug === "mcp"));
+  assert.ok(cloudflareOne.length <= 4);
   const supabaseSkill = relatedMcpForSkill(skill("supabase-postgres-best-practices")!, listings);
   assert.ok(supabaseSkill.some((item) => item.owner === "supabase" && item.slug === "mcp"));
   assert.ok(supabaseSkill.length <= 4);
@@ -326,6 +341,10 @@ test("query skill and server leads answer from listing text", () => {
   assert.equal(skillPageHeading("frameworks-on-cloudflare", "Frameworks On Cloudflare", "en"), "Frameworks on Cloudflare Workers");
   assert.match(skillPageHeading("spec-driven-development", "Spec Driven Development", "en"), /Spec-driven development/);
   assert.match(skillPageHeading("expo-native-ui", "Expo Native Ui", "zh"), /Expo Native UI/);
+  assert.equal(skillPageTitle("expo-native-ui", "Expo Native Ui", "zh").startsWith("Expo Native UI"), false);
+  assert.equal(skillPageTitle("spec-driven-development", "Spec Driven Development", "zh").startsWith("Spec-Driven Development"), false);
+  assert.match(skillPageTitle("expo-native-ui", "Expo Native Ui", "zh"), /Expo/);
+  assert.match(skillPageTitle("spec-driven-development", "Spec Driven Development", "zh"), /规格/);
   const stripeLead = skillPageLead("stripe-docs", "en") || "";
   assert.match(stripeLead, /Stripe CLI/);
   assert.match(stripeLead, /not a Stripe MCP server/);
@@ -399,6 +418,40 @@ test("query skill and server leads answer from listing text", () => {
   assert.match(contrast, /stdio/);
   assert.match(contrast, /FIRECRAWL_API_KEY versus TAVILY_API_KEY/);
   assert.match(contrast, /summaries are not the same/);
+  const stripeServerLead = serverPageLead({
+    owner: "stripe",
+    slug: "agent-toolkit",
+    locale: "en",
+    command: "https://mcp.stripe.com",
+  }) || "";
+  assert.equal(serverPageDescription("stripe", "agent-toolkit", "en"), stripeServerLead);
+  assert.match(stripeServerLead, /https:\/\/mcp\.stripe\.com/);
+  assert.match(stripeServerLead, /Streamable HTTP, OAuth/);
+  assert.match(stripeServerLead, /deprecated|deprecates/);
+  assert.ok(stripeServerLead.length <= 155, stripeServerLead);
+  const hyreLead = serverPageLead({
+    owner: "automindz-solutions",
+    slug: "hyreflow",
+    locale: "en",
+    command: "https://recruit.hyreflow.ai/api/v2/mcp",
+  }) || "";
+  assert.equal(serverPageDescription("automindz-solutions", "hyreflow", "en"), hyreLead);
+  assert.match(hyreLead, /Hyreflow MCP/);
+  assert.match(hyreLead, /https:\/\/recruit\.hyreflow\.ai\/api\/v2\/mcp/);
+  assert.match(hyreLead, /ATS/);
+  assert.match(hyreLead, /OAuth/);
+  assert.ok(hyreLead.length <= 155, hyreLead);
+  const mergetLead = serverPageLead({
+    owner: "mergetai",
+    slug: "merget",
+    locale: "en",
+    command: "https://sema.merget.ai/mcp",
+  }) || "";
+  assert.equal(serverPageDescription("mergetai", "merget", "en"), mergetLead);
+  assert.match(mergetLead, /Merget MCP/);
+  assert.match(mergetLead, /https:\/\/sema\.merget\.ai\/mcp/);
+  assert.match(mergetLead, /merge queue/);
+  assert.ok(mergetLead.length <= 155, mergetLead);
   const clipTitle = serverPageTitle("j-acks0n", "mcp", "Clip Studio MCP", "en");
   assert.ok(clipTitle.length <= 60, clipTitle);
   assert.match(clipTitle, /Clip Studio MCP/);

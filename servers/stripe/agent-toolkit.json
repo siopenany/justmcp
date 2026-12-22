@@ -1,20 +1,91 @@
 {
   "name": "Stripe MCP",
   "repo": "https://github.com/stripe/ai",
-  "summary_en": "Connect an MCP client to Stripe's hosted MCP server.",
-  "description_en": "The repository moved to stripe/ai. Its README says the agent toolkit packages are deprecated and points clients at Stripe's hosted MCP server, which uses OAuth.",
+  "summary_en": "Connect an MCP client to Stripe's hosted MCP server for API tools and documentation search.",
+  "description_en": "Stripe hosts a remote MCP server at mcp.stripe.com. The stripe/ai README says clients should use native MCP support with that hosted server, and it marks @stripe/agent-toolkit, stripe-agent-toolkit, and @stripe/mcp as deprecated. The docs at https://docs.stripe.com/mcp describe Streamable HTTP setup, including Cursor's mcp.json url field, plus stripe agent setup after installing the Stripe CLI. Authentication is OAuth for interactive clients, or an agent API key as the Authorization bearer token for autonomous clients. The docs list tools for API search, reads, writes, account info, documentation search, and implementation planning. This directory has not called the server. For Stripe documentation lookup with the Stripe CLI, see the stripe-docs Agent Skill.",
   "categories": [
     "finance-crypto"
   ],
   "tasks": [
-    "stripe account"
+    "stripe account",
+    "search stripe docs",
+    "stripe api lookup",
+    "create checkout session",
+    "refund a payment"
   ],
   "transport": "streamable-http",
   "install": {
     "url": "https://mcp.stripe.com"
   },
+  "tools": [
+    {
+      "name": "stripe_api_search",
+      "description": "Search for Stripe API methods by keyword."
+    },
+    {
+      "name": "stripe_api_details",
+      "description": "Get detailed parameter information for a specific Stripe API method."
+    },
+    {
+      "name": "stripe_api_read",
+      "description": "Read data with any Stripe API GET method."
+    },
+    {
+      "name": "stripe_api_write",
+      "description": "Write data with any Stripe API POST, PATCH, PUT, or DELETE method."
+    },
+    {
+      "name": "get_stripe_account_info",
+      "description": "Retrieve account."
+    },
+    {
+      "name": "search_stripe_documentation",
+      "description": "Search the Stripe documentation for the given question and language."
+    },
+    {
+      "name": "stripe_implementation_planner",
+      "description": "Guide the user through Stripe products to accept payments, sell online, set up billing, or build an integration."
+    },
+    {
+      "name": "stripe_analytics",
+      "description": "Public preview. Find metrics, reporting tables, and reports, then query metrics or run financial reports."
+    },
+    {
+      "name": "send_stripe_feedback",
+      "description": "Share feedback about Stripe's products."
+    }
+  ],
+  "example_prompts": [
+    "Retrieve the Stripe account connected to this MCP session.",
+    "Search Stripe documentation for PaymentIntents and cite the docs page.",
+    "Look up the API method that creates a Checkout Session."
+  ],
+  "faq": [
+    {
+      "q": "Where is the Stripe MCP server hosted?",
+      "a": "Stripe hosts it at mcp.stripe.com. The stripe/ai README and https://docs.stripe.com/mcp both name that host. Transport on this listing is Streamable HTTP."
+    },
+    {
+      "q": "How do I connect an MCP client to Stripe MCP?",
+      "a": "https://docs.stripe.com/mcp shows the remote url mcp.stripe.com, for example in Cursor's ~/.cursor/mcp.json. The same docs also describe installing the Stripe CLI and running stripe agent setup. This directory has not called the server."
+    },
+    {
+      "q": "Are the old Stripe agent toolkit packages still the install path?",
+      "a": "No. The stripe/ai README says @stripe/agent-toolkit, stripe-agent-toolkit, and @stripe/mcp are deprecated and points clients at the hosted Stripe MCP server."
+    },
+    {
+      "q": "Does Stripe MCP use OAuth or an API key?",
+      "a": "https://docs.stripe.com/mcp describes two methods: OAuth when a client accesses Stripe on behalf of a Stripe user, and an agent API key as the Authorization bearer token for autonomous clients. The listing does not name a secret environment variable."
+    },
+    {
+      "q": "Is stripe-docs the same as Stripe MCP?",
+      "a": "No. stripe-docs is an Agent Skill that reads Stripe documentation with the Stripe CLI. Stripe MCP is the hosted server at mcp.stripe.com. The skill page links here, and this listing's repository also publishes that skill."
+    }
+  ],
   "limits_en": [
-    "This directory has not called the server. The address is the one in the README."
+    "This directory has not called the server. The address is the one in the README and in https://docs.stripe.com/mcp.",
+    "OAuth refresh tokens expire after 14 days, according to https://docs.stripe.com/mcp.",
+    "Some write actions, including creating a refund, can require human confirmation in the Dashboard."
   ],
   "license": "MIT",
   "docs_url": "https://docs.stripe.com/mcp",

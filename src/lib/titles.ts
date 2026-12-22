@@ -96,6 +96,15 @@ export function serverPageHeading(
   if (owner === "graphify-labs" && slug === "graphify") {
     return locale === "zh" ? "Graphify MCP 服务器" : "Graphify MCP Server";
   }
+  if (owner === "j-acks0n" && slug === "mcp") {
+    return locale === "zh" ? "Clip Studio MCP 服务器" : "Clip Studio MCP Server";
+  }
+  if (owner === "automindz-solutions" && slug === "hyreflow") {
+    return locale === "zh" ? "Hyreflow MCP 服务器" : "Hyreflow MCP Server";
+  }
+  if (owner === "mergetai" && slug === "merget") {
+    return locale === "zh" ? "Merget MCP 服务器" : "Merget MCP Server";
+  }
   return serverHeading(name, listingText);
 }
 
@@ -106,7 +115,7 @@ const EN_QUERY_TITLES: Record<string, { titles: string[]; description?: string }
       `Stripe MCP Server: Hosted Setup & OAuth${BRAND}`,
     ],
     description:
-      "Connect an MCP client to Stripe's hosted MCP server at mcp.stripe.com (OAuth). The old agent toolkit packages are deprecated per the stripe/ai README.",
+      "Stripe MCP is hosted at https://mcp.stripe.com (Streamable HTTP, OAuth). The stripe/ai README deprecates the old toolkit. JustMCP has not called it.",
   },
   "siopenany/stackoverflow-question-research-mcp": {
     titles: [
@@ -142,6 +151,22 @@ const EN_QUERY_TITLES: Record<string, { titles: string[]; description?: string }
     titles: [`Clip Studio MCP: Hosted Video Tools${BRAND}`],
     description:
       "Clip Studio MCP is hosted at https://clipstudio.ai/api/mcp (Streamable HTTP, OAuth), on the same plan as clipstudio.ai. JustMCP has not run it.",
+  },
+  "automindz-solutions/hyreflow": {
+    titles: [
+      `Hyreflow MCP: Recruiting Tools & OAuth${BRAND}`,
+      `Hyreflow MCP Server: Recruiting Setup${BRAND}`,
+    ],
+    description:
+      "Hyreflow MCP finds, enriches, and sequences candidates for an ATS. Connect at https://recruit.hyreflow.ai/api/v2/mcp with OAuth.",
+  },
+  "mergetai/merget": {
+    titles: [
+      `Merget MCP: Semantic Merge Queue${BRAND}`,
+      `Merget MCP Server: GitHub Merge Queue${BRAND}`,
+    ],
+    description:
+      "Merget MCP connects a coding agent to Merget's semantic merge queue for GitHub at https://sema.merget.ai/mcp. JustMCP has not run it.",
   },
   "bobberrisford/affiliate-networks-mcp": {
     titles: [`Affiliate Networks MCP: Bring Your Keys${BRAND}`],
@@ -239,12 +264,12 @@ const ZH_SKILL_QUERY: Record<string, { title: string; describe: (summary: string
     describe: () => "Stripe docs 是一份 Agent Skill，用 Stripe CLI 的 stripe docs 查阅文档和 API 参考。它不是 Stripe MCP 服务器。",
   },
   "expo-native-ui": {
-    title: `Expo Native UI：原生 iOS 与 Android 界面${BRAND}`,
+    title: `原生 iOS 与 Android 的 Expo 界面技能${BRAND}`,
     describe: () =>
       "Expo Native UI 是一份 Agent Skill，按 Apple HIG（iOS）和 Material Design 3（Android）做界面，并写了 SF Symbols 与 @expo/ui。它不是 MCP 服务器。",
   },
   "spec-driven-development": {
-    title: `Spec-Driven Development：先写规格再写代码${BRAND}`,
+    title: `先写规格再写代码的 Agent Skill${BRAND}`,
     describe: () => "Spec-driven development 是给 AI agent 的 Agent Skill：先写规格，再计划、拆任务、实现。它不是 MCP 服务器。",
   },
   docx: {
@@ -256,7 +281,7 @@ const ZH_SKILL_QUERY: Record<string, { title: string; describe: (summary: string
     describe: () => "Frameworks on Cloudflare 是一份 Agent Skill，把 Web 框架部署到 Cloudflare Workers。它不是 MCP 服务器。",
   },
   "cloudflare-one": {
-    title: `Cloudflare One：零信任与 SASE 部署${BRAND}`,
+    title: `零信任与 SASE：Cloudflare One 技能${BRAND}`,
     describe: () =>
       "Cloudflare One 是一份 Agent Skill，用来设计或复查零信任与 SASE 部署，包括 Access、Gateway 和远程托管的 Tunnel。它不是 MCP 服务器。",
   },
@@ -447,8 +472,17 @@ export function serverPageLead(input: {
     return `FinVector searches SEC filings by meaning and cites each result on sec.gov. Connect at ${command}. It does not mention Finviz.`;
   }
   if (id === "onkasolutions/songwriter" && input.locale === "en") return SONGWRITER_LEAD;
+  if (id === "stripe/agent-toolkit" && input.locale === "en") {
+    return `Stripe MCP is hosted at ${command} (Streamable HTTP, OAuth). The stripe/ai README deprecates the old toolkit. JustMCP has not called it.`;
+  }
   if (id === "j-acks0n/mcp" && input.locale === "en") {
     return `Clip Studio MCP is hosted at ${command} (Streamable HTTP, OAuth), on the same plan as clipstudio.ai. JustMCP has not run it.`;
+  }
+  if (id === "automindz-solutions/hyreflow" && input.locale === "en") {
+    return `Hyreflow MCP finds, enriches, and sequences candidates for an ATS. Connect at ${command} with OAuth.`;
+  }
+  if (id === "mergetai/merget" && input.locale === "en") {
+    return `Merget MCP connects a coding agent to Merget's semantic merge queue for GitHub at ${command}. JustMCP has not run it.`;
   }
   if (id === "bobberrisford/affiliate-networks-mcp" && input.locale === "en") {
     return `Affiliate Networks MCP reports affiliate networks over stdio: ${command}. Bring your own keys. Most adapters are experimental.`;
@@ -510,6 +544,11 @@ export function skillIntro(input: {
 export function homeTitle(locale: "en" | "zh"): string {
   if (locale === "zh") return "JustMCP：按任务找 MCP 服务器";
   return "JustMCP (Just MCP): Find an MCP Server by Task";
+}
+
+export function homeDescription(locale: "en" | "zh"): string {
+  if (locale === "zh") return "JustMCP（也写作 Just MCP）按任务找 MCP：关键词研究、小红书、找邮箱、代币价格。";
+  return "JustMCP (Just MCP) finds an MCP by the task: keyword research, Xiaohongshu, email lookup, token prices.";
 }
 
 export function categoryPageTitle(slug: string, name: string, locale: "en" | "zh"): string {

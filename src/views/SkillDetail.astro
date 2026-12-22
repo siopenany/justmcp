@@ -40,7 +40,7 @@ const command = skill.install_command || `npx skills add ${skillTreeUrl(skill.re
 const fileHref = (file: string) =>
   file.endsWith("/") ? `${skill.repo}/tree/main/${folder}/${file}` : `${linkBase}${file}`;
 const intro = skillIntro({
-  name: skill.name,
+  name: skillPageHeading(skill.slug, skill.name, locale),
   author: skill.author,
   license: skill.license,
   summary,
@@ -110,6 +110,57 @@ const supabaseFaqs =
         },
       ]
     : [];
+const cloudflareOneFaqs =
+  skill.slug === "cloudflare-one"
+    ? [
+        {
+          q: zh ? "这份技能覆盖什么？" : "What does this Cloudflare One skill cover?",
+          a: zh
+            ? "SKILL.md 写的是设计、配置、排查或复查 Cloudflare One 的零信任与 SASE 部署。涉及 Access、Gateway、WARP/设备客户端、Tunnel/Mesh、Cloudflare WAN、DLP、CASB、设备态势和身份。迁移规划用 cloudflare-one-migrations。"
+            : "The SKILL.md covers designing, configuring, troubleshooting, or reviewing Cloudflare One Zero Trust and SASE deployments. Products named there include Access, Gateway, the WARP/device client, Tunnel/Mesh, Cloudflare WAN, DLP, CASB, device posture, and identity. Migration planning uses cloudflare-one-migrations.",
+        },
+        {
+          q: zh ? "这是 Cloudflare MCP 服务器吗？" : "Is this a Cloudflare MCP server?",
+          a: zh
+            ? "不是。这是一份 SKILL.md。SKILL.md 在引用限制、设置或 API 字段之前，要求先查阅 Cloudflare One 文档、Cloudflare docs MCP 服务器或 Cloudflare API schema。"
+            : "No. This is a SKILL.md. Before citing limits, settings, or API fields, the SKILL.md says to retrieve current information from the Cloudflare One docs, the Cloudflare docs MCP server, or the Cloudflare API schema.",
+        },
+      ]
+    : [];
+const expoFaqs =
+  skill.slug === "expo-native-ui"
+    ? [
+        {
+          q: zh ? "Expo Native UI 覆盖什么？" : "What does Expo Native UI cover?",
+          a: zh
+            ? "SKILL.md 写的是按 Apple HIG（iOS）和 Material Design 3（Android）做界面，并覆盖 SF Symbols、媒体、视觉效果、渐变、存储和响应式布局。路由用 expo-router，动效用 expo-animation。"
+            : "The SKILL.md covers Apple HIG styling on iOS, Material Design 3 on Android, SF Symbols, media, visual effects, gradients, storage, and responsive layout. Routing uses the expo-router skill. Motion uses the expo-animation skill.",
+        },
+        {
+          q: zh ? "选组件前要先看什么？" : "What should an agent check before picking a UI component?",
+          a: zh
+            ? "SKILL.md 要求先查 expo-ui。@expo/ui 提供原生组件，在 SDK 56+ 的 Expo Go 里可用。本技能覆盖周围的结构：导航、布局、样式和视觉效果。"
+            : "The SKILL.md says to check expo-ui first. @expo/ui provides native equivalents and is available in Expo Go on SDK 56+. This skill covers the surrounding structure: navigation, layout, styling, and visual effects.",
+        },
+      ]
+    : [];
+const specFaqs =
+  skill.slug === "spec-driven-development"
+    ? [
+        {
+          q: zh ? "什么时候用这份规格技能？" : "When should an agent use spec-driven development?",
+          a: zh
+            ? "SKILL.md 写的是：开始新项目或功能、需求含糊或不完整、改动涉及多个文件或模块、即将做架构决定，以及实现可能超过 30 分钟。单行修复、错别字，或需求已经明确且自洽时不要用。"
+            : "The SKILL.md names starting a new project or feature, ambiguous or incomplete requirements, a change that touches multiple files or modules, an architectural decision, and a task that would take more than 30 minutes. It says not to use it for a single-line fix, a typo, or a change whose requirements are already unambiguous.",
+        },
+        {
+          q: zh ? "工作流是什么？" : "What is the gated workflow?",
+          a: zh
+            ? "先做范围检查（一份需求捆了多项可独立测试的能力时画能力图），然后 Specify、Plan、Tasks、Implement。当前阶段未经人审，不要进入下一阶段。写完规格后要停下来等人批准。"
+            : "After a scope check that draws a capability map when one request bundles several independently testable capabilities, the workflow is Specify, then Plan, then Tasks, then Implement. The file says not to start the next phase until a person has reviewed the current one, and to stop after writing the spec until a person approves it.",
+        },
+      ]
+    : [];
 const spannerFaqs =
   skill.slug === "spanner-basics"
     ? [
@@ -121,11 +172,11 @@ const spannerFaqs =
         },
       ]
     : [];
-skillFaqs.push(...supabaseFaqs, ...spannerFaqs);
+skillFaqs.push(...supabaseFaqs, ...spannerFaqs, ...cloudflareOneFaqs, ...expoFaqs, ...specFaqs);
 const jsonLd = compactJsonLd([
   sourceCodeJsonLd({
-    name: skill.name,
-    description: summary,
+    name: skillPageHeading(skill.slug, skill.name, locale),
+    description: lead,
     url: pageUrl,
     repository: skill.repo,
     license: skill.license_url,
@@ -143,7 +194,7 @@ const jsonLd = compactJsonLd([
         })),
       })
     : howToJsonLd({
-        name: zh ? `安装 ${skill.name}` : `Install ${skill.name}`,
+        name: zh ? `安装 ${skillPageHeading(skill.slug, skill.name, locale)}` : `Install ${skillPageHeading(skill.slug, skill.name, locale)}`,
         description: summary,
         steps: [
           { name: zh ? "复制安装命令" : "Copy the install command", text: command },

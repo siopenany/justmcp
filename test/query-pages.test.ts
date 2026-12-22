@@ -57,6 +57,24 @@ test("spec and tavily copy names verified installs and related pages", () => {
   assert.match(view, /embedEnglishDoc/);
   assert.match(view, /serverPath\(locale, stripeServer\)/);
   assert.match(view, /https:\/\/mcp\.stripe\.com/);
+  assert.match(view, /cloudflare-one/);
+  assert.match(view, /expo-native-ui/);
+  assert.match(view, /spec-driven-development/);
+  const stripeListing = JSON.parse(readFileSync(new URL("../servers/stripe/agent-toolkit.json", import.meta.url), "utf8")) as {
+    summary_en: string;
+    description_en: string;
+    tasks: string[];
+    tools: { name: string }[];
+    faq: { q: string; a: string }[];
+  };
+  assert.match(stripeListing.summary_en, /hosted MCP server/);
+  assert.match(stripeListing.description_en, /mcp\.stripe\.com/);
+  assert.ok(stripeListing.tasks.length > 1);
+  assert.ok(stripeListing.tools.some((tool) => tool.name === "search_stripe_documentation"));
+  assert.ok(stripeListing.faq.some((item) => /stripe-docs/.test(item.a)));
+  const listingDetail = readFileSync(new URL("../src/views/Detail.astro", import.meta.url), "utf8");
+  assert.match(listingDetail, /relatedSkillsForListing/);
+  assert.match(listingDetail, /Clip Studio Paint/);
   const detail = readFileSync(new URL("../src/views/Detail.astro", import.meta.url), "utf8");
   assert.match(detail, /firecrawl-vs-tavily/);
   assert.match(detail, /TAVILY_REMOTE/);
