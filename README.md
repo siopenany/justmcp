@@ -38,6 +38,10 @@ The home page (`/`) is titled “Find an MCP by the task”. A search box matche
 
 `/all/` lists every server, newest first, with pagination. `/search/?q=` searches name, task, author, and summary. That search page is `noindex`.
 
+![All MCP directory with a newly merged server card at the top](docs/images/all-listings.webp)
+
+After a listing is merged, it appears in the directory, including `/all/`.
+
 `/new/` lists recently added servers and skills. `/weekly/` groups those additions by week. `/feeds/new.xml` is the Atom feed for new listings.
 
 ### Server pages
@@ -56,6 +60,14 @@ A server page is `/servers/<owner>/<slug>/`. It shows:
 
 A Chinese server page exists only when the listing has `summary_zh`. Otherwise the language switch stays on the English page.
 
+![MartLLM server page with summary, install config, tools, and limits](docs/images/server-martllm.webp)
+
+After your PR is merged, your server gets a page like this.
+
+![Chinese server page for a listing that has a Chinese summary](docs/images/zh-xiaohongshu-mcp.webp)
+
+When a listing has Chinese copy, visitors can open the `/zh/` page.
+
 Thin registry imports (`"thin": true`) and deprecated listings stay `noindex` and out of the sitemap.
 
 ### Skills
@@ -63,6 +75,10 @@ Thin registry imports (`"thin": true`) and deprecated listings stay `noindex` an
 `/skills/` lists Agent Skills: standalone `SKILL.md` folders for Claude Code, Codex, Cursor, or another client that reads that file. They are not MCP servers. The page can search by name or repository and filter by group (Documents, Design, Development, Data, Working with the agent).
 
 A skill page is `/skills/<slug>/`. It shows purpose, clients, license, install command, author, an outline of the skill, related MCP servers, the copied `SKILL.md` text, and a sidebar with repository, license, and files. A Chinese skill page exists only when the skill has `summary_zh`. On a Chinese page, the English `SKILL.md` body is not repeated; the page links to the English skill page and the source file.
+
+![Poster Generator skill page with purpose, license, and install command](docs/images/skill-poster-generator.webp)
+
+After a skill is merged, it gets a page like this.
 
 ### Categories, task hubs, and other pages
 
@@ -162,6 +178,10 @@ Example (shortened):
 ## Submit a server or a skill
 
 Three ways, same review. Nothing merges automatically. Merges usually happen within 2 days. That is a target, not a guarantee.
+
+![Merged community server page showing summary, install config, tools, and limits](docs/images/server-martllm.webp)
+
+After your PR is merged, your server gets a page like this. The same review path applies to a skill.
 
 Before review, star [siopenany/justmcp](https://github.com/siopenany/justmcp) and open the pull request from your [fork](https://github.com/siopenany/justmcp/fork). A public star is required before merge. The star list must be public. The same steps apply to an MCP server and to a skill. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
