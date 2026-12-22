@@ -9,3 +9,5 @@ public/submit.md
 .env
 .env.*
 data/tmp-registry.json
+
+artifacts/

@@ -255,7 +255,7 @@ const tavilyRelated = tavilyPage
 <Base
   locale={locale}
   title={title}
-  description={metaDescription(answer)}
+  description={metaDescription(queryDescription || answer)}
   canonical={canonicalFor(locale, path)}
   alternates={alternatesFor(path, server.hasZh)}
   alternateHref={switchHref(locale, path, server.hasZh)}
@@ -286,6 +286,15 @@ const tavilyRelated = tavilyPage
       <a href="#install">{zh ? "安装" : "Install"}</a>
     </div>
   </div>
+  {server.publisher === "unofficial" && server.owner === "siopenany" && server.slug === "stackoverflow-question-research-mcp" && (
+    <p class="publisher-note">
+      {zh ? "非 Stack Overflow 官方发布。" : "Not published by Stack Overflow."}
+      {" "}
+      {zh ? "Stack Overflow 官方 MCP 在 " : "The official Stack Overflow MCP is at "}
+      <a href="https://mcp.stackoverflow.com">mcp.stackoverflow.com</a>
+      {zh ? "。" : "."}
+    </p>
+  )}
   {fetchPage ? (
     <p class="lede">
       {fetchText}{" "}

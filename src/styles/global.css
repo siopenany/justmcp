@@ -941,6 +941,10 @@ a.task-chip:hover { text-decoration: none; }
 .task-chip[hidden] { display: none !important; }
 
 .directory { margin-top: 28px; }
+.directory-all { margin: 0 0 12px; }
+.dir-pages { display: flex; gap: 16px; margin-top: 16px; }
+.dir-pages span { color: var(--muted); }
+.publisher-note { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
 .view-tabs { display: flex; gap: 20px; margin: 0 0 18px; }
 .view-tabs a {
   color: var(--muted);

@@ -22,6 +22,7 @@ import {
   skillPath,
   withLocale,
 } from "../paths.ts";
+import { directoryPageCount } from "../directory-data.ts";
 import { newListingsPath, weeklyIndexPath, weeklyIssuePath, weeklyIssues } from "../digest.ts";
 import { OG_FOOTER, sanitizeCardText } from "./text.ts";
 import type { Locale } from "../../site.config.ts";
@@ -103,6 +104,18 @@ export function ogCards(): OgCard[] {
         description: zh ? "目录里的全部 MCP 服务器，新收录的排在前面。" : "Every MCP server in the directory, newest first.",
         pills: [zh ? "MCP 服务" : "MCP Server"],
         alt: zh ? "全部 MCP — JustMCP" : "All MCP on JustMCP",
+      }),
+      ...Array.from({ length: Math.max(0, directoryPageCount(locale) - 1) }, (_, index) => {
+        const pageNumber = index + 2;
+        return card({
+          page: withLocale(locale, `/all/page/${pageNumber}/`),
+          locale,
+          kind: "index",
+          title: zh ? "全部 MCP" : "All MCP",
+          description: zh ? "目录里的全部 MCP 服务器，新收录的排在前面。" : "Every MCP server in the directory, newest first.",
+          pills: [zh ? "MCP 服务" : "MCP Server"],
+          alt: zh ? "全部 MCP — JustMCP" : "All MCP on JustMCP",
+        });
       }),
       card({
         page: skillPath(locale),

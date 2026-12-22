@@ -107,6 +107,7 @@
   "registry_name": "io.github.siopenany/stackoverflow-question-research-mcp",
   "docs_url": "https://github.com/siopenany/just-mcps/tree/main/packages/stackoverflow-question-research-mcp",
   "first_party": true,
+  "publisher": "unofficial",
   "status": "active",
   "added": "2026-12-10"
 }

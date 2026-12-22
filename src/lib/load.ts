@@ -63,6 +63,8 @@ export interface ServerFile {
   registry_name?: string;
   docs_url?: string;
   first_party?: boolean;
+  /** official = published by the named vendor. unofficial = a third-party server. */
+  publisher?: "official" | "unofficial";
   thin?: boolean;
   /** community = imported from the public registry. openany = published by OpenAny. */
   source?: "community" | "openany" | "verified";

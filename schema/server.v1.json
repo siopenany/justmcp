@@ -145,6 +145,11 @@
     "registry_name": { "type": "string", "minLength": 3, "maxLength": 200 },
     "docs_url": { "type": "string", "pattern": "^https://[^\\s]+$" },
     "first_party": { "type": "boolean" },
+    "publisher": {
+      "type": "string",
+      "enum": ["official", "unofficial"],
+      "description": "official means the named vendor published the server. unofficial means a third party published it."
+    },
     "thin": {
       "type": "boolean",
       "description": "True for registry imports that only have a name, description, and repository. The page is noindex until the listing is completed."

@@ -3,10 +3,10 @@ import fs from "node:fs";
 import test from "node:test";
 import { AUTHOR_HUBS, SERVICE_HUBS } from "../src/content/hubs.ts";
 import {
-  HUBS_FORCE_NOINDEX,
   authorHubBySlug,
   authorHubPages,
   hubEligible,
+  hubIndexable,
   hubsForServer,
   hubsForSkill,
   serviceHubBySlug,
@@ -25,20 +25,31 @@ test("hub index eligibility is two listings or an official server", () => {
   assert.equal(hubEligible(0, false), false);
 });
 
-test("this batch forces noindex and stays out of the sitemap", () => {
-  assert.equal(HUBS_FORCE_NOINDEX, true);
+test("hubs are indexed only with three listings and a written intro", () => {
+  const intro = "A written intro that is long enough to count as unique copy for this hub page, with the listings named below.";
+  assert.equal(hubIndexable(2, intro), false);
+  assert.equal(hubIndexable(3, "Too short."), false);
+  assert.equal(hubIndexable(3, intro), true);
   const services = serviceHubPages();
   const authors = authorHubPages();
   assert.ok(services.length >= 10 && services.length <= 16);
   assert.ok(authors.length >= 10 && authors.length <= 16);
-  for (const hub of [...services, ...authors]) assert.equal(hub.indexable, false, hub.slug);
   const groups = sitemapGroups("2026-12-16");
   const blob = [...groups.core, ...groups.servers, ...groups.skills, ...groups.guides].join("\n");
   assert.match(blob, /\/servers\/stripe\/agent-toolkit\//);
-  assert.doesNotMatch(blob, /justmcp\.openany\.si\/mcp\//);
-  assert.doesNotMatch(blob, /justmcp\.openany\.si\/zh\/mcp\//);
-  assert.doesNotMatch(blob, /justmcp\.openany\.si\/authors\//);
-  assert.doesNotMatch(blob, /justmcp\.openany\.si\/zh\/authors\//);
+  for (const hub of [...services, ...authors]) {
+    const path = hub.enPath;
+    if (hub.indexable) {
+      assert.match(blob, new RegExp(`justmcp\\.openany\\.si${path.replaceAll("/", "\\/")}`), hub.slug);
+      assert.match(blob, new RegExp(`justmcp\\.openany\\.si/zh${path.replaceAll("/", "\\/")}`), hub.slug);
+    } else {
+      assert.doesNotMatch(blob, new RegExp(`justmcp\\.openany\\.si${path.replaceAll("/", "\\/")}`), hub.slug);
+    }
+  }
+  assert.equal(serviceHubBySlug("stackoverflow").indexable, false);
+  assert.equal(serviceHubBySlug("fetch").indexable, false);
+  assert.equal(serviceHubBySlug("codex").indexable, false);
+  assert.equal(serviceHubBySlug("stripe").indexable, true);
 });
 
 test("service hubs only name real listings and do not overlap", () => {
@@ -117,7 +128,7 @@ test("author hubs follow repository orgs and link back", () => {
   assert.ok(openany.servers.length >= 100);
   assert.equal(openany.skills.length, 0);
   assert.equal(openany.eligible, true);
-  assert.equal(openany.indexable, false);
+  assert.equal(openany.indexable, true);
   const labs = authorHubBySlug("vercel-labs");
   const react = labs.skills.find((skill) => skill.slug === "react-best-practices");
   assert.ok(react);

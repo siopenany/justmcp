@@ -41,6 +41,11 @@ export function allMcpPath(locale: Locale): string {
   return withLocale(locale, "/all/");
 }
 
+export function allPagePath(locale: Locale, page: number): string {
+  if (page <= 1) return allMcpPath(locale);
+  return withLocale(locale, `/all/page/${page}/`);
+}
+
 export function connectPath(locale: Locale): string {
   return withLocale(locale, "/connect/");
 }

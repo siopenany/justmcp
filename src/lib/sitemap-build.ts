@@ -5,6 +5,7 @@ import { GUIDES } from "../content/guides.ts";
 import { submitDirectoriesPath } from "./paths.ts";
 import { SKILLS } from "../data/skills.ts";
 import { authorHubPages, serviceHubPages } from "./hubs.ts";
+import { directoryPageCount } from "./directory-data.ts";
 import { allListings, CATEGORIES, categoryIndexable, listingsInCategory } from "./load.ts";
 import { digestIndexable, issuesForSitemap, newPageEntries, weeklyIssues } from "./digest.ts";
 import { latestDay, urlEntry, utcDay } from "./sitemap.ts";
@@ -55,6 +56,9 @@ export function sitemapGroups(today = utcDay()) {
   const core = [
     urlEntry("/", true, dayFor("/")),
     urlEntry("/all/", true, contentDay),
+    ...Array.from({ length: Math.max(0, directoryPageCount("en") - 1) }, (_, index) =>
+      urlEntry(`/all/page/${index + 2}/`, true, contentDay),
+    ),
     ...digestUrls,
     urlEntry("/collections/", true, dayFor("/collections/")),
     urlEntry("/best/", true, dayFor("/best/")),

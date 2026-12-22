@@ -210,7 +210,9 @@ test("query titles stay within 60 characters without totals or banned words", ()
   assert.equal(titles[0], "React Best Practices for React and Next.js | JustMCP");
   assert.equal(titles[1], "Git List Worktrees: Using Git Worktrees Skill | JustMCP");
   assert.equal(titles[3], "Stripe MCP Server (mcp.stripe.com): Setup & OAuth | JustMCP");
-  assert.equal(titles[4], "Stack Overflow MCP: Tag Search with npx | JustMCP");
+  assert.equal(titles[4], "Stack Overflow MCP: Unofficial OpenAny Search | JustMCP");
+  assert.match(titles[4], /Unofficial/);
+  assert.match(titles[4], /OpenAny/);
   assert.equal(homeTitle("en"), "JustMCP (Just MCP): Find an MCP Server by Task");
   assert.match(homeDescription("en"), /JustMCP \(Just MCP\)/);
   assert.ok(homeDescription("en").length <= 155, homeDescription("en"));
@@ -239,7 +241,7 @@ test("server H1 contains MCP", () => {
   assert.equal(serverPageHeading("modelcontextprotocol", "fetch", "Fetch", ""), "Fetch MCP Server (mcp-server-fetch)");
   assert.equal(
     serverPageHeading("siopenany", "stackoverflow-question-research-mcp", "Stackoverflow Question Research MCP", "Search Stack Overflow questions by tag."),
-    "Stack Overflow MCP: Question Research",
+    "Stack Overflow MCP: Unofficial Tag Search",
   );
   assert.equal(
     serverPageHeading("siopenany", "stackoverflow-question-research-mcp", "按标签搜索", "", "zh"),
