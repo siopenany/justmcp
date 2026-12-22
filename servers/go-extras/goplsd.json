@@ -4,14 +4,15 @@
   "repo": "https://github.com/go-extras/goplsd",
   "summary_en": "Look up Go definitions and references through one shared gopls index.",
   "summary_zh": "通过一个共享的 gopls 索引查询 Go 的定义和引用。",
-  "description_en": "The README registers the indexed MCP as goplsd mcp --indexed --profile index after unpacking a release binary and starting goplsd serve. Plain goplsd mcp exposes the gopls tool set instead. JustMCP has not run this server.",
+  "description_en": "The README registers the indexed MCP as goplsd mcp --indexed --profile index after unpacking a release binary and starting goplsd serve. That indexed entry lists goplsd_index_definition, goplsd_index_references, and goplsd_index_batch. Plain goplsd mcp exposes the gopls tool set instead. The index needs one Go module at the repository root. An unsupported query returns unsupported_index_query. JustMCP has not run this server.",
   "description_zh": "README 在解压发行版二进制并启动 goplsd serve 之后，用 goplsd mcp --indexed --profile index 注册索引 MCP。不带该参数的 goplsd mcp 则提供 gopls 工具集。本目录没有运行过这个服务器。",
   "categories": [
     "developer-tools"
   ],
   "tasks": [
     "find a Go definition",
-    "find Go references"
+    "find Go references",
+    "batch Go lookups"
   ],
   "transport": "stdio",
   "install": {
@@ -23,9 +24,42 @@
       "index"
     ]
   },
+  "tools": [
+    {
+      "name": "goplsd_index_definition",
+      "description": "Return the definition of a Go symbol from the shared index."
+    },
+    {
+      "name": "goplsd_index_references",
+      "description": "Return references to a Go symbol from the shared index."
+    },
+    {
+      "name": "goplsd_index_batch",
+      "description": "Answer up to 16 lookups from one verified snapshot."
+    }
+  ],
+  "example_prompts": [
+    "Find the definition of this Go function in the current worktree.",
+    "List references to this Go symbol from the shared index."
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "goplsd serve must already be running before the MCP entry can attach.",
+    "The shared index needs one Go module at the repository root.",
+    "A reference query covers workspace packages, not uses inside a dependency."
+  ],
+  "faq": [
+    {
+      "q": "How does an MCP client start the shared goplsd index?",
+      "a": "After goplsd serve is running, the README registers goplsd mcp --indexed --profile index."
+    },
+    {
+      "q": "When should a client use plain goplsd mcp?",
+      "a": "The README says plain goplsd mcp gives the gopls tools, including search, diagnostics, and rename proposals."
+    }
+  ],
   "license": "MIT",
   "docs_url": "https://github.com/go-extras/goplsd",
-  "thin": true,
   "status": "active",
   "added": "2026-12-18"
 }

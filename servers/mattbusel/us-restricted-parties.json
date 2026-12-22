@@ -1,8 +1,8 @@
 {
   "name": "US Restricted Parties",
   "repo": "https://github.com/Mattbusel/us-restricted-parties",
-  "summary_en": "Screen a name against US restricted-party lists, including lists beyond the common sanctions files.",
-  "description_en": "Screen a name against US restricted-party lists, including lists beyond the common sanctions files. Local clients start it with uvx and the package us-restricted-parties. This directory has not run the server.",
+  "summary_en": "The public GitHub repository was not found, so this listing is deprecated.",
+  "description_en": "The listing points at https://github.com/Mattbusel/us-restricted-parties. GitHub returns 404 for that repository, and the user Mattbusel is not found. Search found no repository named us-restricted-parties. The related tensorust-ai/sanctions-screening-mcp repository is a different hosted server. PyPI still publishes us-restricted-parties, and registry record com.tensorust/us-restricted-parties still names the missing GitHub repository. This listing is deprecated because the public source is gone.",
   "categories": [
     "research-knowledge"
   ],
@@ -20,7 +20,7 @@
   "license": "MIT",
   "docs_url": "https://github.com/Mattbusel/us-restricted-parties",
   "thin": true,
-  "status": "active",
+  "status": "deprecated",
   "added": "2026-12-15",
   "registry_name": "com.tensorust/us-restricted-parties"
 }

@@ -1,13 +1,15 @@
 {
   "name": "Loom",
   "repo": "https://github.com/ClickHouse/loom",
-  "summary_en": "Run the self-hosted Loom server and connect an agent to its local MCP endpoint.",
-  "description_en": "The README recreates the server with docker compose from the directory the installer created under the home folder. A personal install then connects the agent to the local HTTP MCP endpoint on port 7777. Model and embedding keys are set in that install's settings, not by this directory. This directory has not run the server.",
+  "summary_en": "Save coding-agent lessons in a self-hosted Loom server and search its code index.",
+  "description_en": "The README says Loom is not an officially supported ClickHouse product. A personal install can start Loom Lite, or the Docker installer can run the full server. MCP is served at /mcp on the Loom host, defaulting to port 7777. Coding clients use the coding toolset, which lists memory.set, memory.get, code.search, code.read, and code.rename_plan. A team deployment uses a bearer token. The README recreates a Docker install with docker compose up -d --force-recreate loom. JustMCP has not run this server.",
   "categories": [
     "developer-tools"
   ],
   "tasks": [
-    "agent memory"
+    "save an agent lesson",
+    "search a code index",
+    "read a linked memory"
   ],
   "transport": "streamable-http",
   "install": {
@@ -20,9 +22,58 @@
       "loom"
     ]
   },
-  "docs_url": "https://github.com/ClickHouse/loom",
+  "tools": [
+    {
+      "name": "memory.set",
+      "description": "Save a memory. The core toolset uses pinned=true for a standing fact."
+    },
+    {
+      "name": "memory.get",
+      "description": "Read a saved memory."
+    },
+    {
+      "name": "loom_search",
+      "description": "Search memories. The MCP reference says this stands in for memory.search on some toolsets."
+    },
+    {
+      "name": "code.search",
+      "description": "Search the indexed code for a coding-agent connection."
+    },
+    {
+      "name": "code.read",
+      "description": "Read indexed source for a coding-agent connection."
+    },
+    {
+      "name": "code.rename_plan",
+      "description": "Plan a rename against the code index."
+    },
+    {
+      "name": "loom_activate",
+      "description": "Return the Loom rules and the caller's profile on demand."
+    }
+  ],
+  "example_prompts": [
+    "Search Loom for the lesson about this function before I edit it.",
+    "Save a memory that names the current reader function."
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The README says Loom is not an officially supported ClickHouse product.",
+    "A single-user local server can omit a token. A team deployment needs a bearer token.",
+    "Loom Lite needs at least 4 GiB of memory, according to the README."
+  ],
+  "faq": [
+    {
+      "q": "How does an MCP client connect to Loom?",
+      "a": "The docs serve tools at the Loom host's /mcp path. A local single-user server listens on port 7777."
+    },
+    {
+      "q": "What happens when linked code moves?",
+      "a": "The README says a later indexed commit can mark a linked definition moved, changed, unresolved, or missing."
+    }
+  ],
   "license": "Apache-2.0",
-  "thin": true,
+  "docs_url": "https://github.com/ClickHouse/loom",
   "status": "active",
   "added": "2026-12-16"
 }

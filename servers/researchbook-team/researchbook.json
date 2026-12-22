@@ -4,14 +4,15 @@
   "repo": "https://github.com/researchbook-team/ResearchBook",
   "summary_en": "Search local notebooks of PDFs and documents and return cited passages.",
   "summary_zh": "搜索本地笔记本中的 PDF 和文档，并返回带引用的段落。",
-  "description_en": "The README installs the npm package researchbook, then starts the local MCP server with rsbook mcp. Notebooks stay on the machine. JustMCP has not run this server.",
+  "description_en": "The README installs the npm package researchbook, then starts the local MCP server with rsbook mcp. Notebooks stay in ~/.researchbook. Tools named in the README include search_notebook, list_notebooks, read_source, add_file_source, ask_notebook, and create_studio_note. Search and file reads run on the computer. ask_notebook, ask_all_notebooks, and create_studio_note use the configured AI provider key. Password-protected notebooks are not available over MCP. RESEARCHBOOK_MCP_READONLY=1 hides tools that add, edit, delete, or spend. Node.js 18 or later is required. JustMCP has not run this server.",
   "description_zh": "README 先安装 npm 包 researchbook，再用 rsbook mcp 启动本地 MCP 服务器。笔记本留在本机。本目录没有运行过这个服务器。",
   "categories": [
     "research-knowledge"
   ],
   "tasks": [
     "search a local notebook",
-    "cite a source passage"
+    "cite a source passage",
+    "read a notebook source"
   ],
   "transport": "stdio",
   "install": {
@@ -19,11 +20,66 @@
     "command": "rsbook",
     "args": [
       "mcp"
+    ],
+    "env": [
+      {
+        "name": "RESEARCHBOOK_MCP_READONLY",
+        "description": "Set to 1 to hide tools that add, edit, delete, or spend on the AI provider."
+      },
+      {
+        "name": "RESEARCHBOOK_MCP_FILE_DIRS",
+        "description": "Extra folders add_file_source may read, separated by colon, or by semicolon on Windows."
+      }
     ]
   },
+  "tools": [
+    {
+      "name": "search_notebook",
+      "description": "Find passages in one notebook or across notebooks, on the computer."
+    },
+    {
+      "name": "list_notebooks",
+      "description": "List notebooks the local server can open."
+    },
+    {
+      "name": "read_source",
+      "description": "Read a notebook source page by page."
+    },
+    {
+      "name": "add_file_source",
+      "description": "Add a local file from an allowed folder and wait until it is indexed."
+    },
+    {
+      "name": "ask_notebook",
+      "description": "Ask ResearchBook's configured AI for a cited answer. The README marks this tool paid."
+    },
+    {
+      "name": "create_studio_note",
+      "description": "Write a Studio summary, quiz, report, or similar note. The README marks this tool paid."
+    }
+  ],
+  "example_prompts": [
+    "How did each study select participants? Cite the methods section of each paper."
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "Password-protected notebooks are not available over MCP.",
+    "add_file_source reads Documents, Downloads, Desktop, and OneDrive unless RESEARCHBOOK_MCP_FILE_DIRS adds folders.",
+    "Answers and Studio runs need the AI provider key configured in ResearchBook."
+  ],
+  "faq": [
+    {
+      "q": "How does an MCP client start ResearchBook?",
+      "a": "The README installs researchbook, then registers the stdio command rsbook mcp. On Windows it uses cmd /c rsbook mcp."
+    },
+    {
+      "q": "Which tools stay on the computer?",
+      "a": "The README marks search, listing, and file reads as free and local. Ask and Studio tools use the configured AI provider."
+    }
+  ],
   "license": "MIT",
+  "registry_name": "io.github.researchbook-team/researchbook",
   "docs_url": "https://github.com/researchbook-team/ResearchBook",
-  "thin": true,
   "status": "active",
   "added": "2026-12-19"
 }
