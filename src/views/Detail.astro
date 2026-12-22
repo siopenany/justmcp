@@ -264,15 +264,27 @@ const tavilyRelated = tavilyPage
   jsonLd={jsonLd}
   crumbs={crumbs}
 >
-  <div class="detail-title">
-    <Logo
-      owner={server.owner}
-      letter={(name.trim().charAt(0) || "?").toUpperCase()}
-      src={server.logo}
-      webp={server.logo_webp}
-      localOnly={server.source === "community"}
-    />
-    <h1>{heading}</h1>
+  <div class="skill-layout detail-layout">
+  <div class="detail-main">
+  <div class="detail-hero">
+    <div class="detail-title">
+      <Logo
+        owner={server.owner}
+        letter={(name.trim().charAt(0) || "?").toUpperCase()}
+        src={server.logo}
+        webp={server.logo_webp}
+        localOnly={server.source === "community"}
+      />
+      <div>
+        <h1>{heading}</h1>
+        <p class="detail-author">{server.owner}</p>
+      </div>
+    </div>
+    <div class="detail-actions">
+      <a href={server.repo} rel="nofollow ugc">{zh ? "仓库" : "Repository"}</a>
+      {sourceHref !== server.repo && <a href={sourceHref} rel="nofollow ugc">{zh ? "来源" : "Source"}</a>}
+      <a href="#install">{zh ? "安装" : "Install"}</a>
+    </div>
   </div>
   {fetchPage ? (
     <p class="lede">
@@ -402,41 +414,58 @@ const tavilyRelated = tavilyPage
   )}
 
   <h2>{zh ? "怎么判断" : "Decision facts"}</h2>
-  <div class="table-wrap">
-    <table>
-      <tbody>
-        <tr><th>{zh ? "密钥" : "Authentication"}</th><td>{authLabel}</td></tr>
-        <tr><th>{zh ? "传输" : "Transport"}</th><td>{transportLabel}</td></tr>
-        <tr><th>{zh ? "许可或价格" : "License or price"}</th><td>{priceLabel}</td></tr>
-        <tr>
-          <th>{zh ? "客户端" : "Clients"}</th>
-          <td>
-            <a href={guidePath(locale, "claude")}>Claude Desktop</a>
-            {" · "}
-            <a href={guidePath(locale, "claude-code")}>Claude Code</a>
-            {" · "}
-            <a href={guidePath(locale, "cursor")}>Cursor</a>
-            {" · "}
-            <a href={guidePath(locale, "codex")}>Codex</a>
-            {" · "}
-            <a href={guidePath(locale, "vscode")}>VS Code</a>
-            {" · "}
-            <a href={guidePath(locale, "windsurf")}>Windsurf</a>
-            {" · "}
-            <a href={guidePath(locale, "cline")}>Cline</a>
-            {" · "}
-            <a href={guidePath(locale, "kiro")}>Kiro</a>
-            {" · "}
-            <a href={guidePath(locale, "trae")}>TRAE</a>
-          </td>
-        </tr>
-        <tr>
-          <th>{zh ? "限制" : "Key limitations"}</th>
-          <td>{limits[0] || (zh ? "条目未写限制" : "No limit written on this listing")}</td>
-        </tr>
-      </tbody>
-    </table>
+  <div class="info-grid">
+    <div class="info-tile">
+      <span>{zh ? "密钥" : "Authentication"}</span>
+      <strong>{authLabel}</strong>
+    </div>
+    <div class="info-tile">
+      <span>{zh ? "传输" : "Transport"}</span>
+      <strong>{transportLabel}</strong>
+    </div>
+    <div class="info-tile">
+      <span>{zh ? "许可或价格" : "License or price"}</span>
+      <strong>{priceLabel}</strong>
+    </div>
+    <div class="info-tile">
+      <span>{zh ? "分类" : "Category"}</span>
+      <strong><a href={categoryPath(locale, server.categories[0])}>{categoryName}</a></strong>
+    </div>
+    <div class="info-tile">
+      <span>{zh ? "作者" : "Owner"}</span>
+      <strong>{server.owner}</strong>
+    </div>
+    {updatedDay && (
+      <div class="info-tile">
+        <span>{zh ? "最近更新" : "Updated"}</span>
+        <strong><time data-added={updatedRaw} datetime={updatedDay}>{listed || updatedDay}</time></strong>
+      </div>
+    )}
   </div>
+  <p>
+    {zh ? "客户端：" : "Clients: "}
+    <a href={guidePath(locale, "claude")}>Claude Desktop</a>
+    {" · "}
+    <a href={guidePath(locale, "claude-code")}>Claude Code</a>
+    {" · "}
+    <a href={guidePath(locale, "cursor")}>Cursor</a>
+    {" · "}
+    <a href={guidePath(locale, "codex")}>Codex</a>
+    {" · "}
+    <a href={guidePath(locale, "vscode")}>VS Code</a>
+    {" · "}
+    <a href={guidePath(locale, "windsurf")}>Windsurf</a>
+    {" · "}
+    <a href={guidePath(locale, "cline")}>Cline</a>
+    {" · "}
+    <a href={guidePath(locale, "kiro")}>Kiro</a>
+    {" · "}
+    <a href={guidePath(locale, "trae")}>TRAE</a>
+  </p>
+  <p>
+    {zh ? "限制：" : "Key limitations: "}
+    {limits[0] || (zh ? "条目未写限制" : "No limit written on this listing")}
+  </p>
   <h2 id="verification">{zh ? "核对记录" : "Verification"}</h2>
   <div class="table-wrap">
     <table>
@@ -528,7 +557,6 @@ const tavilyRelated = tavilyPage
   <InstallTabs server={server} locale={locale} />
   <EnvVars env={server.install.env ?? []} locale={locale} />
 
-  <div class="skill-layout">
     <article class="server-doc">
       {overview && (
         <section>
@@ -556,23 +584,13 @@ const tavilyRelated = tavilyPage
       {tools.length > 0 && (
         <section>
           <h2>{zh ? "工具" : "Tools"}</h2>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>{zh ? "工具" : "Tool"}</th>
-                  <th>{zh ? "做什么" : "What it does"}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {tools.map((tool) => (
-                  <tr>
-                    <td><code>{tool.name}</code></td>
-                    <td>{zh && tool.description_zh ? tool.description_zh : tool.description}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div class="tool-grid">
+            {tools.map((tool) => (
+              <article class="tool-card">
+                <h3><code>{tool.name}</code></h3>
+                <p>{zh && tool.description_zh ? tool.description_zh : tool.description}</p>
+              </article>
+            ))}
           </div>
         </section>
       )}
@@ -648,6 +666,7 @@ const tavilyRelated = tavilyPage
         </a>
       </p>
     </article>
+  </div>
 
     <aside class="skill-side" data-count-view={listingId}>
       <h2>{zh ? "仓库" : "Repository"}</h2>

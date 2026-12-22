@@ -26,20 +26,23 @@ const hue = [...owner].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 6;
       <img
         src={logo || `https://github.com/${owner}.png?size=64`}
         alt=""
-        width="36"
-        height="36"
+        width="48"
+        height="48"
         loading="lazy"
         decoding="async"
         data-letter={letter}
       />
     </picture>
   </span>
-  <a class="mcp-card-name" href={href} title={name}>{name}</a>
+  <span class="mcp-card-id">
+    <a class="mcp-card-name" href={href} title={name}>{name}</a>
+    <span class="mcp-card-author">{owner}</span>
+  </span>
   <p class="mcp-card-summary" title={summary}>{summary}</p>
   <p class="mcp-card-meta">
     <Views id={id} />
-    {when && added && <time data-added={added} datetime={added}>{when}</time>}
     <a href={href}>{detailsLabel}</a>
     <a href={`${href}#install`}>{installLabel}</a>
+    {when && added && <time data-added={added} datetime={added}>{when}</time>}
   </p>
 </article>

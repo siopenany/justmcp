@@ -43,20 +43,27 @@ const hasZhAlt = alternates.some((item) => item.hreflang === "zh-Hans");
 const home = locale === "zh" ? "/zh/" : "/";
 const prefix = locale === "zh" ? "/zh" : "";
 const here = Astro.url.pathname;
-const nav = [
-  { href: `${home}#categories`, label: "MCP", match: "mcp" },
-  { href: `${prefix}/skills/`, label: "Skills", match: "skills" },
-  { href: `${prefix}/collections/`, label: locale === "zh" ? "按任务" : "By Task", match: "tasks" },
-  { href: `${prefix}/about/`, label: locale === "zh" ? "关于" : "About", match: "about" },
-];
 const submitHref = `${prefix}/submit/`;
 const connectHref = `${prefix}/connect/`;
+const searchHref = `${prefix}/search/`;
+const tabs = [
+  { href: home, label: locale === "zh" ? "发现" : "Discover", match: "home" },
+  { href: `${prefix}/all/`, label: locale === "zh" ? "全部 MCP" : "Servers", match: "servers" },
+  { href: `${home}#categories`, label: locale === "zh" ? "分类" : "Categories", match: "categories" },
+  { href: `${prefix}/collections/`, label: locale === "zh" ? "按任务" : "By Task", match: "tasks" },
+  { href: `${prefix}/skills/`, label: "Skills", match: "skills" },
+  { href: `${prefix}/new/`, label: locale === "zh" ? "新收录" : "New", match: "new" },
+  { href: `${prefix}/about/`, label: locale === "zh" ? "关于" : "About", match: "about" },
+];
 function navCurrent(match: string): boolean {
-  if (match === "mcp") return here === home || here.startsWith(`${prefix}/category/`) || here === `${prefix}/all/`;
+  if (match === "home") return here === home;
+  if (match === "servers") return here === `${prefix}/all/` || here.startsWith(`${prefix}/servers/`);
+  if (match === "categories") return here.startsWith(`${prefix}/category/`);
   if (match === "skills") return here.startsWith(`${prefix}/skills`);
   if (match === "tasks") {
     return here === `${prefix}/collections/` || here.startsWith(`${prefix}/best/`) || here.startsWith(`${prefix}/compare`) || here.startsWith(`${prefix}/alternatives`);
   }
+  if (match === "new") return here.startsWith(`${prefix}/new`);
   if (match === "about") return here === `${prefix}/about/`;
   return false;
 }
@@ -113,26 +120,38 @@ const crumbLd =
   </head>
   <body class={wide ? "wide" : undefined} data-pagefind-filter={`lang:${locale === "zh" ? "zh" : "en"}`}>
     <header class="site-header" data-pagefind-ignore>
-      <div class="frame bar">
+      <div class="frame header-top">
         <a class="brand" href={home}>
-          <svg class="mark" viewBox="0 0 20 20" aria-hidden="true">
-            <circle cx="10" cy="10" r="10" fill="#111111" />
+          <svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
+            <rect width="28" height="28" rx="8" fill="#145ec1" />
+            <circle cx="14" cy="14" r="6" fill="#f9fcff" />
           </svg>
           <strong>Just<span>MCP</span></strong>
         </a>
-        <nav>
-          {nav.map((item) => (
-            <a href={item.href} aria-current={navCurrent(item.match) ? "page" : undefined}>{item.label}</a>
-          ))}
-        </nav>
-        <a class="header-connect" href={connectHref} aria-current={here === connectHref ? "page" : undefined}>
-          <svg class="plug" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 7v4M15 7v4M8 11h8v3a4 4 0 0 1-8 0v-3zM12 18v3" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+        <form class="header-search" action={searchHref} method="get" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.75"></circle>
+            <path d="M16 16.5 20 20.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path>
           </svg>
-          <span class="header-connect-label">{locale === "zh" ? "接入 Agent" : "Connect your agent"}</span>
-        </a>
-        <a class="header-cta" href={submitHref}>{locale === "zh" ? "提交" : "Submit"}</a>
+          <label class="visually-hidden" for="header-q">{locale === "zh" ? "搜索" : "Search"}</label>
+          <input id="header-q" type="search" name="q" placeholder={locale === "zh" ? "搜索服务器" : "Search servers"} autocomplete="off" />
+        </form>
+        <div class="header-actions">
+          <a class="header-connect" href={connectHref} aria-current={here === connectHref ? "page" : undefined}>
+            <svg class="plug" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 7v4M15 7v4M8 11h8v3a4 4 0 0 1-8 0v-3zM12 18v3" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span class="header-connect-label">{locale === "zh" ? "接入 Agent" : "Connect your agent"}</span>
+          </a>
+          <a class="header-lang" href={alternateHref} hreflang={locale === "zh" ? "en" : "zh-Hans"}>{locale === "zh" ? "EN" : "中文"}</a>
+          <a class="header-cta" href={submitHref}>{locale === "zh" ? "提交" : "Submit"}</a>
+        </div>
       </div>
+      <nav class="frame header-tabs" aria-label={locale === "zh" ? "站点" : "Site"}>
+        {tabs.map((item) => (
+          <a href={item.href} aria-current={navCurrent(item.match) ? "page" : undefined}>{item.label}</a>
+        ))}
+      </nav>
     </header>
     <div class="frame page">
     <main data-pagefind-body>
@@ -151,12 +170,18 @@ const crumbLd =
       )}
       <slot />
     </main>
+    </div>
     <footer class="site-footer" id="site-footer" data-pagefind-ignore>
+      <div class="frame">
+      <p class="footer-tagline">
+        {locale === "zh" ? "按任务找到合适的 MCP。" : "Find an MCP by the task."}
+      </p>
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo" href={home}>
-            <svg class="mark" viewBox="0 0 20 20" aria-hidden="true">
-              <circle cx="10" cy="10" r="10" fill="#111111" />
+            <svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
+              <rect width="28" height="28" rx="8" fill="#145ec1" />
+              <circle cx="14" cy="14" r="6" fill="#f9fcff" />
             </svg>
             <strong>Just<span>MCP</span></strong>
           </a>
@@ -218,8 +243,8 @@ const crumbLd =
           <a href={`mailto:${site.contact}`}>{site.contact}</a>
         </p>
       </div>
+      </div>
     </footer>
-    </div>
     <script>
       import { formatCount, isBot, relativeTime } from "../lib/views.ts";
 
