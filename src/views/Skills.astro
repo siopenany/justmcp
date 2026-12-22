@@ -77,7 +77,7 @@ function haystack(skill: (typeof skills)[number]): string {
       )}
       <form class="search" id="skills-search" role="search" action={skillPath(locale)} method="get">
         <label class="visually-hidden" for="skills-q">{zh ? "搜索" : "Search"}</label>
-        <input id="skills-q" type="search" name="q" placeholder={zh ? "搜索名称、说明或仓库" : "Search name, description, or repository"} autocomplete="off" />
+        <input id="skills-q" type="search" name="q" placeholder={zh ? "搜索名称或仓库" : "Search name or repository"} autocomplete="off" />
         <button type="submit">{zh ? "搜索" : "Search"}</button>
       </form>
       <div class="task-row" id="skill-tags" role="toolbar" aria-label={zh ? "按类别筛选" : "Filter by category"}>
