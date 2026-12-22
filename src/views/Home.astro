@@ -4,20 +4,17 @@ import Base from "../layouts/Base.astro";
 import CategoryMark from "../components/CategoryMark.astro";
 import McpCard from "../components/McpCard.astro";
 import { siteCollections } from "../content/collections.ts";
-import { applyDirectory, PAGE_SIZE, taskChipIds, taskLabel, type DirectoryEntry } from "../lib/directory.ts";
-import { listedDate } from "../lib/recent.ts";
+import { PAGE_SIZE, taskChipIds, taskLabel } from "../lib/directory.ts";
+import { directoryCatalog, directoryEntries, directoryJsonPath, directoryPageCount } from "../lib/directory-data.ts";
 import { relativeTime } from "../lib/views.ts";
 import { compactJsonLd, itemListJsonLd, organizationJsonLd, websiteJsonLd } from "../lib/jsonld.ts";
 import {
   allListings,
   CATEGORIES,
-  categoryBySlug,
-  displayName,
-  displaySummary,
   listedServerCount,
   listingsInCategory,
 } from "../lib/load.ts";
-import { allMcpPath, categoryPath, collectionPath, serverPath, submitDirectoriesPath, withLocale } from "../lib/paths.ts";
+import { allMcpPath, allPagePath, categoryPath, collectionPath, serverPath, submitDirectoriesPath, withLocale } from "../lib/paths.ts";
 import { FEED_PATH } from "../lib/digest.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import { homeDescription, homeTitle } from "../lib/titles.ts";
@@ -27,10 +24,14 @@ interface Props {
   locale: Locale;
   /** home = ranked directory. all = every server, newest first. */
   variant?: "home" | "all";
+  /** 1-based page for the server-rendered /all/ list. */
+  page?: number;
 }
-const { locale, variant = "home" } = Astro.props;
+const { locale, variant = "home", page: pageProp = 1 } = Astro.props;
 const zh = locale === "zh";
-const path = variant === "all" ? "/all/" : "/";
+const pageCount = directoryPageCount(locale);
+const page = variant === "all" ? Math.min(Math.max(1, pageProp), pageCount) : 1;
+const path = variant === "all" ? (page <= 1 ? "/all/" : `/all/page/${page}/`) : "/";
 const home = zh ? "/zh/" : "/";
 const allHref = allMcpPath(locale);
 const title =
@@ -61,56 +62,19 @@ const collectionShort: Record<string, { en: string; zh: string }> = {
   sourcing: { en: "Commerce sourcing", zh: "电商选品" },
 };
 
-const collectionsById = new Map<string, string[]>();
 const siteCollectionList = siteCollections();
-for (const collection of siteCollectionList) {
-  for (const member of collection.members) {
-    const list = collectionsById.get(member.id) ?? [];
-    list.push(collection.slug);
-    collectionsById.set(member.id, list);
-  }
-}
 
-const entries: DirectoryEntry[] = allListings()
-  .filter((server) => server.status !== "deprecated")
-  .map((server) => {
-    const shown = locale === "zh" && server.hasZh ? "zh" : "en";
-    const name = displayName(server, shown);
-    const summary = displaySummary(server, shown);
-    const id = `${server.owner}/${server.slug}`;
-    const tasks = server.tasks ?? [];
-    const categories = server.categories ?? [];
-    const catNames = categories.flatMap((slug) => {
-      const category = categoryBySlug(slug);
-      return category ? [category.name_en, category.name_zh, category.slug] : [slug];
-    });
-    return {
-      id,
-      owner: server.owner,
-      slug: server.slug,
-      name,
-      summary: summary.slice(0, 160),
-      href: serverPath(shown, server),
-      letter: (name.trim().charAt(0) || "?").toUpperCase(),
-      tasks,
-      categories,
-      collections: collectionsById.get(id) ?? [],
-      added: server.added || "",
-      listed: listedDate(server),
-      thin: Boolean(server.thin),
-      logo: server.logo || "",
-      useLetter: server.source === "community" && !server.logo,
-    };
-  });
-
+const entries = directoryEntries(locale);
 const chips = taskChipIds(entries.map((entry) => entry.tasks));
 const listedCount = listedServerCount();
 const isAllPage = variant === "all";
-const directoryQuery = { view: "all", task: "", q: "" };
-const matchedEntries = applyDirectory(entries, directoryQuery);
-const firstPage = matchedEntries.slice(0, PAGE_SIZE);
-const hasMore = matchedEntries.length > firstPage.length;
-const payload = JSON.stringify(entries).replace(/</g, "\\u003c");
+const matchedEntries = directoryCatalog(locale);
+const pageStart = isAllPage ? (page - 1) * PAGE_SIZE : 0;
+const firstPage = matchedEntries.slice(pageStart, pageStart + PAGE_SIZE);
+const hasMore = !isAllPage && matchedEntries.length > firstPage.length;
+const prevHref = isAllPage && page > 1 ? allPagePath(locale, page - 1) : "";
+const nextHref = isAllPage && page < pageCount ? allPagePath(locale, page + 1) : "";
+const directorySrc = directoryJsonPath(locale);
 const jsonLd = compactJsonLd([
   websiteJsonLd(description),
   organizationJsonLd(),
@@ -137,6 +101,8 @@ const jsonLd = compactJsonLd([
   canonical={canonicalFor(locale, path)}
   alternates={alternatesFor(path, true)}
   alternateHref={switchHref(locale, path, true)}
+  prevHref={prevHref ? absolute(prevHref) : undefined}
+  nextHref={nextHref ? absolute(nextHref) : undefined}
   indexable={true}
   wide={true}
   jsonLd={jsonLd}
@@ -216,13 +182,16 @@ const jsonLd = compactJsonLd([
 
   <section class="directory" id="directory" aria-label={zh ? "目录" : "Directory"}>
     <h2 class="visually-hidden" id="server-heading">{zh ? "MCP 服务器" : "MCP servers"}</h2>
+    {!isAllPage && (
+      <p class="directory-all"><a href={allHref}>{zh ? "查看全部服务器" : "View all servers"}</a></p>
+    )}
       <p id="dir-note" class="dir-note" hidden></p>
       <p id="dir-empty" class="dir-empty" hidden>{zh ? "没有符合的服务器。" : "No servers match."}</p>
       <div id="dir-retry" class="dir-retry" hidden>
         <div id="dir-chips" class="task-row"></div>
         <p><a href="#categories">{zh ? "浏览分类" : "Browse categories"}</a></p>
       </div>
-      <div id="server-grid" class="grid dir-cards" data-dates="1" aria-labelledby="server-heading">
+      <div id="server-grid" class="grid dir-cards" data-dates="1" data-directory={directorySrc} data-all-page={isAllPage ? "1" : undefined} aria-labelledby="server-heading">
         {firstPage.map((entry) => (
           <McpCard
             id={entry.id}
@@ -243,6 +212,12 @@ const jsonLd = compactJsonLd([
       <div id="dir-sentinel" class="dir-sentinel" aria-hidden="true"></div>
       <p id="dir-loading" class="dir-loading" hidden>{zh ? "正在加载" : "Loading"}</p>
       <button type="button" id="dir-more" class="button secondary" hidden={!hasMore}>{zh ? "加载更多" : "Load more"}</button>
+      {isAllPage && pageCount > 1 && (
+        <nav class="dir-pages" aria-label={zh ? "分页" : "Pagination"}>
+          {prevHref ? <a rel="prev" href={prevHref}>{zh ? "上一页" : "Previous"}</a> : <span>{zh ? "上一页" : "Previous"}</span>}
+          {nextHref ? <a rel="next" href={nextHref}>{zh ? "下一页" : "Next"}</a> : <span>{zh ? "下一页" : "Next"}</span>}
+        </nav>
+      )}
       <p id="dir-status" class="visually-hidden" aria-live="polite"></p>
       <script is:inline>
         try {
@@ -309,13 +284,13 @@ const jsonLd = compactJsonLd([
     <a class="button" href={withLocale(locale, "/submit/")}>{zh ? "如何提交" : "How to submit"}</a>
   </section>
 
-  <script id="home-directory" type="application/json" data-pagefind-ignore set:html={payload} />
   <script>
     import { directorySearch, PAGE_SIZE, type DirectoryEntry, type DirectorySearch } from "../lib/directory.ts";
     import { retryQueries, searchNotice } from "../lib/search-text.ts";
     import { relativeTime } from "../lib/views.ts";
 
-    const directory = JSON.parse(document.querySelector("#home-directory")?.textContent || "[]") as DirectoryEntry[];
+    const directorySrc = document.querySelector<HTMLElement>("#server-grid")?.dataset.directory || "";
+    const directory = (await fetch(directorySrc).then((response) => (response.ok ? response.json() : [])).catch(() => [])) as DirectoryEntry[];
     const grid = document.querySelector<HTMLElement>("#server-grid");
     const empty = document.querySelector<HTMLElement>("#dir-empty");
     const note = document.querySelector<HTMLElement>("#dir-note");
@@ -332,7 +307,7 @@ const jsonLd = compactJsonLd([
     const installLabel = document.documentElement.lang.toLowerCase().startsWith("zh") ? "接入" : "Install";
     const emptyText = empty?.textContent || "";
     const showDates = grid?.dataset.dates === "1";
-    const onAllPage = /\/all\/?$/.test(location.pathname);
+    const onAllPage = /\/all(?:\/page\/\d+)?\/?$/.test(location.pathname);
     const state = { view: "all", task: "", q: "", shown: PAGE_SIZE };
     const scrollKey = `justmcp-dir:${location.pathname}${location.search}`;
     const navEntry = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
@@ -424,7 +399,7 @@ const jsonLd = compactJsonLd([
         const allChip = chips.querySelector<HTMLAnchorElement>("a.task-chip:not([data-task])");
         if (allChip && !onAllPage) allChip.setAttribute("aria-pressed", state.task ? "false" : "true");
       }
-      if (more) more.hidden = state.shown >= matches.length;
+      if (more) more.hidden = (onAllPage && !state.task && !state.q) || state.shown >= matches.length;
       if (loadingEl && state.shown >= matches.length) loadingEl.hidden = true;
       if (empty) empty.hidden = matches.length !== 0;
       if (status && chips) {
@@ -489,6 +464,7 @@ const jsonLd = compactJsonLd([
       if (sentinel && observer) observer.observe(sentinel);
       paint(scroll);
       writeUrl();
+      if (onAllPage && sentinel && observer && (state.task || state.q)) observer.observe(sentinel);
     }
 
     function paintQuery(result: DirectorySearch) {
@@ -517,6 +493,7 @@ const jsonLd = compactJsonLd([
       grid.replaceChildren(...matches.slice(0, state.shown).map(card));
       syncChrome(matches);
       paintQuery(result);
+      syncPager();
       window.justmcpRefresh?.();
       if (!scroll) return;
       const top = grid.getBoundingClientRect().top + window.scrollY - 120;
@@ -591,9 +568,15 @@ const jsonLd = compactJsonLd([
       if (rect.top <= window.innerHeight + 600) loadMore();
     }
 
-    const filtering = Boolean(state.view || state.task || state.q);
-    if (filtering || state.shown > PAGE_SIZE) paint(false);
+    const filtering = Boolean(state.task || state.q);
+    const pager = document.querySelector<HTMLElement>(".dir-pages");
+    function syncPager() {
+      if (pager) pager.hidden = Boolean(state.task || state.q);
+    }
+    if (onAllPage && !filtering && state.shown <= PAGE_SIZE) syncChrome(directory);
+    else if (filtering || state.shown > PAGE_SIZE) paint(false);
     else syncChrome(directory);
+    syncPager();
     if (fromHistory && (savedScroll?.y || 0) > 0) {
       const y = savedScroll?.y || 0;
       requestAnimationFrame(() => window.scrollTo(0, y));
@@ -641,7 +624,7 @@ const jsonLd = compactJsonLd([
         },
         { rootMargin: "600px" },
       );
-      observer.observe(sentinel);
+      if (!onAllPage) observer.observe(sentinel);
     }
     window.addEventListener("pagehide", rememberScroll);
   </script>

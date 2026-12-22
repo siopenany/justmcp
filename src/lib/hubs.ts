@@ -4,20 +4,27 @@ import { authorHubPath, serviceHubPath } from "./paths.ts";
 import { allListings, type Listing } from "./load.ts";
 import { site, type Locale } from "../site.config.ts";
 
-/**
- * Eligibility for a later index pass: at least two real listings, or an official server.
- * This batch forces noindex either way. Set the flag to false to index eligible hubs
- * and add them to the sitemap. Ineligible hubs stay noindex.
- */
-export const HUBS_FORCE_NOINDEX = true;
+/** A hub needs at least this many listings before it can be indexed. */
+export const HUB_INDEX_MIN_LISTINGS = 3;
+
+/** A written intro shorter than this is treated as a list with no unique copy. */
+export const HUB_INDEX_MIN_INTRO = 80;
 
 export function hubEligible(listingCount: number, hasOfficial: boolean): boolean {
   return listingCount >= 2 || hasOfficial;
 }
 
-export function hubIndexable(listingCount: number, hasOfficial: boolean): boolean {
-  if (site.noindex || HUBS_FORCE_NOINDEX) return false;
-  return hubEligible(listingCount, hasOfficial);
+export function hubHasWrittenIntro(lede: string): boolean {
+  return lede.replace(/\s+/g, " ").trim().length >= HUB_INDEX_MIN_INTRO;
+}
+
+/**
+ * Index a hub only when it has substantial unique content:
+ * at least three listings and a written intro. Thin hubs stay noindex.
+ */
+export function hubIndexable(listingCount: number, lede: string): boolean {
+  if (site.noindex) return false;
+  return listingCount >= HUB_INDEX_MIN_LISTINGS && hubHasWrittenIntro(lede);
 }
 
 export interface ResolvedServiceHub {
@@ -143,7 +150,7 @@ function build(): HubIndex {
       listingCount,
       hasOfficial,
       eligible: hubEligible(listingCount, hasOfficial),
-      indexable: hubIndexable(listingCount, hasOfficial),
+      indexable: hubIndexable(listingCount, def.lede_en),
       days: [...official, ...vendor, ...community].flatMap(serverDays).concat(skills.flatMap(skillDays)),
     };
   });
@@ -170,7 +177,7 @@ function build(): HubIndex {
       listingCount,
       hasOfficial,
       eligible: hubEligible(listingCount, hasOfficial),
-      indexable: hubIndexable(listingCount, hasOfficial),
+      indexable: hubIndexable(listingCount, def.lede_en),
       days: servers.flatMap(serverDays).concat(skills.flatMap(skillDays)),
     };
   });

@@ -1,0 +1,18 @@
+---
+import Home from "../../../../views/Home.astro";
+import { directoryPageCount } from "../../../../lib/directory-data.ts";
+
+export function getStaticPaths() {
+  const total = directoryPageCount("zh");
+  return Array.from({ length: Math.max(0, total - 1) }, (_, index) => ({
+    params: { page: String(index + 2) },
+  }));
+}
+
+const page = Number(Astro.params.page);
+if (!Number.isInteger(page) || page < 2 || page > directoryPageCount("zh")) {
+  return Astro.redirect("/zh/all/");
+}
+---
+
+<Home locale="zh" variant="all" page={page} />

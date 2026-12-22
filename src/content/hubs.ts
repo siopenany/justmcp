@@ -1,7 +1,7 @@
 /**
  * First batch of entity hubs. Membership is explicit or by GitHub org.
- * A hub may be indexed later only when it has two real listings or an official server.
- * HUBS_FORCE_NOINDEX in src/lib/hubs.ts keeps this batch out of the index and the sitemaps.
+ * A hub is indexed only when it has at least three listings and a written intro.
+ * Thinner hubs stay noindex and out of the sitemaps.
  */
 
 export interface ServiceServerRef {
@@ -49,21 +49,21 @@ export const SERVICE_HUBS: ServiceHubDef[] = [
     name: "Stack Overflow",
     name_zh: "Stack Overflow",
     lede_en:
-      "The catalog lists one Stack Overflow server. OpenAny's stackoverflow-question-research-mcp searches questions by tag and returns a source-linked reading list. The npm package is @openanysi/stackoverflow-question-research-mcp. The listing says data tools need OPENANY_API_KEY, and the tools that show the schema, load a workflow guide, or search capabilities do not. It is not published by Stack Overflow.",
+      "The listed Stack Overflow server is OpenAny's stackoverflow-question-research-mcp. It searches questions by tag and returns a source-linked reading list. The npm package is @openanysi/stackoverflow-question-research-mcp. The listing says data tools need OPENANY_API_KEY, and the tools that show the schema, load a workflow guide, or search capabilities do not. It is not published by Stack Overflow. The official Stack Overflow MCP is at https://mcp.stackoverflow.com.",
     lede_zh:
-      "目录里有一个 Stack Overflow 服务器。OpenAny 的 stackoverflow-question-research-mcp 按标签搜索问题，并整理带来源的阅读列表。npm 包是 @openanysi/stackoverflow-question-research-mcp。条目写明数据工具需要 OPENANY_API_KEY，查看参数、任务指南和能力搜索不需要。它不是 Stack Overflow 发布的。",
+      "目录里这条 Stack Overflow 服务器是 OpenAny 的 stackoverflow-question-research-mcp，按标签搜索问题，并整理带来源的阅读列表。npm 包是 @openanysi/stackoverflow-question-research-mcp。条目写明数据工具需要 OPENANY_API_KEY，查看参数、任务指南和能力搜索不需要。它不是 Stack Overflow 发布的。Stack Overflow 官方 MCP 在 https://mcp.stackoverflow.com。",
     servers: [{ id: "siopenany/stackoverflow-question-research-mcp", role: "community" }],
     authorSlug: "siopenany",
     faqs_en: [
       {
         q: "Does the catalog list an MCP server published by Stack Overflow?",
-        a: "No. The listing is OpenAny's stackoverflow-question-research-mcp, package @openanysi/stackoverflow-question-research-mcp. It searches questions by tag.",
+        a: "No. The listing is OpenAny's stackoverflow-question-research-mcp, package @openanysi/stackoverflow-question-research-mcp. It searches questions by tag. It is not published by Stack Overflow. The official Stack Overflow MCP is at https://mcp.stackoverflow.com.",
       },
     ],
     faqs_zh: [
       {
         q: "目录里有 Stack Overflow 自己发布的 MCP 服务器吗？",
-        a: "没有。这一条是 OpenAny 的 stackoverflow-question-research-mcp，包名 @openanysi/stackoverflow-question-research-mcp，按标签搜索问题。",
+        a: "没有。这一条是 OpenAny 的 stackoverflow-question-research-mcp，包名 @openanysi/stackoverflow-question-research-mcp，按标签搜索问题。它不是 Stack Overflow 发布的。官方 MCP 在 https://mcp.stackoverflow.com。",
       },
     ],
   },

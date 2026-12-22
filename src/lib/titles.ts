@@ -91,7 +91,7 @@ export function serverPageHeading(
 ): string {
   if (owner === "modelcontextprotocol" && slug === "fetch") return "Fetch MCP Server (mcp-server-fetch)";
   if (owner === "siopenany" && slug === "stackoverflow-question-research-mcp") {
-    return locale === "zh" ? "Stack Overflow MCP：按标签搜索问题" : "Stack Overflow MCP: Question Research";
+    return locale === "zh" ? "Stack Overflow MCP：按标签搜索问题" : "Stack Overflow MCP: Unofficial Tag Search";
   }
   if (owner === "graphify-labs" && slug === "graphify") {
     return locale === "zh" ? "Graphify MCP 服务器" : "Graphify MCP Server";
@@ -119,11 +119,11 @@ const EN_QUERY_TITLES: Record<string, { titles: string[]; description?: string }
   },
   "siopenany/stackoverflow-question-research-mcp": {
     titles: [
-      `Stack Overflow MCP: Tag Search with npx${BRAND}`,
-      `Stack Overflow MCP: Search Questions by Tag${BRAND}`,
+      `Stack Overflow MCP: Unofficial OpenAny Search${BRAND}`,
+      `Stack Overflow MCP: Unofficial Tag Search${BRAND}`,
     ],
     description:
-      "Stack Overflow MCP searches by tag. npx -y @openanysi/stackoverflow-question-research-mcp. Keyless utilities; data tools need OPENANY_API_KEY.",
+      "Unofficial Stack Overflow MCP from OpenAny (siopenany). Tag-based question search. npx -y @openanysi/stackoverflow-question-research-mcp.",
   },
   "graphify-labs/graphify": {
     titles: [
@@ -176,7 +176,12 @@ const EN_QUERY_TITLES: Record<string, { titles: string[]; description?: string }
 };
 
 const ZH_SERVER_QUERY: Record<string, string> = {
-  "siopenany/stackoverflow-question-research-mcp": `Stack Overflow MCP：按标签搜索问题${BRAND}`,
+  "siopenany/stackoverflow-question-research-mcp": `Stack Overflow MCP：OpenAny 非官方按标签搜索${BRAND}`,
+};
+
+const ZH_QUERY_DESCRIPTIONS: Record<string, string> = {
+  "siopenany/stackoverflow-question-research-mcp":
+    "OpenAny（siopenany）发布的非官方 Stack Overflow MCP，按标签搜索问题。安装：npx -y @openanysi/stackoverflow-question-research-mcp。",
 };
 
 export function serverPageTitle(owner: string, slug: string, name: string, locale: "en" | "zh", listingText = ""): string {
@@ -192,7 +197,7 @@ export function serverPageTitle(owner: string, slug: string, name: string, local
 }
 
 export function serverPageDescription(owner: string, slug: string, locale: "en" | "zh"): string | undefined {
-  if (locale !== "en") return undefined;
+  if (locale === "zh") return ZH_QUERY_DESCRIPTIONS[`${owner}/${slug}`];
   return EN_QUERY_TITLES[`${owner}/${slug}`]?.description;
 }
 

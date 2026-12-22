@@ -131,24 +131,20 @@ if (!home.includes('rel="alternate" type="application/atom+xml"')) throw new Err
 const robotsSitemap = fs.readFileSync(path.join(dist, "robots.txt"), "utf8");
 if (robotsSitemap.includes("sitemap-index.xml")) throw new Error("robots.txt should list sitemap.xml only");
 const stripeHub = fs.readFileSync(path.join(dist, "mcp/stripe/index.html"), "utf8");
-if (!stripeHub.includes("noindex")) throw new Error("Service hub should be noindex");
+if (stripeHub.includes('content="noindex, follow"')) throw new Error("Stripe hub should be indexable");
 if (!stripeHub.includes("https://mcp.stripe.com")) throw new Error("Stripe hub is missing the hosted URL");
 const zhStripeHub = fs.readFileSync(path.join(dist, "zh/mcp/stripe/index.html"), "utf8");
-if (!zhStripeHub.includes("noindex")) throw new Error("Chinese service hub should be noindex");
+if (zhStripeHub.includes('content="noindex, follow"')) throw new Error("Chinese Stripe hub should be indexable");
+const stackHub = fs.readFileSync(path.join(dist, "mcp/stackoverflow/index.html"), "utf8");
+if (!stackHub.includes('content="noindex, follow"')) throw new Error("Thin Stack Overflow hub should stay noindex");
+if (!stackHub.includes("not published by Stack Overflow")) throw new Error("Stack Overflow hub should say the listing is unofficial");
 const labsHub = fs.readFileSync(path.join(dist, "authors/vercel-labs/index.html"), "utf8");
-if (!labsHub.includes("noindex")) throw new Error("Author hub should be noindex");
+if (labsHub.includes('content="noindex, follow"')) throw new Error("vercel-labs hub should be indexable");
 if (!labsHub.includes("/skills/react-best-practices/")) throw new Error("vercel-labs hub is missing react-best-practices");
-for (const file of ["sitemap.xml", "sitemap-core.xml", "sitemap-servers.xml", "sitemap-skills.xml", "sitemap-guides.xml"]) {
-  const body = fs.readFileSync(path.join(dist, file), "utf8");
-  if (
-    body.includes("https://justmcp.openany.si/mcp/") ||
-    body.includes("https://justmcp.openany.si/zh/mcp/") ||
-    body.includes("https://justmcp.openany.si/authors/") ||
-    body.includes("https://justmcp.openany.si/zh/authors/")
-  ) {
-    throw new Error(`${file} includes a hub URL`);
-  }
-}
+const guidesSitemap = fs.readFileSync(path.join(dist, "sitemap-guides.xml"), "utf8");
+if (!guidesSitemap.includes("https://justmcp.openany.si/mcp/stripe/")) throw new Error("sitemap-guides.xml is missing the Stripe hub");
+if (guidesSitemap.includes("https://justmcp.openany.si/mcp/stackoverflow/")) throw new Error("sitemap-guides.xml includes the thin Stack Overflow hub");
+if (!guidesSitemap.includes("https://justmcp.openany.si/authors/vercel-labs/")) throw new Error("sitemap-guides.xml is missing the vercel-labs hub");
 const catalogInfo = writeMcpCatalog();
 if (catalogInfo.servers < 1) throw new Error("MCP catalog is empty");
 execSync("node --experimental-strip-types scripts/write-registry-catalog.ts", { cwd: ROOT, stdio: "inherit" });
