@@ -1,13 +1,15 @@
 {
   "name": "mcp-server-mysql",
   "repo": "https://github.com/benborla/mcp-server-mysql",
-  "summary_en": "Query a MySQL database from an MCP client.",
-  "description_en": "The README starts @benborla29/mcp-server-mysql with npx and MYSQL_HOST, MYSQL_PORT, MYSQL_USER, MYSQL_PASS, and MYSQL_DB. mysql_query runs SQL and is read-only until ALLOW_INSERT_OPERATION, ALLOW_UPDATE_OPERATION, or ALLOW_DELETE_OPERATION is true. The README also names SSH tunnels, multi-database mode, and PII redaction. This directory has not run the server.",
+  "summary_en": "Inspect MySQL schemas and run SQL, with writes off until an ALLOW_* flag is set.",
+  "description_en": "The README starts @benborla29/mcp-server-mysql with npx and MYSQL_HOST, MYSQL_PORT, MYSQL_USER, MYSQL_PASS, and MYSQL_DB. The mysql_query tool runs SQL and stays read-only until ALLOW_INSERT_OPERATION, ALLOW_UPDATE_OPERATION, or ALLOW_DELETE_OPERATION is true. The README also names SSH tunnels, multi-database mode, schema-specific permissions, PII redaction, SSL/TLS, and a remote HTTP mode with a bearer token. A mysql://tables resource lists tables and column metadata. Node.js 20 or newer and MySQL 5.7 or newer are required. JustMCP has not run this server.",
   "categories": [
     "databases-analytics"
   ],
   "tasks": [
-    "database query"
+    "query a MySQL database",
+    "inspect table schemas",
+    "run read-only SQL"
   ],
   "transport": "stdio",
   "install": {
@@ -55,32 +57,34 @@
       }
     ]
   },
-  "docs_url": "https://github.com/benborla/mcp-server-mysql",
-  "status": "active",
-  "added": "2026-12-16",
-  "license": "MIT",
   "tools": [
     {
       "name": "mysql_query",
-      "description": "Run SQL. Read-only unless the ALLOW_* write flags are true."
+      "description": "Run SQL. Read-only unless the matching ALLOW_* write flag is true."
     }
   ],
   "example_prompts": [
-    "List the tables in this MySQL database and describe the users table."
-  ],
-  "faq": [
-    {
-      "q": "Can it write?",
-      "a": "Not by default. The README enables INSERT, UPDATE, and DELETE only when the matching ALLOW_* environment variable is true."
-    },
-    {
-      "q": "Which MySQL versions?",
-      "a": "The README requires MySQL 5.7 or newer and recommends 8.0 or newer, plus Node.js 20 or newer."
-    }
+    "List the tables in this MySQL database and describe the users table.",
+    "Run a read-only query that counts rows in the orders table."
   ],
   "limits_en": [
     "JustMCP has not run this server.",
-    "Writes stay off until the matching ALLOW_INSERT_OPERATION, ALLOW_UPDATE_OPERATION, or ALLOW_DELETE_OPERATION flag is true."
+    "Writes stay off until ALLOW_INSERT_OPERATION, ALLOW_UPDATE_OPERATION, or ALLOW_DELETE_OPERATION is true.",
+    "The README requires Node.js 20 or newer and MySQL 5.7 or newer, and recommends MySQL 8.0 or newer.",
+    "A remote HTTP mode exists; the default client config uses stdio through npx."
   ],
-  "thin": true
+  "faq": [
+    {
+      "q": "Can it write to MySQL?",
+      "a": "Not by default. The README enables INSERT, UPDATE, and DELETE only when the matching ALLOW_* environment variable is true."
+    },
+    {
+      "q": "How does a client list tables?",
+      "a": "The README names a mysql://tables resource that lists tables and column metadata for the connected database."
+    }
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/benborla/mcp-server-mysql",
+  "status": "active",
+  "added": "2026-12-16"
 }

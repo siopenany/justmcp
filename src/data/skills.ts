@@ -5,7 +5,7 @@ export interface Skill {
   name: string;
   group: "documents" | "design" | "development" | "data" | "practice";
   summary_en: string;
-  summary_zh: string;
+  summary_zh?: string;
   author: string;
   repo: string;
   path: string;

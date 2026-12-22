@@ -12936,5 +12936,47 @@
     "updated": "2026-12-22T03:17:18Z",
     "added": "2026-12-22",
     "logo_source": "https://github.com/cathrynlavery.png?size=128"
+  },
+  {
+    "slug": "poster-generator",
+    "name": "Poster Generator",
+    "group": "design",
+    "summary_en": "Turn a poster brief into a generated poster image from text-only style cards.",
+    "author": "howardz27",
+    "repo": "https://github.com/howardz27/poster-generator-skill",
+    "path": "SKILL.md",
+    "source_url": "https://github.com/howardz27/poster-generator-skill/blob/main/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/howardz27/poster-generator-skill/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/poster-generator\ngit clone --depth 1 https://github.com/howardz27/poster-generator-skill.git /tmp/poster-generator-skill\ncp /tmp/poster-generator-skill/SKILL.md ~/.claude/skills/poster-generator/SKILL.md\ncp -R /tmp/poster-generator-skill/references ~/.claude/skills/poster-generator/references\ncp -R /tmp/poster-generator-skill/scripts ~/.claude/skills/poster-generator/scripts\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md",
+      "references/",
+      "scripts/"
+    ],
+    "install_command": "npx skills add https://github.com/howardz27/poster-generator-skill",
+    "updated": "2026-12-22T11:09:36Z",
+    "added": "2026-12-22",
+    "logo_source": "https://github.com/howardz27.png?size=128"
+  },
+  {
+    "slug": "gplay-cli-usage",
+    "name": "gplay CLI usage",
+    "group": "development",
+    "summary_en": "Apply gplay CLI conventions for credentials, output, exit codes, and write gates.",
+    "author": "PollyGlot",
+    "repo": "https://github.com/PollyGlot/google-play-cli-skills",
+    "path": "skills/gplay-cli-usage/SKILL.md",
+    "source_url": "https://github.com/PollyGlot/google-play-cli-skills/blob/main/skills/gplay-cli-usage/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/PollyGlot/google-play-cli-skills/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/gplay-cli-usage\ngit clone --depth 1 https://github.com/PollyGlot/google-play-cli-skills.git /tmp/google-play-cli-skills\ncp -R /tmp/google-play-cli-skills/skills/gplay-cli-usage ~/.claude/skills/gplay-cli-usage\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md"
+    ],
+    "install_command": "npx skills add https://github.com/PollyGlot/google-play-cli-skills/tree/main/skills/gplay-cli-usage",
+    "updated": "2026-12-22T09:45:49Z",
+    "added": "2026-12-22",
+    "logo_source": "https://github.com/PollyGlot.png?size=128"
   }
 ]

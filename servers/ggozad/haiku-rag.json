@@ -1,27 +1,74 @@
 {
   "name": "haiku.rag",
   "repo": "https://github.com/ggozad/haiku.rag",
-  "summary_en": "Search local documents with hybrid retrieval and return passages with citations.",
-  "description_en": "haiku.rag searches documents on a local or self-hosted index and returns passages with citations. JustMCP has not run this server.",
+  "summary_en": "Search a local document index and return passages with page and heading citations.",
+  "description_en": "The MCP docs start the server with haiku-rag mcp --stdio after the database is created with the CLI. Tools include search_documents, get_document, get_document_outline, get_document_section, list_documents, and execute_code. search_documents_by_image is registered only when a multimodal embedder is configured. The server opens the database read-only; ingestion goes through haiku-rag add, add-src, delete, or haiku-ingester. Default embeddings use Ollama. Python 3.12 or newer is required. JustMCP has not run this server.",
   "categories": [
     "research-knowledge"
   ],
   "tasks": [
-    "document search",
-    "cited passages"
+    "search local documents",
+    "read a cited passage",
+    "list indexed documents"
   ],
   "transport": "stdio",
   "install": {
-    "command": "uvx",
     "pypi": "haiku-rag",
+    "command": "haiku-rag",
     "args": [
-      "haiku-rag"
+      "mcp",
+      "--stdio"
     ]
   },
+  "tools": [
+    {
+      "name": "search_documents",
+      "description": "Run hybrid vector and full-text search and return ranked passages."
+    },
+    {
+      "name": "get_document",
+      "description": "Return one document whole, in reading order."
+    },
+    {
+      "name": "get_document_outline",
+      "description": "Return the heading tree with page numbers for one document."
+    },
+    {
+      "name": "get_document_section",
+      "description": "Return the text of one section, including subsections."
+    },
+    {
+      "name": "list_documents",
+      "description": "List titles, URIs, and metadata for indexed documents."
+    },
+    {
+      "name": "execute_code",
+      "description": "Run a Python program in a sandbox over the selected documents."
+    }
+  ],
+  "example_prompts": [
+    "Search the knowledge base for the attention mechanism and cite the pages.",
+    "List the indexed documents and open the outline of the Q3 report."
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The MCP server opens the database read-only. Ingestion uses the CLI or haiku-ingester.",
+    "The HTTP transport has no authentication. The docs say to keep it on loopback unless a proxy authenticates it.",
+    "execute_code runs in a sandbox over the documents the server was started against."
+  ],
+  "faq": [
+    {
+      "q": "How does Claude Desktop start haiku.rag?",
+      "a": "The MCP docs set command haiku-rag with args mcp and --stdio."
+    },
+    {
+      "q": "Can the MCP server add documents?",
+      "a": "No. The docs say the server is read-only and ingestion goes through the CLI or haiku-ingester."
+    }
+  ],
   "license": "MIT",
   "registry_name": "io.github.ggozad/haiku-rag",
   "docs_url": "https://github.com/ggozad/haiku.rag",
-  "thin": true,
   "status": "active",
   "added": "2026-12-16"
 }

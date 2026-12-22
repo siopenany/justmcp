@@ -43,7 +43,7 @@ test("server, skill, and best pages emit reciprocal hreflang", () => {
     expectPair(`/servers/${server.owner}/${server.slug}/`, server.hasZh);
   }
   for (const skill of SKILLS) {
-    expectPair(`/skills/${skill.slug}/`, true);
+    expectPair(`/skills/${skill.slug}/`, Boolean(skill.summary_zh));
   }
   for (const collection of siteCollections()) {
     expectPair(`/best/${collection.slug}/`, true);

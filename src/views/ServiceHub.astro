@@ -8,7 +8,7 @@ import { authorHeading, authorHubBySlug, serviceHeading, serviceHubBySlug, servi
 import { primaryInstallCommand } from "../lib/install.ts";
 import { compactJsonLd, faqJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
 import { displayName, displaySummary, type Listing } from "../lib/load.ts";
-import { authorHubPath, guidePath, serverPath, serviceHubPath, skillDetailPath } from "../lib/paths.ts";
+import { authorHubPath, guidePath, serverPath, serviceHubPath, skillPagePath } from "../lib/paths.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import { metaDescription } from "../lib/titles.ts";
 import type { Locale } from "../site.config.ts";
@@ -62,7 +62,7 @@ const listItems = [
     const shown = pageLocale(server);
     return { name: displayName(server, shown), url: absolute(serverPath(shown, server)) };
   }),
-  ...hub.skills.map((skill) => ({ name: skill.name, url: absolute(skillDetailPath(locale, skill.slug)) })),
+  ...hub.skills.map((skill) => ({ name: skill.name, url: absolute(skillPagePath(locale, skill)) })),
 ];
 const jsonLd = compactJsonLd([
   itemListJsonLd(heading, listItems),

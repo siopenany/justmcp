@@ -1,13 +1,15 @@
 {
   "name": "Scrapling",
   "repo": "https://github.com/D4Vinci/Scrapling",
-  "summary_en": "Fetch pages and extract fields from an MCP client with the Scrapling server extra.",
-  "description_en": "The README installs the MCP extra with pip install scrapling[ai] and registers the scrapling-mcp binary. The base pip install scrapling package is the parser only. Browser fetchers need scrapling install after pip install scrapling[fetchers]. The README names list_sessions as a call that checks the connection. This directory has not run the server.",
+  "summary_en": "Fetch pages over HTTP or a stealth browser and extract fields through Scrapling MCP.",
+  "description_en": "The README installs the MCP extra with pip install scrapling[ai] and starts scrapling-mcp over stdio. Browser fetchers also need scrapling install. One-shot tools include make_request and browser_fetch_once. Session tools include browser_open, open_request_session, list_sessions, browser_fetch, browser_extract, browser_actions, browser_screenshot, and close_session. The docs say HTTP transport needs --http and a token unless --no-auth is set. By default the server blocks requests to internal IPs. JustMCP has not run this server.",
   "categories": [
     "search-scraping"
   ],
   "tasks": [
-    "web scraping"
+    "fetch a web page",
+    "extract page fields",
+    "drive a stealth browser"
   ],
   "transport": "stdio",
   "install": {
@@ -15,9 +17,63 @@
     "command": "scrapling-mcp",
     "args": []
   },
-  "docs_url": "https://github.com/D4Vinci/Scrapling",
+  "tools": [
+    {
+      "name": "make_request",
+      "description": "Fetch one URL over HTTP with browser fingerprint impersonation."
+    },
+    {
+      "name": "browser_fetch_once",
+      "description": "Render one JavaScript page with the stealth browser and close it after the call."
+    },
+    {
+      "name": "browser_open",
+      "description": "Open a persistent stealth browser session and return a session_id."
+    },
+    {
+      "name": "list_sessions",
+      "description": "List active sessions and the settings each was opened with."
+    },
+    {
+      "name": "browser_fetch",
+      "description": "Fetch one URL through an open stealth browser session."
+    },
+    {
+      "name": "browser_extract",
+      "description": "Read the current page or one element as a snapshot, HTML, Markdown, or text."
+    },
+    {
+      "name": "browser_actions",
+      "description": "Chain clicks, field filling, keyboard shortcuts, dialog replies, and waits."
+    },
+    {
+      "name": "close_session",
+      "description": "Close a persistent browser or HTTP session and free its resources."
+    }
+  ],
+  "example_prompts": [
+    "Scrape the main content from a documentation page and convert it to markdown format.",
+    "Open a stealthy browser session, scrape the first product pages, then close the session."
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "pip install scrapling alone is the parser. MCP needs scrapling[ai], and browser tools need scrapling install.",
+    "Streamable HTTP refuses to start without a token unless --no-auth is set.",
+    "The README says the library is for educational and research use and that callers must follow site terms and robots.txt."
+  ],
+  "faq": [
+    {
+      "q": "How does an MCP client start Scrapling?",
+      "a": "After scrapling[ai] is installed, the docs register the scrapling-mcp command over stdio."
+    },
+    {
+      "q": "How can a client check the connection?",
+      "a": "The README install prompt tells the agent to call list_sessions."
+    }
+  ],
   "license": "BSD-3-Clause",
-  "thin": true,
+  "registry_name": "io.github.D4Vinci/Scrapling",
+  "docs_url": "https://github.com/D4Vinci/Scrapling",
   "status": "active",
   "added": "2026-12-16"
 }

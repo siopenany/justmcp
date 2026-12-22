@@ -70,7 +70,7 @@ export function sitemapGroups(today = utcDay()) {
     .filter((server) => server.indexable)
     .map((server) => urlEntry(`/servers/${server.owner}/${server.slug}/`, server.hasZh, today));
   const skills = SKILLS.filter((skill) => skill.indexable !== false).map((skill) =>
-    urlEntry(`/skills/${skill.slug}/`, true, today),
+    urlEntry(`/skills/${skill.slug}/`, Boolean(skill.summary_zh), today),
   );
   const guides = [
     ...CATEGORIES.filter((item) => categoryIndexable(item.slug)).map((item) => {

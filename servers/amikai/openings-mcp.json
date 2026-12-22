@@ -1,0 +1,73 @@
+{
+  "name": "openings-mcp",
+  "repo": "https://github.com/amikai/openings-mcp",
+  "summary_en": "Search job boards and company career sites, then open one posting by its upstream id.",
+  "description_en": "The architecture note says openings-mcp is a stateless process that exposes job search as MCP tools over stdio by default, or streamable HTTP with --http on loopback. Per-provider tools include 104_search_jobs, linkedin_search_jobs, indeed_search_jobs, amazon_search_jobs, and matching *_get_job_detail tools. Company career sites use search_jobs_by_company, get_filters_by_company, and get_job_detail_by_company. The README installs the binary with Homebrew, go install, a release archive, or Docker. The server stores no job data and does not log in. JustMCP has not run this server.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "search job boards",
+    "search a company careers site",
+    "open one job posting"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "openings-mcp",
+    "args": []
+  },
+  "tools": [
+    {
+      "name": "104_search_jobs",
+      "description": "Search 104 job listings and return summaries with an upstream identifier."
+    },
+    {
+      "name": "104_get_job_detail",
+      "description": "Fetch one 104 posting from an identifier returned by 104_search_jobs."
+    },
+    {
+      "name": "linkedin_search_jobs",
+      "description": "Search public LinkedIn job listings."
+    },
+    {
+      "name": "indeed_search_jobs",
+      "description": "Search public Indeed job listings."
+    },
+    {
+      "name": "search_jobs_by_company",
+      "description": "Search one company's career site without naming the ATS vendor."
+    },
+    {
+      "name": "get_filters_by_company",
+      "description": "List currently valid company-search filters for a named company."
+    },
+    {
+      "name": "get_job_detail_by_company",
+      "description": "Fetch one company posting from a job_id returned by search_jobs_by_company."
+    }
+  ],
+  "example_prompts": [
+    "Search LinkedIn for backend engineer roles in Taipei and open one posting.",
+    "Find openings at a named company and list the filters that search accepts."
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The README says the tool is unofficial, uses public endpoints, and should be used at a low frequency.",
+    "The architecture note says identifiers are not interchangeable across providers.",
+    "Eightfold, SAP SuccessFactors, and JOIN company search support roster companies only."
+  ],
+  "faq": [
+    {
+      "q": "Does openings-mcp keep a job history?",
+      "a": "No. The architecture note says every call is a live query and nothing is written to disk."
+    },
+    {
+      "q": "How is the binary installed?",
+      "a": "The README lists Homebrew, go install github.com/amikai/openings-mcp/cmd/openings-mcp@latest, a release archive, and Docker."
+    }
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/amikai/openings-mcp",
+  "status": "active",
+  "added": "2026-12-22"
+}

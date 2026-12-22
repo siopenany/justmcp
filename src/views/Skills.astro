@@ -6,7 +6,7 @@ import { skillPageHeading } from "../lib/titles.ts";
 import { compareSkillsNewest } from "../lib/skill-order.ts";
 import { PAGE_SIZE } from "../lib/directory.ts";
 import { compactJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
-import { skillDetailPath, skillPath, withLocale } from "../lib/paths.ts";
+import { skillDetailPath, skillPagePath, skillPath, withLocale } from "../lib/paths.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import type { Locale } from "../site.config.ts";
 
@@ -27,7 +27,7 @@ const jsonLd = compactJsonLd([
     "JustMCP skills",
     skills.map((skill) => ({
       name: skill.name,
-      url: absolute(skillDetailPath(locale, skill.slug)),
+      url: absolute(skillPagePath(locale, skill)),
     })),
   ),
 ]);
@@ -111,8 +111,8 @@ function haystack(skill: (typeof skills)[number]): string {
               <span class="logo-fallback">{skill.name.trim().charAt(0).toUpperCase()}</span>
             )}
           </span>
-          <a class="mcp-card-name" href={skillDetailPath(locale, skill.slug)}>{skill.name}</a>
-          <p class="mcp-card-summary">{zh ? skill.summary_zh : skill.summary_en}</p>
+          <a class="mcp-card-name" href={skillPagePath(locale, skill)}>{skill.name}</a>
+          <p class="mcp-card-summary">{zh && skill.summary_zh ? skill.summary_zh : skill.summary_en}</p>
           <p class="mcp-card-meta">
             <span class="skill-id">{repoName(skill.repo)}</span>
             <span>{skill.license}</span>

@@ -12,7 +12,7 @@ import {
 } from "../lib/hubs.ts";
 import { compactJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
 import { displayName } from "../lib/load.ts";
-import { authorHubPath, guidePath, serverPath, serviceHubPath, skillDetailPath } from "../lib/paths.ts";
+import { authorHubPath, guidePath, serverPath, serviceHubPath, skillPagePath } from "../lib/paths.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import { metaDescription } from "../lib/titles.ts";
 import type { Locale } from "../site.config.ts";
@@ -33,7 +33,7 @@ const listItems = [
     const shown = zh && server.hasZh ? "zh" : "en";
     return { name: displayName(server, shown), url: absolute(serverPath(shown as Locale, server)) };
   }),
-  ...hub.skills.map((skill) => ({ name: skill.name, url: absolute(skillDetailPath(locale, skill.slug)) })),
+  ...hub.skills.map((skill) => ({ name: skill.name, url: absolute(skillPagePath(locale, skill)) })),
 ];
 const jsonLd = compactJsonLd([itemListJsonLd(heading, listItems)]);
 ---
