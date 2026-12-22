@@ -1,0 +1,46 @@
+{
+  "name": "MartLLM",
+  "repo": "https://github.com/AL-Global-Org/martllm",
+  "summary_en": "Image, video, music and speech generation from competing sellers: quote the price of a call first, then run it under a spend cap.",
+  "description_en": "The server returns a generation or a price for one. `quote` names the offer that can serve the request and what it costs, then the generation call takes `max_cost_usd` and fails instead of overrunning if the price has moved. A failed call is billed at zero and a seller that breaks hands off. Read-only tools (`list_models`, `get_model`, `quote`) answer with no key and cost nothing.",
+  "categories": [
+    "media-food-hobby",
+    "developer-tools"
+  ],
+  "tasks": [
+    "generate an image",
+    "generate a short video",
+    "make speech from text",
+    "price a model call"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.martllm.com/mcp/connect",
+    "env": [
+      {
+        "name": "MARTLLM_API_KEY",
+        "secret": true,
+        "required_for": "paid generation",
+        "description": "Bearer key from the MartLLM account. Optional: the price tools answer without it."
+      }
+    ]
+  },
+  "tools": [
+    { "name": "quote", "description": "Price a call before running it: which offer can serve the request and what it costs." },
+    { "name": "list_models", "description": "List the models on offer, by kind." },
+    { "name": "get_model", "description": "One model's details and pricing." },
+    { "name": "generate_image", "description": "Generate an image under a max_cost_usd ceiling." },
+    { "name": "image_to_video", "description": "Animate a still into a clip under a max_cost_usd ceiling." },
+    { "name": "make_speech", "description": "Text to speech under a max_cost_usd ceiling." }
+  ],
+  "limits_en": [
+    "Single calls, not pipelines: one call is one generation and there is no workflow graph.",
+    "Output URLs come back from the seller and their retention is not documented; download what you need to keep.",
+    "Paid generation needs a prepaid balance; there is no monthly plan."
+  ],
+  "license": "MIT",
+  "registry_name": "com.martllm/mcp",
+  "docs_url": "https://martllm.com/docs/mcp",
+  "status": "active",
+  "added": "2026-12-22"
+}
