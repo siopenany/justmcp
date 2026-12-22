@@ -12912,5 +12912,29 @@
     "updated": "2026-12-21T11:11:13Z",
     "added": "2026-12-21",
     "logo_source": "https://github.com/Dodaios.png?size=128"
+  },
+  {
+    "slug": "diagram-design",
+    "name": "Diagram Design",
+    "group": "design",
+    "summary_en": "Draw architecture, flowchart, and chart diagrams as one HTML file with inline SVG.",
+    "summary_zh": "把架构图、流程图和图表画成一份带内联 SVG 的 HTML 文件。",
+    "author": "cathrynlavery",
+    "repo": "https://github.com/cathrynlavery/diagram-design",
+    "path": "skills/diagram-design/SKILL.md",
+    "source_url": "https://github.com/cathrynlavery/diagram-design/blob/main/skills/diagram-design/SKILL.md",
+    "license": "MIT",
+    "license_url": "https://github.com/cathrynlavery/diagram-design/blob/main/LICENSE",
+    "install": "mkdir -p ~/.claude/skills/diagram-design\ngit clone --depth 1 https://github.com/cathrynlavery/diagram-design.git /tmp/diagram-design\ncp -R /tmp/diagram-design/skills/diagram-design/. ~/.claude/skills/diagram-design/\nRestart the client so it reads the new skill folder.",
+    "files": [
+      "SKILL.md",
+      "references/",
+      "scripts/",
+      "assets/"
+    ],
+    "install_command": "npx skills add https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design",
+    "updated": "2026-12-22T03:17:18Z",
+    "added": "2026-12-22",
+    "logo_source": "https://github.com/cathrynlavery.png?size=128"
   }
 ]

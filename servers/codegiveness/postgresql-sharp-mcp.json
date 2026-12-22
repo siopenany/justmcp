@@ -1,0 +1,87 @@
+{
+  "name": "PostgreSQL Sharp MCP",
+  "repo": "https://github.com/codegiveness/postgresql-sharp-mcp",
+  "summary_en": "List PostgreSQL databases, inspect schemas, and run SQL that stays read-only by default.",
+  "description_en": "The README starts the stdio server with npx and the package @codegiveness/postgresql-sharp-mcp. Node.js 22 or later is enough, because npm installs the .NET runtime with the server. The connection string is read from POSTGRES_CONNECTION_STRING. The tool table lists list_databases, list_schemas, list_objects, get_object_details, execute_sql, explain_query, analyze_indexes, get_top_queries, and analyze_db_health. execute_sql is read-only unless the caller passes read_only=false and the login allows the write. POSTGRES_ACCESS_MODE=restricted refuses writes. JustMCP has not run this server.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "list PostgreSQL databases",
+    "inspect a table schema",
+    "run a read-only SQL query"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@codegiveness/postgresql-sharp-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "--allow-scripts=@codegiveness/postgresql-sharp-mcp",
+      "@codegiveness/postgresql-sharp-mcp"
+    ],
+    "env": [
+      {
+        "name": "POSTGRES_CONNECTION_STRING",
+        "secret": true,
+        "required": true,
+        "description": "PostgreSQL connection string for the login the tools should use."
+      },
+      {
+        "name": "POSTGRES_ACCESS_MODE",
+        "description": "Set to restricted to refuse writes. The README says an omitted mode is unrestricted, with SQL still read-only by default."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "list_databases",
+      "description": "List live databases the login can access, plus the access mode and limits."
+    },
+    {
+      "name": "list_objects",
+      "description": "List tables, views, sequences, functions, and related objects."
+    },
+    {
+      "name": "get_object_details",
+      "description": "Read one object's columns, constraints, indexes, or definition."
+    },
+    {
+      "name": "execute_sql",
+      "description": "Run one SQL statement. Results are bounded, and writes need an explicit opt-in."
+    },
+    {
+      "name": "explain_query",
+      "description": "Return an estimated or actual query plan."
+    },
+    {
+      "name": "analyze_db_health",
+      "description": "Return PostgreSQL health evidence such as vacuum, indexes, or blocking."
+    }
+  ],
+  "example_prompts": [
+    "Which databases can I access on this server?",
+    "Show the columns and indexes of public.orders in app_db.",
+    "How many orders were placed yesterday?"
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The server does not create a PostgreSQL database. It needs an existing login.",
+    "SQL stays read-only unless execute_sql is called with read_only=false.",
+    "Do not paste the connection string into the chat. Keep it in the client environment."
+  ],
+  "faq": [
+    {
+      "q": "How does an MCP client start PostgreSQL Sharp MCP?",
+      "a": "The README registers npx with the npm package and reads POSTGRES_CONNECTION_STRING from the environment."
+    },
+    {
+      "q": "Can the tools write to the database?",
+      "a": "execute_sql is read-only by default. A write needs read_only=false, and restricted access mode refuses writes."
+    }
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/codegiveness/postgresql-sharp-mcp",
+  "status": "active",
+  "added": "2026-12-22"
+}

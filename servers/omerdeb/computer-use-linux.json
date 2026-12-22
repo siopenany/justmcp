@@ -1,0 +1,66 @@
+{
+  "name": "Computer Use Linux",
+  "repo": "https://github.com/omerdeb/computer-use-linux",
+  "summary_en": "Read desktop accessibility trees, click controls, and drive open terminal sessions.",
+  "description_en": "The README clones the repository and runs ./install.sh, which installs wrappers under ~/bin, including computer-use-linux-mcp. An MCP client then starts that binary over stdio. The README says the MCP adapter exposes tools such as cul_batch, cul_move, cul_tree_page, cul_window_move, and cul_window_resize. Desktop control uses AT-SPI on Linux, UI Automation on Windows, and AX on macOS. The same commands run on Linux, Windows, and macOS. Linux setup also runs computer-use-linux setup so accessibility is enabled. JustMCP has not run this server.",
+  "categories": [
+    "browser-automation",
+    "developer-tools"
+  ],
+  "tasks": [
+    "read a desktop UI tree",
+    "click a desktop control",
+    "drive an open terminal"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "computer-use-linux-mcp",
+    "args": []
+  },
+  "tools": [
+    {
+      "name": "cul_batch",
+      "description": "Run a chain of desktop actions in one MCP call."
+    },
+    {
+      "name": "cul_tree_page",
+      "description": "Read a page of the accessibility tree for an open window."
+    },
+    {
+      "name": "cul_move",
+      "description": "Move the pointer used by the desktop tools."
+    },
+    {
+      "name": "cul_window_move",
+      "description": "Move a desktop window."
+    },
+    {
+      "name": "cul_window_resize",
+      "description": "Resize a desktop window."
+    }
+  ],
+  "example_prompts": [
+    "List the open windows and read the interactive tree of the calculator.",
+    "Click the named button in the current window without moving my physical mouse."
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The README installs wrappers with ./install.sh before an MCP client can start computer-use-linux-mcp.",
+    "Linux needs accessibility enabled. macOS asks for Accessibility and Screen Recording.",
+    "A remote HTTP adapter is separate from the stdio MCP binary."
+  ],
+  "faq": [
+    {
+      "q": "How does an MCP client start Computer Use Linux?",
+      "a": "After ./install.sh, the README registers the stdio binary computer-use-linux-mcp."
+    },
+    {
+      "q": "Which desktops does the README name?",
+      "a": "It names Linux, including KDE, GNOME, Wayland, and X11, and says the same commands run on Windows and macOS."
+    }
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/omerdeb/computer-use-linux",
+  "status": "active",
+  "added": "2026-12-22"
+}

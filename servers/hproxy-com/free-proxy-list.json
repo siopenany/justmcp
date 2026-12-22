@@ -1,21 +1,56 @@
 {
   "name": "HProxy",
   "repo": "https://github.com/hproxy-com/free-proxy-list",
-  "summary_en": "Look up HTTP and SOCKS proxies from the HProxy list, with country and latency.",
-  "description_en": "Look up HTTP and SOCKS proxies from the HProxy list, with country and latency. The client connects to the HTTPS endpoint in the install block. This directory has not run the server.",
+  "summary_en": "List free HTTP and SOCKS proxies, check one proxy, and look up an IP address.",
+  "description_en": "The README runs a remote MCP server at the HTTPS URL in the install block, with no API key. Tools named in the README are proxy_list, proxy_check, and ip_lookup. The same README says the free API needs no signup. It also says public free proxies are untrusted and should not carry passwords, sessions, or payment data. Claude Code can add the server with claude mcp add --transport http hproxy and that URL. JustMCP has not run this server.",
   "categories": [
     "developer-tools"
   ],
   "tasks": [
-    "developer tools"
+    "list free proxies",
+    "check a proxy",
+    "look up an IP address"
   ],
   "transport": "streamable-http",
   "install": {
     "url": "https://mcp.hproxy.com/mcp"
   },
+  "tools": [
+    {
+      "name": "proxy_list",
+      "description": "List proxies from the HProxy free list, with protocol, country, and latency fields."
+    },
+    {
+      "name": "proxy_check",
+      "description": "Check whether one proxy answers."
+    },
+    {
+      "name": "ip_lookup",
+      "description": "Look up an IP address through the HProxy MCP server."
+    }
+  ],
+  "example_prompts": [
+    "List live SOCKS5 proxies in the United States.",
+    "Check whether this proxy answers before I use it."
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The README says public free proxies are untrusted.",
+    "The README says never to send passwords, sessions, or payment data through a public proxy.",
+    "The README says a free proxy often fails, so a client should use a short timeout and try the next one."
+  ],
+  "faq": [
+    {
+      "q": "Does the HProxy MCP server need an API key?",
+      "a": "The README says the MCP server and the free API need no signup and no key."
+    },
+    {
+      "q": "Which proxy protocols does the list cover?",
+      "a": "The README names HTTP, HTTPS, SOCKS4, and SOCKS5."
+    }
+  ],
   "license": "MIT",
   "docs_url": "https://github.com/hproxy-com/free-proxy-list",
-  "thin": true,
   "status": "active",
   "added": "2026-12-15"
 }

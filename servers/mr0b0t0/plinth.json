@@ -4,24 +4,70 @@
   "repo": "https://github.com/mr0b0t0/plinth",
   "summary_en": "Publish HTML pages from an agent and control who can open each version.",
   "summary_zh": "从 Agent 发布 HTML 页面，并控制谁可以打开每个版本。",
-  "description_en": "The MCP docs give the hosted Streamable HTTP endpoint and OAuth sign-in. The same server can run locally with the npm package or in Docker. JustMCP has not run this server.",
+  "description_en": "The MCP docs give the hosted Streamable HTTP endpoint and OAuth sign-in. Tools listed for agents include publish_artifact, update_artifact, get_artifact, list_artifacts, set_visibility, and list_comments. New artifacts are private until the owner shares them. The same server can run locally with npx @mr0b0t0/plinth, which needs Node 22.12 or later on macOS or Linux, or in Docker. The README marks Plinth as beta, before 1.0. JustMCP has not run this server.",
   "description_zh": "MCP 文档给出托管的 Streamable HTTP 端点和 OAuth 登录。同一服务器也可以用 npm 包在本地运行，或用 Docker 运行。本目录没有运行过这个服务器。",
   "categories": [
     "productivity"
   ],
   "tasks": [
     "publish an HTML page",
-    "share a page version"
+    "share a page version",
+    "read page comments"
   ],
   "transport": "streamable-http",
   "install": {
     "npm": "@mr0b0t0/plinth",
     "url": "https://plinth.aconite.io/mcp"
   },
+  "tools": [
+    {
+      "name": "publish_artifact",
+      "description": "Publish a new HTML artifact as the connected user and return its link."
+    },
+    {
+      "name": "update_artifact",
+      "description": "Publish a new version. With base_version, a stale write is rejected."
+    },
+    {
+      "name": "get_artifact",
+      "description": "Read an artifact's metadata and HTML for the current or a given version."
+    },
+    {
+      "name": "list_artifacts",
+      "description": "List the user's artifacts and those shared with them."
+    },
+    {
+      "name": "set_visibility",
+      "description": "Change who can view an artifact. The docs limit this tool to the owner."
+    },
+    {
+      "name": "list_comments",
+      "description": "Read every comment thread on an artifact."
+    }
+  ],
+  "example_prompts": [
+    "Publish this HTML report to Plinth and leave it private.",
+    "List my Plinth artifacts and open the latest version of the report."
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The README marks Plinth as beta, before 1.0.",
+    "Hosted clients sign in with OAuth. There is no token to copy for that path.",
+    "New artifacts stay private until the owner shares them."
+  ],
+  "faq": [
+    {
+      "q": "How does an MCP client connect to hosted Plinth?",
+      "a": "The docs use the Streamable HTTP URL in the install block, then OAuth sign-in in the browser."
+    },
+    {
+      "q": "Who can open a newly published page?",
+      "a": "The docs say a new artifact is private to the owner and collaborators until it is shared."
+    }
+  ],
   "license": "MIT",
   "registry_name": "io.github.mr0b0t0/plinth",
   "docs_url": "https://github.com/mr0b0t0/plinth",
-  "thin": true,
   "status": "active",
   "added": "2026-12-19"
 }
