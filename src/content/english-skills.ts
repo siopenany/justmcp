@@ -11,6 +11,7 @@ export const ENGLISH_HUB_SKILLS = [
   "spec-driven-development",
   "docx",
   "frameworks-on-cloudflare",
+  "cloudflare-one",
   "supabase-postgres-best-practices",
   "spanner-basics",
 ] as const;

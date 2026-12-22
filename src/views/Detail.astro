@@ -180,8 +180,8 @@ const ownFaqs = (server.faq || [])
 const relatedSkills = relatedSkillsForListing(server);
 const jsonLd = compactJsonLd([
   softwareAppJsonLd({
-    name,
-    description: summary,
+    name: heading,
+    description: answer,
     url: pageUrl,
     author: server.owner,
     codeRepository: server.repo,

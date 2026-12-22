@@ -18,7 +18,7 @@ import {
 import { allMcpPath, categoryPath, collectionPath, serverPath, submitDirectoriesPath, withLocale } from "../lib/paths.ts";
 import { FEED_PATH } from "../lib/digest.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
-import { homeTitle } from "../lib/titles.ts";
+import { homeDescription, homeTitle } from "../lib/titles.ts";
 import type { Locale } from "../site.config.ts";
 
 interface Props {
@@ -42,9 +42,7 @@ const description =
     ? zh
       ? "目录里的全部 MCP 服务器，新收录的排在前面。"
       : "Every MCP server in the directory, newest first."
-    : zh
-      ? "按任务找 MCP：关键词研究、小红书、找邮箱、代币价格。"
-      : "Find an MCP by the task: keyword research, Xiaohongshu, email lookup, token prices.";
+    : homeDescription(locale);
 const detailsLabel = zh ? "详情" : "Details";
 const installLabel = zh ? "接入" : "Install";
 
@@ -150,9 +148,9 @@ const jsonLd = compactJsonLd([
           {isAllPage ? (
             zh ? "全部 MCP" : "All MCP"
           ) : zh ? (
-            <>按<span class="accent">任务</span>找 MCP</>
+            <>JustMCP：按<span class="accent">任务</span>找 MCP</>
           ) : (
-            <>Find an MCP <span class="accent">by the task</span></>
+            <>JustMCP (Just MCP): Find an MCP <span class="accent">by the task</span></>
           )}
         </h1>
         {!isAllPage && (

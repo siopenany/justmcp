@@ -13,6 +13,7 @@ export const SKILL_MCP_KEYWORDS: Record<string, string | string[]> = {
   "stripe-best-practices": "stripe",
   firecrawl: "firecrawl",
   "frameworks-on-cloudflare": "cloudflare",
+  "cloudflare-one": "cloudflare",
   supabase: "supabase",
   "supabase-postgres-best-practices": "supabase",
 };

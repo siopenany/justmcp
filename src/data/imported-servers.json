@@ -5163,13 +5163,16 @@
     "slug": "mcp",
     "name": "Clip Studio MCP",
     "repo": "https://github.com/j-acks0n/clipstudio-mcp",
-    "summary_en": "Read Clip Studio MCP output: hosted MCP for Clip Studio public products — same plan as the website.",
-    "description_en": "Clip Studio MCP is a community MCP server from the official MCP Registry. The registry says it covers hosted MCP for Clip Studio public products — same plan as the website. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "summary_en": "Hosted MCP for Clip Studio public products on the same plan as the website.",
+    "description_en": "The README describes Clip Studio MCP as a hosted Streamable HTTP server at https://clipstudio.ai/api/mcp. It says a signed-in agent can use the same public Clip Studio products a person already has: Video Lab, Topic Shorts, Talking Shorts, Ad Studio, Last Frame, Image Lab, Audio Lab, Story, Ad Lab, the library, and free tools. The repo is a connector listing with nothing to clone and run. Sign-in is OAuth. Unauthenticated requests, including initialize and tools/list, return HTTP 401. The README and registry record ai.clipstudio/mcp 1.0.0 describe clipstudio.ai. They do not mention Clip Studio Paint. JustMCP has not run the server.",
     "categories": [
-      "leads-companies-jobs"
+      "media-food-hobby"
     ],
     "tasks": [
-      "company research"
+      "video generation",
+      "topic shorts",
+      "image generation",
+      "audio narration"
     ],
     "transport": "streamable-http",
     "install": {
@@ -5183,13 +5186,14 @@
     "status": "active",
     "source": "community",
     "example_prompts": [
-      "Use Clip Studio MCP for this task and cite the repository with the answer.",
-      "Name the package or remote URL this page lists for Clip Studio MCP before calling it."
+      "List Video Lab models, quote an 8-second 16:9 clip, generate, and poll until it is ready.",
+      "Preview a 15-second Topic Short, then quote and generate it.",
+      "Check the remaining monthly generation allowance on this Clip Studio account."
     ],
     "limits_en": [
       "JustMCP has not run this server.",
-      "A package name or remote URL is not a review of what the server returns.",
-      "Do not paste secret values into the chat."
+      "The README says quote tools do not generate. A quote the monthly allowance cannot cover returns HTTP 402.",
+      "If a human cannot do the job on clipstudio.ai, the agent cannot do it here."
     ],
     "icon_urls": [
       "https://clipstudio.ai/logo-mark.png"
@@ -5200,7 +5204,104 @@
     "logo_source": "https://clipstudio.ai/logo-mark.png",
     "registry_updated": "2026-09-20T21:20:31.600961Z",
     "readme_excerpt": "<p align=\"center\" <img src=\"https://clipstudio.ai/logo-mark.png\" alt=\"Clip Studio\" width=\"72\" height=\"72\" </p",
-    "readme_url": "https://github.com/j-acks0n/clipstudio-mcp#readme"
+    "readme_url": "https://github.com/j-acks0n/clipstudio-mcp#readme",
+    "docs_url": "https://clipstudio.ai/mcp",
+    "tools": [
+      {
+        "name": "list_video_lab_models",
+        "description": "List models, modes, and defaults. Same catalog as /video-lab."
+      },
+      {
+        "name": "quote_video_lab",
+        "description": "Quote a setup. Does not generate. Paid generate needs this quote."
+      },
+      {
+        "name": "generate_video_lab",
+        "description": "Start a paid generation. Poll get_video_lab_generation."
+      },
+      {
+        "name": "get_video_lab_generation",
+        "description": "Fetch one generation by video id."
+      },
+      {
+        "name": "create_topic_short_story",
+        "description": "Preview beats, narration, and English stock queries. Does not render."
+      },
+      {
+        "name": "quote_topic_short",
+        "description": "Quote a Topic Short. Does not render. Quoted on duration."
+      },
+      {
+        "name": "generate_topic_short",
+        "description": "Generate from a topic or reviewed storyPlan. Poll get_topic_short."
+      },
+      {
+        "name": "research_talking_short",
+        "description": "Research from a URL or brief. Does not render."
+      },
+      {
+        "name": "generate_talking_short",
+        "description": "Start a paid Talking Short. Poll get_talking_short."
+      },
+      {
+        "name": "research_ad_studio",
+        "description": "Research angles and a locked 5-beat script. Does not render."
+      },
+      {
+        "name": "generate_ad_studio",
+        "description": "Start a paid clip. Poll get_ad_studio."
+      },
+      {
+        "name": "list_image_lab_models",
+        "description": "List models, modes, and aspect ratios."
+      },
+      {
+        "name": "generate_image_lab",
+        "description": "Start a paid still. Poll get_image_lab_generation."
+      },
+      {
+        "name": "list_audio_lab_voices",
+        "description": "List narration voices (accent and locale)."
+      },
+      {
+        "name": "generate_audio_lab",
+        "description": "Start paid narration. Poll get_audio_lab_generation."
+      },
+      {
+        "name": "create_storyboard",
+        "description": "Start a project from a full story. Does not write a part or film."
+      },
+      {
+        "name": "render_storyboard",
+        "description": "Film the latest part. Poll get_storyboard."
+      },
+      {
+        "name": "list_library",
+        "description": "List clips in the library."
+      },
+      {
+        "name": "get_account",
+        "description": "Plan and usage for the signed-in account, including offerCheckout price IDs after a 402."
+      },
+      {
+        "name": "create_checkout_url",
+        "description": "Create a Stripe Checkout URL for a priceId. Does not take card data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is Clip Studio MCP?",
+        "a": "The README says it is a hosted MCP server for Clip Studio at https://clipstudio.ai/api/mcp. Agents use the same public Clip Studio products a signed-in person already has, on the same plan as the website."
+      },
+      {
+        "q": "Does this page cover Clip Studio Paint?",
+        "a": "The README and registry record ai.clipstudio/mcp 1.0.0 do not mention Clip Studio Paint. They describe clipstudio.ai products such as Video Lab, Topic Shorts, and Image Lab."
+      },
+      {
+        "q": "How does sign-in work?",
+        "a": "The README says to leave the OAuth client id empty. Unauthenticated requests, including initialize and tools/list, return HTTP 401. You sign in with the Clip Studio account and Approve. Tokens stay on the client."
+      }
+    ]
   },
   {
     "owner": "marginsystems",
@@ -11340,13 +11441,16 @@
     "slug": "hyreflow",
     "name": "Hyreflow",
     "repo": "https://github.com/automindz-solutions/hyreflow-plugins",
-    "summary_en": "Read Hyreflow output: recruitment automation: source, enrich, qualify and sequence candidates, push to your ATS.",
-    "description_en": "Hyreflow is a community MCP server from the official MCP Registry. The registry says it covers recruitment automation: source, enrich, qualify and sequence candidates, push to your ATS. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "summary_en": "Source, enrich, qualify, and sequence candidates, then push them to an ATS.",
+    "description_en": "The README describes Hyreflow as recruitment automation for an AI agent: source, enrich, qualify, sequence, and push to an ATS. The hosted MCP server is Streamable HTTP at https://recruit.hyreflow.ai/api/v2/mcp and uses OAuth 2.1. The README says to add the URL and sign in with a Hyreflow account, and not to add an Authorization header because a static token disables browser sign-in. The MCP reference names tools including hyreflow_tools_search, hyreflow_tools_describe, hyreflow_tools_execute, hyreflow_shortlist, and hyreflow_billing_balance. Registry name: ai.hyreflow/hyreflow. JustMCP has not run the server.",
     "categories": [
-      "ecommerce-sourcing"
+      "leads-companies-jobs"
     ],
     "tasks": [
-      "product research"
+      "candidate sourcing",
+      "candidate enrichment",
+      "candidate shortlist",
+      "ats push"
     ],
     "transport": "streamable-http",
     "install": {
@@ -11360,24 +11464,78 @@
     "status": "active",
     "source": "community",
     "example_prompts": [
-      "Use Hyreflow for this task and cite the repository with the answer.",
-      "Name the package or remote URL this page lists for Hyreflow before calling it."
+      "Search Hyreflow tools for finding software engineers, then describe the matching tool.",
+      "Check the Hyreflow credit balance before running a paid enrichment.",
+      "Shortlist these candidates against the job description and report the top tier."
     ],
     "limits_en": [
       "JustMCP has not run this server.",
-      "A package name or remote URL is not a review of what the server returns.",
+      "Paid tools spend credits. The MCP reference says some calls stop for spend confirmation before they run.",
       "Do not paste secret values into the chat."
     ],
     "icon_urls": [
       "https://recruit.hyreflow.ai/favicon.svg"
     ],
-    "website": "https://hyreflow.ai/docs/mcp-setup",
+    "website": "https://recruit.hyreflow.ai/docs/mcp-setup",
     "logo": "/logos/mcp-automindz-solutions-hyreflow.png",
     "logo_webp": "/logos/mcp-automindz-solutions-hyreflow.webp",
     "logo_source": "https://recruit.hyreflow.ai/favicon.svg",
     "registry_updated": "2026-09-16T13:42:53.263166Z",
     "readme_excerpt": "Recruitment automation for your AI agent. Source → enrich → qualify → sequence → push to your ATS, from Claude, ChatGPT, Codex, Cursor, Antigravity, Hermes and any other MCP-capable agent.",
-    "readme_url": "https://github.com/automindz-solutions/hyreflow-plugins#readme"
+    "readme_url": "https://github.com/automindz-solutions/hyreflow-plugins#readme",
+    "docs_url": "https://recruit.hyreflow.ai/docs/mcp-reference",
+    "tools": [
+      {
+        "name": "hyreflow_tools_search",
+        "description": "Find tools by intent. The MCP reference calls this the usual entry point."
+      },
+      {
+        "name": "hyreflow_tools_describe",
+        "description": "Return the input contract and credit cost before running a tool."
+      },
+      {
+        "name": "hyreflow_tools_execute",
+        "description": "Run a named Hyreflow tool or enrichment method."
+      },
+      {
+        "name": "hyreflow_shortlist",
+        "description": "Bulk-screen candidates against a job description, ranked with a tier and scores."
+      },
+      {
+        "name": "hyreflow_billing_balance",
+        "description": "Check spend for this connection, including recent charges."
+      },
+      {
+        "name": "hyreflow_enrich_run",
+        "description": "Run ordered per-column enrichment over rows or a dataset id."
+      },
+      {
+        "name": "hyreflow_workflows_list",
+        "description": "List this workspace's saved workflows."
+      },
+      {
+        "name": "hyreflow_workflow_run",
+        "description": "Run a saved workflow by the name or id that the list returns."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is Hyreflow MCP?",
+        "a": "The README says Hyreflow is recruitment automation for an AI agent: source, enrich, qualify, sequence, and push to an ATS. The hosted MCP server gives any MCP client those tools."
+      },
+      {
+        "q": "Where is the Hyreflow MCP endpoint?",
+        "a": "The README names https://recruit.hyreflow.ai/api/v2/mcp, Streamable HTTP, OAuth 2.1. Add the URL, then sign in with a Hyreflow account."
+      },
+      {
+        "q": "Should I add an Authorization header?",
+        "a": "The README says not to add an Authorization header. A static token disables the browser sign-in."
+      },
+      {
+        "q": "Which Hyreflow tools should an agent start with?",
+        "a": "The README says to start with hyreflow_tools_search to find the right tool and hyreflow_billing_balance to check credits."
+      }
+    ]
   },
   {
     "owner": "i18n-agent",
@@ -15165,13 +15323,15 @@
     "slug": "merget",
     "name": "Merget",
     "repo": "https://github.com/MergetAI/merget-plugin",
-    "summary_en": "Read Merget output: merget for coding agents: set up the merge queue, operate it, and read its findings and.",
-    "description_en": "Merget is a community MCP server from the official MCP Registry. The registry says it covers merget for coding agents: set up the merge queue, operate it, and read its findings and. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
+    "summary_en": "Connect a coding agent to Merget's semantic merge queue for GitHub.",
+    "description_en": "The README says Merget is a semantic merge queue for GitHub. For every pull request it builds code property graphs of the trees a merge involves, finds what the branches break when they meet, writes a brief, and orders the merges. It prepares and tests each pull request against the code it will land on, and lands it when a person asks. This repository is Merget's plugin for coding agents: it connects an agent to the MCP server at https://sema.merget.ai/mcp and ships four skills: merget-setup, merget-operate, merget-pr, and merget-graph. Sign-in is in the browser. The agent acts as the signed-in user, never as an organization owner. JustMCP has not run the server.",
     "categories": [
       "developer-tools"
     ],
     "tasks": [
-      "developer tools"
+      "merge queue",
+      "pull request findings",
+      "code property graph"
     ],
     "transport": "streamable-http",
     "install": {
@@ -15185,13 +15345,14 @@
     "status": "active",
     "source": "community",
     "example_prompts": [
-      "Use Merget for this task and cite the repository with the answer.",
-      "Name the package or remote URL this page lists for Merget before calling it."
+      "Set up Merget for this organization and report where GitHub still needs to be connected.",
+      "Read this pull request's Merget findings, verdict, and queue position.",
+      "Query the code property graph for callers of this symbol on the current commit."
     ],
     "limits_en": [
       "JustMCP has not run this server.",
-      "A package name or remote URL is not a review of what the server returns.",
-      "Do not paste secret values into the chat."
+      "The README says the agent acts as the signed-in user. Owner steps and browser steps stay with a person.",
+      "A plugin and a hand-added server at the same address can give the agent every tool twice."
     ],
     "website": "https://sema.merget.ai",
     "logo": "/logos/mcp-mergetai-merget.png",
@@ -15199,7 +15360,26 @@
     "logo_source": "https://sema.merget.ai/assets/apple-touch-icon-BoYzJzmZ.png",
     "registry_updated": "2026-11-27T17:44:32.397968Z",
     "readme_excerpt": "Merget is a semantic merge queue for GitHub. For every pull request it builds code property graphs of the trees a merge involves, finds what the branches break when they meet (references that stop resolving, interactions between what each side changed, textual conflicts), writes…",
-    "readme_url": "https://github.com/MergetAI/merget-plugin#readme"
+    "readme_url": "https://github.com/MergetAI/merget-plugin#readme",
+    "docs_url": "https://sema.merget.ai",
+    "faq": [
+      {
+        "q": "What is Merget?",
+        "a": "The README says Merget is a semantic merge queue for GitHub. It builds code property graphs for the trees a merge involves, finds what the branches break when they meet, writes a brief, and orders the merges."
+      },
+      {
+        "q": "Where is the Merget MCP server?",
+        "a": "The README names https://sema.merget.ai/mcp. Cursor setup in the README puts that URL in mcp.json. Sign-in opens Merget in the browser. There is no token to copy."
+      },
+      {
+        "q": "What can a coding agent do through Merget MCP?",
+        "a": "The README ships four skills: merget-setup for the first run, merget-operate for queue and settings work short of an owner's steps, merget-pr for findings and queue position, and merget-graph for typed queries over a commit's code property graph."
+      },
+      {
+        "q": "Can the agent start a Merget subscription?",
+        "a": "The README says an agent never starts, changes, or cancels a subscription. An owner starts a trial or subscribes in Merget. Connecting GitHub is also an owner's step."
+      }
+    ]
   },
   {
     "owner": "meshive",
