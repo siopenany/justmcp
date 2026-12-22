@@ -1,17 +1,65 @@
 {
   "name": "Open Food Facts",
   "repo": "https://github.com/cyanheads/openfoodfacts-mcp-server",
-  "summary_en": "Look up a food product by barcode and search Open Food Facts.",
-  "categories": ["media-food-hobby"],
-  "tasks": ["look up food"],
+  "summary_en": "Look up a packaged food by barcode, search Open Food Facts, and compare products.",
+  "description_en": "The README runs @cyanheads/openfoodfacts-mcp-server with npx over stdio, or as Streamable HTTP. Tools are off_get_product, off_search_products, off_compare_products, and off_browse_taxonomy. No API key is required; the identifying User-Agent is built in. Search can filter by text, tags, allergens, traces, and nutrient thresholds. Compare takes barcodes and returns nutrition, Nutri-Score, NOVA, and Green-Score. The README also documents a public hosted instance. JustMCP has not run this server.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "look up a food barcode",
+    "search packaged foods",
+    "compare product nutrition"
+  ],
   "transport": "stdio",
   "install": {
     "npm": "@cyanheads/openfoodfacts-mcp-server",
     "command": "npx",
-    "args": ["-y", "@cyanheads/openfoodfacts-mcp-server"]
+    "args": [
+      "-y",
+      "@cyanheads/openfoodfacts-mcp-server"
+    ]
   },
-  "limits_en": ["The README says no API key is required. The identifying User-Agent is built in."],
-  "thin": true,
+  "tools": [
+    {
+      "name": "off_get_product",
+      "description": "Fetch one product by barcode, including ingredients, allergens, scores, and nutrition."
+    },
+    {
+      "name": "off_search_products",
+      "description": "Search by text, tag filters, allergen exclusions, and nutrient thresholds."
+    },
+    {
+      "name": "off_compare_products",
+      "description": "Compare products by barcode on nutrition, Nutri-Score, NOVA, and Green-Score."
+    },
+    {
+      "name": "off_browse_taxonomy",
+      "description": "Resolve a human term to the canonical tag ID used by search filters."
+    }
+  ],
+  "example_prompts": [
+    "Look up the Open Food Facts record for barcode 3017620422003.",
+    "Search packaged foods tagged organic and compare two barcodes on sugar and salt."
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The README says no API key is required. The identifying User-Agent is built in.",
+    "Open Food Facts fields are contributor-entered, so a missing field can mean it was never recorded.",
+    "Product reads default to 15 requests a minute, and tag-only or text search to 10 a minute."
+  ],
+  "faq": [
+    {
+      "q": "Does this need an Open Food Facts account?",
+      "a": "No. The README says no API key or account is needed."
+    },
+    {
+      "q": "How many products can one compare call fetch?",
+      "a": "The README says off_compare_products fetches up to 10 distinct barcodes per call and lists any extras as unprocessed."
+    }
+  ],
+  "license": "Apache-2.0",
+  "docs_url": "https://github.com/cyanheads/openfoodfacts-mcp-server",
   "status": "active",
   "added": "2026-12-15"
 }

@@ -32,6 +32,11 @@ export function skillDetailPath(locale: Locale, slug: string): string {
   return withLocale(locale, `/skills/${slug}/`);
 }
 
+export function skillPagePath(locale: Locale, skill: { slug: string; summary_zh?: string }): string {
+  const shown = locale === "zh" && !skill.summary_zh ? "en" : locale;
+  return skillDetailPath(shown, skill.slug);
+}
+
 export function allMcpPath(locale: Locale): string {
   return withLocale(locale, "/all/");
 }

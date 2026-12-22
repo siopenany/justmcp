@@ -1,0 +1,110 @@
+{
+  "name": "MCP-Airflow-API",
+  "repo": "https://github.com/call518/MCP-Airflow-API",
+  "summary_en": "Inspect Apache Airflow DAGs, task logs, and cluster health through the REST API.",
+  "description_en": "The README starts mcp-airflow-api over stdio, or Streamable HTTP with --type streamable-http. AIRFLOW_API_VERSION selects v1 for Airflow 2.x or v2 for Airflow 3.x. Required settings are AIRFLOW_API_BASE_URL, AIRFLOW_API_USERNAME, and AIRFLOW_API_PASSWORD. Read tools include list_dags, get_dag, running_dags, failed_dags, get_health, get_task_instance_logs, list_connections, and list_variables. trigger_dag, pause_dag, unpause_dag, and connection writes stay off until ALLOW_MODIFY_OPERATIONS=true. Python 3.12 or newer is required. JustMCP has not run this server.",
+  "categories": [
+    "developer-tools",
+    "databases-analytics"
+  ],
+  "tasks": [
+    "list Airflow DAGs",
+    "read a task log",
+    "check cluster health"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "mcp-airflow-api",
+    "command": "uvx",
+    "args": [
+      "--python",
+      "3.12",
+      "mcp-airflow-api"
+    ],
+    "env": [
+      {
+        "name": "AIRFLOW_API_BASE_URL",
+        "required": true,
+        "description": "Airflow API root without /v1 or /v2. The README example is localhost port 8080, path /api."
+      },
+      {
+        "name": "AIRFLOW_API_USERNAME",
+        "required": true,
+        "description": "Airflow API user name."
+      },
+      {
+        "name": "AIRFLOW_API_PASSWORD",
+        "secret": true,
+        "required": true,
+        "description": "Airflow API password."
+      },
+      {
+        "name": "AIRFLOW_API_VERSION",
+        "description": "v1 for Airflow 2.x (default) or v2 for Airflow 3.x."
+      },
+      {
+        "name": "ALLOW_MODIFY_OPERATIONS",
+        "description": "Set to true to enable tools that change Airflow state. Defaults to false."
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "list_dags",
+      "description": "List DAGs with pagination and filtering."
+    },
+    {
+      "name": "get_dag",
+      "description": "Get detailed information for one DAG."
+    },
+    {
+      "name": "running_dags",
+      "description": "List currently running DAGs."
+    },
+    {
+      "name": "failed_dags",
+      "description": "List failed DAGs."
+    },
+    {
+      "name": "get_health",
+      "description": "Check cluster health. Airflow 3 uses the monitor health path."
+    },
+    {
+      "name": "get_task_instance_logs",
+      "description": "Get logs for one task instance try."
+    },
+    {
+      "name": "list_connections",
+      "description": "List Airflow connections."
+    },
+    {
+      "name": "trigger_dag",
+      "description": "Trigger a DAG run. Requires ALLOW_MODIFY_OPERATIONS=true."
+    }
+  ],
+  "example_prompts": [
+    "Show the currently running DAGs.",
+    "List failed task instances from the last 24 hours.",
+    "Show the health of my Airflow cluster."
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "State-changing tools require ALLOW_MODIFY_OPERATIONS=true and matching Airflow account permissions.",
+    "Asset tools such as list_assets are Airflow 3 / API v2 only.",
+    "The README says variables and pools are read-only through this server."
+  ],
+  "faq": [
+    {
+      "q": "How does a client start MCP-Airflow-API?",
+      "a": "The README uses uvx --python 3.12 mcp-airflow-api after the Airflow API environment variables are set."
+    },
+    {
+      "q": "Can it trigger a DAG by default?",
+      "a": "No. The README keeps modify tools off until ALLOW_MODIFY_OPERATIONS=true."
+    }
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/call518/MCP-Airflow-API",
+  "status": "active",
+  "added": "2026-12-22"
+}

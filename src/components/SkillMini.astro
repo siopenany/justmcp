@@ -1,6 +1,6 @@
 ---
 import type { Skill } from "../data/skills.ts";
-import { skillDetailPath } from "../lib/paths.ts";
+import { skillPagePath } from "../lib/paths.ts";
 import type { Locale } from "../site.config.ts";
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
 }
 const { skill, locale, showCommand = false } = Astro.props;
 const zh = locale === "zh";
-const summary = zh ? skill.summary_zh : skill.summary_en;
+const summary = zh && skill.summary_zh ? skill.summary_zh : skill.summary_en;
 const hue = [...(skill.author || skill.name)].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 6;
 ---
 
@@ -25,7 +25,7 @@ const hue = [...(skill.author || skill.name)].reduce((sum, char) => sum + char.c
       <span class="logo-fallback">{skill.name.trim().charAt(0).toUpperCase()}</span>
     )}
   </span>
-  <a class="mcp-card-name" href={skillDetailPath(locale, skill.slug)}>{skill.name}</a>
+  <a class="mcp-card-name" href={skillPagePath(locale, skill)}>{skill.name}</a>
   <p class="mcp-card-summary">{summary}</p>
   {showCommand && skill.install_command && (
     <p class="mcp-card-meta"><code>{skill.install_command}</code></p>

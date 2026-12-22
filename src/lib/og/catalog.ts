@@ -436,7 +436,7 @@ export function ogCards(): OgCard[] {
   }
 
   for (const skill of SKILLS) {
-    for (const locale of locales(true)) {
+    for (const locale of locales(Boolean(skill.summary_zh))) {
       const zh = locale === "zh";
       cards.push(
         card({
@@ -444,7 +444,7 @@ export function ogCards(): OgCard[] {
           locale,
           kind: "skill",
           title: skill.name,
-          description: zh ? skill.summary_zh : skill.summary_en,
+          description: zh ? skill.summary_zh || skill.summary_en : skill.summary_en,
           pills: [zh ? "Skill" : "Agent Skill", skillGroupLabel(skill.group, locale)],
           alt: zh ? `${skill.name}，JustMCP 上的 Skill` : `${skill.name}, an agent skill on JustMCP`,
         }),

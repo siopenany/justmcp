@@ -1,0 +1,90 @@
+{
+  "name": "SageMath MCP",
+  "repo": "https://github.com/XBP-Europe/sagemath-mcp",
+  "summary_en": "Evaluate SageMath expressions, solve equations, and re-check a stated math claim.",
+  "description_en": "The README recommends uvx --python 3.12 --from sagemath-mcp[passagemath] sagemath-mcp over stdio, or streamable HTTP on port 8314. Each MCP session gets a dedicated Sage worker, so variables persist across calls. Tools named in the README include evaluate_sage, verify_claim, differentiate_expression, integrate_expression, solve_equation, solve_ode, matrix_operation, plot_expression, reset_sage_session, and check_sage_health. Caller code is deny-by-default: imports and file or network primitives are refused. A pip install runs with the caller's privileges; the README says untrusted or shared use should run the container. JustMCP has not run this server.",
+  "categories": [
+    "research-knowledge",
+    "developer-tools"
+  ],
+  "tasks": [
+    "evaluate a Sage expression",
+    "solve an equation",
+    "verify a math claim"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "sagemath-mcp",
+    "command": "uvx",
+    "args": [
+      "--python",
+      "3.12",
+      "--from",
+      "sagemath-mcp[passagemath]",
+      "sagemath-mcp"
+    ]
+  },
+  "tools": [
+    {
+      "name": "evaluate_sage",
+      "description": "Evaluate Sage code in the persistent session namespace."
+    },
+    {
+      "name": "verify_claim",
+      "description": "Re-check a stated result and answer proved, refuted, supported, or undecided."
+    },
+    {
+      "name": "differentiate_expression",
+      "description": "Differentiate a symbolic expression."
+    },
+    {
+      "name": "integrate_expression",
+      "description": "Integrate a symbolic expression."
+    },
+    {
+      "name": "solve_equation",
+      "description": "Solve an equation with Sage."
+    },
+    {
+      "name": "solve_ode",
+      "description": "Solve a differential equation."
+    },
+    {
+      "name": "plot_expression",
+      "description": "Plot an expression."
+    },
+    {
+      "name": "reset_sage_session",
+      "description": "Reset the Sage session state."
+    },
+    {
+      "name": "check_sage_health",
+      "description": "Check that the Sage worker is healthy."
+    }
+  ],
+  "example_prompts": [
+    "Solve x'' + 2*x' + 5*x = 0 with x(0)=1 and x'(0)=0, then verify the solution satisfies the ODE.",
+    "Differentiate sin(x)^2 and simplify the result."
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The passagemath extra is tested on Python 3.12. Later Pythons may need a compiler.",
+    "The AST policy is not an operating-system boundary. Shared or untrusted use should run the container.",
+    "The HTTP server has no authentication and defaults to loopback."
+  ],
+  "faq": [
+    {
+      "q": "Does a session keep variables between calls?",
+      "a": "Yes. The README says each MCP session gets a dedicated Sage worker so variables, functions, and assumptions persist."
+    },
+    {
+      "q": "What does verify_claim return?",
+      "a": "The README says it answers proved, refuted, supported, or undecided, with its evidence."
+    }
+  ],
+  "license": "MIT",
+  "registry_name": "io.github.XBP-Europe/sagemath-mcp",
+  "docs_url": "https://github.com/XBP-Europe/sagemath-mcp",
+  "status": "active",
+  "added": "2026-12-22"
+}

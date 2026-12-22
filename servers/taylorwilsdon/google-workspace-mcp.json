@@ -1,13 +1,15 @@
 {
-  "name": "googleworkspacemcp",
+  "name": "Google Workspace MCP",
   "repo": "https://github.com/taylorwilsdon/google_workspace_mcp",
-  "summary_en": "Work with Google Calendar, Drive, Gmail, Docs, Sheets, and related Workspace apps.",
-  "description_en": "Work with Google Calendar, Drive, Gmail, Docs, Sheets, and related Workspace apps. The README starts it with uvx and the package workspace-mcp. This directory has not run the server.",
+  "summary_en": "Search Gmail, Drive, Calendar, Docs, and Sheets through a Google Workspace MCP server.",
+  "description_en": "The README starts workspace-mcp with uvx after a Google OAuth client is configured. Tool tiers are core, extended, and complete, and --tools can limit services such as gmail, drive, and calendar. --read-only keeps write tools unloaded. The README names search_gmail_messages, get_drive_file_content, create_drive_file, and update_drive_file. Local stdio remains available; the README recommends streamable HTTP for current clients. Google Chat needs a Workspace account and a one-time Chat app configuration. JustMCP has not run this server.",
   "categories": [
     "productivity"
   ],
   "tasks": [
-    "documents and calendar"
+    "search Gmail messages",
+    "read a Drive file",
+    "list calendar events"
   ],
   "transport": "stdio",
   "install": {
@@ -15,11 +17,62 @@
     "command": "uvx",
     "args": [
       "workspace-mcp"
+    ],
+    "env": [
+      {
+        "name": "GOOGLE_OAUTH_CLIENT_ID",
+        "required": true,
+        "description": "OAuth client ID from a Google Cloud project with the needed APIs enabled."
+      },
+      {
+        "name": "GOOGLE_OAUTH_CLIENT_SECRET",
+        "secret": true,
+        "required": true,
+        "description": "OAuth client secret for GOOGLE_OAUTH_CLIENT_ID."
+      }
     ]
   },
+  "tools": [
+    {
+      "name": "search_gmail_messages",
+      "description": "Search Gmail messages. The README uses this name in CLI and header examples."
+    },
+    {
+      "name": "get_drive_file_content",
+      "description": "Read Drive file text. Long content is returned a page at a time by default."
+    },
+    {
+      "name": "create_drive_file",
+      "description": "Create a Drive file. Local file reads stay in the managed attachment directory by default."
+    },
+    {
+      "name": "update_drive_file",
+      "description": "Update a Drive file. Write tools can be withheld with --read-only."
+    }
+  ],
+  "example_prompts": [
+    "Search my unread Gmail messages and summarize the latest five.",
+    "List my calendars and show events for today."
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "A Google Cloud OAuth client is required, and the matching Workspace APIs must be enabled.",
+    "The README says Google Chat needs a Workspace account and a one-time Chat app configuration.",
+    "Custom Search is optional. The README says Google has closed that API to new customers."
+  ],
+  "faq": [
+    {
+      "q": "How does a client start Workspace MCP?",
+      "a": "The README launches uvx workspace-mcp, optionally with --tool-tier and --tools."
+    },
+    {
+      "q": "Can write tools be turned off?",
+      "a": "Yes. The README documents --read-only, --permissions, and --disabled-tools."
+    }
+  ],
+  "license": "MIT",
+  "registry_name": "io.github.taylorwilsdon/workspace-mcp",
   "docs_url": "https://github.com/taylorwilsdon/google_workspace_mcp",
-  "thin": true,
   "status": "active",
-  "added": "2026-12-16",
-  "license": "MIT"
+  "added": "2026-12-16"
 }

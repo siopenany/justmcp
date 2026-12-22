@@ -10,7 +10,7 @@ import { primaryInstallCommand } from "../lib/install.ts";
 import { alternativesFor, comparesFor } from "../content/matchups.ts";
 import HubLinks from "../components/HubLinks.astro";
 import { hubsForServer } from "../lib/hubs.ts";
-import { alternativePath, categoryPath, collectionPath, comparePath, guidePath, serverPath, skillDetailPath, skillPath, withLocale } from "../lib/paths.ts";
+import { alternativePath, categoryPath, collectionPath, comparePath, guidePath, serverPath, skillPagePath, skillPath, withLocale } from "../lib/paths.ts";
 import { relatedSkillsForListing } from "../content/skill-mcp-links.ts";
 import { compactJsonLd, faqJsonLd, howToJsonLd, softwareAppJsonLd } from "../lib/jsonld.ts";
 import { TAVILY_DOC_TOOLS, TAVILY_DOCS, TAVILY_LOCAL, TAVILY_RELATED_IDS, TAVILY_REMOTE, TAVILY_REMOTE_COMMANDS } from "../content/tavily-page.ts";
@@ -504,7 +504,7 @@ const tavilyRelated = tavilyPage
       <li><a href={guidePath(locale, guide.slug)}>{zh ? guide.title_zh : guide.title_en}</a></li>
     ))}
     {relatedSkills.map((skill) => (
-      <li><a href={skillDetailPath(locale, skill.slug)}>{skill.name}</a></li>
+      <li><a href={skillPagePath(locale, skill)}>{skill.name}</a></li>
     ))}
     <li><a href={skillPath(locale)}>{zh ? "Skills" : "Skills"}</a></li>
     <li><a href={withLocale(locale, `/tools/mcp-config-generator/?server=${server.owner}/${server.slug}`)}>{zh ? "MCP 配置生成器" : "MCP config generator"}</a></li>
@@ -608,7 +608,7 @@ const tavilyRelated = tavilyPage
           <h2>{zh ? "相关技能" : "Related skills"}</h2>
           <ul class="list">
             {relatedSkills.map((skill) => (
-              <li><a href={skillDetailPath(locale, skill.slug)}>{skill.name}</a></li>
+              <li><a href={skillPagePath(locale, skill)}>{skill.name}</a></li>
             ))}
           </ul>
         </section>

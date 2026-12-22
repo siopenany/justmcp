@@ -46,7 +46,7 @@ test("skill entries point at a confirmed SKILL.md and a named license", () => {
     assert.ok(["Apache-2.0", "MIT", "MPL-2.0", "ISC"].includes(skill.license));
     assert.match(skill.install_command, /^npx skills add https:\/\/github\.com\//);
     assert.ok(skill.files.includes("SKILL.md"));
-    assert.equal(/marketplace/i.test(skill.summary_en + skill.summary_zh + skill.install + skill.install_command), false);
+    assert.equal(/marketplace/i.test(skill.summary_en + (skill.summary_zh || "") + skill.install + skill.install_command), false);
     assert.equal(/\b\d+\+?\s+skills\b/i.test(skill.summary_en), false);
   }
 });

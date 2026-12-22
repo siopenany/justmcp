@@ -14,7 +14,7 @@ import { relatedMcpForSkill } from "../content/skill-mcp-links.ts";
 import { allListings, displayName } from "../lib/load.ts";
 import HubLinks from "../components/HubLinks.astro";
 import { hubsForSkill } from "../lib/hubs.ts";
-import { skillDetailPath, skillPath, serverPath, withLocale, guidePath, serviceHubPath, categoryPath } from "../lib/paths.ts";
+import { skillDetailPath, skillPagePath, skillPath, serverPath, withLocale, guidePath, serviceHubPath, categoryPath } from "../lib/paths.ts";
 import { GUIDES } from "../content/guides.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import type { Locale } from "../site.config.ts";
@@ -25,7 +25,8 @@ interface Props {
 }
 const { locale, skill } = Astro.props;
 const zh = locale === "zh";
-const summary = zh ? skill.summary_zh : skill.summary_en;
+const hasZh = Boolean(skill.summary_zh);
+const summary = zh ? skill.summary_zh || skill.summary_en : skill.summary_en;
 const pagePath = `/skills/${skill.slug}/`;
 const pageUrl = absolute(skillDetailPath(locale, skill.slug));
 const repoName = skill.repo.replace("https://github.com/", "");
@@ -211,8 +212,8 @@ const hubLinks = hubsForSkill(skill);
   title={skillPageTitle(skill.slug, skill.name, locale)}
   description={skillPageDescription(skill.slug, summary, locale)}
   canonical={canonicalFor(locale, pagePath)}
-  alternates={alternatesFor(pagePath, true)}
-  alternateHref={switchHref(locale, pagePath, true)}
+  alternates={alternatesFor(pagePath, hasZh)}
+  alternateHref={switchHref(locale, pagePath, hasZh)}
   indexable={skill.indexable !== false}
   wide={true}
   jsonLd={jsonLd}
@@ -478,7 +479,7 @@ const hubLinks = hubsForSkill(skill);
           <h2>{zh ? "同一仓库" : "Same repository"}</h2>
           <ul>
             {related.map((item) => (
-              <li><a href={skillDetailPath(locale, item.slug)}>{item.name}</a></li>
+              <li><a href={skillPagePath(locale, item)}>{item.name}</a></li>
             ))}
           </ul>
         </>

@@ -1,13 +1,15 @@
 {
   "name": "Next AI Draw.io",
   "repo": "https://github.com/DayuanJiang/next-ai-draw-io",
-  "summary_en": "Draw and edit diagrams from an MCP client with the Next AI Draw.io server package.",
-  "description_en": "The README starts the MCP server with npx @next-ai-drawio/mcp-server@latest for Claude Code, Cursor, Codex, and VS Code. The same repository also ships a web app and a desktop app. This directory has not run the server.",
+  "summary_en": "Draw and edit draw.io diagrams from an MCP client on a live browser canvas.",
+  "description_en": "The README starts the MCP server with npx @next-ai-drawio/mcp-server@latest. The MCP page lists start_session, create_new_diagram, edit_diagram, get_diagram, get_selection, screenshot_diagram, load_diagram, export_diagram, restore_version, list_saved_diagrams, get_drawing_guide, get_shape_library, and page tools. The same repository also ships a web app and a desktop app. Diagrams can use AWS, Azure, GCP, and Kubernetes icon libraries, and export as .drawio, .png, .svg, or .drawio.svg. JustMCP has not run this server.",
   "categories": [
     "developer-tools"
   ],
   "tasks": [
-    "diagram editing"
+    "draw a diagram",
+    "edit a draw.io canvas",
+    "export a diagram file"
   ],
   "transport": "stdio",
   "install": {
@@ -18,9 +20,58 @@
       "@next-ai-drawio/mcp-server@latest"
     ]
   },
-  "docs_url": "https://github.com/DayuanJiang/next-ai-draw-io",
+  "tools": [
+    {
+      "name": "start_session",
+      "description": "Open the preview and return the drawing guide. A session_id continues a saved diagram."
+    },
+    {
+      "name": "create_new_diagram",
+      "description": "Draw a new diagram from mxCell XML."
+    },
+    {
+      "name": "edit_diagram",
+      "description": "Add, update, or delete cells by id."
+    },
+    {
+      "name": "get_diagram",
+      "description": "Return the current XML, including edits made in the browser."
+    },
+    {
+      "name": "get_selection",
+      "description": "Return the shapes selected in the preview."
+    },
+    {
+      "name": "screenshot_diagram",
+      "description": "Return a PNG of a page so the client can check the rendered diagram."
+    },
+    {
+      "name": "export_diagram",
+      "description": "Save the diagram as .drawio, .png, .svg, or .drawio.svg."
+    }
+  ],
+  "example_prompts": [
+    "Draw a flowchart of user authentication with login, MFA and session management.",
+    "Read this repo and draw its architecture."
+  ],
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The MCP server opens a browser preview. The draw.io editor ships inside the package.",
+    "The README says small models tend to produce broken draw.io XML.",
+    "The same repository also contains the web app and desktop app, which are separate from the MCP package."
+  ],
+  "faq": [
+    {
+      "q": "How does Claude Code start the MCP server?",
+      "a": "The README uses claude mcp add --scope user drawio -- npx @next-ai-drawio/mcp-server@latest."
+    },
+    {
+      "q": "Can a client read shapes the user selected?",
+      "a": "Yes. The MCP page lists get_selection for shapes selected in the preview."
+    }
+  ],
   "license": "Apache-2.0",
-  "thin": true,
+  "docs_url": "https://github.com/DayuanJiang/next-ai-draw-io",
   "status": "active",
   "added": "2026-12-16"
 }
