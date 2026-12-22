@@ -45,7 +45,6 @@ const prefix = locale === "zh" ? "/zh" : "";
 const here = Astro.url.pathname;
 const submitHref = `${prefix}/submit/`;
 const connectHref = `${prefix}/connect/`;
-const searchHref = `${prefix}/search/`;
 const tabs = [
   { href: home, label: locale === "zh" ? "发现" : "Discover", match: "home" },
   { href: `${prefix}/all/`, label: locale === "zh" ? "全部 MCP" : "Servers", match: "servers" },
@@ -128,14 +127,6 @@ const crumbLd =
           </svg>
           <strong>Just<span>MCP</span></strong>
         </a>
-        <form class="header-search" action={searchHref} method="get" role="search">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.75"></circle>
-            <path d="M16 16.5 20 20.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path>
-          </svg>
-          <label class="visually-hidden" for="header-q">{locale === "zh" ? "搜索" : "Search"}</label>
-          <input id="header-q" type="search" name="q" placeholder={locale === "zh" ? "搜索服务器" : "Search servers"} autocomplete="off" />
-        </form>
         <div class="header-actions">
           <a class="header-connect" href={connectHref} aria-current={here === connectHref ? "page" : undefined}>
             <svg class="plug" viewBox="0 0 24 24" aria-hidden="true">
