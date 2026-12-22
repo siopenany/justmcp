@@ -142,7 +142,7 @@ const jsonLd = compactJsonLd([
   jsonLd={jsonLd}
   feed={variant === "home" ? { href: absolute(FEED_PATH), title: zh ? "新收录" : "New listings" } : undefined}
 >
-  <section class="hero hero-home">
+  <section class="hero hero-home hero-directory">
     <div class="hero-panel">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>{zh ? "中立目录" : "A neutral directory"}</p>
       <h1>
@@ -162,13 +162,16 @@ const jsonLd = compactJsonLd([
         </p>
       )}
       {!isAllPage && (
-        <a class="hero-stat" href={allHref}>
-          <span class="hero-stat-num">{listedCount}</span>
-          <span class="hero-stat-label">{zh ? "已收录 MCP" : "MCP servers listed"}</span>
-        </a>
+        <p class="hero-count">
+          <a href={allHref}>{listedCount} {zh ? "已收录 MCP" : "MCP servers listed"}</a>
+        </p>
       )}
-      <form class="search" action={withLocale(locale, "/search/")} method="get" role="search">
+      <form class="search hero-search" action={withLocale(locale, "/search/")} method="get" role="search">
         <label class="visually-hidden" for="home-q">{zh ? "搜索" : "Search"}</label>
+        <svg class="hero-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.75"></circle>
+          <path d="M16 16.5 20 20.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path>
+        </svg>
         <input id="home-q" type="search" name="q" placeholder={zh ? "搜索名称或任务" : "Search name or task"} autocomplete="off" />
         <button type="submit">{zh ? "搜索" : "Search"}</button>
       </form>
