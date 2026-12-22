@@ -63,31 +63,31 @@ function haystack(skill: (typeof skills)[number]): string {
     { name: "Skills", href: skillPath(locale) },
   ]}
 >
-  <section class="hero hero-home">
-    <h1>Skills</h1>
-    <p class="lede">{description}</p>
-    {reactSkill && (
-      <p>
-        {zh ? "开发：" : "Development: "}
-        <a href={skillDetailPath(locale, reactSkill.slug)}>
-          {skillPageHeading(reactSkill.slug, reactSkill.name, locale)}
-        </a>
-      </p>
-    )}
-    <form class="search" id="skills-search" role="search" action={skillPath(locale)} method="get">
-      <label class="visually-hidden" for="skills-q">{zh ? "搜索" : "Search"}</label>
-      <input id="skills-q" type="search" name="q" placeholder={zh ? "搜索名称、说明或仓库" : "Search name, description, or repository"} autocomplete="off" />
-      <button type="submit">{zh ? "搜索" : "Search"}</button>
-    </form>
-    <div class="task-row" id="skill-tags" role="toolbar" aria-label={zh ? "按类别筛选" : "Filter by category"}>
-      <button type="button" class="task-chip" data-tag="" aria-pressed="true">{zh ? "全部 Skills" : "All Skills"}</button>
-      {groups.map((group) => (
-        <button type="button" class="task-chip" data-tag={group.id} aria-pressed="false">{zh ? group.zh : group.en}</button>
-      ))}
+  <section class="hero hero-home hero-skills">
+    <div class="hero-panel">
+      <h1>Skills</h1>
+      <p class="lede">{description}</p>
+      {reactSkill && (
+        <p class="hero-lead">
+          {zh ? "开发：" : "Development: "}
+          <a href={skillDetailPath(locale, reactSkill.slug)}>
+            {skillPageHeading(reactSkill.slug, reactSkill.name, locale)}
+          </a>
+        </p>
+      )}
+      <form class="search" id="skills-search" role="search" action={skillPath(locale)} method="get">
+        <label class="visually-hidden" for="skills-q">{zh ? "搜索" : "Search"}</label>
+        <input id="skills-q" type="search" name="q" placeholder={zh ? "搜索名称、说明或仓库" : "Search name, description, or repository"} autocomplete="off" />
+        <button type="submit">{zh ? "搜索" : "Search"}</button>
+      </form>
+      <div class="task-row" id="skill-tags" role="toolbar" aria-label={zh ? "按类别筛选" : "Filter by category"}>
+        <button type="button" class="task-chip" data-tag="" aria-pressed="true">{zh ? "全部 Skills" : "All Skills"}</button>
+        {groups.map((group) => (
+          <button type="button" class="task-chip" data-tag={group.id} aria-pressed="false">{zh ? group.zh : group.en}</button>
+        ))}
+      </div>
     </div>
   </section>
-
-  {!zh && <EnglishSkills locale={locale} />}
 
   <section class="directory" aria-label={zh ? "技能" : "Skills"}>
     <script is:inline>document.documentElement.classList.add("js");</script>
@@ -133,6 +133,8 @@ function haystack(skill: (typeof skills)[number]): string {
     <p id="skill-loading" class="dir-loading" hidden>{zh ? "正在加载" : "Loading"}</p>
     <button type="button" id="skill-more" class="button secondary" hidden>{zh ? "加载更多" : "Load more"}</button>
   </section>
+
+  {!zh && <EnglishSkills locale={locale} />}
 
   <section class="section panel">
     <h2>{zh ? "提交一个 Skill" : "Submit a skill"}</h2>
