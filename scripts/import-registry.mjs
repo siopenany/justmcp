@@ -10,6 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { classifySignals, loadOverrides, readmeHeadings } from "./lib/classify.mjs";
+import { extractReadmeFacts } from "./lib/readme-extract.mjs";
 import { fetchGithubReadme, fetchGithubRepo } from "./lib/github.mjs";
 import { ROOT, checkSummary, repoParts, walkListings } from "./lib/rules.mjs";
 
@@ -298,6 +299,7 @@ const headers = githubHeaders();
 const repoCache = new Map();
 const readmeCache = new Map();
 const readmeNotes = new Map();
+const readmeFacts = new Map();
 const overrides = loadOverrides();
 const previous = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, "utf8")) : [];
 const previousByName = new Map(previous.map((item) => [item.registry_name, item]));
@@ -334,6 +336,7 @@ async function headingsFor(owner, name) {
     text = readmeHeadings(raw);
     const note = readmeExcerpt(raw);
     if (note) readmeNotes.set(key, note);
+    readmeFacts.set(key, extractReadmeFacts(raw));
   }
   readmeCache.set(key, text);
   return text;
@@ -479,6 +482,8 @@ for (const server of [...byName.values()].sort((a, b) => a.name.localeCompare(b.
     entry.readme_excerpt = note;
     entry.readme_url = `${canonicalRepo}#readme`;
   }
+  const facts = readmeFacts.get(`${parts.owner}/${parts.name}`.toLowerCase());
+  if (facts?.tools?.length && !entry.tools) entry.tools = facts.tools;
   if (prior?.logo) {
     entry.logo = prior.logo;
     if (prior.logo_webp) entry.logo_webp = prior.logo_webp;
