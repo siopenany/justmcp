@@ -50,6 +50,10 @@ export function connectPath(locale: Locale): string {
   return withLocale(locale, "/connect/");
 }
 
+export function apiDocsPath(locale: Locale): string {
+  return withLocale(locale, "/api/");
+}
+
 export function guidePath(locale: Locale, slug: string): string {
   return withLocale(locale, `/use-with/${slug}/`);
 }

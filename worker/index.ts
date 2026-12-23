@@ -4,6 +4,7 @@ import registryCatalog from "./registry-catalog.json";
 import { handleMcp, type McpCatalog } from "../src/lib/mcp/server.ts";
 import { handleRegistry } from "../src/lib/registry/http.ts";
 import type { RegistryServer } from "../src/lib/registry/convert.ts";
+import { handlePublicApi } from "../src/lib/public-api-http.ts";
 import { handleViews, type ViewsEnv } from "../src/lib/views.ts";
 import { redirectTarget, workerRoute } from "../src/lib/worker-route.ts";
 
@@ -30,6 +31,9 @@ export default {
     }
     if (route === "views") {
       return handleViews(request, env, allow);
+    }
+    if (route === "public-api") {
+      return handlePublicApi(request, env);
     }
     if (route === "api") {
       return new Response("Not found", { status: 404, headers: { "cache-control": "no-store" } });

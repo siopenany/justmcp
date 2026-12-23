@@ -1,3 +1,5 @@
+import { matchByText, prepareQuery, textStems, tokenHits } from "../search-text.ts";
+
 export interface CatalogServer {
   id: string;
   name: string;
@@ -9,6 +11,7 @@ export interface CatalogServer {
   transport: string;
   auth: string;
   url: string;
+  install_snippet?: string;
   added?: string;
   tools: { name: string; description: string }[];
   limits: string[];
@@ -53,6 +56,28 @@ export interface McpCatalog {
 const PROTOCOL = "2025-03-26";
 
 export const TOOLS = [
+  {
+    name: "search_mcp_servers",
+    description: "Search JustMCP for MCP servers. Returns name, summary, install snippet, and URL.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: { type: "string", description: "Words to match against the name, task, or summary." },
+        category: { type: "string" },
+        limit: { type: "integer", minimum: 1, maximum: 20 },
+      },
+      required: ["query"],
+    },
+  },
+  {
+    name: "get_mcp_server",
+    description: "Read one MCP server by id (owner/name) or by a unique slug.",
+    inputSchema: {
+      type: "object",
+      properties: { id: { type: "string" } },
+      required: ["id"],
+    },
+  },
   {
     name: "search_mcp",
     description: "Search JustMCP for MCP servers. Returns a short list, not the whole catalog.",
@@ -135,9 +160,49 @@ function hay(parts: Array<string | undefined>): string {
   return parts.filter(Boolean).join(" ").toLowerCase();
 }
 
-function includesAll(text: string, query: string): boolean {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  return words.every((word) => text.includes(word));
+function serverText(server: CatalogServer): string {
+  return hay([server.id, server.name, server.name_zh, server.summary, server.summary_zh, ...server.tasks, ...server.categories]);
+}
+
+function skillText(skill: CatalogSkill): string {
+  return hay([skill.slug, skill.name, skill.summary, skill.summary_zh, skill.category, skill.repo]);
+}
+
+function rankServers(pool: CatalogServer[], query: string): CatalogServer[] {
+  const prepared = prepareQuery(query);
+  if (prepared.tokens.length === 0) return pool;
+  return pool
+    .map((server) => {
+      const hits = tokenHits(textStems(serverText(server)), prepared.tokens);
+      const nameHits = tokenHits(textStems(hay([server.id, server.name, server.name_zh])), prepared.tokens);
+      const taskHits = tokenHits(textStems(hay(server.tasks)), prepared.tokens);
+      return { server, hits, score: nameHits * 5 + taskHits * 3 + hits };
+    })
+    .filter((row) => row.hits > 0)
+    .sort((a, b) => b.score - a.score || b.hits - a.hits || a.server.id.localeCompare(b.server.id))
+    .map((row) => row.server);
+}
+
+function installSnippet(server: CatalogServer): string {
+  if (server.install_snippet) return server.install_snippet;
+  if (server.install.command) return [server.install.command, ...(server.install.args || [])].join(" ");
+  if (server.install.npm) return `npx -y ${server.install.npm}`;
+  if (server.install.pypi) return `uvx ${server.install.pypi}`;
+  if (server.install.docker) return `docker run -i --rm ${server.install.docker}`;
+  if (server.install.url) return server.install.url;
+  return "";
+}
+
+function searchHit(server: CatalogServer) {
+  return {
+    id: server.id,
+    name: server.name,
+    summary: server.summary,
+    install: installSnippet(server),
+    url: server.url,
+    category: server.categories[0] || "",
+    transport: server.transport,
+  };
 }
 
 function findServer(catalog: McpCatalog, slug: string): CatalogServer | CatalogServer[] | undefined {
@@ -198,27 +263,26 @@ function serverEntry(server: CatalogServer) {
 }
 
 export function callTool(catalog: McpCatalog, name: string, args: Record<string, unknown>) {
-  if (name === "search_mcp") {
+  if (name === "search_mcp_servers" || name === "search_mcp") {
     const query = String(args.query || "").trim();
     if (!query) return { isError: true, message: "query is required" };
     const category = String(args.category || "");
     const auth = String(args.auth || "");
     const transport = String(args.transport || "");
     const limit = limitOf(args.limit);
-    const hits = catalog.servers
-      .filter((server) => includesAll(hay([server.id, server.name, server.name_zh, server.summary, server.summary_zh, ...server.tasks, ...server.categories]), query))
+    const pool = catalog.servers
       .filter((server) => !category || server.categories.includes(category))
-      .filter((server) => !auth || server.auth === auth)
-      .filter((server) => !transport || server.transport === transport)
-      .slice(0, limit)
-      .map(card);
+      .filter((server) => name === "search_mcp_servers" || !auth || server.auth === auth)
+      .filter((server) => name === "search_mcp_servers" || !transport || server.transport === transport);
+    const ranked = rankServers(pool, query).slice(0, limit);
+    const hits = name === "search_mcp_servers" ? ranked.map(searchHit) : ranked.map(card);
     return { results: hits, count: hits.length };
   }
-  if (name === "get_mcp") {
-    const found = findServer(catalog, String(args.slug || ""));
-    if (!found) return { isError: true, message: "No server matched that slug." };
-    if (Array.isArray(found)) return { isError: true, message: "Slug is shared. Pass owner/slug.", matches: found.map((item) => item.id) };
-    return { ...found, verification: found.verification ?? UNCHECKED };
+  if (name === "get_mcp_server" || name === "get_mcp") {
+    const found = findServer(catalog, String(args.id || args.slug || ""));
+    if (!found) return { isError: true, message: "No server matched that id." };
+    if (Array.isArray(found)) return { isError: true, message: "Slug is shared. Pass owner/name.", matches: found.map((item) => item.id) };
+    return { ...found, install_snippet: installSnippet(found), verification: found.verification ?? UNCHECKED };
   }
   if (name === "compare_mcp") {
     const slugs = Array.isArray(args.slugs) ? args.slugs.map((item) => String(item)) : [];
@@ -295,9 +359,8 @@ export function callTool(catalog: McpCatalog, name: string, args: Record<string,
     if (!query) return { isError: true, message: "query is required" };
     const category = String(args.category || "");
     const limit = limitOf(args.limit);
-    const hits = catalog.skills
-      .filter((skill) => includesAll(hay([skill.slug, skill.name, skill.summary, skill.summary_zh, skill.category, skill.repo]), query))
-      .filter((skill) => !category || skill.category === category)
+    const pool = catalog.skills.filter((skill) => !category || skill.category === category);
+    const hits = matchByText(pool, skillText, query).items
       .slice(0, limit)
       .map((skill) => ({
         slug: skill.slug,
@@ -380,6 +443,7 @@ export function handleMcp(request: Request, catalog: McpCatalog): Promise<Respon
       read_only: true,
       post: "Send JSON-RPC 2.0 to this URL. Methods: initialize, notifications/initialized, ping, tools/list, tools/call.",
       tools: TOOLS.map((tool) => tool.name),
+      api: "https://justmcp.openany.si/api/",
     };
     return Response.json(body, { headers: { ...CORS, allow: "GET, POST, OPTIONS" } });
   }

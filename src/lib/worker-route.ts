@@ -1,6 +1,6 @@
 import noZhServers from "../../worker/no-zh-servers.json" with { type: "json" };
 
-export type WorkerRoute = "redirect" | "mcp" | "registry" | "views" | "api" | "asset";
+export type WorkerRoute = "redirect" | "mcp" | "registry" | "views" | "public-api" | "api" | "asset";
 
 const noZh = new Set(noZhServers);
 
@@ -47,6 +47,8 @@ export function workerRoute(pathname: string): WorkerRoute {
   if (pathname === "/mcp" || pathname === "/mcp/") return "mcp";
   if (pathname === "/v0.1" || pathname.startsWith("/v0.1/")) return "registry";
   if (pathname === "/api/views" || pathname.startsWith("/api/views/")) return "views";
+  if (pathname === "/api" || pathname === "/api/" || pathname === "/api/index.html") return "public-api";
+  if (pathname === "/api/v1" || pathname.startsWith("/api/v1/")) return "public-api";
   if (pathname.startsWith("/api/")) return "api";
   return "asset";
 }

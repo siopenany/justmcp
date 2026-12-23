@@ -69,6 +69,7 @@ export function sitemapGroups(today = utcDay()) {
     urlEntry("/best/", true, dayFor("/best/")),
     urlEntry("/skills/", true, dayFor("/skills/")),
     urlEntry("/connect/", true, contentDay),
+    urlEntry("/api/", false, contentDay),
     urlEntry("/submit/", true, contentDay),
     urlEntry("/about/", true, dayFor("/about/")),
     urlEntry("/what-is-mcp/", true, contentDay),

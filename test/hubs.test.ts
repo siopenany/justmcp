@@ -154,6 +154,9 @@ test("hub URLs do not take the MCP endpoint or the registry API", () => {
   assert.equal(workerRoute("/authors/vercel-labs/"), "asset");
   assert.equal(workerRoute("/v0.1/servers"), "registry");
   assert.equal(workerRoute("/v0.1/"), "registry");
+  assert.equal(workerRoute("/api/"), "public-api");
+  assert.equal(workerRoute("/api/v1/servers.json"), "public-api");
+  assert.equal(workerRoute("/api/views"), "views");
   const wrangler = fs.readFileSync("wrangler.jsonc", "utf8");
   assert.match(wrangler, /"\/mcp"/);
   assert.match(wrangler, /"\/mcp\/"/);

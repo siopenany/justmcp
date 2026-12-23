@@ -15,6 +15,16 @@ function clip(value, max = 180) {
   return `${text.slice(0, max - 1).trim()}…`;
 }
 
+function installSnippet(data) {
+  const install = data.install || {};
+  if (install.command) return [install.command, ...(install.args || [])].join(" ");
+  if (install.npm) return `npx -y ${install.npm}`;
+  if (install.pypi) return `uvx ${install.pypi}`;
+  if (install.docker) return `docker run -i --rm ${install.docker}`;
+  if (install.url) return install.url;
+  return "";
+}
+
 function serverRecord(owner, slug, data, verifications) {
   if (data.status === "deprecated" || data.thin === true) return null;
   const env = Array.isArray(data.install?.env) ? data.install.env : [];
@@ -29,6 +39,7 @@ function serverRecord(owner, slug, data, verifications) {
     transport: data.transport || "",
     auth: env.some((item) => item.secret) ? "secret" : "none",
     url: `${SITE}/servers/${owner}/${slug}/`,
+    install_snippet: installSnippet(data),
     added: String(data.added || "").slice(0, 10),
     tools: (data.tools || []).slice(0, 24).map((tool) => ({
       name: tool.name,
