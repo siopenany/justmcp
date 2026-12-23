@@ -74,7 +74,7 @@ test("compare, alternatives, and client titles match the query patterns", () => 
   const alts = alternativesTitle("Firecrawl", "en");
   assert.match(alts, /Firecrawl MCP Alternative/);
   assert.ok(alts.length <= 60, alts);
-  assert.equal(clientTitle("codex", "en", "Codex"), "Codex MCP Server: Add with codex mcp add | JustMCP");
+  assert.equal(clientTitle("codex", "en", "Codex"), "OpenAI Codex MCP Server Setup: Add MCP | JustMCP");
   assert.equal(clientTitle("claude-code", "en", "Claude Code"), "Add MCP to Claude Code: claude mcp add | JustMCP");
   assert.equal(clientTitle("cursor", "en", "Cursor"), "Add MCP to Cursor: mcp.json Setup | JustMCP");
   assert.equal(clientTitle("windsurf", "en", "Windsurf"), "Windsurf MCP Server: mcp_config.json | JustMCP");
@@ -506,7 +506,9 @@ test("site schema names Just MCP", () => {
 test("Codex page lede answers how to add an MCP server", () => {
   const codex = GUIDES.find((guide) => guide.slug === "codex");
   assert.ok(codex);
-  assert.equal(codex.title_en, "Add an MCP server to OpenAI Codex");
+  assert.equal(codex.title_en, "OpenAI Codex MCP Server Setup");
+  assert.match(codex.lede_en, /OpenAI Codex MCP Server Setup/);
+  assert.match(codex.lede_en, /Add MCP to Codex/);
   assert.match(codex.lede_en, /codex mcp add/);
   assert.match(codex.lede_en, /--url/);
   assert.match(codex.lede_en, /codex mcp add <name> -- <command>/);
@@ -542,6 +544,7 @@ test("query titles and descriptions cover the current Search Console pages", () 
   assert.equal(serverPageHeading("cursortouch", "windows-mcp", "Windows-MCP", ""), "Windows MCP Server");
   assert.match(serverPageDescription("ethandong16", "chrome-cdp", "en") || "", /DevTools protocol/);
   assert.match(skillPageTitle("pdf", "PDF", "en"), /PDF Skill/);
+  assert.match(skillPageTitle("pdf", "PDF", "en"), /PDF MCP/);
   assert.match(skillPageDescription("pdf", "Read PDF files.", "en"), /not a PDF MCP server/);
   assert.match(skillPageTitle("agents-md", "Agents Md", "en"), /AGENTS.md/);
   assert.equal(collectionPageTitle("keyword-research", "Keyword research MCP servers", "en"), "Keyword Research MCP Servers | JustMCP");

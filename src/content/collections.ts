@@ -904,10 +904,10 @@ bash ./easy-install.sh
   },
   {
     slug: "sourcing",
-    title_en: "Sourcing MCP servers for product and supplier samples, including Walmart",
+    title_en: "Sourcing MCP servers for Taobao, 1688, Amazon, and Walmart",
     title_zh: "选品 MCP：商品与供应商样本",
     lede_en:
-      "Sourcing MCP servers on this page read product, review, factory, or showcase samples from Taobao, 1688, Amazon, AliExpress, a known Shopify store, or TikTok Shop. They do not place orders.",
+      "Sourcing MCP servers read product, review, factory, or showcase samples from Taobao, 1688, Amazon, AliExpress, or TikTok Shop. They do not place orders.",
     lede_zh: "这一页的选品 MCP 读取淘宝、1688、亚马逊、AliExpress、已知 Shopify 店铺或 TikTok Shop 的商品、评论、工厂或橱窗样本。它们不下单。",
     card_en: "Read product, review, or supplier samples from Taobao, 1688, Amazon, and other shops.",
     card_zh: "读取淘宝、1688、亚马逊等平台的商品、评论或供应商样本。",
@@ -1041,11 +1041,18 @@ function pdfTaskPage(): CollectionDef | null {
     slug: "pdf",
     title_en: "PDF MCP servers",
     title_zh: "PDF MCP 服务器",
-    lede_en: "These listings mention PDF in the name or the English summary.",
-    lede_zh: "这些条目的名称或英文摘要里写了 PDF。",
+    lede_en: "These listings mention PDF in the name or the English summary. The PDF skill is a SKILL.md, not a PDF MCP server.",
+    lede_zh: "这些条目的名称或英文摘要里写了 PDF。PDF 技能是一份 SKILL.md，不是 PDF MCP 服务器。",
     card_en: "Listings that mention PDF in the name or the English summary.",
     card_zh: "名称或英文摘要里写了 PDF 的条目。",
     updated: "2026-12-16",
+    lead_links: [
+      {
+        href: "/skills/pdf/",
+        label_en: "PDF skill",
+        label_zh: "PDF 技能",
+      },
+    ],
     members: matches.map((server) => ({
       id: `${server.owner}/${server.slug}`,
       fit_en: server.summary_en,

@@ -58,7 +58,7 @@ test("english hubs link english skill urls for the query pages", () => {
   assert.doesNotMatch(component, /skillDetailPath\(locale/);
   assert.match(skillsPage, /ExploreMore/);
   assert.match(skillsPage, /skills/);
-  for (const slug of ["stripe-docs", "expo-native-ui", "spec-driven-development", "docx", "frameworks-on-cloudflare", "cloudflare-one"]) {
+  for (const slug of ["stripe-docs", "expo-native-ui", "spec-driven-development", "docx", "frameworks-on-cloudflare", "cloudflare-one", "pdf", "writing-skills", "implement", "research", "accessibility-engineering", "writing-plans", "firecrawl-build", "impeccable"]) {
     assert.ok(ENGLISH_HUB_SKILLS.includes(slug), slug);
     const href = skillDetailPath("en", slug);
     assert.equal(href, `/skills/${slug}/`);

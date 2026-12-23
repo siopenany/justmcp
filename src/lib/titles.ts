@@ -138,6 +138,36 @@ export function serverPageHeading(
   if (owner === "eximagent" && slug === "eximagent") {
     return locale === "zh" ? "EximAgent MCP 服务器" : "EximAgent MCP Server";
   }
+  if (owner === "outset-ai" && slug === "mcp") {
+    return locale === "zh" ? "Outset MCP 服务器" : "Outset MCP Server";
+  }
+  if (owner === "oathbreaker-ai" && slug === "oathbreaker") {
+    return locale === "zh" ? "Oathbreaker MCP 服务器" : "Oathbreaker MCP Server";
+  }
+  if (owner === "codecarversdev" && slug === "owlray") {
+    return locale === "zh" ? "OwlRay MCP 服务器" : "OwlRay MCP Server";
+  }
+  if (owner === "twelvetake-studios" && slug === "reaper-mcp") {
+    return locale === "zh" ? "REAPER MCP 服务器" : "REAPER MCP Server";
+  }
+  if (owner === "khwanlabs" && slug === "khwan-mcp") {
+    return locale === "zh" ? "Khwan MCP 服务器" : "Khwan MCP Server";
+  }
+  if (owner === "siopenany" && slug === "china-company-risk-mcp") {
+    return locale === "zh" ? "中国企业风险 MCP 服务器" : "China Company Risk MCP Server";
+  }
+  if (owner === "siopenany" && slug === "xiaohongshu-research-mcp") {
+    return locale === "zh" ? "小红书调研 MCP 服务器" : "Xiaohongshu MCP Server";
+  }
+  if (owner === "smartbear" && slug === "smartbear-mcp") {
+    return locale === "zh" ? "SmartBear MCP 服务器" : "SmartBear MCP Server";
+  }
+  if (owner === "easydeploy-ai" && slug === "easydeploy-ai-mcp") {
+    return locale === "zh" ? "EasyDeploy AI MCP 服务器" : "EasyDeploy AI MCP Server";
+  }
+  if (owner === "razzant" && slug === "claudexor") {
+    return locale === "zh" ? "Claudexor MCP 服务器" : "Claudexor MCP Server";
+  }
   return serverHeading(name, listingText);
 }
 
@@ -260,6 +290,56 @@ const EN_QUERY_TITLES: Record<string, { titles: string[]; description?: string }
     titles: [`EximAgent MCP Server: HS Codes and Tariffs${BRAND}`],
     description:
       "EximAgent MCP reads HS codes, tariffs, OFAC screening, and buyer search from customs shipment records. Hosted at https://mcp.eximagent.ai/mcp.",
+  },
+  "outset-ai/mcp": {
+    titles: [`Outset MCP Server: AI-Moderated Studies${BRAND}`],
+    description:
+      "Outset MCP connects agents to Outset's AI-moderated research platform. Create and launch studies and query interview results at https://api.outset.ai/mcp/.",
+  },
+  "oathbreaker-ai/oathbreaker": {
+    titles: [`Oathbreaker MCP: GLM, DeepSeek, and Kimi${BRAND}`],
+    description:
+      "Oathbreaker MCP asks abliterated GLM, DeepSeek, and Kimi models. Install npx -y oathbreaker-mcp. Needs OATHBREAKER_API_KEY. JustMCP has not run it.",
+  },
+  "codecarversdev/owlray": {
+    titles: [`OwlRay MCP Server: Sourced Public-Record Brief${BRAND}`],
+    description:
+      "OwlRay MCP lets an agent produce a sourced OwlRay brief from public records. Connect at https://app.owlray.ai/mcp. JustMCP has not run it.",
+  },
+  "twelvetake-studios/reaper-mcp": {
+    titles: [`REAPER MCP Server: Edit an Open Project${BRAND}`],
+    description:
+      "REAPER MCP edits levels, takes, and renders in an open REAPER project. Run uvx twelvetake-reaper-mcp. The bridge must be running. JustMCP has not run it.",
+  },
+  "khwanlabs/khwan-mcp": {
+    titles: [`Khwan MCP Server: Durable AI Memory${BRAND}`],
+    description:
+      "Khwan MCP recalls distilled facts in a later session or subagent. Run uvx khwan-mcp. Needs KHWAN_API_KEY. JustMCP has not run it.",
+  },
+  "siopenany/china-company-risk-mcp": {
+    titles: [`China Company Risk MCP: Supplier Screening${BRAND}`],
+    description:
+      "China company risk MCP reads risk scans, exceptions, penalties, and filings. npx -y @openanysi/china-company-risk-mcp. Data tools need OPENANY_API_KEY.",
+  },
+  "siopenany/xiaohongshu-research-mcp": {
+    titles: [`Xiaohongshu MCP: No-Cookie Note Search${BRAND}`],
+    description:
+      "Xiaohongshu MCP searches notes and samples top comments without cookies. npx -y @openanysi/xiaohongshu-research-mcp. Data tools need OPENANY_API_KEY.",
+  },
+  "smartbear/smartbear-mcp": {
+    titles: [`SmartBear MCP Server: BugSnag and Swagger${BRAND}`],
+    description:
+      "SmartBear MCP calls BugSnag, Swagger, Pact Broker, QMetry, and Reflect. npx -y @smartbear/mcp. Each product uses its own token. JustMCP has not run it.",
+  },
+  "easydeploy-ai/easydeploy-ai-mcp": {
+    titles: [`EasyDeploy AI MCP: AutoML on CSV Files${BRAND}`],
+    description:
+      "EasyDeploy AI MCP trains AutoML models on CSV files and runs predictions. Run uvx easydeploy-ai-mcp. Needs EDA_API_KEY. JustMCP has not run it.",
+  },
+  "razzant/claudexor": {
+    titles: [`Claudexor MCP: Codex, Claude Code, Cursor${BRAND}`],
+    description:
+      "Claudexor MCP runs Codex, Claude Code, Cursor, and other coding harnesses. Command: claudexor mcp serve. JustMCP has not run it.",
   },
 };
 
@@ -469,7 +549,7 @@ const EN_SKILL_QUERY: Record<string, { titles: string[]; description: string }> 
       "Spanner Basics is an Agent Skill for Cloud Spanner instances, schemas, primary keys, and queries on Google Cloud. It is not an MCP server.",
   },
   pdf: {
-    titles: [`PDF Skill: Read, Merge, and Fill PDFs${BRAND}`],
+    titles: [`PDF Skill, Not a PDF MCP Server${BRAND}`],
     description:
       "The PDF skill reads, merges, splits, and fills PDF files. It is an Agent Skill, not a PDF MCP server.",
   },
@@ -494,9 +574,39 @@ const EN_SKILL_QUERY: Record<string, { titles: string[]; description: string }> 
       "Grill Me is an Agent Skill that pressure-tests a plan until the weak points show. It is not an MCP server.",
   },
   impeccable: {
-    titles: [`Impeccable Skill: Critique a Frontend${BRAND}`],
+    titles: [`Impeccable Skill: Design and Critique UI${BRAND}`],
     description:
-      "Impeccable is an Agent Skill that designs, critiques, or polishes a frontend. It is not an MCP server.",
+      "Impeccable is an Agent Skill that designs, critiques, audits, or polishes a frontend, including pages and components. It is not an MCP server.",
+  },
+  "writing-skills": {
+    titles: [`Writing Skills: Author a SKILL.md${BRAND}`],
+    description:
+      "Writing Skills is an Agent Skill for creating, editing, and verifying a SKILL.md. It uses a TDD-style pressure scenario. It is not an MCP server.",
+  },
+  implement: {
+    titles: [`Implement Skill: Spec or Ticket Work${BRAND}`],
+    description:
+      "Implement is an Agent Skill that implements work from a spec or tickets. It calls tdd, runs tests, commits, then code-review. It is not an MCP server.",
+  },
+  research: {
+    titles: [`Research Skill: Primary Sources to Markdown${BRAND}`],
+    description:
+      "Research is an Agent Skill that investigates a question against primary sources and writes a cited Markdown file in the repo. It is not an MCP server.",
+  },
+  "accessibility-engineering": {
+    titles: [`Accessibility Engineering Skill: WCAG 2.2 AA${BRAND}`],
+    description:
+      "Accessibility Engineering audits an interface for WCAG 2.2 AA with axe-core and pa11y, then remediates verified violations. It is not an MCP server.",
+  },
+  "writing-plans": {
+    titles: [`Writing Plans Skill: Implementation Plan${BRAND}`],
+    description:
+      "Writing Plans is an Agent Skill that writes an implementation plan another agent can follow, as bite-sized tasks. It is not an MCP server.",
+  },
+  "firecrawl-build": {
+    titles: [`Firecrawl Build Skill: Web Data in an App${BRAND}`],
+    description:
+      "Firecrawl Build integrates Firecrawl into application code for search, scrape, or interact. It needs FIRECRAWL_API_KEY. It is not an MCP server.",
   },
 };
 
@@ -511,12 +621,18 @@ const EN_SKILL_HEADING: Record<string, string> = {
   "cloudflare-one": "Cloudflare One Zero Trust and SASE",
   "supabase-postgres-best-practices": "Supabase Postgres best practices",
   "spanner-basics": "Cloud Spanner schema, keys, and queries",
-  pdf: "PDF skill for reading and filling PDFs",
+  pdf: "PDF skill, not a PDF MCP server",
   "agents-md": "AGENTS.md skill for project setup",
   "cloud-trace-querying": "Cloud Trace skill",
   "api-gateway-troubleshooting": "API Gateway troubleshooting skill",
   "grill-me": "Grill Me skill",
-  impeccable: "Impeccable skill",
+  impeccable: "Impeccable skill for frontend design",
+  "writing-skills": "Writing Skills: author a SKILL.md",
+  implement: "Implement skill for spec or ticket work",
+  research: "Research skill for primary sources",
+  "accessibility-engineering": "Accessibility Engineering skill",
+  "writing-plans": "Writing Plans skill",
+  "firecrawl-build": "Firecrawl Build skill",
 };
 
 const ZH_SKILL_HEADING: Record<string, string> = {
@@ -589,6 +705,12 @@ const SKILL_LEADS = new Set([
   "api-gateway-troubleshooting",
   "grill-me",
   "impeccable",
+  "writing-skills",
+  "implement",
+  "research",
+  "accessibility-engineering",
+  "writing-plans",
+  "firecrawl-build",
 ]);
 
 /** First paragraph for a skill page when the summary alone does not answer the query. */
@@ -674,6 +796,36 @@ export function serverPageLead(input: {
   }
   if (id === "eximagent/eximagent" && input.locale === "en") {
     return `EximAgent MCP reads HS codes, tariffs, OFAC screening, and buyer search. Connect at ${command}.`;
+  }
+  if (id === "outset-ai/mcp" && input.locale === "en") {
+    return `Outset MCP connects agents to Outset's AI-moderated research platform. Create and launch studies and query interview results at ${command}.`;
+  }
+  if (id === "oathbreaker-ai/oathbreaker" && input.locale === "en") {
+    return `Oathbreaker MCP asks abliterated GLM, DeepSeek, and Kimi models. Install ${command}. Needs OATHBREAKER_API_KEY. JustMCP has not run it.`;
+  }
+  if (id === "codecarversdev/owlray" && input.locale === "en") {
+    return `OwlRay MCP lets an agent produce a sourced OwlRay brief from public records. Connect at ${command}. JustMCP has not run it.`;
+  }
+  if (id === "twelvetake-studios/reaper-mcp" && input.locale === "en") {
+    return `REAPER MCP edits levels, takes, and renders in an open REAPER project. Run ${command}. The bridge must be running. JustMCP has not run it.`;
+  }
+  if (id === "khwanlabs/khwan-mcp" && input.locale === "en") {
+    return `Khwan MCP recalls distilled facts in a later session or subagent. Run ${command}. Needs KHWAN_API_KEY. JustMCP has not run it.`;
+  }
+  if (id === "siopenany/china-company-risk-mcp" && input.locale === "en") {
+    return `China company risk MCP reads risk scans, exceptions, penalties, and filings. ${command}. Data tools need OPENANY_API_KEY.`;
+  }
+  if (id === "siopenany/xiaohongshu-research-mcp" && input.locale === "en") {
+    return `Xiaohongshu MCP searches notes and samples top comments without cookies. ${command}. Data tools need OPENANY_API_KEY.`;
+  }
+  if (id === "smartbear/smartbear-mcp" && input.locale === "en") {
+    return `SmartBear MCP calls BugSnag, Swagger, Pact Broker, QMetry, and Reflect. ${command}. Each product uses its own token. JustMCP has not run it.`;
+  }
+  if (id === "easydeploy-ai/easydeploy-ai-mcp" && input.locale === "en") {
+    return `EasyDeploy AI MCP trains AutoML models on CSV files and runs predictions. Run ${command}. Needs EDA_API_KEY. JustMCP has not run it.`;
+  }
+  if (id === "razzant/claudexor" && input.locale === "en") {
+    return `Claudexor MCP runs Codex, Claude Code, Cursor, and other coding harnesses. Command: ${command}. JustMCP has not run it.`;
   }
   return undefined;
 }
@@ -783,7 +935,7 @@ export function alternativesTitle(name: string, locale: "en" | "zh"): string {
 
 const COLLECTION_TITLES: Record<string, { en: string; zh: string }> = {
   "web-search": { en: "Web Search MCP Servers | JustMCP", zh: "联网搜索 MCP 服务器 | JustMCP" },
-  sourcing: { en: "Sourcing MCP: Taobao, Amazon, Walmart | JustMCP", zh: "选品 MCP：淘宝、亚马逊、Walmart | JustMCP" },
+  sourcing: { en: "Sourcing MCP Servers: Taobao, 1688, Amazon | JustMCP", zh: "选品 MCP：淘宝、亚马逊、Walmart | JustMCP" },
   "keyword-research": { en: "Keyword Research MCP Servers | JustMCP", zh: "关键词研究 MCP 服务器 | JustMCP" },
   seo: { en: "SEO MCP Servers for Keyword Research | JustMCP", zh: "SEO 与关键词研究 MCP | JustMCP" },
   "travel-research": { en: "Flight Search MCP Servers | JustMCP", zh: "航班搜索 MCP 服务器 | JustMCP" },
@@ -810,7 +962,7 @@ const CLIENT_TITLES: Record<string, { en: string; zh: string }> = {
     zh: "Cursor 的 MCP 配置（mcp.json）| JustMCP",
   },
   codex: {
-    en: "Codex MCP Server: Add with codex mcp add | JustMCP",
+    en: "OpenAI Codex MCP Server Setup: Add MCP | JustMCP",
     zh: "OpenAI Codex MCP（codex mcp add）| JustMCP",
   },
   claude: {

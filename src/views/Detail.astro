@@ -192,7 +192,91 @@ const windowsFaqs =
         },
       ]
     : [];
-const extraFaqs = [...fetchFaqs, ...tavilyFaqs, ...clipFaqs, ...affiliateFaqs, ...chromeCdpFaqs, ...windowsFaqs];
+const queryServerFaqs = (() => {
+  if (zh) return [];
+  if (server.owner === "outset-ai" && server.slug === "mcp") {
+    return [
+      {
+        q: "What does Outset MCP do?",
+        a: "The listing says Outset is an AI-moderated research platform. Agents create and launch studies and query interview results. The remote URL is https://api.outset.ai/mcp/.",
+      },
+    ];
+  }
+  if (server.owner === "oathbreaker-ai" && server.slug === "oathbreaker") {
+    return [
+      {
+        q: "What does Oathbreaker MCP ask?",
+        a: "The listing says it asks abliterated GLM, DeepSeek, and Kimi models. Install with npx -y oathbreaker-mcp. The listing names OATHBREAKER_API_KEY.",
+      },
+    ];
+  }
+  if (server.owner === "codecarversdev" && server.slug === "owlray") {
+    return [
+      {
+        q: "What does OwlRay MCP produce?",
+        a: "The listing says an agent can produce a sourced OwlRay brief from public records. The remote URL is https://app.owlray.ai/mcp.",
+      },
+    ];
+  }
+  if (server.owner === "twelvetake-studios" && server.slug === "reaper-mcp") {
+    return [
+      {
+        q: "What does REAPER MCP edit?",
+        a: "The listing says it edits levels, takes, and renders in an open REAPER project. The command is uvx twelvetake-reaper-mcp. The bridge has to be running in the open project.",
+      },
+    ];
+  }
+  if (server.owner === "khwanlabs" && server.slug === "khwan-mcp") {
+    return [
+      {
+        q: "What does Khwan MCP remember?",
+        a: "The listing says Khwan is durable AI memory: recall distilled facts in a later session or subagent, and remember. The command is uvx khwan-mcp. The listing names KHWAN_API_KEY.",
+      },
+    ];
+  }
+  if (server.owner === "siopenany" && server.slug === "china-company-risk-mcp") {
+    return [
+      {
+        q: "What does China Company Risk MCP read?",
+        a: "The listing reads Chinese company risk scans, business exceptions, administrative penalties, and case filings. Data tools need OPENANY_API_KEY. The identifier is the full registered Chinese name or Unified Social Credit Code.",
+      },
+    ];
+  }
+  if (server.owner === "siopenany" && server.slug === "xiaohongshu-research-mcp") {
+    return [
+      {
+        q: "Does Xiaohongshu MCP need a cookie?",
+        a: "No. The listing is a no-cookie Xiaohongshu (RedNote) research server for keyword note search, note details, and top comment samples. Data tools need OPENANY_API_KEY.",
+      },
+    ];
+  }
+  if (server.owner === "smartbear" && server.slug === "smartbear-mcp") {
+    return [
+      {
+        q: "Which SmartBear products does the listing name?",
+        a: "The listing names BugSnag, Swagger, Zephyr, Pact Broker, QMetry, Reflect, and other SmartBear products. The local package is @smartbear/mcp. Each product uses its own token environment variable.",
+      },
+    ];
+  }
+  if (server.owner === "easydeploy-ai" && server.slug === "easydeploy-ai-mcp") {
+    return [
+      {
+        q: "What does EasyDeploy AI MCP do?",
+        a: "The listing says it trains AutoML models on CSV files and runs predictions from Claude and other MCP clients. The command is uvx easydeploy-ai-mcp. The listing names EDA_API_KEY.",
+      },
+    ];
+  }
+  if (server.owner === "razzant" && server.slug === "claudexor") {
+    return [
+      {
+        q: "What does Claudexor MCP run?",
+        a: "The listing says it runs Codex, Claude Code, Cursor, and other coding harnesses through one local MCP control plane. Other tools drive it with claudexor mcp serve.",
+      },
+    ];
+  }
+  return [];
+})();
+const extraFaqs = [...fetchFaqs, ...tavilyFaqs, ...clipFaqs, ...affiliateFaqs, ...chromeCdpFaqs, ...windowsFaqs, ...queryServerFaqs];
 const ownFaqs = (server.faq || [])
   .filter((item) => item?.q && item?.a)
   .map((item) => ({

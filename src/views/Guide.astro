@@ -33,7 +33,7 @@ const heading =
   guide.slug === "codex"
     ? zh
       ? "OpenAI Codex MCP：用 codex mcp add 接入"
-      : "OpenAI Codex MCP: add servers with codex mcp add"
+      : "OpenAI Codex MCP Server Setup"
     : guide.slug === "cursor"
       ? zh
         ? "把 MCP 加到 Cursor"
@@ -59,6 +59,7 @@ const codexFaqs = zh
     ]
   : [
       { q: "How do I add MCP to Codex?", a: `A local stdio server uses ${CODEX_STDIO_ADD}. The docs' example is ${CODEX_STDIO_EXAMPLE}. A remote address uses ${CODEX_REMOTE_EXAMPLE}.` },
+      { q: "What is OpenAI Codex MCP Server Setup?", a: `OpenAI Codex MCP Server Setup uses codex mcp add for a local command or a remote --url. The default config file is ~/.codex/config.toml. Source: ${CODEX_DOCS}` },
       { q: "Where is the Codex MCP config?", a: `The default file is ~/.codex/config.toml. A trusted project can also use .codex/config.toml. Each server is a [mcp_servers.<name>] table. Source: ${CODEX_DOCS}` },
       { q: "What does a Codex MCP server entry look like?", a: "A stdio server sets command and args. A Streamable HTTP server sets url. The ChatGPT desktop app, the Codex CLI, and the IDE extension share that file." },
       { q: "How do I verify it works?", a: "Run codex mcp list. In the codex TUI, /mcp shows the servers that are enabled and which ones require OAuth." },
@@ -75,10 +76,10 @@ const jsonLd = compactJsonLd([
   faqJsonLd(guide.slug === "codex" ? codexFaqs : faqs),
   guide.slug === "codex"
     ? howToJsonLd({
-        name: zh ? "把 JustMCP 加到 Codex" : "Add JustMCP to Codex",
+        name: zh ? "把 JustMCP 加到 Codex" : "OpenAI Codex MCP Server Setup",
         description: zh
           ? "用官方 CLI 或 config.toml 写入 JustMCP 的远程地址。"
-          : "Add the JustMCP remote URL with the official CLI or config.toml.",
+          : "Add MCP to Codex with the official CLI or config.toml.",
         steps: [
           { name: zh ? "添加本地服务器" : "Add a local MCP server", text: CODEX_STDIO_ADD },
           { name: zh ? "添加远程服务器" : "Add a remote MCP server", text: CODEX_REMOTE_EXAMPLE },
