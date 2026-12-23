@@ -455,7 +455,7 @@ for (const server of [...byName.values()].sort((a, b) => a.name.localeCompare(b.
     source_url: `${REGISTRY}/${encodeURIComponent(server.name)}/versions/${encodeURIComponent(server.version || "latest")}`,
     license: spdx,
     last_updated: body.pushed_at.slice(0, 10),
-    added: body.pushed_at.slice(0, 10),
+    added: new Date().toISOString().slice(0, 10),
     registry_updated: /^\d{4}-\d{2}-\d{2}/.test(String(server._registryUpdated || ""))
       ? String(server._registryUpdated)
       : undefined,

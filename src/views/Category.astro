@@ -83,7 +83,7 @@ const jsonLd = compactJsonLd([
       {zh && graphify.summary_zh ? graphify.summary_zh : graphify.summary_en}
     </p>
   )}
-  <p class="muted">{zh ? "默认按信息完整度，再按收录时间。" : "Ordered by completeness, then by the date listed."}</p>
+  <p class="muted">{zh ? "作者推荐排在前面，其余按信息完整度，再按收录时间。" : "Featured by author first, then by completeness, then by the date listed."}</p>
   <div class="grid cards">
     {listings.map((server) => <ServerCard server={server} locale={locale} />)}
   </div>

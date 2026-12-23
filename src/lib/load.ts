@@ -5,6 +5,7 @@ import importedServers from "../data/imported-servers.json" with { type: "json" 
 import { site, type Locale } from "../site.config.ts";
 import { pickAlternatives, scoreListing, type GateResult } from "./page-gate.ts";
 import { qualityTier, type Tier } from "./quality.ts";
+import { featuredFirst } from "./author-badge.ts";
 import { compareRecent } from "./recent.ts";
 import { sortServers, type Ranked } from "./rank.ts";
 
@@ -170,7 +171,10 @@ export function categoryBySlug(slug: string): Category | undefined {
 }
 
 export function listingsInCategory(slug: string): Listing[] {
-  return allListings().filter((item) => item.categories.includes(slug) && item.status !== "deprecated");
+  return featuredFirst(
+    allListings().filter((item) => item.categories.includes(slug) && item.status !== "deprecated"),
+    (item) => `${item.owner}/${item.slug}`,
+  );
 }
 
 export function categoryIndexable(slug: string): boolean {

@@ -1,53 +1,133 @@
 ---
-import DigestList from "../components/DigestList.astro";
 import Base from "../layouts/Base.astro";
-import { compareDigest, digestHref, digestIndexable, FEED_PATH, newListingsPath, newPageEntries, weeklyIndexPath } from "../lib/digest.ts";
 import { compactJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
+import {
+  archiveIndexable,
+  feedPath,
+  newHref,
+  newListingsPath,
+  newPageEntries,
+  newPageIndexable,
+  newPageWindow,
+  weekArchivePath,
+  weekArchives,
+  type WeekArchive,
+} from "../lib/new-archive.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import type { Locale } from "../site.config.ts";
 
 interface Props {
   locale: Locale;
+  archive?: WeekArchive;
 }
-const { locale } = Astro.props;
+const { locale, archive } = Astro.props;
 const zh = locale === "zh";
-const path = "/new/";
-const entries = newPageEntries();
-const description = zh
-  ? "自 2026-W50 起新收录的 MCP 服务器和技能，以及同期有安装核对日期的条目。按核对状态分组。薄页面、noindex 和已停用的条目不在这里。"
-  : "MCP servers and skills added since 2026-W50, plus listings with an install check in that span, grouped by what the check recorded. Thin, noindex, and deprecated listings are left out.";
+const window = newPageWindow();
+const entries = archive ? archive.entries : newPageEntries();
+const archives = [...weekArchives()].reverse();
+const path = archive ? `/new/${archive.slug}/` : "/new/";
+const description = archive
+  ? zh
+    ? `${archive.id} 这一周新收录的 MCP 服务器和技能，按收录日期排列。`
+    : `MCP servers and skills added in ${archive.id}, ordered by the day they were listed.`
+  : zh
+    ? `最近 7 天新收录的 MCP 服务器和技能（${window.start} 至 ${window.end}）。更早的周次在下面的存档里。`
+    : `MCP servers and skills added in the latest 7 days (${window.start} to ${window.end}). Earlier weeks are in the archive below.`;
+const title = archive
+  ? zh
+    ? `${archive.id} 新收录 — JustMCP`
+    : `${archive.id} new listings — JustMCP`
+  : zh
+    ? "本周新收录 — JustMCP"
+    : "New this week — JustMCP";
 const jsonLd = compactJsonLd([
   itemListJsonLd(
-    zh ? "新收录" : "New listings",
-    [...entries].sort(compareDigest).slice(0, 50).map((entry) => ({
+    archive ? archive.id : zh ? "新收录" : "New listings",
+    entries.slice(0, 50).map((entry) => ({
       name: zh && entry.hasZh ? entry.nameZh : entry.name,
-      url: absolute(digestHref(entry, locale)),
+      url: absolute(newHref(entry, locale)),
     })),
   ),
 ]);
+const feedHref = feedPath(locale);
 ---
 
 <Base
   locale={locale}
-  title={zh ? "新收录 — JustMCP" : "New listings — JustMCP"}
+  title={title}
   description={description}
   canonical={canonicalFor(locale, path)}
   alternates={alternatesFor(path, true)}
   alternateHref={switchHref(locale, path, true)}
-  indexable={digestIndexable()}
-  feed={{ href: absolute(FEED_PATH), title: zh ? "新收录" : "New listings" }}
+  indexable={archive ? archiveIndexable(archive) : newPageIndexable()}
+  feed={{ href: absolute(feedHref), title: zh ? "新收录" : "New listings" }}
   jsonLd={jsonLd}
   crumbs={[
     { name: "JustMCP", href: zh ? "/zh/" : "/" },
     { name: zh ? "新收录" : "New listings", href: newListingsPath(locale) },
+    ...(archive ? [{ name: archive.id, href: weekArchivePath(locale, archive.slug) }] : []),
   ]}
 >
-  <h1>{zh ? "新收录" : "New listings"}</h1>
-  <p class="lede">{description}</p>
+  {archive ? (
+    <>
+      <h1>{archive.id}</h1>
+      <p class="lede">{description}</p>
+      <p class="muted">
+        <time datetime={archive.start}>{archive.start}</time>
+        {" – "}
+        <time datetime={archive.end}>{archive.end}</time>
+      </p>
+    </>
+  ) : (
+    <>
+      <h1>{zh ? "本周新收录" : "New this week"}</h1>
+      <p class="lede">{description}</p>
+    </>
+  )}
   <p>
-    <a href={FEED_PATH}>{zh ? "Atom 订阅" : "Atom feed"}</a>
+    <a href={feedHref}>{zh ? "订阅 Atom" : "Atom feed"}</a>
     {" · "}
-    <a href={weeklyIndexPath(locale)}>{zh ? "每周" : "Weekly"}</a>
+    <a href={newListingsPath(locale)}>{zh ? "最近 7 天" : "Latest 7 days"}</a>
   </p>
-  <DigestList locale={locale} entries={entries} />
+  {entries.length === 0 ? (
+    <p>{zh ? "这一段还没有新收录。" : "Nothing new is listed for this span."}</p>
+  ) : (
+    <ul class="list">
+      {entries.map((entry) => {
+        const href = newHref(entry, locale);
+        const name = zh && entry.hasZh ? entry.nameZh : entry.name;
+        const summary = zh && entry.hasZh ? entry.summaryZh : entry.summary;
+        return (
+          <li>
+            <a href={href}>{name}</a>
+            {summary && <> — {summary}</>}
+            {" "}
+            <span class="tag plain">{entry.kind === "skill" ? (zh ? "技能" : "Skill") : zh ? "服务器" : "Server"}</span>
+            {" "}
+            <span class="muted">{zh ? "收录" : "Added"} <time datetime={entry.added}>{entry.added}</time></span>
+          </li>
+        );
+      })}
+    </ul>
+  )}
+  <section class="section">
+    <h2>{zh ? "按周存档" : "Weekly archive"}</h2>
+    {archives.length === 0 ? (
+      <p>{zh ? "还没有周次。" : "No weeks yet."}</p>
+    ) : (
+      <ul class="list">
+        {archives.map((item) => (
+          <li>
+            <a href={weekArchivePath(locale, item.slug)}>{item.id}</a>
+            {" "}
+            <span class="muted">
+              <time datetime={item.start}>{item.start}</time>
+              {" – "}
+              <time datetime={item.end}>{item.end}</time>
+            </span>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
 </Base>

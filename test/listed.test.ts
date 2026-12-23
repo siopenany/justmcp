@@ -48,4 +48,8 @@ test("the claim issue template and generic badge file exist", () => {
   const svg = readFileSync("public/badge.svg", "utf8");
   assert.match(svg, /Listed on JustMCP/);
   assert.match(svg, /#145ec1/);
+  const block = readFileSync("src/components/ListedOn.astro", "utf8");
+  assert.match(block, /Add badge/);
+  assert.match(block, /listedMarkdown/);
+  assert.match(block, /listedHtml/);
 });

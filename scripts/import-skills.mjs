@@ -618,6 +618,7 @@ for (const full of REPOS) {
       files,
       install_command: `npx skills add https://github.com/${full}/tree/${repo.body.default_branch}/${folderPath}`,
       updated: repo.body.pushed_at,
+      added: new Date().toISOString().slice(0, 10),
     };
     fs.mkdirSync(DOCS, { recursive: true });
     fs.writeFileSync(path.join(DOCS, `${slug}.md`), markdown);

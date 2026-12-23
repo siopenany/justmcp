@@ -13,5 +13,6 @@
     "url": "https://ai.improvado.io/experimental/agent/api/mcp-customer/v1/invoke/"
   },
   "registry_name": "io.improvado/mcp",
-  "docs_url": "https://improvado.io/docs-section-topic/improvado-mcp"
+  "docs_url": "https://improvado.io/docs-section-topic/improvado-mcp",
+  "added": "2026-12-16"
 }

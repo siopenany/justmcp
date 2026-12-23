@@ -23,6 +23,7 @@ interface Props {
   zh?: boolean;
   /** Name, avatar, one-line summary, and category pill. Used on the homepage popular row. */
   compact?: boolean;
+  featured?: boolean;
 }
 const {
   id,
@@ -44,6 +45,7 @@ const {
   license = "",
   zh = false,
   compact = false,
+  featured = false,
 } = Astro.props;
 const facts = compact ? "" : cardFacts(transport, license, zh);
 ---
@@ -69,6 +71,7 @@ const facts = compact ? "" : cardFacts(transport, license, zh);
       {!compact && <span class="mcp-card-author">{ownerByline(owner, zh)}</span>}
     </span>
   </span>
+  {featured && <span class="tag plain">{zh ? "作者推荐" : "Featured by author"}</span>}
   {category && <span class="mcp-card-category" data-cat={categorySlug || undefined}>{category}</span>}
   <p class="mcp-card-summary" title={summary}>{summary}</p>
   {!compact && tools.length > 0 && (

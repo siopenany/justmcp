@@ -3,24 +3,25 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { SKILLS } from "../src/data/skills.ts";
 import {
-  ATOM_CONTENT_TYPE,
-  atomFeed,
   DIGEST_FORCE_NOINDEX,
   digestEntries,
   digestIndexable,
-  FEED_CAP,
-  feedEntries,
   FIRST_WEEK,
   isoWeekId,
   issueIndexable,
   issueSentence,
   issuesForSitemap,
-  newPageEntries,
   weekBounds,
   weeklyIssues,
   type DigestEntry,
   type WeeklyIssue,
 } from "../src/lib/digest.ts";
+import {
+  ATOM_CONTENT_TYPE,
+  FEED_CAP,
+  feedEntries,
+  newAtomFeed,
+} from "../src/lib/new-archive.ts";
 import { allListings } from "../src/lib/load.ts";
 import { sitemapGroups } from "../src/lib/sitemap-build.ts";
 import { GET } from "../src/pages/feeds/new.xml.ts";
@@ -79,23 +80,22 @@ test("an issue with fewer than 8 entries is noindex and absent from the sitemap"
   assert.equal(weeklyIssues("2026-12-16").some((item) => item.id < FIRST_WEEK), false);
 });
 
-test("DIGEST_FORCE_NOINDEX keeps every digest page out of the index and the sitemaps", () => {
+test("DIGEST_FORCE_NOINDEX keeps weekly digest pages out of the index and the sitemaps", () => {
   assert.equal(DIGEST_FORCE_NOINDEX, true);
   assert.equal(digestIndexable(), false);
   assert.equal(issueIndexable(0), false);
   assert.equal(issueIndexable(8), false);
   assert.equal(issueIndexable(100), false);
   assert.deepEqual(issuesForSitemap([{ id: "2026-W51", count: 94, lastmod: "2026-12-16" }]), []);
-  const newView = readFileSync(new URL("../src/views/New.astro", import.meta.url), "utf8");
-  assert.match(newView, /indexable=\{digestIndexable\(\)\}/);
 
   const groups = sitemapGroups("2026-12-16");
   const blob = [...groups.core, ...groups.servers, ...groups.skills, ...groups.guides].join("\n");
-  assert.doesNotMatch(blob, /justmcp\.openany\.si\/new\//);
-  assert.doesNotMatch(blob, /justmcp\.openany\.si\/zh\/new\//);
+  assert.match(blob, /justmcp\.openany\.si\/new\//);
+  assert.match(blob, /justmcp\.openany\.si\/zh\/new\//);
   assert.doesNotMatch(blob, /justmcp\.openany\.si\/weekly\//);
   assert.doesNotMatch(blob, /justmcp\.openany\.si\/zh\/weekly\//);
   assert.doesNotMatch(blob, /\/feeds\/new\.xml/);
+  assert.doesNotMatch(blob, /\/feed\.xml/);
   for (const item of weeklyIssues("2026-12-16")) {
     assert.equal(blob.includes(`/weekly/${item.id}/`), false, item.id);
   }
@@ -149,11 +149,11 @@ test("the Atom feed is valid and capped", async () => {
   const response = GET({} as never);
   assert.equal(response.headers.get("content-type"), ATOM_CONTENT_TYPE);
   const xml = await response.text();
-  assert.equal(xml, atomFeed());
+  assert.equal(xml, newAtomFeed("en"));
   assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
   assert.match(xml, /<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom">/);
   assert.match(xml, /<author><name>JustMCP<\/name><\/author>/);
-  assert.match(xml, /<link rel="self" type="application\/atom\+xml" href="https:\/\/justmcp\.openany\.si\/feeds\/new\.xml"\/>/);
+  assert.match(xml, /<link rel="self" type="application\/atom\+xml" href="https:\/\/justmcp\.openany\.si\/feed\.xml"\/>/);
   assert.match(xml, /<link rel="alternate" type="text\/html" href="https:\/\/justmcp\.openany\.si\/new\/"\/>/);
   assert.equal(xml.includes("<html"), false);
   assert.equal(/marketplace/i.test(xml), false);
@@ -162,7 +162,7 @@ test("the Atom feed is valid and capped", async () => {
   assert.equal(wellFormed(xml), true);
 
   const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map((match) => match[1] || "");
-  const pool = newPageEntries();
+  const pool = feedEntries();
   assert.equal(entries.length, Math.min(FEED_CAP, pool.length));
   assert.ok(entries.length <= FEED_CAP);
   assert.ok(entries.length > 0);
@@ -181,7 +181,7 @@ test("the Atom feed is valid and capped", async () => {
   const page = readFileSync(new URL("../src/views/New.astro", import.meta.url), "utf8");
   const base = readFileSync(new URL("../src/layouts/Base.astro", import.meta.url), "utf8");
   assert.match(home, /feed=\{variant === "home"/);
-  assert.match(page, /feed=\{\{ href: absolute\(FEED_PATH\)/);
+  assert.match(page, /feed=\{\{ href: absolute\(feedHref\)/);
   assert.match(base, /rel="alternate" type="application\/atom\+xml"/);
   assert.match(readFileSync(new URL("../scripts/postbuild.mjs", import.meta.url), "utf8"), /application\/atom\+xml/);
 });

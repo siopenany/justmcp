@@ -23,7 +23,8 @@ import {
   withLocale,
 } from "../paths.ts";
 import { directoryPageCount } from "../directory-data.ts";
-import { newListingsPath, weeklyIndexPath, weeklyIssuePath, weeklyIssues } from "../digest.ts";
+import { weeklyIndexPath, weeklyIssuePath, weeklyIssues } from "../digest.ts";
+import { newListingsPath, weekArchivePath, weekArchives } from "../new-archive.ts";
 import { OG_FOOTER, sanitizeCardText } from "./text.ts";
 import type { Locale } from "../../site.config.ts";
 
@@ -141,13 +142,24 @@ export function ogCards(): OgCard[] {
         page: newListingsPath(locale),
         locale,
         kind: "index",
-        title: zh ? "新收录" : "New listings",
+        title: zh ? "本周新收录" : "New this week",
         description: zh
-          ? "自 2026-W50 起新收录的服务器和技能，以及同期有安装核对日期的条目。"
-          : "Servers and skills added since 2026-W50, plus listings with an install check in that span.",
+          ? "最近 7 天新收录的 MCP 服务器和技能。"
+          : "MCP servers and skills added in the latest 7 days.",
         pills: [zh ? "目录" : "Directory"],
         alt: zh ? "JustMCP 新收录" : "New listings on JustMCP",
       }),
+      ...weekArchives().map((archive) =>
+        card({
+          page: weekArchivePath(locale, archive.slug),
+          locale,
+          kind: "page",
+          title: archive.id,
+          description: zh ? `${archive.id} 新收录的服务器和技能。` : `Servers and skills added in ${archive.id}.`,
+          pills: [zh ? "新收录" : "New"],
+          alt: zh ? `JustMCP ${archive.id}` : `JustMCP listings for ${archive.id}`,
+        }),
+      ),
       card({
         page: weeklyIndexPath(locale),
         locale,

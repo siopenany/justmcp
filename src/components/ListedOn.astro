@@ -25,7 +25,12 @@ const claimHref = claimIssueUrl(listingId, listingUrl);
 ---
 
 <section class="listed-badge" id="listed-badge">
-  <h2>{zh ? "把徽章加到 README" : "Add a badge to your README"}</h2>
+  <h2>{zh ? "添加徽章" : "Add badge"}</h2>
+  <p class="listed-badge-lead">
+    {zh
+      ? "把 JustMCP 徽章放进 README。仓库里已有该徽章的收录会标成作者推荐，并在分类和列表里排在前面。"
+      : "Put the JustMCP badge in the repository README. Listings whose README already has the badge are marked Featured by author and sort first on category and list pages."}
+  </p>
   <p class="listed-badge-preview">
     <a href={listingUrl}>
       <img src={LISTED_BADGE_PATH} alt={LISTED_BADGE_ALT} height="20" width="148" />

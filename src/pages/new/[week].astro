@@ -1,0 +1,14 @@
+---
+import New from "../../views/New.astro";
+import { weekArchives } from "../../lib/new-archive.ts";
+
+export function getStaticPaths() {
+  return weekArchives().map((archive) => ({
+    params: { week: archive.slug },
+    props: { archive },
+  }));
+}
+
+const { archive } = Astro.props;
+---
+<New locale="en" archive={archive} />

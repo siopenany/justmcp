@@ -1,3 +1,4 @@
+import { featuredFirst } from "./author-badge.ts";
 import { compareListed, compareRecent } from "./recent.ts";
 import { matchByText, type TextSearchResult } from "./search-text.ts";
 
@@ -62,6 +63,7 @@ export interface DirectoryEntry {
   logoWebp?: string;
   useLetter?: boolean;
   haystack: string;
+  featured?: boolean;
 }
 
 export interface DirectoryQuery {
@@ -140,8 +142,9 @@ export function directorySearch(items: readonly DirectoryEntry[], query: Directo
   });
   const order = byView(view);
   const searched = matchByText(structural, searchText, query.q, order ?? undefined);
-  if (searched.mode === "empty" && order) return { ...searched, items: [...searched.items].sort(order) };
-  return searched;
+  const ordered = searched.mode === "empty" && order ? { ...searched, items: [...searched.items].sort(order) } : searched;
+  if (query.q.trim()) return ordered;
+  return { ...ordered, items: featuredFirst(ordered.items, (item) => item.id) };
 }
 
 export function applyDirectory(items: readonly DirectoryEntry[], query: DirectoryQuery): DirectoryEntry[] {

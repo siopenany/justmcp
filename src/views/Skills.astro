@@ -3,7 +3,8 @@ import ExploreMore from "../components/ExploreMore.astro";
 import Base from "../layouts/Base.astro";
 import { SKILL_GROUPS, SKILLS, skillBySlug } from "../data/skills.ts";
 import { skillPageHeading } from "../lib/titles.ts";
-import { compareSkillsNewest } from "../lib/skill-order.ts";
+import { compareSkillsNewest, skillFeatured, sortSkillsListed } from "../lib/skill-order.ts";
+import { featuredLabel } from "../lib/author-badge.ts";
 import { PAGE_SIZE } from "../lib/directory.ts";
 import { compactJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
 import { skillDetailPath, skillPagePath, skillPath, withLocale } from "../lib/paths.ts";
@@ -19,7 +20,7 @@ const path = "/skills/";
 const description = zh
   ? "这里收录可以装进 Claude Code、Codex 或其他读取 SKILL.md 的客户端的 Agent Skill。它们是独立的技能文件夹，不是 MCP 服务器。"
   : "Agent skills you can install into Claude Code, Codex, or another client that reads a SKILL.md folder. These are standalone skills, not MCP servers.";
-const skills = [...SKILLS].sort(compareSkillsNewest);
+const skills = sortSkillsListed(SKILLS);
 const reactSkill = skillBySlug("react-best-practices");
 const groups = SKILL_GROUPS.filter((group) => skills.some((skill) => skill.group === group.id));
 const jsonLd = compactJsonLd([
@@ -99,6 +100,7 @@ function groupLabel(groupId: string): string {
           data-skill
           data-slug={skill.slug}
           data-catalog-added={skill.added}
+          data-featured={skillFeatured(skill.slug) ? "1" : "0"}
           data-tag={skill.group}
           data-hay={haystack(skill)}
         >
@@ -118,6 +120,7 @@ function groupLabel(groupId: string): string {
               <span class="mcp-card-author">{zh ? `作者 ${skill.author || repoName(skill.repo)}` : `by ${skill.author || repoName(skill.repo)}`}</span>
             </span>
           </span>
+          {skillFeatured(skill.slug) && <span class="tag plain">{featuredLabel(zh)}</span>}
           {groupLabel(skill.group) && <span class="mcp-card-category" data-cat={skill.group}>{groupLabel(skill.group)}</span>}
           <p class="mcp-card-summary">{zh && skill.summary_zh ? skill.summary_zh : skill.summary_en}</p>
           {skill.license && <p class="mcp-card-facts">{skill.license}</p>}
@@ -159,12 +162,14 @@ function groupLabel(groupId: string): string {
     import { matchByText, retryQueries, searchNotice } from "../lib/search-text.ts";
 
     const grid = document.querySelector<HTMLElement>("#skill-grid");
-    const cards = [...document.querySelectorAll<HTMLElement>("[data-skill]")].sort((a, b) =>
-      compareSkillsNewest(
+    const cards = [...document.querySelectorAll<HTMLElement>("[data-skill]")].sort((a, b) => {
+      const featured = Number(b.dataset.featured === "1") - Number(a.dataset.featured === "1");
+      if (featured !== 0) return featured;
+      return compareSkillsNewest(
         { added: a.dataset.catalogAdded, slug: a.dataset.slug || "" },
         { added: b.dataset.catalogAdded, slug: b.dataset.slug || "" },
-      ),
-    );
+      );
+    });
     for (const card of cards) grid?.append(card);
     const input = document.querySelector<HTMLInputElement>("#skills-q");
     const form = document.querySelector<HTMLFormElement>("#skills-search");

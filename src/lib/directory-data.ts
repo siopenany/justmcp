@@ -1,5 +1,6 @@
 import { siteCollections } from "../content/collections.ts";
 import { applyDirectory, PAGE_SIZE, type DirectoryEntry } from "./directory.ts";
+import { featuredByAuthor } from "./author-badge.ts";
 import { listingToolNames } from "./card.ts";
 import { allListings, categoryBySlug, displayName, displaySummary } from "./load.ts";
 import { serverPath } from "./paths.ts";
@@ -50,6 +51,7 @@ export function directoryEntries(locale: Locale): DirectoryEntry[] {
         thin: Boolean(server.thin),
         logo: server.logo || "",
         useLetter: server.source === "community" && !server.logo,
+        featured: featuredByAuthor(id),
       };
     });
 }

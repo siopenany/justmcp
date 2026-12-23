@@ -31,8 +31,9 @@ ${link("JustMCP MCP", `${site.url}/mcp`, "GET explains the endpoint. POST is JSO
 ## How to use it
 ${link("Home", `${site.url}/`, "Search by name, task, or author, or filter with the task chips.")}
 ${link("All MCP", `${site.url}/all/`, "Every listed MCP server, newest first.")}
-${link("New listings", `${site.url}/new/`, "Servers and skills added since 2026-W50, plus listings with an install check in that span.")}
-${link("New listings feed", `${site.url}/feeds/new.xml`, "Atom feed of the newest listings.")}
+${link("New listings", `${site.url}/new/`, "Servers and skills added in the latest 7 days, with weekly archive pages.")}
+${link("New listings feed", `${site.url}/feed.xml`, "Atom feed of the newest listings.")}
+${link("Chinese new listings feed", `${site.url}/zh/feed.xml`, "Atom feed of the newest listings in Chinese where a translation exists.")}
 ${link("Weekly", `${site.url}/weekly/`, "One page per ISO week from 2026-W50 for listings added or install-checked that week.")}
 ${link("All MCP in Chinese", `${site.url}/zh/all/`, "The same newest-first list in Chinese where a translation exists.")}
 ${link("Chinese home", `${site.url}/zh/`, "The same directory in Chinese where a translation exists.")}

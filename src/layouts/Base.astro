@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { feedPath } from "../lib/new-archive.ts";
 import { ogForPage } from "../lib/og/catalog.ts";
 import { absolute } from "../lib/seo.ts";
 import { site, type Locale } from "../site.config.ts";
@@ -119,7 +120,8 @@ const crumbLd =
     {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
     {prevHref && <link rel="prev" href={prevHref} />}
     {nextHref && <link rel="next" href={nextHref} />}
-    {feed && <link rel="alternate" type="application/atom+xml" href={feed.href} title={feed.title} />}
+    <link rel="alternate" type="application/atom+xml" href={absolute(feedPath(locale))} title={locale === "zh" ? "新收录" : "New listings"} />
+    {feed && feed.href !== absolute(feedPath(locale)) && <link rel="alternate" type="application/atom+xml" href={feed.href} title={feed.title} />}
     {crumbLd && <script type="application/ld+json" set:html={JSON.stringify(crumbLd).replace(/</g, "\\u003c")} />}
     {jsonLd.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj).replace(/</g, "\\u003c")} />)}
   </head>

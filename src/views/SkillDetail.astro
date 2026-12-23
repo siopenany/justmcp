@@ -19,6 +19,9 @@ import { GUIDES } from "../content/guides.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import type { Locale } from "../site.config.ts";
 import ListedOn from "../components/ListedOn.astro";
+import ShareOnX from "../components/ShareOnX.astro";
+import { featuredLabel } from "../lib/author-badge.ts";
+import { skillFeatured } from "../lib/skill-order.ts";
 import { skillListingId } from "../lib/listed.ts";
 
 interface Props {
@@ -298,7 +301,10 @@ const hubLinks = hubsForSkill(skill);
     </span>
     <h1>{skillPageHeading(skill.slug, skill.name, locale)}</h1>
   </div>
+  {skillFeatured(skill.slug) && <p><span class="tag plain">{featuredLabel(zh)}</span></p>}
   <p class="lede">{lead}</p>
+  <p><a href="#listed-badge">{zh ? "添加徽章" : "Add badge"}</a></p>
+  <ShareOnX locale={locale} name={skill.name} pageUrl={pageUrl} />
   {worktree && (
     <p>
       <a href={WORKTREE_SKILL_SOURCE}>{zh ? "技能原文 SKILL.md" : "SKILL.md source"}</a>
