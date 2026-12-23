@@ -5,6 +5,7 @@ import Ajv from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { fetchGithubReadme, fetchGithubRepo } from "./lib/github.mjs";
 import { listingsTouchedByPullRequest } from "./lib/validate-scope.mjs";
+import { addedListingFiles, contactEmailFailure, readPullRequestContext } from "./lib/contact-email.mjs";
 import {
   ROOT,
   checkLinks,
@@ -153,6 +154,12 @@ function checkPullRequest(all) {
   if (!maintainer && openCount > 3) {
     fail(`@${author} has ${openCount} open pull requests. The limit is 3 at a time.`);
   }
+
+  const contactError = contactEmailFailure(
+    readPullRequestContext(),
+    addedListingFiles({ root: ROOT }),
+  );
+  if (contactError) fail(contactError);
 }
 
 async function checkOnline(items) {
