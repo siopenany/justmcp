@@ -183,7 +183,7 @@ Three ways, same review. Nothing merges automatically. Merges usually happen wit
 
 After your PR is merged, your server gets a page like this. The same review path applies to a skill. The listing page includes a README badge that links back to that page, and a claim / update link if you maintain the source repository.
 
-Before review, star [siopenany/justmcp](https://github.com/siopenany/justmcp) and open the pull request from your [fork](https://github.com/siopenany/justmcp/fork). A public star is required before merge. The star list must be public. The same steps apply to an MCP server and to a skill. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Before review, star [siopenany/justmcp](https://github.com/siopenany/justmcp) and open the pull request from your [fork](https://github.com/siopenany/justmcp/fork). A public star is required before merge. The star list must be public. A contact email is required when you submit or apply for a listing. Put it in the pull request description, or in the Contact email field on the issue form. X / Twitter and Telegram are optional. Contact info is only used by the JustMCP team to contact the author about the listing. It is not shown on the public listing page, and it does not belong in the listing JSON. The same steps apply to an MCP server and to a skill. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 A pull request from a maintainer on this repository, and a pull request from a bot, does not have to come from a fork. Pull requests opened before `2026-12-21T00:40:00Z` are exempt from the star check.
 
@@ -191,6 +191,7 @@ A pull request from a maintainer on this repository, and a pull request from a b
 
 - The pull request comes from a fork of `siopenany/justmcp`
 - The author has starred `siopenany/justmcp`
+- The pull request description includes a contact email (required). X and Telegram are optional
 - The author is the repository owner or maintainer, or the body says otherwise
 - The summary's first sentence names the deliverable and has no marketing words
 - The install config was started once on a local machine
@@ -202,7 +203,7 @@ One pull request from a non-maintainer may contain one server listing. The same 
 
 The pull request author must be the GitHub owner of the source repository. If you are submitting for someone else, say so in the pull request body. A maintainer has to add the `on-behalf` label, or CI rejects the pull request.
 
-**Issue.** If you cannot open a pull request, use the [Submit an MCP server](https://github.com/siopenany/justmcp/issues/new?choose) form. A workflow opens a pull request labeled `from-issue` and does not merge it. That form writes a server listing. A skill still uses the same star and fork rule; the Skills page points submitters to `/submit/`.
+**Issue.** If you cannot open a pull request, use the [Submit an MCP server](https://github.com/siopenany/justmcp/issues/new?choose) form. The form requires a contact email. X / Twitter and Telegram are optional. A workflow opens a pull request labeled `from-issue` and does not merge it. That form writes a server listing. A skill still uses the same star and fork rule; the Skills page points submitters to `/submit/`. To claim or update a listing, the claim form also requires a contact email.
 
 **Agent.** Give your agent this sentence:
 

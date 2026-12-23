@@ -6,8 +6,9 @@ Submitting an MCP server or a skill requires a pull request from your own fork b
 
 1. Fork [siopenany/justmcp](https://github.com/siopenany/justmcp/fork) and open the pull request from that fork.
 2. Star [siopenany/justmcp](https://github.com/siopenany/justmcp). A public star is required before merge.
+3. Put a contact email in the pull request description. A contact email is required. X / Twitter and Telegram are optional. Contact info is only used by the JustMCP team to contact the author about the listing. It is not shown on the public listing page.
 
-Data files are Apache-2.0. Do not invent star counts, user counts, or ratings.
+Data files are Apache-2.0. Do not invent star counts, user counts, or ratings. Do not put a contact email in the listing JSON.
 
 The submit page is [https://justmcp.openany.si/submit/](https://justmcp.openany.si/submit/) and [https://justmcp.openany.si/zh/submit/](https://justmcp.openany.si/zh/submit/). Agent instructions are [submit.md](submit.md).
 

@@ -31,6 +31,7 @@ The one-line prompt a user may give you is:
 - Tasks: 1 to 5 short phrases, each at most 40 characters.
 - `transport` is `stdio`, `streamable-http`, or `sse`.
 - A star on https://github.com/siopenany/justmcp is required before merge. Ask the human to star it. Do not star it on their behalf. If `gh api user/starred/siopenany/justmcp` returns HTTP 404, they have not starred it and the pull request will not be merged until they star. HTTP 204 means they already starred it. The star list must be public.
+- A contact email is required. Ask the human for that email. Do not invent one. Put it in the pull request description, in the Contact email field. X / Twitter and Telegram are optional; include them only if the human gives them. Contact info is only used by the JustMCP team to contact the author about the listing. It is not shown on the public listing page. Do not put the email, X handle, or Telegram username in the JSON file.
 - The pull request must come from that person's fork of `siopenany/justmcp` (`https://github.com/siopenany/justmcp/fork`), not from a branch on `siopenany/justmcp`.
 - The pull request author must be the GitHub owner of the source repository. If you are submitting for someone else, say so in the pull request body. A JustMCP maintainer has to add the `on-behalf` label or CI rejects the pull request.
 - A skill uses the same fork and star rule. A public star is required before merge for a skill too. The file is still one JSON listing when the submission is an MCP server.
@@ -114,6 +115,12 @@ gh pr create --repo siopenany/justmcp --title "Add <owner>/<slug>" --body "$(cat
 - 数据文件 File: servers/<owner>/<slug>.json
 - 提交方式 Submitted via: Agent
 
+## 联系方式 / Contact
+A contact email is required. X and Telegram are optional. Contact info is only used by the JustMCP team and is not shown on the public listing page.
+- Contact email (required): <email from the human>
+- X (optional):
+- Telegram (optional):
+
 ## 自查 Checklist
 - [ ] 我已 Fork siopenany/justmcp，这个 Pull Request 来自该 Fork
 - [ ] 我已 Star siopenany/justmcp（必需，未 Star 不予合并）
@@ -123,6 +130,7 @@ gh pr create --repo siopenany/justmcp --title "Add <owner>/<slug>" --body "$(cat
 - [ ] 没有在任何字段里写星数、用户数或效果承诺
 - [ ] 本 PR 只包含一个 MCP
 - [ ] 我同意本数据文件按 Apache-2.0 授权
+- [ ] PR 说明里有联系邮箱（必需）；X 和 Telegram 可选
 
 Submitted via agent.
 EOF

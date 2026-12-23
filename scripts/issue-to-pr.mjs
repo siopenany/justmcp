@@ -73,6 +73,11 @@ if (!listing.install.npm && !listing.install.pypi && !listing.install.url && !(l
   errors.push("Provide an npm package, a PyPI package, a remote HTTPS URL, or a command with arguments.");
 }
 
+const contactEmail = String(fields["contact email"] || "").trim();
+if (!contactEmail || !/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(contactEmail)) {
+  errors.push("A contact email is required. Put it in the Contact email field. It is not shown on the public listing page.");
+}
+
 if (errors.length || !owner || !slug) {
   await comment(
     `Could not open a pull request yet:\n\n${[...new Set(errors)].map((error) => `- ${error}`).join("\n")}\n\nFix the issue fields, or open the pull request yourself. Questions: team@openany.si`,
@@ -91,7 +96,23 @@ execSync(
   { stdio: "inherit" },
 );
 execSync(`git push -u origin ${branch}`, { stdio: "inherit" });
-const prBody = `Opened from issue #${number}. Label: from-issue.\n\nThe data file is Apache-2.0. This pull request is not merged automatically.\n\nMerges usually happen within 2 days. That is a target, not a guarantee.`;
+const xHandle = String(fields["x / twitter handle"] || "").trim();
+const telegram = String(fields["telegram username"] || "").trim();
+const prBody = [
+  `Opened from issue #${number}. Label: from-issue.`,
+  "",
+  "The data file is Apache-2.0. This pull request is not merged automatically.",
+  "",
+  "Merges usually happen within 2 days. That is a target, not a guarantee.",
+  "",
+  "## Contact",
+  "",
+  "Contact info is only used by the JustMCP team to contact the author about the listing. It is not shown on the public listing page.",
+  "",
+  `- Contact email (required): ${contactEmail}`,
+  `- X (optional): ${xHandle}`,
+  `- Telegram (optional): ${telegram}`,
+].join("\n");
 execSync(
   `gh pr create --repo ${repository} --base main --head ${branch} --title ${JSON.stringify(`Add ${owner}/${slug}`)} --body ${JSON.stringify(prBody)} --label from-issue`,
   { stdio: "inherit", env: { ...process.env, GH_TOKEN: token } },

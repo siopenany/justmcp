@@ -13,8 +13,8 @@ const path = "/submit/";
 const prompt = "Submit the MCP in this repo to JustMCP, following the instructions at https://justmcp.openany.si/submit.md.";
 const title = zh ? "提交一个 MCP 服务器" : "Submit an MCP server";
 const description = zh
-  ? "提交 MCP 或 Skill 时，先 Star 并 Fork siopenany/justmcp，再从你的 Fork 开 Pull Request。合并前必须公开 Star。通常 2 天内合并，这是目标，不是保证。"
-  : "To submit an MCP server or a skill, star and fork siopenany/justmcp and open the pull request from your fork. A public star is required before merge. Merges usually happen within 2 days — a target, not a guarantee.";
+  ? "提交 MCP 或 Skill 时，先 Star 并 Fork siopenany/justmcp，再从你的 Fork 开 Pull Request。合并前必须公开 Star。提交时必须提供联系邮箱；X 和 Telegram 可选。通常 2 天内合并，这是目标，不是保证。"
+  : "To submit an MCP server or a skill, star and fork siopenany/justmcp and open the pull request from your fork. A public star is required before merge. A contact email is required. X and Telegram are optional. Merges usually happen within 2 days — a target, not a guarantee.";
 ---
 
 <Base
@@ -54,8 +54,8 @@ const description = zh
       <strong>{zh ? "3. 从 Fork 开 PR" : "3. Open the pull request"}</strong>
       <p>
         {zh
-          ? "从你自己的 Fork 打开 Pull Request。也可以开 Issue，或把一句话交给 Agent。"
-          : "Open the pull request from your fork. You can also file an issue, or hand one sentence to your agent."}
+          ? "从你自己的 Fork 打开 Pull Request，并在 PR 说明里写上联系邮箱。也可以开 Issue，或把一句话交给 Agent。"
+          : "Open the pull request from your fork, and put a contact email in the pull request description. You can also file an issue, or hand one sentence to your agent."}
       </p>
     </li>
   </ol>
@@ -100,6 +100,12 @@ const description = zh
       ? "MCP 服务器和 Skill 一样。请先 Star 仓库，并从你自己的 Fork 打开 Pull Request。合并前必须公开 Star。"
       : "An MCP server and a skill follow the same rule. Star the repository, then open the pull request from your own fork. A public star is required before merge."}
   </p>
+  <h2>{zh ? "联系方式" : "Contact"}</h2>
+  <p>
+    {zh
+      ? "提交或申请收录时，联系邮箱是必需的。X / Twitter 账号和 Telegram 用户名是可选的。请把邮箱写在 Pull Request 说明里（模板有对应栏目），或填在 Issue 表单的「Contact email」字段。X 和 Telegram 同样写在 PR 说明或 Issue 表单的可选字段里。这些信息只给 JustMCP 团队用来就该收录联系作者，不会出现在公开收录页。"
+      : "A contact email is required when you submit or apply for a listing. An X / Twitter handle and a Telegram username are optional. Put the email in the pull request description (the template has a Contact section), or in the Contact email field on the issue form. Put optional X and Telegram details in the same pull request description or in the optional issue-form fields. Contact info is only used by the JustMCP team to contact the author about the listing. It is not shown on the public listing page."}
+  </p>
   <p class="submit-actions">
     <a class="button" href="https://github.com/siopenany/justmcp" target="_blank" rel="noopener noreferrer">{zh ? "Star 仓库" : "Star the repo"}</a>
     <a class="button secondary" href="https://github.com/siopenany/justmcp/fork" target="_blank" rel="noopener noreferrer">{zh ? "Fork 仓库" : "Fork the repo"}</a>
@@ -142,6 +148,11 @@ const description = zh
       <a href="/schema/server.v1.json">server.v1.json</a>.
     </li>
     <li>{zh ? "不要填写 first_party，不要写星数或用户数。" : "Do not set first_party. Do not write stars or user counts."}</li>
+    <li>
+      {zh
+        ? "在 Pull Request 说明里填写联系邮箱（必需）。X 和 Telegram 可选。不要把邮箱写进 JSON 文件。"
+        : "Put a contact email in the pull request description (required). X and Telegram are optional. Do not put the email in the JSON file."}
+    </li>
   </ol>
   <p>
     {zh ? "提交即表示这份数据文件以 Apache-2.0 授权。" : "Submitting means this data file is licensed Apache-2.0."}
@@ -150,13 +161,16 @@ const description = zh
   <h2>Issue</h2>
   <p>
     <a href={`${site.issues}/new?template=submit-mcp.yml`}>
-      {zh ? "不用 PR 时，填写提交表单。" : "If you cannot open a pull request, use the submission form."}
+      {zh
+        ? "不用 PR 时，填写提交表单。表单要求填写联系邮箱；X 和 Telegram 可选。"
+        : "If you cannot open a pull request, use the submission form. The form requires a contact email. X and Telegram are optional."}
     </a>
   </p>
 
   <h2>{zh ? "审核" : "Review"}</h2>
   <ul class="list">
     <li>{zh ? "合并前必须公开 Star。Fork 仍然需要：Pull Request 从你自己的 Fork 打开。" : "A public star is required before merge. A fork is still required: open the pull request from your own fork."}</li>
+    <li>{zh ? "提交或申请收录必须提供联系邮箱。X 和 Telegram 可选。联系方式不出现在公开收录页。" : "A contact email is required to submit or apply for a listing. X and Telegram are optional. Contact info is not shown on the public listing page."}</li>
     <li>{zh ? "CI 检查 JSON、仓库是否存在、是否重复，以及垃圾链接。CI 不运行 PR 里的代码。" : "CI checks the JSON, that the repository exists, duplicates, and spammy links. CI does not run code from the pull request."}</li>
     <li>{zh ? "维护者合并。通常 2 天内合并。这是目标，不是保证。" : "A maintainer merges. Merges usually happen within 2 days. That is a target, not a guarantee."}</li>
     <li>{zh ? "拒绝时会在 PR 里写原因，改好后可以再提交。" : "A rejection says why in the pull request. You can resubmit after fixing it."}</li>
