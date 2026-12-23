@@ -23,6 +23,11 @@ const headers = [
   "  Content-Type: application/atom+xml; charset=utf-8",
   "  X-Content-Type-Options: nosniff",
   "",
+  "/api/v1/*",
+  "  Access-Control-Allow-Origin: *",
+  "  Access-Control-Allow-Methods: GET, HEAD, OPTIONS",
+  "  X-Content-Type-Options: nosniff",
+  "",
   "/submit.md",
   "  X-Robots-Tag: noindex",
   "",
@@ -101,13 +106,29 @@ if (!robots.includes("Allow: /")) throw new Error("robots.txt is missing Allow")
 if (!robots.includes("Sitemap: https://justmcp.openany.si/sitemap.xml")) {
   throw new Error("robots.txt is missing sitemap.xml");
 }
-for (const file of ["llms.txt", "llms-full.txt", "listings.json", "sitemap.xml", "collections/index.html"]) {
+for (const file of [
+  "llms.txt",
+  "llms-full.txt",
+  "listings.json",
+  "sitemap.xml",
+  "collections/index.html",
+  "api/index.html",
+  "zh/api/index.html",
+]) {
   if (!fs.existsSync(path.join(dist, file))) throw new Error(`Missing ${file}`);
 }
 const llms = fs.readFileSync(path.join(dist, "llms.txt"), "utf8");
 if (!llms.startsWith("# JustMCP")) throw new Error("llms.txt missing title");
 if (/marketplace/i.test(llms)) throw new Error("llms.txt must not say marketplace");
 if (!llms.includes("https://justmcp.openany.si/mcp")) throw new Error("llms.txt must point agents at /mcp");
+if (!llms.includes("https://justmcp.openany.si/api/v1/servers.json")) throw new Error("llms.txt must link the JSON API");
+const apiPage = fs.readFileSync(path.join(dist, "api/index.html"), "utf8");
+if (!apiPage.includes("search_mcp_servers")) throw new Error("/api/ is missing the search tool name");
+if (!apiPage.includes("Connect your agent")) throw new Error("/api/ is missing the Connect your agent section");
+const zhApi = fs.readFileSync(path.join(dist, "zh/api/index.html"), "utf8");
+if (!zhApi.includes('content="noindex, follow"') && !zhApi.includes("noindex")) {
+  throw new Error("Chinese /api/ page should be noindex");
+}
 for (const file of ["sitemap.xml", "sitemap-core.xml", "sitemap-servers.xml", "sitemap-skills.xml", "sitemap-guides.xml"]) {
   const sitemap = fs.readFileSync(path.join(dist, file), "utf8");
   if (!sitemap.includes("<lastmod>")) throw new Error(`${file} is missing lastmod`);
@@ -186,6 +207,23 @@ if (!guidesSitemap.includes("https://justmcp.openany.si/authors/vercel-labs/")) 
 const catalogInfo = writeMcpCatalog();
 if (catalogInfo.servers < 1) throw new Error("MCP catalog is empty");
 execSync("node --experimental-strip-types scripts/write-registry-catalog.ts", { cwd: ROOT, stdio: "inherit" });
+execSync("node --experimental-strip-types scripts/write-public-api.ts", { cwd: ROOT, stdio: "inherit" });
+for (const file of [
+  "api/v1/servers.json",
+  "api/v1/skills.json",
+  "api/v1/categories.json",
+  "api/v1/servers/siopenany/competitor-seo-research-mcp.json",
+]) {
+  if (!fs.existsSync(path.join(dist, file))) throw new Error(`Missing ${file}`);
+}
+const serversIndex = JSON.parse(fs.readFileSync(path.join(dist, "api/v1/servers.json"), "utf8"));
+if (!Array.isArray(serversIndex.servers) || serversIndex.servers.length < 1) {
+  throw new Error("api/v1/servers.json is empty");
+}
+const sampleServer = serversIndex.servers[0];
+for (const key of ["id", "name", "summary", "category", "tags", "transport", "install", "repo", "url"]) {
+  if (!(key in sampleServer)) throw new Error(`api/v1/servers.json is missing ${key}`);
+}
 if (!fs.existsSync(path.join(dist, "submit.md"))) throw new Error("submit.md missing from the build");
 if (!fs.existsSync(path.join(dist, "schema/server.v1.json"))) throw new Error("schema missing from the build");
 

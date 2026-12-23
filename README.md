@@ -96,6 +96,7 @@ After a skill is merged, it gets a page like this.
 | `/tools/mcp-config-generator/` | Builds a client config snippet for a listed server |
 | `/what-is-mcp/` | Short explanation of MCP servers |
 | `/connect/` | How to query this directory from an agent |
+| `/api/` | JSON API docs, MCP tools, and client config |
 | `/submit/` | How to submit a server or a skill |
 | `/about/` | What the directory is and how listings are reviewed |
 
@@ -285,7 +286,12 @@ The static site is served from `dist/`. `worker/index.ts` handles these paths:
 
 | Path | Role |
 | --- | --- |
-| `/mcp` | Read-only Streamable HTTP MCP endpoint for directory lookup. No key. Tools: `search_mcp`, `get_mcp`, `compare_mcp`, `find_alternatives`, `get_install_config`, `search_skills`. Setup is on [`/connect/`](https://justmcp.openany.si/connect/). |
+| `/mcp` | Read-only Streamable HTTP MCP endpoint for directory lookup. No key. Tools: `search_mcp_servers`, `get_mcp_server`, `search_skills`, plus `search_mcp`, `get_mcp`, `compare_mcp`, `find_alternatives`, `get_install_config`. Setup is on [`/api/`](https://justmcp.openany.si/api/). |
+| `/api/` | Docs for the JSON API and the MCP endpoint |
+| `/api/v1/servers.json` | Compact public server index |
+| `/api/v1/servers/<owner>/<name>.json` | One full public listing |
+| `/api/v1/skills.json` | Public skill list |
+| `/api/v1/categories.json` | Category list |
 | `/v0.1/servers` | Read-only MCP Registry list. Query: `limit` (1–100, default 30), `cursor`, `search`, `version`, `updated_since`. |
 | `/v0.1/servers/<name>/versions` | Versions of one registry name |
 | `/v0.1/servers/<name>/versions/<version>` | One version |

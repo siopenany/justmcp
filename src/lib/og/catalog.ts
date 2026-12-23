@@ -194,6 +194,17 @@ export function ogCards(): OgCard[] {
         alt: zh ? "在 VS Code 和 GitHub Copilot 里使用 JustMCP 注册表" : "Use JustMCP as an MCP registry in VS Code and GitHub Copilot",
       }),
       card({
+        page: withLocale(locale, "/api/"),
+        locale,
+        kind: "page",
+        title: zh ? "JustMCP API" : "JustMCP API",
+        description: zh
+          ? "用静态 JSON 或只读 MCP 端点查询 JustMCP 目录。无需密钥。"
+          : "Query the JustMCP directory over static JSON or the read-only MCP endpoint. No key is required.",
+        pills: ["JustMCP"],
+        alt: zh ? "JustMCP API 与 Agent 接入" : "JustMCP API and agent access",
+      }),
+      card({
         page: withLocale(locale, "/connect/"),
         locale,
         kind: "page",

@@ -120,6 +120,15 @@ const jsonLd = compactJsonLd([
   <h2>{zh ? "贴给 Agent 的提示" : "Prompt to paste into your agent"}</h2>
   <CodeBlock id="connect-prompt" code={prompt} zh={zh} />
 
+  <h2>{zh ? "JSON API" : "JSON API"}</h2>
+  <p>
+    {zh
+      ? "静态 JSON 和 MCP 工具说明在 "
+      : "Static JSON and the MCP tool list are documented at "}
+    <a href={zh ? "/zh/api/" : "/api/"}>{zh ? "/zh/api/" : "/api/"}</a>
+    {zh ? "。" : "."}
+  </p>
+
   <h2>{zh ? "静态文件（备用）" : "Static files (fallback)"}</h2>
   <p>
     {zh

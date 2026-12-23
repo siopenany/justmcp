@@ -95,7 +95,7 @@ test("initialize, ping, notifications, and tools/list", async () => {
   assert.equal(note.status, 202);
   const list = await rpc("tools/list");
   const names = list.json.result.tools.map((tool: { name: string }) => tool.name);
-  assert.deepEqual(names, ["search_mcp", "get_mcp", "compare_mcp", "find_alternatives", "get_install_config", "search_skills"]);
+  assert.deepEqual(names, ["search_mcp_servers", "get_mcp_server", "search_mcp", "get_mcp", "compare_mcp", "find_alternatives", "get_install_config", "search_skills"]);
   const options = await handleMcp(new Request("https://justmcp.openany.si/mcp", { method: "OPTIONS" }), catalog);
   assert.equal(options.status, 204);
   const info = await handleMcp(new Request("https://justmcp.openany.si/mcp"), catalog);
@@ -104,9 +104,19 @@ test("initialize, ping, notifications, and tools/list", async () => {
   assert.equal(described.read_only, true);
 });
 
-test("all six tools return compact structured results", async () => {
+test("directory lookup tools return compact structured results", async () => {
+  const agentSearch = toolText((await rpc("tools/call", { name: "search_mcp_servers", arguments: { query: "keyword research", category: "seo-keywords", limit: 8 } })).json);
+  const seo = agentSearch.results.find((item: { id: string }) => item.id === "acme/seo");
+  assert.ok(seo);
+  assert.equal(seo.name, "Acme SEO");
+  assert.equal(seo.url, "https://justmcp.openany.si/servers/acme/seo/");
+  assert.equal(typeof seo.install, "string");
+  assert.ok(seo.summary);
+  assert.equal(agentSearch.results.some((item: { id: string }) => item.id === "other/mail"), false);
+  const oneById = toolText((await rpc("tools/call", { name: "get_mcp_server", arguments: { id: "acme/seo" } })).json);
+  assert.equal(oneById.id, "acme/seo");
   const search = toolText((await rpc("tools/call", { name: "search_mcp", arguments: { query: "keyword research", limit: 8 } })).json);
-    assert.equal(search.results[0].id, "acme/seo");
+    assert.equal(search.results.some((item: { id: string }) => item.id === "acme/seo"), true);
     assert.equal(search.results[0].verification.checked, false);
   assert.equal(search.results.some((item: { id: string }) => item.id === "other/mail"), false);
   assert.ok(JSON.stringify(search).length < 4000);

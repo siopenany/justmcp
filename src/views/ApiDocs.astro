@@ -1,0 +1,157 @@
+---
+import Base from "../layouts/Base.astro";
+import CodeBlock from "../components/CodeBlock.astro";
+import { compactJsonLd, faqJsonLd } from "../lib/jsonld.ts";
+import { withLocale } from "../lib/paths.ts";
+import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
+import { site, type Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const zh = locale === "zh";
+const path = "/api/";
+const title = zh ? "JustMCP API 与 Agent 接入" : "JustMCP API and agent access";
+const description = zh
+  ? "用静态 JSON 或只读 MCP 端点查询 JustMCP 目录。无需密钥。"
+  : "Query the JustMCP directory over static JSON or the read-only MCP endpoint. No key is required.";
+const discovery = `${site.url}/mcp`;
+const indexUrl = `${site.url}/api/v1/servers.json`;
+const sampleId = "siopenany/competitor-seo-research-mcp";
+const sampleUrl = `${site.url}/api/v1/servers/${sampleId}.json`;
+const remoteConfig = `{
+  "mcpServers": {
+    "justmcp": {
+      "url": "${discovery}"
+    }
+  }
+}`;
+const curlIndex = `curl -sS ${indexUrl}`;
+const curlOne = `curl -sS ${sampleUrl}`;
+const curlSearch = `curl -sS ${discovery} \\
+  -H 'content-type: application/json' \\
+  -H 'accept: application/json' \\
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_mcp_servers","arguments":{"query":"keyword research","limit":5}}}'`;
+const faqs = zh
+  ? [
+      { q: "需要 API Key 吗？", a: "不需要。JSON 文件和 /mcp 查询都是公开只读的。" },
+      { q: "JustMCP 会调用列出的服务器吗？", a: "不会。JustMCP 是目录。安装和调用发生在你的客户端里。" },
+      { q: "该用 JSON 还是 MCP？", a: "能连 MCP 时用 /mcp。不能连 MCP 的客户端再下载 JSON 索引。" },
+    ]
+  : [
+      { q: "Does this need an API key?", a: "No. The JSON files and /mcp queries are public and read-only." },
+      { q: "Does JustMCP call the listed servers?", a: "No. JustMCP is a directory. Install and calls happen in your client." },
+      { q: "Should I use JSON or MCP?", a: "Use /mcp when the client can open an MCP connection. Download the JSON index only when it cannot." },
+    ];
+---
+
+<Base
+  locale={locale}
+  title={`${title} — JustMCP`}
+  description={description}
+  canonical={canonicalFor(locale, path)}
+  alternates={alternatesFor(path, true)}
+  alternateHref={switchHref(locale, path, true)}
+  indexable={!zh}
+  jsonLd={compactJsonLd([faqJsonLd(faqs)])}
+  crumbs={[
+    { name: "JustMCP", href: zh ? "/zh/" : "/" },
+    { name: zh ? "API" : "API", href: withLocale(locale, path) },
+  ]}
+>
+  <h1>{title}</h1>
+  <p class="lede">{description}</p>
+  <p>
+    {zh
+      ? "JustMCP 是中立的 MCP 服务器与 Agent Skill 目录。它不代理这些服务器，也不代你调用它们。"
+      : "JustMCP is a neutral directory of MCP servers and agent skills. It does not proxy those servers and it does not call them."}
+  </p>
+
+  <h2>{zh ? "静态 JSON" : "Static JSON"}</h2>
+  <p>
+    {zh
+      ? "这些文件在每次站点构建时生成，只包含公开收录数据。响应带 CORS 头，浏览器和 Agent 都可以直接读取。"
+      : "These files are generated at each site build and contain public listing data only. Responses include CORS headers so a browser or an agent can read them."}
+  </p>
+  <ul class="list">
+    <li><a href="/api/v1/servers.json"><code>/api/v1/servers.json</code></a> — {zh ? "紧凑索引：id、名称、摘要、分类、标签、传输、远程地址或安装命令、仓库、页面 URL。" : "Compact index: id, name, summary, category, tags, transport, remote URL or install command, repository, page URL."}</li>
+    <li><code>/api/v1/servers/&lt;owner&gt;/&lt;name&gt;.json</code> — {zh ? "一条完整公开收录。" : "One full public listing."} {zh ? "例如 " : "Example: "}<a href={`/api/v1/servers/${sampleId}.json`}><code>{sampleId}</code></a></li>
+    <li><a href="/api/v1/skills.json"><code>/api/v1/skills.json</code></a> — {zh ? "公开技能列表。" : "Public skill list."}</li>
+    <li><a href="/api/v1/categories.json"><code>/api/v1/categories.json</code></a> — {zh ? "分类名称、说明和页面 URL。" : "Category names, blurbs, and page URLs."}</li>
+  </ul>
+  <CodeBlock id="api-curl-index" code={curlIndex} zh={zh} />
+  <CodeBlock id="api-curl-one" code={curlOne} zh={zh} />
+
+  <h2>{zh ? "搜索 MCP 端点" : "Search MCP endpoint"}</h2>
+  <p>
+    {zh
+      ? "把 Agent 接到 "
+      : "Connect an agent to "}
+    <a href={discovery}>{discovery}</a>
+    {zh
+      ? "。传输是 Streamable HTTP。POST JSON-RPC 2.0：initialize、tools/list、tools/call。GET 返回端点说明。"
+      : ". The transport is Streamable HTTP. POST JSON-RPC 2.0 methods initialize, tools/list, and tools/call. GET describes the endpoint."}
+  </p>
+  <ul class="list">
+    <li><code>search_mcp_servers</code> — {zh ? "参数 query，可选 category 和 limit。返回名称、摘要、安装片段和 URL。" : "Arguments: query, optional category and limit. Returns name, summary, install snippet, and URL."}</li>
+    <li><code>get_mcp_server</code> — {zh ? "参数 id，格式 owner/name。" : "Argument: id as owner/name."}</li>
+    <li><code>search_skills</code> — {zh ? "参数 query。返回匹配的技能。" : "Argument: query. Returns matching skills."}</li>
+  </ul>
+  <p>
+    {zh
+      ? "同一端点还保留 search_mcp、get_mcp、compare_mcp、find_alternatives 和 get_install_config。"
+      : "The same endpoint still offers search_mcp, get_mcp, compare_mcp, find_alternatives, and get_install_config."}
+  </p>
+  <CodeBlock id="api-curl-mcp" code={curlSearch} zh={zh} />
+
+  <h2 id="connect">{zh ? "接入你的 Agent" : "Connect your agent"}</h2>
+  <p>
+    {zh
+      ? "把下面的远程 MCP 条目合并进客户端。目录查询不需要密钥。更长的说明在 "
+      : "Merge this remote MCP entry into the client. Directory lookup needs no key. The longer setup notes are on "}
+    <a href={withLocale(locale, "/connect/")}>{zh ? "接入 Agent" : "Connect your agent"}</a>
+    {zh ? "。" : "."}
+  </p>
+
+  <h3>Claude Desktop</h3>
+  <p>
+    {zh
+      ? "打开 Settings → Developer → Edit Config，把条目合并进 mcpServers，然后重启。"
+      : "Open Settings → Developer → Edit Config, merge the entry into mcpServers, then restart."}
+  </p>
+  <CodeBlock id="api-claude" code={remoteConfig} zh={zh} />
+
+  <h3>Cursor</h3>
+  <p>
+    {zh
+      ? "合并到 ~/.cursor/mcp.json。项目级配置用 .cursor/mcp.json。"
+      : "Merge this into ~/.cursor/mcp.json. For a project, use .cursor/mcp.json."}
+  </p>
+  <CodeBlock id="api-cursor" code={remoteConfig} zh={zh} />
+
+  <h3>Codex</h3>
+  <p>
+    {zh
+      ? "远程地址不要用 stdio 的 codex mcp add。在客户端的 HTTP MCP 设置里加入同一个 URL。"
+      : "Do not register this remote URL with the stdio codex mcp add command. Add the same URL in the client's HTTP MCP settings."}
+  </p>
+  <CodeBlock id="api-codex" code={remoteConfig} zh={zh} />
+
+  <h2>{zh ? "其他入口" : "Other entry points"}</h2>
+  <ul class="list">
+    <li><a href="/llms.txt">llms.txt</a></li>
+    <li><a href="/llms-full.txt">llms-full.txt</a></li>
+    <li><a href={withLocale(locale, "/best/")}>{zh ? "任务页" : "Best pages"}</a></li>
+    <li><a href={withLocale(locale, "/skills/")}>Skills</a></li>
+    <li><a href={`${site.url}/v0.1/servers`}>{zh ? "MCP Registry 列表" : "MCP Registry list"}</a></li>
+  </ul>
+
+  <h2>{zh ? "常见问题" : "Questions"}</h2>
+  {faqs.map((item) => (
+    <div>
+      <h3>{item.q}</h3>
+      <p>{item.a}</p>
+    </div>
+  ))}
+</Base>
