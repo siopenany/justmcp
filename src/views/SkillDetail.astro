@@ -175,7 +175,62 @@ const spannerFaqs =
         },
       ]
     : [];
-skillFaqs.push(...supabaseFaqs, ...spannerFaqs, ...cloudflareOneFaqs, ...expoFaqs, ...specFaqs);
+const querySkillFaqs: Record<string, { q: string; a: string }[]> = {
+  "writing-skills": [
+    {
+      q: "What does the Writing Skills skill do?",
+      a: "The SKILL.md says to use it when creating new skills, editing existing skills, or verifying skills work before deployment. It treats skill writing as test-driven development applied to process documentation.",
+    },
+  ],
+  implement: [
+    {
+      q: "What does the Implement skill do?",
+      a: "The SKILL.md says to implement the work described by the user in the spec or tickets. It calls the tdd skill where possible, runs typechecking and tests, commits, then calls code-review.",
+    },
+  ],
+  research: [
+    {
+      q: "What does the Research skill do?",
+      a: "The SKILL.md investigates a question against primary sources and writes the findings to a Markdown file in the repo, citing each claim's source.",
+    },
+  ],
+  "accessibility-engineering": [
+    {
+      q: "What does the Accessibility Engineering skill check?",
+      a: "The SKILL.md audits existing interfaces for WCAG 2.2 AA. It runs pinned @axe-core/cli and pa11y, then remediates verified violations.",
+    },
+  ],
+  "writing-plans": [
+    {
+      q: "What does the Writing Plans skill produce?",
+      a: "The SKILL.md writes an implementation plan for an engineer who has not seen the codebase or the spec, as bite-sized tasks with files, names, and tests.",
+    },
+  ],
+  "firecrawl-build": [
+    {
+      q: "When should an agent use Firecrawl Build?",
+      a: "The SKILL.md is for integrating Firecrawl into application code when a product needs web search, scraping, structured extraction, or browser interaction. One-off terminal tasks use firecrawl/cli instead.",
+    },
+    {
+      q: "Which key does Firecrawl Build name?",
+      a: "The SKILL.md names FIRECRAWL_API_KEY for cloud usage. FIRECRAWL_API_URL is optional and only for a self-hosted deployment.",
+    },
+  ],
+  impeccable: [
+    {
+      q: "What does the Impeccable skill cover?",
+      a: "The SKILL.md is used to design, redesign, critique, audit, polish, or animate a frontend: websites, landing pages, dashboards, app UI, components, or a design system.",
+    },
+  ],
+  pdf: [
+    {
+      q: "Is this a PDF MCP server?",
+      a: "No. This is an Agent Skill that reads, merges, splits, and fills PDF files. Related MCP servers that mention PDF are linked on this page when the catalog has them.",
+    },
+  ],
+};
+const extraSkillFaqs = zh ? [] : querySkillFaqs[skill.slug] || [];
+skillFaqs.push(...supabaseFaqs, ...spannerFaqs, ...cloudflareOneFaqs, ...expoFaqs, ...specFaqs, ...extraSkillFaqs);
 const jsonLd = compactJsonLd([
   sourceCodeJsonLd({
     name: skillPageHeading(skill.slug, skill.name, locale),

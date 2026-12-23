@@ -27,4 +27,12 @@ export const QUERY_LINKS: QueryLink[] = [
   { href: "/servers/siopenany/walmart-product-research-mcp/", label_en: "Walmart MCP server", label_zh: "Walmart MCP 服务器" },
   { href: "/servers/siopenany/zillow-property-research-mcp/", label_en: "Zillow MCP", label_zh: "Zillow MCP" },
   { href: "/skills/using-git-worktrees/", label_en: "Git worktree skill", label_zh: "git worktree 技能" },
+  { href: "/best/sourcing/", label_en: "Sourcing MCP servers", label_zh: "选品 MCP 服务器" },
+  { href: "/skills/pdf/", label_en: "PDF skill", label_zh: "PDF 技能" },
+  { href: "/servers/outset-ai/mcp/", label_en: "Outset MCP server", label_zh: "Outset MCP 服务器" },
+  { href: "/servers/smartbear/smartbear-mcp/", label_en: "SmartBear MCP server", label_zh: "SmartBear MCP 服务器" },
+  { href: "/servers/siopenany/xiaohongshu-research-mcp/", label_en: "Xiaohongshu MCP server", label_zh: "小红书 MCP 服务器" },
+  { href: "/servers/siopenany/china-company-risk-mcp/", label_en: "China company risk MCP", label_zh: "中国企业风险 MCP" },
+  { href: "/servers/khwanlabs/khwan-mcp/", label_en: "Khwan MCP server", label_zh: "Khwan MCP 服务器" },
+  { href: "/servers/oathbreaker-ai/oathbreaker/", label_en: "Oathbreaker MCP", label_zh: "Oathbreaker MCP" },
 ];

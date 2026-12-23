@@ -17,4 +17,11 @@ export const ENGLISH_HUB_SKILLS = [
   "pdf",
   "agents-md",
   "cloud-trace-querying",
+  "writing-skills",
+  "implement",
+  "research",
+  "accessibility-engineering",
+  "writing-plans",
+  "firecrawl-build",
+  "impeccable",
 ] as const;
