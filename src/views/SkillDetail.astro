@@ -18,6 +18,8 @@ import { skillDetailPath, skillPagePath, skillPath, serverPath, withLocale, guid
 import { GUIDES } from "../content/guides.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import type { Locale } from "../site.config.ts";
+import ListedOn from "../components/ListedOn.astro";
+import { skillListingId } from "../lib/listed.ts";
 
 interface Props {
   locale: Locale;
@@ -460,6 +462,7 @@ const hubLinks = hubsForSkill(skill);
           </div>
         ))}
       </section>
+      <ListedOn locale={locale} listingId={skillListingId(skill.slug)} listingUrl={pageUrl} />
     </article>
     <aside class="skill-side">
       <h2>{zh ? "仓库" : "Repository"}</h2>

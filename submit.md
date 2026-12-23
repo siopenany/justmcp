@@ -1,5 +1,7 @@
 # Submit an MCP server to JustMCP (instructions for AI agents)
 
+A merged listing gets a task-focused page, inclusion on the matching category and task pages, a row in `/mcp` and `/v0.1/servers`, and a README badge on that page that links back to the listing. Claim or update an existing listing from the issue form linked on the listing page.
+
 Act for the person in front of you, with their own GitHub account. Draft one JSON file from the repository they name, show them the file, and open a pull request only after they say yes.
 
 Data files are licensed Apache-2.0. Tell the user that before you submit.
@@ -134,4 +136,5 @@ EOF
 - Give the user the pull request URL.
 - CI posts a comment from the base branch's checker. It does not run the pull request's code.
 - Merges usually happen within 2 days. That is a target, not a guarantee.
+- After merge, the listing page has a README badge snippet and a claim / update link.
 - Questions: team@openany.si or https://github.com/siopenany/justmcp/issues

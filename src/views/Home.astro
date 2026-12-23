@@ -156,6 +156,20 @@ const jsonLd = compactJsonLd([
   </section>
 
   {!isAllPage && (
+    <section class="home-submit" aria-labelledby="home-submit-heading">
+      <div>
+        <h2 id="home-submit-heading">{zh ? "提交你的 MCP" : "Submit your MCP"}</h2>
+        <p>
+          {zh
+            ? "合并后会有按任务整理的页面，并出现在分类页和任务页。"
+            : "A merged listing gets a task-focused page and appears on category and task pages."}
+        </p>
+      </div>
+      <a class="button" href={withLocale(locale, "/submit/")}>{zh ? "提交你的 MCP" : "Submit your MCP"}</a>
+    </section>
+  )}
+
+  {!isAllPage && (
     <section class="home-links" id="categories" aria-labelledby="categories-heading">
       <div class="section-head">
         <div>
