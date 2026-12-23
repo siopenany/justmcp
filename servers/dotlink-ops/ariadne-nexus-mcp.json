@@ -1,0 +1,20 @@
+{
+  "name": "Ariadne Nexus SEC Form TCR Forensics & Whistleblower Engine",
+  "repo": "https://github.com/dotlink-ops/ariadne-nexus-mcp",
+  "summary_en": "Search sEC Form TCR whistleblower forensics, Beneish M-Score XBRL detection, and APA docket synthesis.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://ariadnenexus.com/mcp/sec-forensics-whistleblower"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.ariadnenexus/sec-forensics-whistleblower"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "naulon",
+  "repo": "https://github.com/naulonapp/naulon",
+  "summary_en": "Check citations and retractions by DOI, and see the x402 price an AI agent pays to cite a source.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@naulon/wayfarer-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@naulon/wayfarer-mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.naulon/naulon",
+  "subfolder": "packages/wayfarer-mcp"
+}

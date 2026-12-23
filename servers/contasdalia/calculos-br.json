@@ -1,0 +1,20 @@
+{
+  "name": "Contas da Lia: cálculos trabalhistas do Brasil",
+  "repo": "https://github.com/contasdalia/calculos-br",
+  "summary_en": "Look up cálculos trabalhistas do Brasil: salário líquido, rescisão, férias, 13º, INSS, custo e CBS 2027.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://lia.contasdalia.com.br/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "br.com.contasdalia/calculos"
+}

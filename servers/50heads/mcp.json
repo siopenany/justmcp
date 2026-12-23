@@ -1,0 +1,25 @@
+{
+  "name": "50heads",
+  "repo": "https://github.com/50heads/mcp",
+  "summary_en": "Ask fifty verified people a five-second question and see what they think.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@50heads/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@50heads/mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.50heads/mcp"
+}

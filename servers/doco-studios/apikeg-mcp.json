@@ -1,0 +1,20 @@
+{
+  "name": "API Keg — Domain WHOIS, RDAP & DNSSEC Lookup",
+  "repo": "https://github.com/doco-studios/apikeg-mcp",
+  "summary_en": "Look up normalized domain WHOIS, RDAP registration lifecycle, registrar, abuse & DNSSEC lookups.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://whois-rdap.apikeg.com/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.apikeg/whois-rdap"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Vidofy",
+  "repo": "https://github.com/vidofy/mcp",
+  "summary_en": "Generate video, images, audio and speech with Vidofy — Veo 3.1, Kling 3.0, Flux 2 and 570+ models.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@vidofy/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@vidofy/mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.vidofy/mcp"
+}

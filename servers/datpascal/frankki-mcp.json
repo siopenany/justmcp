@@ -1,0 +1,20 @@
+{
+  "name": "FrankKi",
+  "repo": "https://github.com/datPascal/frankki-mcp",
+  "summary_en": "Look up agentic layer of letters.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.frankki.app"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.frankki/letters"
+}

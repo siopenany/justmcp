@@ -1,0 +1,25 @@
+{
+  "name": "AuthForge",
+  "repo": "https://github.com/AuthForgeCC/authforge-cli",
+  "summary_en": "Read and manage AuthForge apps, license keys and the authentication log.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "authforge",
+    "command": "npx",
+    "args": [
+      "-y",
+      "authforge"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cc.authforge/mcp"
+}

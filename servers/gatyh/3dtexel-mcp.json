@@ -1,0 +1,20 @@
+{
+  "name": "3D Texel",
+  "repo": "https://github.com/Gatyh/3dtexel-mcp",
+  "summary_en": "Search/download 7,000+ PBR materials, HDRIs, decals, 3D assets; generate PBR materials and HDRIs.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://3dtexel.com/wp-json/3dtexel-api/v1/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.3dtexel/mcp"
+}

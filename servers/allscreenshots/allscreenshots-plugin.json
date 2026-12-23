@@ -1,0 +1,20 @@
+{
+  "name": "Allscreenshots",
+  "repo": "https://github.com/allscreenshots/allscreenshots-plugin",
+  "summary_en": "Capture website screenshots, run bulk captures, and manage screenshot schedules and history.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.allscreenshots.com/mcp/v1"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.allscreenshots/allscreenshots"
+}

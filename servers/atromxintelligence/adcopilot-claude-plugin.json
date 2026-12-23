@@ -1,0 +1,20 @@
+{
+  "name": "AdCopilot",
+  "repo": "https://github.com/AtromxIntelligence/adcopilot-claude-plugin",
+  "summary_en": "Search google Ads, GA4, Search Console and Tag Manager for AI assistants.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.adcopilot.cloud/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cloud.adcopilot/adcopilot"
+}

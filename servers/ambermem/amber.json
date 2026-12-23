@@ -1,0 +1,20 @@
+{
+  "name": "Amber",
+  "repo": "https://github.com/ambermem/amber",
+  "summary_en": "Search long-term memory for AI assistants: permanent, portable across clients, searchable and exportable.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.ambermem.com"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.ambermem/amber"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "JobZero",
+  "repo": "https://github.com/jobzeroapp/jobzero-mcp",
+  "summary_en": "Score job fit, tailor grounded resumes, and prefill applications from your JobZero account.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.jobzero.app/api/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.jobzero/jobzero"
+}

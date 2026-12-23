@@ -1,0 +1,20 @@
+{
+  "name": "Proffix Px5",
+  "repo": "https://github.com/pitwch/pfx-mcp-server",
+  "summary_en": "Publish forterro Proffix Px5 for AI assistants via hosted mcp.pfx.ch.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.pfx.ch/api/server"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ch.pfx/mcp-server"
+}

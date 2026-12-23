@@ -1,0 +1,25 @@
+{
+  "name": "Asked Thrice",
+  "repo": "https://github.com/nahuelsoria/llmaudit-mcp",
+  "summary_en": "Look up measure whether AI assistants actually recommend a brand, from measured answers.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "askedthrice-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "askedthrice-mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.askedthrice/askedthrice"
+}

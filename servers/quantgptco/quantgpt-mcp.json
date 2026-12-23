@@ -1,0 +1,20 @@
+{
+  "name": "QuantGPT",
+  "repo": "https://github.com/quantgptco/quantgpt-mcp",
+  "summary_en": "Query data and trading platform for AI: decades of US market data, backtests in seconds.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://terminal.quantgpt.co/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.quantgpt/mcp"
+}

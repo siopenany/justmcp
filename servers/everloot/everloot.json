@@ -1,0 +1,21 @@
+{
+  "name": "Everloot: WoW Forever data",
+  "repo": "https://github.com/Everloot/everloot",
+  "summary_en": "Query world of Warcraft: Forever lore and player-observed drops, vendors, quests, professions and talents.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://everloot.app/mcp/public"
+  },
+  "license": "AGPL-3.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.everloot/knowledge",
+  "subfolder": "kb"
+}

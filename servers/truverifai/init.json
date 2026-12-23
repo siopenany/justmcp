@@ -1,0 +1,20 @@
+{
+  "name": "Panel Review",
+  "repo": "https://github.com/TruVerifAI/init",
+  "summary_en": "Look up guardian agent for AI coding: four frontier models review risky diffs and commits before they ship.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.truverif.ai/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.truverif/panel-review"
+}

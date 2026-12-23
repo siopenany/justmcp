@@ -1,0 +1,25 @@
+{
+  "name": "Hong Kong Companies Registry & Due Diligence (86hc.com)",
+  "repo": "https://github.com/86hc-compliance/hongkong-company-mcp",
+  "summary_en": "Search 3.94M+ HK companies, check names, audit NAR1, order filings & pre-screen HSBC/OCBC accounts.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "hongkong-company-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "hongkong-company-mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.86hc/hongkong-company"
+}

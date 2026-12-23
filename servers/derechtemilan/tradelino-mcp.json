@@ -1,0 +1,20 @@
+{
+  "name": "Tradelino Paper Broker",
+  "repo": "https://github.com/derechtemilan/tradelino-mcp",
+  "summary_en": "Search paper-trading sandbox for AI agents: €25,000 virtual money, real prices, OAuth.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.tradelino.app/mcp"
+  },
+  "license": "CC-BY-4.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.tradelino/broker"
+}

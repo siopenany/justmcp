@@ -1,0 +1,23 @@
+{
+  "name": "mcp-server-ollama-bridge",
+  "repo": "https://github.com/jaspertvdm/mcp-server-ollama-bridge",
+  "summary_en": "Look up mCP Server - Bridge to local Ollama LLM.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "mcp-server-ollama-bridge",
+    "command": "uvx",
+    "args": [
+      "mcp-server-ollama-bridge"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

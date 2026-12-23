@@ -1,0 +1,20 @@
+{
+  "name": "AI Tool Directory",
+  "repo": "https://github.com/AI-Directory-Partners/tooldirectory-mcp",
+  "summary_en": "Search 2,000+ AI tools: pricing, alternatives, comparisons, and live, dead or acquired status.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://tooldirectory.ai/api/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.tooldirectory/catalog"
+}

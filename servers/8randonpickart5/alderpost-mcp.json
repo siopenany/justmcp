@@ -1,0 +1,24 @@
+{
+  "name": "alderpost-mcp",
+  "repo": "https://github.com/8randonpickart5/alderpost-mcp",
+  "summary_en": "Query Alderpost Intelligence API \u2014 8 bundled intelligence endpoints powered by premium data sources.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "alderpost-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "alderpost-mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

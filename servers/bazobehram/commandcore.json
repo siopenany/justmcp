@@ -1,0 +1,20 @@
+{
+  "name": "CommandCore",
+  "repo": "https://github.com/bazobehram/commandcore",
+  "summary_en": "Look up permission-controlled remote access to your computers and servers with live activity cards.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://commandcore.app/mcp/core"
+  },
+  "license": "AGPL-3.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.commandcore/commandcore"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "99tests",
+  "repo": "https://github.com/99tests/mcp-server",
+  "summary_en": "Order human-run real-device app tests from your coding agent; verified bugs return as fix prompts.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://99tests.com/api/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.99tests/mcp"
+}

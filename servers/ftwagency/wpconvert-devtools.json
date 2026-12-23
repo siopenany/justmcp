@@ -1,0 +1,26 @@
+{
+  "name": "WPConvert MCP",
+  "repo": "https://github.com/FTWAgency/wpconvert-devtools",
+  "summary_en": "Convert websites to WordPress themes: connect by URL or run locally; preview, buy, download.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@wpconvert/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@wpconvert/mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.wpconvert/mcp",
+  "subfolder": "packages/mcp"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "AppTierList",
+  "repo": "https://github.com/apptierlist/mcp",
+  "summary_en": "Query ranked iPhone app lists by use case (S to F) from public App Store data.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://apptierlist.com/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.apptierlist/apptierlist"
+}

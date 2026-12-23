@@ -1,0 +1,26 @@
+{
+  "name": "Local SEO by WorkPods",
+  "repo": "https://github.com/WorkPodsAgents/local-seo",
+  "summary_en": "Audit Google Business Profiles, reviews and Maps rankings, and check a site's NAP and schema.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@workpods/local-seo",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@workpods/local-seo"
+    ]
+  },
+  "license": "Apache-2.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.workpods/local-seo",
+  "subfolder": "bridge"
+}

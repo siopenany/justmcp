@@ -1,0 +1,20 @@
+{
+  "name": "AppmanAI",
+  "repo": "https://github.com/AppmanAI-com/AppmanAi-MCP",
+  "summary_en": "Query app Store & Google Play data, 200+ countries: keywords, ranks, charts, reviews, installs, revenue.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://appmanai.com/api/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.appmanai/appmanai-mcp"
+}

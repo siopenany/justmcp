@@ -1,0 +1,24 @@
+{
+  "name": "coinopai-mcp",
+  "repo": "https://github.com/forgemeshlabs/coinopai-mcp",
+  "summary_en": "Look up coinOpAI MCP server for x402-powered crypto market intelligence, trade decision support, automation prompts, and paid agent workflows on Base.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "coinopai-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "coinopai-mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

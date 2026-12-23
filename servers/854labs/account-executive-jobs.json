@@ -1,0 +1,20 @@
+{
+  "name": "Account Executive Jobs",
+  "repo": "https://github.com/854Labs/account-executive-jobs",
+  "summary_en": "Search account executive and sales jobs, apply, and manage employer listings and applicants.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.accountexecutivejobs.com/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.accountexecutivejobs/mcp"
+}

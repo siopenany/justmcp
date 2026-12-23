@@ -1,0 +1,25 @@
+{
+  "name": "Cleanor",
+  "repo": "https://github.com/cleanor-app/cleanor-mcp",
+  "summary_en": "Query zero-auth MCP: image optimize, cited storage/format data, and dev utilities LLMs get wrong.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@cleanor/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@cleanor/mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.cleanor/cleanor"
+}

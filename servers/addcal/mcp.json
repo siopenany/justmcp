@@ -1,0 +1,20 @@
+{
+  "name": "AddCal",
+  "repo": "https://github.com/addcal/mcp",
+  "summary_en": "Publish public calendars and events others subscribe to: RSVPs, feeds and add-to-calendar links.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://addcal.co/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.addcal/addcal"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "unulu",
+  "repo": "https://github.com/unulu-ai/unulu",
+  "summary_en": "Look up aI agent website builder.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.unulu.ai"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.unulu/unulu"
+}

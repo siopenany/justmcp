@@ -1,0 +1,20 @@
+{
+  "name": "EnglishCue",
+  "repo": "https://github.com/agnremote-code/englishcue-mcp",
+  "summary_en": "Look up english teaching tools: conjugation, collocations, idioms, phrasal verbs, level tests, worksheets.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://englishcue.app/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.englishcue/englishcue"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "3DOptix",
+  "repo": "https://github.com/3doptix/skills",
+  "summary_en": "Run optical design, simulation and analysis with GPU-powered ray tracing.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.3doptix.com"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.3doptix/optical-design"
+}

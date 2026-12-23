@@ -1,0 +1,25 @@
+{
+  "name": "Central Bank Rates (AllRatesToday)",
+  "repo": "https://github.com/AllRates-Today/central-bank-mcp",
+  "summary_en": "Query official central-bank & tax-authority rates from 100+ sources.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@allratestoday/central-bank-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@allratestoday/central-bank-mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.allratestoday/central-bank-mcp"
+}

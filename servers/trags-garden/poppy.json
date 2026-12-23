@@ -1,0 +1,24 @@
+{
+  "name": "poppy",
+  "repo": "https://github.com/trags-garden/poppy",
+  "summary_en": "Look up developer memory CLI and MCP server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "poppy-memory",
+    "command": "uvx",
+    "args": [
+      "poppy-memory"
+    ]
+  },
+  "license": "Apache-2.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.trags/poppy"
+}

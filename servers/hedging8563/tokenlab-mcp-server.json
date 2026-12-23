@@ -1,0 +1,24 @@
+{
+  "name": "tokenlab-mcp-server",
+  "repo": "https://github.com/hedging8563/tokenlab-mcp-server",
+  "summary_en": "Query openAPI-generated MCP server for TokenLab model discovery, pricing, chat, native System One decisions, media, files, embeddings, webhooks and async tasks.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@tokenlabai/mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@tokenlabai/mcp-server"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

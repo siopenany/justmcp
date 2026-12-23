@@ -1,0 +1,25 @@
+{
+  "name": "nostrpulse-full",
+  "repo": "https://github.com/PHONGUIT22/nostrpulse-full",
+  "summary_en": "Query production MCP Server for AI Agents: Chaumian eCash (Cashu NutZaps / NIP-61), Lightning NWC, Web-of-Trust Sybil Resistance & SQLite Budget Guardrails.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "nostrpulse-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "nostrpulse-mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

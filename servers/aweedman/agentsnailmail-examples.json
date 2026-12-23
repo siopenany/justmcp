@@ -1,0 +1,20 @@
+{
+  "name": "AgentSnailMail",
+  "repo": "https://github.com/aweedman/agentsnailmail-examples",
+  "summary_en": "Look up san Francisco mailbox for AI agents: API, MCP, signed webhooks (mail.received, mail.scanned).",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.agentsnailmail.com/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.agentsnailmail/mailbox"
+}

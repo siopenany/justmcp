@@ -1,0 +1,20 @@
+{
+  "name": "mcp",
+  "repo": "https://github.com/getanyapi-com/mcp",
+  "summary_en": "Query local stdio MCP server for AnyAPI - hundreds of scraping and data APIs behind one key, priced per request in USD.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.getanyapi.com/mcp"
+  },
+  "license": "Apache-2.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "advisorfinder-mcp",
+  "repo": "https://github.com/drew-keever/advisorfinder-mcp",
+  "summary_en": "Search and vet SEC-registered financial advisors: profiles, disclosures, firm fees, credentials.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "advisorfinder-mcp",
+    "command": "uvx",
+    "args": [
+      "advisorfinder-mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.advisorfinder/mcp"
+}

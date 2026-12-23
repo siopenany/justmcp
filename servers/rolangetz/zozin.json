@@ -1,0 +1,20 @@
+{
+  "name": "ZoZin",
+  "repo": "https://github.com/RolanGetz/zozin",
+  "summary_en": "Look up interactive trainer for Dutch strong verbs: past tense, past participle and hebben/zijn.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://zozin.be/api/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "be.zozin/zozin"
+}

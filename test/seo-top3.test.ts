@@ -36,6 +36,8 @@ test("all-server pages are paginated and listed in the sitemap", () => {
   assert.match(core, /https:\/\/justmcp\.openany\.si\/all\//);
   assert.match(core, /https:\/\/justmcp\.openany\.si\/all\/page\/2\//);
   assert.match(core, /https:\/\/justmcp\.openany\.si\/zh\/all\/page\/2\//);
+  assert.match(core, /https:\/\/justmcp\.openany\.si\/all\/page\/71\//);
+  assert.doesNotMatch(core, /https:\/\/justmcp\.openany\.si\/all\/page\/72\//);
   assert.equal(fs.existsSync("src/pages/all/page/[page].astro"), true);
   assert.equal(fs.existsSync("src/pages/zh/all/page/[page].astro"), true);
   const home = fs.readFileSync("src/views/Home.astro", "utf8");

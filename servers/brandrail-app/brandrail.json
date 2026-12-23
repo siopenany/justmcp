@@ -1,0 +1,26 @@
+{
+  "name": "Brandrail",
+  "repo": "https://github.com/brandrail-app/brandrail",
+  "summary_en": "Look up design system guardrails for AI coding tools: tokens, components and a brand checker.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "brandrail",
+    "command": "npx",
+    "args": [
+      "-y",
+      "brandrail"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "au.com.brandrail/brandrail",
+  "subfolder": "packages/cli"
+}

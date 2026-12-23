@@ -1,0 +1,23 @@
+{
+  "name": "terse",
+  "repo": "https://github.com/inth3shadows/terse",
+  "summary_en": "Look up shrinks your AI agent's tool output so it burns fewer tokens, without changing what the agent reads.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "terse-mcp",
+    "command": "uvx",
+    "args": [
+      "terse-mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

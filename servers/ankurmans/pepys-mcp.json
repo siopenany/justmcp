@@ -1,0 +1,25 @@
+{
+  "name": "pepys-mcp",
+  "repo": "https://github.com/ankurmans/pepys-mcp",
+  "summary_en": "Transcribe audio & video: diarization, timed SRT/VTT, podcasts, paste-a-link, whole-feed batch.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "pepys-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "pepys-mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.pepys/pepys-mcp"
+}

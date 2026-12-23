@@ -1,0 +1,24 @@
+{
+  "name": "kansei-mcp-server",
+  "repo": "https://github.com/kansei-link/kansei-mcp-server",
+  "summary_en": "Look up local- MCP navigator for AI agents.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@kansei-link/mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@kansei-link/mcp-server"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Engineering Leadership Toolkit",
+  "repo": "https://github.com/marian-kamenistak/ai-engineering-leader-toolkit",
+  "summary_en": "Look up engineering leadership benchmarks, 1:1 playbooks, developer value calculator.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.marian.coach/engineering-leadership-toolkit"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "coach.marian/eng-leadership-toolkit"
+}

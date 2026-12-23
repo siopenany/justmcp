@@ -1,0 +1,25 @@
+{
+  "name": "Webcite",
+  "repo": "https://github.com/strategyconnect/webcite-mcp-server",
+  "summary_en": "Read documents to Markdown with page and cell positions, check claims and numbers, cite the source.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "webcite-mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "webcite-mcp-server"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.webcite/webcite"
+}

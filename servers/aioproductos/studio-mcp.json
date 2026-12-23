@@ -1,0 +1,25 @@
+{
+  "name": "AIOProductOS Studio",
+  "repo": "https://github.com/AIOProductOS/studio-mcp",
+  "summary_en": "Turn your AI host into a product videographer: scripted app demos, voice-over, captions, MP4/GIF.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@aioproductoscom/mcp-studio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@aioproductoscom/mcp-studio"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.aioproductos/mcp-studio"
+}

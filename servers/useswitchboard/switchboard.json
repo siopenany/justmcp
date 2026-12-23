@@ -1,0 +1,20 @@
+{
+  "name": "Switchboard Chat",
+  "repo": "https://github.com/useswitchboard/switchboard",
+  "summary_en": "Look up bring your agents to Telegram and WhatsApp.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.useswitchboard.chat/mcp"
+  },
+  "license": "AGPL-3.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "chat.useswitchboard/switchboard-chat"
+}

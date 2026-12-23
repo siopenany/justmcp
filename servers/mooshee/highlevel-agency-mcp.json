@@ -1,0 +1,20 @@
+{
+  "name": "HighLevel Agency & Builder MCP",
+  "repo": "https://github.com/mooshee/highlevel-agency-mcp",
+  "summary_en": "Look up full-stack GoHighLevel (GHL) MCP for funnels, client DNS/SSL, LeadShield spam blockers & snapshots.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.ghlagencymcp.com/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.ghlagencymcp/highlevel-agency-mcp"
+}

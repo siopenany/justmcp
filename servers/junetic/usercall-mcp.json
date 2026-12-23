@@ -1,0 +1,25 @@
+{
+  "name": "Usercall",
+  "repo": "https://github.com/junetic/usercall-mcp",
+  "summary_en": "Look up give your AI agents the ability to ask real users why.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@usercall/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@usercall/mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.usercall/mcp"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "AllRatesToday exchange rates (hosted)",
+  "repo": "https://github.com/AllRates-Today/mcp-server",
+  "summary_en": "Query live FX + official central-bank rates, 110+ sources.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://allratestoday.com/api/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.allratestoday/mcp"
+}

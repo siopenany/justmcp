@@ -1,0 +1,20 @@
+{
+  "name": "WolrdPulse",
+  "repo": "https://github.com/Mealiclay01/wolrdpulse",
+  "summary_en": "Look up live cloud status, DNS, TLS, and HTTP probes for coding agents.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "sse",
+  "install": {
+    "url": "https://wolrdpulse.app/sse"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.wolrdpulse/wolrdpulse"
+}

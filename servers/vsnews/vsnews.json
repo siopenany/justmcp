@@ -1,0 +1,20 @@
+{
+  "name": "VsNews",
+  "repo": "https://github.com/VSNEWS/VSNEWS",
+  "summary_en": "Look up realtime AI, tech & finance news from VsNews.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.vsnews.ai/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.vsnews/vsnews"
+}

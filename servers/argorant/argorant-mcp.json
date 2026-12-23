@@ -1,0 +1,20 @@
+{
+  "name": "Argorant",
+  "repo": "https://github.com/argorant/argorant-mcp",
+  "summary_en": "Find B2B leads, check every email, write and send campaigns and sort replies from your own AI.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.argorant.com/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.argorant/argorant"
+}

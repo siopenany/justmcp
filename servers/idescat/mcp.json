@@ -1,0 +1,20 @@
+{
+  "name": "Idescat MCP Server",
+  "repo": "https://github.com/idescat/mcp",
+  "summary_en": "Query official statistics of Catalonia (Idescat): tables, metadata and JSON-stat data via MCP.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.idescat.cat/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cat.idescat/mcp"
+}

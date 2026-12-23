@@ -1,0 +1,20 @@
+{
+  "name": "Lumberroom",
+  "repo": "https://github.com/lumberroom/lumberroom",
+  "summary_en": "Search durable shared memory for AI agents: search, write and correct facts, with per-client policy.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.lumberroom.cloud/mcp"
+  },
+  "license": "Apache-2.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cloud.lumberroom/lumberroom"
+}

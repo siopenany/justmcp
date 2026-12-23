@@ -1,0 +1,20 @@
+{
+  "name": "ailiste - new builds in Cyprus",
+  "repo": "https://github.com/ahmlvs/ailiste-mcp",
+  "summary_en": "Query cyprus new builds: buildings, dated site photos and stages, developers and district asking prices.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.ailiste.app/"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.ailiste/mcp"
+}

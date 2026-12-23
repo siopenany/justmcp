@@ -1,0 +1,21 @@
+{
+  "name": "Amaltash Investment & Retirement Calculators",
+  "repo": "https://github.com/amaltash-hq/mcp",
+  "summary_en": "Look up compound interest, CD, 401(k), Roth IRA, RMD, amortization and mortgage payoff calculators.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://tools.amaltash.com/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.amaltash/calculators",
+  "subfolder": "calculators"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "AGT agent names",
+  "repo": "https://github.com/agtnames/agt",
+  "summary_en": "Look up resolve, verify and discover .agt agent names: owner, records, signed manifest, endpoints.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@agtnames/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@agtnames/mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.agtnames/agt",
+  "subfolder": "packages/mcp"
+}

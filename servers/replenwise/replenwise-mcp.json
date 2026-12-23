@@ -1,0 +1,20 @@
+{
+  "name": "Replenwise",
+  "repo": "https://github.com/replenwise/replenwise-mcp",
+  "summary_en": "Look up reorder quantities for any store's SKUs from daily sales and stock.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.replenwise.app/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.replenwise/mcp"
+}

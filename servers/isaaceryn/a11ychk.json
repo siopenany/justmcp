@@ -1,0 +1,25 @@
+{
+  "name": "A11y Check",
+  "repo": "https://github.com/IsaacEryn/a11ychk",
+  "summary_en": "Look up web accessibility scanning (WCAG 2.2 AA + KWCAG 2.2) with Korean remediation guides.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@a11ychk/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@a11ychk/mcp"
+    ]
+  },
+  "license": "AGPL-3.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.a11ychk/mcp"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "HireLayer",
+  "repo": "https://github.com/HireLayer/hirelayer-mcp",
+  "summary_en": "Search resume parsing, scoring and ranking, talent pool search and skills for recruiting AI agents.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "hirelayer-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "hirelayer-mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.hirelayer/hirelayer"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "AI SENSE Free Public Tools",
+  "repo": "https://github.com/aisenseapi/aisense-free-public-rest-apis",
+  "summary_en": "Search 89 public tools: agent workflows, audio data transfer, semantic search, queues and webhooks.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://aisenseapi.com/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.aisenseapi/free-public-tools"
+}

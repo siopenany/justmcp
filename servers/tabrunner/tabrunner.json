@@ -1,0 +1,26 @@
+{
+  "name": "TabRunner",
+  "repo": "https://github.com/tabrunner/tabrunner",
+  "summary_en": "Control give browser tasks to TabRunner, an agent in your own Chrome that uses your logins.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "tabrunner-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "tabrunner-mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.tabrunner/tabrunner",
+  "subfolder": "packages/mcp"
+}

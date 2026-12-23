@@ -1,0 +1,20 @@
+{
+  "name": "Salta",
+  "repo": "https://github.com/jnuo/salta-mcp",
+  "summary_en": "Look up mobile- AI life planner — turn goals into daily, synced tasks from your AI assistant.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.getsalta.app"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.getsalta/salta"
+}
