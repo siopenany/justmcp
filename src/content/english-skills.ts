@@ -14,4 +14,7 @@ export const ENGLISH_HUB_SKILLS = [
   "cloudflare-one",
   "supabase-postgres-best-practices",
   "spanner-basics",
+  "pdf",
+  "agents-md",
+  "cloud-trace-querying",
 ] as const;

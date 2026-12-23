@@ -11,9 +11,9 @@ test("the Stack Overflow listing is marked unofficial and says so in the title",
   assert.ok(listing);
   assert.equal(listing.publisher, "unofficial");
   const title = serverPageTitle("siopenany", "stackoverflow-question-research-mcp", listing.name, "en");
-  assert.match(title, /^Stack Overflow MCP:/);
+  assert.match(title, /^Stack Overflow MCP Server:/);
   assert.match(title, /Unofficial/);
-  assert.match(title, /OpenAny/);
+  assert.match(title, /Tag Search/);
   const description = serverPageDescription("siopenany", "stackoverflow-question-research-mcp", "en") || "";
   assert.match(description, /Unofficial/);
   assert.match(description, /OpenAny/);
@@ -41,5 +41,8 @@ test("all-server pages are paginated and listed in the sitemap", () => {
   const home = fs.readFileSync("src/views/Home.astro", "utf8");
   assert.doesNotMatch(home, /id="home-directory"/);
   assert.match(home, /View all servers/);
+  assert.match(home, /QueryLinks/);
+  const all = fs.readFileSync("src/views/Home.astro", "utf8");
+  assert.match(all, /QueryLinks/);
   assert.match(home, /directoryJsonPath/);
 });

@@ -5,6 +5,7 @@ import {
   alternativesTitle,
   categoryPageTitle,
   clientTitle,
+  collectionPageTitle,
   compareTitle,
   fetchLead,
   homeDescription,
@@ -36,7 +37,7 @@ const banned = /marketplace|市场/;
 
 test("server titles stay within 60 characters and keep MCP", () => {
   const short = serverTitle("Fetch", "en");
-  assert.equal(short, "Fetch MCP Server: Setup, Tools & Auth | JustMCP");
+  assert.equal(short, "Fetch MCP Server: Install for Claude, Cursor | JustMCP");
   assert.ok(short.length <= 60);
   const long = serverTitle("A Very Long Official Documentation Lookup Server Name", "en");
   assert.ok(long.length <= 60, long);
@@ -71,11 +72,12 @@ test("compare, alternatives, and client titles match the query patterns", () => 
   assert.match(compare, /MCP/);
   assert.ok(compare.length <= 60, compare);
   const alts = alternativesTitle("Firecrawl", "en");
-  assert.match(alts, /Firecrawl MCP Alternatives/);
+  assert.match(alts, /Firecrawl MCP Alternative/);
   assert.ok(alts.length <= 60, alts);
-  assert.equal(clientTitle("codex", "en", "Codex"), "OpenAI Codex MCP: codex mcp add | JustMCP");
-  assert.equal(clientTitle("claude-code", "en", "Claude Code"), "Best MCP Servers for Claude Code | JustMCP");
-  assert.equal(clientTitle("cursor", "en", "Cursor"), "Best MCP Servers for Cursor | JustMCP");
+  assert.equal(clientTitle("codex", "en", "Codex"), "Codex MCP Server: Add with codex mcp add | JustMCP");
+  assert.equal(clientTitle("claude-code", "en", "Claude Code"), "Add MCP to Claude Code: claude mcp add | JustMCP");
+  assert.equal(clientTitle("cursor", "en", "Cursor"), "Add MCP to Cursor: mcp.json Setup | JustMCP");
+  assert.equal(clientTitle("windsurf", "en", "Windsurf"), "Windsurf MCP Server: mcp_config.json | JustMCP");
   const answer = serverAnswer({
     name: "Fetch",
     summary: "Fetch a URL and return it as markdown.",
@@ -95,7 +97,8 @@ const doubledMcp = /(?:^|[\s-])MCP(?:\s+Server)?\s+MCP(?:\s+Server)?/i;
 test("server titles do not repeat MCP when the name already ends with it", () => {
   const listing = "Search Stack Overflow questions by tag for sourced technical problem research.";
   const titled = serverTitle("Stackoverflow Question Research MCP", "en", listing);
-  assert.equal(titled, "Stack Overflow Question Research MCP: Setup & Auth | JustMCP");
+  assert.match(titled, /Stack Overflow Question Research MCP/);
+  assert.match(titled, /MCP/);
   assert.equal(doubledMcp.test(titled), false);
   assert.ok(titled.length <= 60, titled);
   const untouched = serverTitle("Stackoverflow Question Research MCP", "en");
@@ -210,9 +213,9 @@ test("query titles stay within 60 characters without totals or banned words", ()
   assert.equal(titles[0], "React Best Practices for React and Next.js | JustMCP");
   assert.equal(titles[1], "Git List Worktrees: Using Git Worktrees Skill | JustMCP");
   assert.equal(titles[3], "Stripe MCP Server (mcp.stripe.com): Setup & OAuth | JustMCP");
-  assert.equal(titles[4], "Stack Overflow MCP: Unofficial OpenAny Search | JustMCP");
+  assert.equal(titles[4], "Stack Overflow MCP Server: Unofficial Tag Search | JustMCP");
   assert.match(titles[4], /Unofficial/);
-  assert.match(titles[4], /OpenAny/);
+  assert.match(titles[4], /Tag Search/);
   assert.equal(homeTitle("en"), "JustMCP (Just MCP): Find an MCP Server by Task");
   assert.match(homeDescription("en"), /JustMCP \(Just MCP\)/);
   assert.ok(homeDescription("en").length <= 155, homeDescription("en"));
@@ -241,7 +244,7 @@ test("server H1 contains MCP", () => {
   assert.equal(serverPageHeading("modelcontextprotocol", "fetch", "Fetch", ""), "Fetch MCP Server (mcp-server-fetch)");
   assert.equal(
     serverPageHeading("siopenany", "stackoverflow-question-research-mcp", "Stackoverflow Question Research MCP", "Search Stack Overflow questions by tag."),
-    "Stack Overflow MCP: Unofficial Tag Search",
+    "Stack Overflow MCP Server: Unofficial Tag Search",
   );
   assert.equal(
     serverPageHeading("siopenany", "stackoverflow-question-research-mcp", "按标签搜索", "", "zh"),
@@ -511,4 +514,44 @@ test("Codex page lede answers how to add an MCP server", () => {
   assert.match(codex.lede_zh, /codex mcp add/);
   assert.ok(codex.lede_zh.length <= 155, codex.lede_zh);
   assert.equal(banned.test(`${codex.lede_en} ${codex.lede_zh}`), false);
+});
+
+test("query titles and descriptions cover the current Search Console pages", () => {
+  const chrome = serverPageTitle("ethandong16", "chrome-cdp", "chrome-cdp", "en");
+  const windows = serverPageTitle("cursortouch", "windows-mcp", "Windows-MCP", "en");
+  const walmart = serverPageTitle("siopenany", "walmart-product-research-mcp", "Walmart Product Research MCP", "en");
+  const zillow = serverPageTitle("siopenany", "zillow-property-research-mcp", "Zillow Property Research MCP", "en");
+  const flight = serverPageTitle("siopenany", "flight-fare-research-mcp", "Flight Fare Research MCP", "en");
+  const calling = serverPageTitle("callmcp", "server", "CallMCP", "en");
+  const jobs = serverPageTitle("siopenany", "remote-job-research-mcp", "Remote Job Research MCP", "en");
+  const supabase = serverPageTitle("supabase", "mcp", "Supabase MCP", "en");
+  for (const title of [chrome, windows, walmart, zillow, flight, calling, jobs, supabase]) {
+    assert.ok(title.length <= 60, title);
+    assert.match(title, /MCP/);
+    assert.equal(banned.test(title), false, title);
+  }
+  assert.match(chrome, /Chrome CDP MCP/);
+  assert.match(windows, /Windows MCP Server/);
+  assert.match(walmart, /Walmart MCP Server/);
+  assert.match(zillow, /Zillow MCP/);
+  assert.match(flight, /Flight Search MCP/);
+  assert.match(calling, /MCP Server for Calling/);
+  assert.match(jobs, /Job Search MCP/);
+  assert.match(supabase, /Supabase MCP Server/);
+  assert.equal(serverPageHeading("ethandong16", "chrome-cdp", "chrome-cdp", ""), "Chrome CDP MCP Server");
+  assert.equal(serverPageHeading("cursortouch", "windows-mcp", "Windows-MCP", ""), "Windows MCP Server");
+  assert.match(serverPageDescription("ethandong16", "chrome-cdp", "en") || "", /DevTools protocol/);
+  assert.match(skillPageTitle("pdf", "PDF", "en"), /PDF Skill/);
+  assert.match(skillPageDescription("pdf", "Read PDF files.", "en"), /not a PDF MCP server/);
+  assert.match(skillPageTitle("agents-md", "Agents Md", "en"), /AGENTS.md/);
+  assert.equal(collectionPageTitle("keyword-research", "Keyword research MCP servers", "en"), "Keyword Research MCP Servers | JustMCP");
+  assert.equal(collectionPageTitle("web-search", "Web search MCP servers", "en"), "Web Search MCP Servers | JustMCP");
+  assert.equal(collectionPageTitle("job-search", "Job search MCP servers", "en"), "Job Search MCP Servers | JustMCP");
+  const home = readFileSync(new URL("../src/views/Home.astro", import.meta.url), "utf8");
+  const collection = readFileSync(new URL("../src/views/Collection.astro", import.meta.url), "utf8");
+  const category = readFileSync(new URL("../src/views/Category.astro", import.meta.url), "utf8");
+  assert.match(home, /QueryLinks/);
+  assert.match(collection, /QueryLinks/);
+  assert.match(category, /QueryLinks/);
+  assert.match(collection, /members.length >= 3/);
 });

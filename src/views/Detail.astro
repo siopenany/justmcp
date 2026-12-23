@@ -170,7 +170,27 @@ const affiliateFaqs =
         },
       ]
     : [];
-const extraFaqs = [...fetchFaqs, ...tavilyFaqs, ...clipFaqs, ...affiliateFaqs];
+const chromeCdpFaqs =
+  server.owner === "ethandong16" && server.slug === "chrome-cdp"
+    ? [
+        {
+          q: zh ? "Chrome CDP MCP 做什么？" : "What does Chrome CDP MCP do?",
+          a: zh
+            ? "它通过 DevTools 协议操作本机 Chrome，并返回压缩后的无障碍快照。命令是 chrome-cdp mcp --native。"
+            : "It drives a local Chrome window over the DevTools protocol and returns a compressed accessibility snapshot. The command is chrome-cdp mcp --native.",
+        },
+      ]
+    : [];
+const windowsFaqs =
+  server.owner === "cursortouch" && server.slug === "windows-mcp"
+    ? [
+        {
+          q: zh ? "Windows MCP 服务器怎么启动？" : "How do I start the Windows MCP server?",
+          a: zh ? "条目命令是 uvx windows-mcp，默认 stdio。" : "The listing command is uvx windows-mcp, stdio by default.",
+        },
+      ]
+    : [];
+const extraFaqs = [...fetchFaqs, ...tavilyFaqs, ...clipFaqs, ...affiliateFaqs, ...chromeCdpFaqs, ...windowsFaqs];
 const ownFaqs = (server.faq || [])
   .filter((item) => item?.q && item?.a)
   .map((item) => ({

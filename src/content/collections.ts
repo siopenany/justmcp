@@ -853,8 +853,8 @@ bash ./easy-install.sh
     title_en: "Browser automation MCP servers",
     title_zh: "浏览器自动化 MCP",
     lede_en:
-      "Playwright MCP drives a local browser with accessibility snapshots. The README's standard install does not use an API key. This directory has not run it.",
-    lede_zh: "Playwright MCP 用无障碍快照驱动本机浏览器。README 的标准安装没有 API Key。本站没有运行它。",
+      "These browser automation MCP servers drive a local browser. Playwright uses accessibility snapshots. Chrome DevTools MCP inspects a live Chrome tab. Browser MCP drives a signed-in Chrome profile through its extension.",
+    lede_zh: "这些浏览器自动化 MCP 驱动本机浏览器。Playwright 使用无障碍快照。Chrome DevTools MCP 检查打开的 Chrome 标签。Browser MCP 通过扩展驱动已登录的 Chrome 配置。",
     card_en: "Open a URL in a local browser, read a snapshot, then click or type.",
     card_zh: "在本机浏览器打开 URL，读取快照，然后点击或输入。",
     updated: "2026-12-10",
@@ -867,6 +867,24 @@ bash ./easy-install.sh
           "Install with npx @playwright/mcp@latest. browser_navigate opens a URL. browser_snapshot returns an accessibility snapshot. browser_click and browser_type act on elements from that snapshot. The README lists many more browser tools. No API key is in the standard config.",
         note_zh:
           "用 npx @playwright/mcp@latest 安装。browser_navigate 打开 URL。browser_snapshot 返回无障碍快照。browser_click 和 browser_type 操作快照里的元素。README 还列出更多浏览器工具。标准配置里没有 API Key。",
+      },
+      {
+        id: "chromedevtools/chrome-devtools-mcp",
+        fit_en: "Inspect a live Chrome tab: load a page, run JavaScript, and take a screenshot.",
+        fit_zh: "检查一个打开的 Chrome 标签：加载页面、运行 JavaScript、截图。",
+        note_en:
+          "The listing command is npx -y chrome-devtools-mcp@latest. The process needs a current Chrome install. Usage statistics stay on unless the process starts with --no-usage-statistics.",
+        note_zh:
+          "条目命令是 npx -y chrome-devtools-mcp@latest。进程需要本机已安装当前版本的 Chrome。除非启动时加上 --no-usage-statistics，否则会开着使用统计。",
+      },
+      {
+        id: "browsermcp/mcp",
+        fit_en: "Drive the signed-in Chrome profile on this computer through one browser tool.",
+        fit_zh: "通过一个浏览器工具驱动本机已登录的 Chrome 配置。",
+        note_en:
+          "The listing command is npx -y @browsermcp/mcp@latest. The README says the server drives Chrome, Edge, or Brave through the Browser MCP extension, and that Firefox is not supported.",
+        note_zh:
+          "条目命令是 npx -y @browsermcp/mcp@latest。README 写明服务器通过 Browser MCP 扩展驱动 Chrome、Edge 或 Brave，并且不支持 Firefox。",
       },
     ],
     criteria_en: criteriaEn,
@@ -886,7 +904,7 @@ bash ./easy-install.sh
   },
   {
     slug: "sourcing",
-    title_en: "Sourcing MCP servers for product and supplier samples",
+    title_en: "Sourcing MCP servers for product and supplier samples, including Walmart",
     title_zh: "选品 MCP：商品与供应商样本",
     lede_en:
       "Sourcing MCP servers on this page read product, review, factory, or showcase samples from Taobao, 1688, Amazon, AliExpress, a known Shopify store, or TikTok Shop. They do not place orders.",
@@ -944,6 +962,14 @@ bash ./easy-install.sh
           "search_shop_products, get_shop_product, and get_shop_product_reviews read product and review samples. get_creator_profile and get_creator_showcase need a known handle. The limits say it does not report 7-day or 30-day sales, and it does not publish videos.",
         note_zh:
           "search_shop_products、get_shop_product 和 get_shop_product_reviews 读取商品和评论样本。get_creator_profile 和 get_creator_showcase 需要已知账号。限制写明它不提供 7 天或 30 天销量，也不发布视频。",
+      },
+      {
+        id: "siopenany/walmart-product-research-mcp",
+        fit_en: "Research Walmart product search results and available product information.",
+        fit_zh: "研究 Walmart 商品搜索结果和可获得的商品信息。",
+        note_en:
+          "The listing summary is Walmart product search and product information. Data tools need OPENANY_API_KEY. It does not place an order.",
+        note_zh: "条目摘要写的是 Walmart 商品搜索和商品信息。数据工具需要 OPENANY_API_KEY。它不下单。",
       },
     ],
     criteria_en: criteriaEn,

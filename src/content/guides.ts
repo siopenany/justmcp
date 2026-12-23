@@ -72,9 +72,9 @@ export const GUIDES: GuideDef[] = [
   },
   {
     slug: "cursor",
-    title_en: "Use an MCP server with Cursor",
+    title_en: "Add MCP to Cursor",
     title_zh: "在 Cursor 里接入 MCP",
-    lede_en: "Cursor reads ~/.cursor/mcp.json. Merge the server entry, then refresh the MCP server list.",
+    lede_en: "Add MCP to Cursor: Cursor reads ~/.cursor/mcp.json. Merge the server entry, then refresh the MCP server list.",
     lede_zh: "Cursor 读取 ~/.cursor/mcp.json。合并服务器条目，然后刷新 MCP 服务器列表。",
     steps_en: [
       "Open ~/.cursor/mcp.json. Create it if it does not exist.",
@@ -183,7 +183,7 @@ claude mcp add --transport stdio example-mcp -- npx -y example-mcp`,
   },
   {
     slug: "windsurf",
-    title_en: "Use an MCP server with Windsurf",
+    title_en: "Windsurf MCP server setup",
     title_zh: "在 Windsurf 里接入 MCP",
     lede_en: "Windsurf's Cascade agent reads mcpServers from ~/.codeium/windsurf/mcp_config.json. Open that file from the MCP settings screen.",
     lede_zh: "Windsurf 的 Cascade 代理从 ~/.codeium/windsurf/mcp_config.json 读取 mcpServers。从 MCP 设置页打开这个文件。",

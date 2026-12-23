@@ -16,7 +16,7 @@ test("task pages stay at 25 or more and each new page has three real servers", (
   const pages = siteCollections();
   assert.ok(pages.length >= 25, `expected 25 task pages, got ${pages.length}`);
   const slugs = new Set(pages.map((page) => page.slug));
-  for (const slug of ["keyword-research", "competitor-analysis", "backlink-analysis", "lead-generation", "company-research", "web-scraping", "financial-research", "academic-research", "database-sql", "cloud-infrastructure", "email-automation"]) {
+  for (const slug of ["keyword-research", "competitor-analysis", "backlink-analysis", "lead-generation", "company-research", "web-scraping", "financial-research", "academic-research", "database-sql", "cloud-infrastructure", "email-automation", "job-search", "computer-use"]) {
     assert.equal(slugs.has(slug), true, slug);
   }
   for (const page of pages) {
