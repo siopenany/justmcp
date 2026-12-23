@@ -75,7 +75,7 @@ if (!listing.install.npm && !listing.install.pypi && !listing.install.url && !(l
 
 const contactEmail = String(fields["contact email"] || "").trim();
 if (!contactEmail || !/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(contactEmail)) {
-  errors.push("A contact email is required. Put it in the Contact email field. It is not shown on the public listing page.");
+  errors.push("A contact email is required. Put it in the Contact email field. The email is used only by the JustMCP team to contact you about the listing and is not displayed on JustMCP listing pages. GitHub issues are public, so use an address you're comfortable sharing.");
 }
 
 if (errors.length || !owner || !slug) {
@@ -107,7 +107,7 @@ const prBody = [
   "",
   "## Contact",
   "",
-  "Contact info is only used by the JustMCP team to contact the author about the listing. It is not shown on the public listing page.",
+  "The email is used only by the JustMCP team to contact you about the listing and is not displayed on JustMCP listing pages. GitHub issues and pull request descriptions are public, so use an address you're comfortable sharing.",
   "",
   `- Contact email (required): ${contactEmail}`,
   `- X (optional): ${xHandle}`,

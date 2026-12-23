@@ -31,7 +31,7 @@ The one-line prompt a user may give you is:
 - Tasks: 1 to 5 short phrases, each at most 40 characters.
 - `transport` is `stdio`, `streamable-http`, or `sse`.
 - A star on https://github.com/siopenany/justmcp is required before merge. Ask the human to star it. Do not star it on their behalf. If `gh api user/starred/siopenany/justmcp` returns HTTP 404, they have not starred it and the pull request will not be merged until they star. HTTP 204 means they already starred it. The star list must be public.
-- A contact email is required. Ask the human for that email. Do not invent one. Put it in the pull request description, in the Contact email field. X / Twitter and Telegram are optional; include them only if the human gives them. Contact info is only used by the JustMCP team to contact the author about the listing. It is not shown on the public listing page. Do not put the email, X handle, or Telegram username in the JSON file.
+- A contact email is required. Ask the human for that email. Do not invent one. Put it in the pull request description, in the Contact email field. X / Twitter and Telegram are optional; include them only if the human gives them. The email is used only by the JustMCP team to contact you about the listing and is not displayed on JustMCP listing pages. GitHub issues and pull request descriptions are public, so use an address you're comfortable sharing. Do not put the email, X handle, or Telegram username in the JSON file.
 - The pull request must come from that person's fork of `siopenany/justmcp` (`https://github.com/siopenany/justmcp/fork`), not from a branch on `siopenany/justmcp`.
 - The pull request author must be the GitHub owner of the source repository. If you are submitting for someone else, say so in the pull request body. A JustMCP maintainer has to add the `on-behalf` label or CI rejects the pull request.
 - A skill uses the same fork and star rule. A public star is required before merge for a skill too. The file is still one JSON listing when the submission is an MCP server.
@@ -116,7 +116,7 @@ gh pr create --repo siopenany/justmcp --title "Add <owner>/<slug>" --body "$(cat
 - 提交方式 Submitted via: Agent
 
 ## 联系方式 / Contact
-A contact email is required. X and Telegram are optional. Contact info is only used by the JustMCP team and is not shown on the public listing page.
+A contact email is required. X and Telegram are optional. The email is used only by the JustMCP team to contact you about the listing and is not displayed on JustMCP listing pages. GitHub issues and pull request descriptions are public, so use an address you're comfortable sharing.
 - Contact email (required): <email from the human>
 - X (optional):
 - Telegram (optional):

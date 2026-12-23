@@ -7,8 +7,8 @@
 ## 联系方式 / Contact
 
 A contact email is required when you submit or apply for a listing. X and Telegram are optional.
-Contact info is only used by the JustMCP team to contact the author about the listing. It is not shown on the public listing page.
-提交或申请收录时必须填写联系邮箱。X 和 Telegram 可选。联系方式仅供 JustMCP 团队就该收录与作者联系，不会出现在公开收录页。
+The email is used only by the JustMCP team to contact you about the listing and is not displayed on JustMCP listing pages. GitHub issues and pull request descriptions are public, so use an address you're comfortable sharing.
+该邮箱仅供 JustMCP 团队就该收录与你联系，不会显示在 JustMCP 收录页上。GitHub Issue 和 Pull Request 说明是公开的，请使用你愿意公开分享的邮箱。
 
 - Contact email (required) / 联系邮箱（必需）:
 - X (optional) / X（可选）:

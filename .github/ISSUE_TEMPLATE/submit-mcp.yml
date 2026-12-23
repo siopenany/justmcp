@@ -13,12 +13,12 @@ body:
         The data file is licensed Apache-2.0.
         The same steps apply to a skill.
         A contact email is required. X / Twitter and Telegram are optional.
-        Contact info is only used by the JustMCP team to contact the author about the listing. It is not shown on the public listing page.
+        The email is used only by the JustMCP team to contact you about the listing and is not displayed on JustMCP listing pages. GitHub issues and pull request descriptions are public, so use an address you're comfortable sharing.
   - type: input
     id: contact_email
     attributes:
       label: Contact email
-      description: Required. Used only by the JustMCP team to contact you about this listing. Not shown on the public listing page.
+      description: Required. Used only by the JustMCP team to contact you about this listing. Not displayed on JustMCP listing pages. GitHub issues are public, so use an address you're comfortable sharing.
       placeholder: you@example.com
     validations:
       required: true
@@ -26,13 +26,13 @@ body:
     id: x_handle
     attributes:
       label: X / Twitter handle
-      description: Optional. Used only by the JustMCP team to contact you about this listing. Not shown on the public listing page.
+      description: Optional. Used only by the JustMCP team to contact you about this listing. Not displayed on JustMCP listing pages. GitHub issues are public.
       placeholder: yourhandle
   - type: input
     id: telegram
     attributes:
       label: Telegram username
-      description: Optional. Used only by the JustMCP team to contact you about this listing. Not shown on the public listing page.
+      description: Optional. Used only by the JustMCP team to contact you about this listing. Not displayed on JustMCP listing pages. GitHub issues are public.
       placeholder: yourusername
   - type: input
     id: repo
