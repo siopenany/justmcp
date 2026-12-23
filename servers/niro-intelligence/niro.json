@@ -1,0 +1,25 @@
+{
+  "name": "Niro: code map for coding agents",
+  "repo": "https://github.com/Niro-Intelligence/niro",
+  "summary_en": "Map a local codebase for callers, endpoints, service calls, and table use.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@niroai/niro",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@niroai/niro"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.niro/niro",
+  "thin": true
+}

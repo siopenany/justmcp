@@ -1,0 +1,20 @@
+{
+  "name": "Idiolect AI",
+  "repo": "https://github.com/idiolect-ai/idiolect-mcp",
+  "summary_en": "Write, rewrite, and refine text in the user's own style.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://idiolect.app/api/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.idiolect/idiolect-ai",
+  "thin": true
+}

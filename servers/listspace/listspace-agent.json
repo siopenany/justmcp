@@ -1,0 +1,20 @@
+{
+  "name": "Listspace",
+  "repo": "https://github.com/listspace/listspace-agent",
+  "summary_en": "Read and keep Listspace boards up to date as project memory for agents.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.listspace.app"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.listspace/listspace",
+  "thin": true
+}

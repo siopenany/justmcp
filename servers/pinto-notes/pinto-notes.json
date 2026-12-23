@@ -1,0 +1,21 @@
+{
+  "name": "Pinto Notes",
+  "repo": "https://github.com/pinto-notes/pinto-notes",
+  "summary_en": "Search, read, and edit Pinto Notes checklists, tables, and notes from an MCP client.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.ambernotes.app"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.ambernotes/amber-notes",
+  "subfolder": "supabase/functions/mcp",
+  "thin": true
+}

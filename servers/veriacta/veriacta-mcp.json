@@ -1,0 +1,20 @@
+{
+  "name": "VeriActa",
+  "repo": "https://github.com/veriacta/veriacta-mcp",
+  "summary_en": "Search official EU and national law and return cited provisions in force on a given date.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://veriacta.ai/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.veriacta/law",
+  "thin": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "KNWN AI Visibility",
+  "repo": "https://github.com/caspianmoon/knwn-mcp",
+  "summary_en": "Check how ChatGPT, Gemini, and other AI engines mention and cite a brand.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.knwn.app"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.knwn/knwn",
+  "thin": true
+}

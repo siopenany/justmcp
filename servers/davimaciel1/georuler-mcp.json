@@ -1,0 +1,20 @@
+{
+  "name": "GeoRuler \u2014 GPS Land Area, Metes & Bounds Deeds & CAD",
+  "repo": "https://github.com/davimaciel1/georuler-mcp",
+  "summary_en": "Reconstruct property deeds, check closure, calculate acres or hectares, and sync GPS.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://georuler.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.georuler/georuler",
+  "thin": true
+}

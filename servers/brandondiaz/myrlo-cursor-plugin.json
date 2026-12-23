@@ -1,0 +1,20 @@
+{
+  "name": "Myrlo",
+  "repo": "https://github.com/BrandonDiaz/myrlo-cursor-plugin",
+  "summary_en": "Create and edit Myrlo characters, stories, and worlds, with review before each save.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://myrlo.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.myrlo/creator-tools",
+  "thin": true
+}

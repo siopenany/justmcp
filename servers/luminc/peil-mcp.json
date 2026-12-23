@@ -1,0 +1,24 @@
+{
+  "name": "Peil",
+  "repo": "https://github.com/Luminc/peil-mcp",
+  "summary_en": "Log hours, draft invoices, and check finance standing for Dutch freelancers.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "peil-mcp",
+    "command": "uvx",
+    "args": [
+      "peil-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.peil/peil-mcp",
+  "thin": true
+}

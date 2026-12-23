@@ -1,0 +1,20 @@
+{
+  "name": "AlterPhone MCP",
+  "repo": "https://github.com/marius-bardan/alterphone-mcp",
+  "summary_en": "Place phone calls and hold spoken conversations on a user's behalf.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.alterphone.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.alterphone/phone-calls",
+  "thin": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "ShortSync",
+  "repo": "https://github.com/himpu-k/shortsync-mcp",
+  "summary_en": "Draft, schedule, and publish social posts, then read analytics and replies.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.shortsync.app/api/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.shortsync/shortsync",
+  "thin": true
+}

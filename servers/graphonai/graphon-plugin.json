@@ -1,0 +1,20 @@
+{
+  "name": "graphon",
+  "repo": "https://github.com/GraphonAI/graphon-plugin",
+  "summary_en": "Set up, fill, query, and wire object storage search into an app.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.graphon.ai/mcp"
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.graphon/graphon",
+  "thin": true
+}

@@ -1,0 +1,25 @@
+{
+  "name": "mcp-server",
+  "repo": "https://github.com/hiatys/businys-mcp",
+  "summary_en": "Call Businys practice tools for independent professionals across listed practice areas.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@businys/mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@businys/mcp-server"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.businys/mcp-server",
+  "thin": true
+}

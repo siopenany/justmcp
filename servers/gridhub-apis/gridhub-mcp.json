@@ -1,0 +1,20 @@
+{
+  "name": "GridHub: Electricity and Golf Weather Data",
+  "repo": "https://github.com/GridHub-APIs/gridhub-mcp",
+  "summary_en": "Query live and historical electricity prices and demand, plus golf-course weather.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.grid-hub.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.grid-hub/gridhub",
+  "thin": true
+}

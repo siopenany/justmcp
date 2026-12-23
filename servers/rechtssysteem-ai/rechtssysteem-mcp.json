@@ -1,0 +1,24 @@
+{
+  "name": "Rechtssysteem.ai",
+  "repo": "https://github.com/rechtssysteem-ai/rechtssysteem-mcp",
+  "summary_en": "Look up Dutch court-case predictions trained on published judgments.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "rechtssysteem-mcp",
+    "command": "uvx",
+    "args": [
+      "rechtssysteem-mcp"
+    ]
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.rechtssysteem/rechtssysteem-mcp",
+  "thin": true
+}

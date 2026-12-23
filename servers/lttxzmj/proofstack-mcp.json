@@ -1,0 +1,20 @@
+{
+  "name": "proofstack",
+  "repo": "https://github.com/lttxzmj/proofstack-mcp",
+  "summary_en": "Query audited indie product cases with source-backed pricing and revenue notes.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://proof-stack-lake.vercel.app/mcp"
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.vercel.proof-stack-lake/proofstack",
+  "thin": true
+}

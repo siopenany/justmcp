@@ -1,0 +1,20 @@
+{
+  "name": "VibeProductions",
+  "repo": "https://github.com/augustin-v/vibeproductions-mcp",
+  "summary_en": "Generate a vertical AI drama episode from one prompt: script, cast, sets, and video.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://vibeproductions.app/api/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.vibeproductions/vibeproductions",
+  "thin": true
+}

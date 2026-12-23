@@ -1,0 +1,20 @@
+{
+  "name": "Gingerguide: city walking tours with audio stories",
+  "repo": "https://github.com/gingerguide/gingerguide",
+  "summary_en": "Search city sights, nearby places, walking routes, and itineraries in six languages.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://gingerguide.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.gingerguide/catalog",
+  "thin": true
+}

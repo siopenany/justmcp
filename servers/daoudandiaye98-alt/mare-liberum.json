@@ -1,0 +1,20 @@
+{
+  "name": "Mare Liberum \u00b7 the open sea for agents",
+  "repo": "https://github.com/daoudandiaye98-alt/mare-liberum",
+  "summary_en": "Look up stores, products, prices, and routes that matched a requested need.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mare-liberum.vercel.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.vercel.mare-liberum/sea",
+  "thin": true
+}

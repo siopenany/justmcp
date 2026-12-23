@@ -4,7 +4,7 @@
  *   GITHUB_TOKEN=$(gh auth token) node scripts/collect-noindex-batch.mjs
  *
  * Dedupes by repository, npm package, PyPI package, and remote URL.
- * Keeps public non-fork repos created before 2026-12-16, pushed within
+ * Keeps public non-fork repos created before 2026-12-16T11:00:00Z, pushed within
  * 12 months, with an accepted license, a README, and a working install.
  */
 import fs from "node:fs";
@@ -13,7 +13,7 @@ import { ROOT, repoParts, walkListings } from "./lib/rules.mjs";
 
 const OUT = "/tmp/justmcp-noindex-candidates.json";
 const REGISTRY = "https://registry.modelcontextprotocol.io/v0/servers";
-const CREATED_BEFORE = Date.parse("2026-12-16T00:00:00Z");
+const CREATED_BEFORE = Date.parse("2026-12-16T11:00:00Z");
 const PUSHED_AFTER = Date.now() - 366 * 24 * 60 * 60 * 1000;
 const LICENSES = new Set([
   "MIT",
@@ -160,7 +160,7 @@ async function mapPool(items, size, fn) {
 const existing = loadExisting();
 const raw = [];
 let cursor = "";
-for (let page = 0; page < 250; page += 1) {
+for (let page = 0; page < 1200; page += 1) {
   const url = new URL(REGISTRY);
   url.searchParams.set("version", "latest");
   url.searchParams.set("limit", "100");

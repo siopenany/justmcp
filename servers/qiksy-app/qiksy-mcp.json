@@ -1,0 +1,25 @@
+{
+  "name": "Qiksy Bridge",
+  "repo": "https://github.com/qiksy-app/qiksy-mcp",
+  "summary_en": "Control the Chrome browser you already have open through the Qiksy Bridge extension.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "qiksy-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "qiksy-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.qiksy/bridge",
+  "thin": true
+}

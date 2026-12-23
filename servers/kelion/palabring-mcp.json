@@ -1,0 +1,20 @@
+{
+  "name": "Palabring",
+  "repo": "https://github.com/KELiON/palabring-mcp",
+  "summary_en": "Add words to a Palabring vocabulary and review them as spaced-repetition flashcards.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.palabring.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.palabring/palabring",
+  "thin": true
+}

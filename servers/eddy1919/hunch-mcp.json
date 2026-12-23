@@ -1,0 +1,25 @@
+{
+  "name": "Hunch",
+  "repo": "https://github.com/Eddy1919/hunch-mcp",
+  "summary_en": "Score text with yes/no probabilities, option picks, or numeric judgments.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "add-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "add-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.hunchsheet/hunch",
+  "thin": true
+}

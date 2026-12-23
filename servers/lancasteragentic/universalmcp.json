@@ -1,0 +1,20 @@
+{
+  "name": "15Five Engage (Universal MCP)",
+  "repo": "https://github.com/LancasterAgentic/universalmcp",
+  "summary_en": "Connect 15Five Engage to ChatGPT, Claude, and Copilot through Universal MCP.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.universalmcp.app/mcp/15five-engage"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.universalmcp/15five-engage",
+  "thin": true
+}

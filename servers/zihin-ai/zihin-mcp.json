@@ -1,0 +1,25 @@
+{
+  "name": "Zihin",
+  "repo": "https://github.com/zihin-ai/zihin-mcp",
+  "summary_en": "Build, operate, and chat with Zihin.ai agents.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@zihin/mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@zihin/mcp-server"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.zihin/mcp-server",
+  "thin": true
+}

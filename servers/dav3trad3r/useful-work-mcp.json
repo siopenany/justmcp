@@ -1,0 +1,20 @@
+{
+  "name": "Useful Work",
+  "repo": "https://github.com/dav3trad3r/useful-work-mcp",
+  "summary_en": "Find and fix live-site issues: wording, broken links, slow pages, certificates, and domains.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://usefulwork.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.usefulwork/useful-work",
+  "thin": true
+}

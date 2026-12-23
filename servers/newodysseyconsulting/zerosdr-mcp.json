@@ -1,0 +1,19 @@
+{
+  "name": "ZeroSDR",
+  "repo": "https://github.com/NewOdysseyConsulting/zerosdr-mcp",
+  "summary_en": "Build and measure outbound offers, then search leads and company signals in ZeroSDR.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.zerosdr.ai/"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

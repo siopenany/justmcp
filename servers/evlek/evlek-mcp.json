@@ -1,0 +1,20 @@
+{
+  "name": "Evlek \u2014 Northern Cyprus Property MCP Server",
+  "repo": "https://github.com/Evlek/evlek-mcp",
+  "summary_en": "Query live Northern Cyprus property listings and asking-price data.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://evlek.app/api/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.evlek/mcp-server",
+  "thin": true
+}

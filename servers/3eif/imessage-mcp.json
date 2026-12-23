@@ -1,0 +1,20 @@
+{
+  "name": "iMessage by Misento",
+  "repo": "https://github.com/3eif/imessage-mcp",
+  "summary_en": "Send and read iMessage conversations from a connected iPhone.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.misento.app"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.misento/imessage",
+  "thin": true
+}

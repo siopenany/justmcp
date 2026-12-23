@@ -1,0 +1,24 @@
+{
+  "name": "Meridian by Mountain Wave",
+  "repo": "https://github.com/aaronwestphal/meridian-mcp",
+  "summary_en": "Search US and global public records across FDA, USPTO, SEC, CMS, EPA, permits, and courts.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "meridian-mcp",
+    "command": "uvx",
+    "args": [
+      "meridian-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.mountainwave.meridian/meridian",
+  "thin": true
+}

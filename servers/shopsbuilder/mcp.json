@@ -1,0 +1,20 @@
+{
+  "name": "ShopsBuilder \u2014 AI Store Builder",
+  "repo": "https://github.com/ShopsBuilder/mcp",
+  "summary_en": "Launch and manage online stores: products, inventory, pricing, orders, and promotions.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.shopsbuilder.app/mcp"
+  },
+  "license": "CC-BY-4.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.shopsbuilder/mcp",
+  "thin": true
+}

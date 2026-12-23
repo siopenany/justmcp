@@ -1,0 +1,20 @@
+{
+  "name": "FundingTracker",
+  "repo": "https://github.com/Mikelb32/fundingtracker-mcp",
+  "summary_en": "Look up MCA calculators, a funder directory, and guides, then open signed-in deals.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://fundingtracker.app/api/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.fundingtracker/fundingtracker",
+  "thin": true
+}

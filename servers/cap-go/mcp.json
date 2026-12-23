@@ -1,0 +1,20 @@
+{
+  "name": "Capgo",
+  "repo": "https://github.com/Cap-go/mcp",
+  "summary_en": "Build Capacitor apps, upload live-update bundles, and manage Capgo releases.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.capgo.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.capgo/capgo",
+  "thin": true
+}

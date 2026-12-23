@@ -1,0 +1,25 @@
+{
+  "name": "JMoak-chrono-mcp",
+  "repo": "https://github.com/JMoak/chrono-mcp",
+  "summary_en": "Convert and compare dates and times across timezones with locale-aware formatting.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@jmoak/chrono-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@jmoak/chrono-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.smithery/JMoak-chrono-mcp",
+  "thin": true
+}

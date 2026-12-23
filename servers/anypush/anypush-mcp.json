@@ -1,0 +1,20 @@
+{
+  "name": "anypush",
+  "repo": "https://github.com/anypush/anypush-mcp",
+  "summary_en": "Ask a person on their phone, wait for the answer, or send a notification.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://anypush.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.anypush/anypush",
+  "thin": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Oyeh",
+  "repo": "https://github.com/amkentech/oyeh",
+  "summary_en": "Move chosen context and files across connected AI apps.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://oyeh.app/lite"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.oyeh/oyeh",
+  "thin": true
+}

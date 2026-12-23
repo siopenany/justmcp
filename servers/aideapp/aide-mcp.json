@@ -1,0 +1,20 @@
+{
+  "name": "Aide",
+  "repo": "https://github.com/aideapp/aide-mcp",
+  "summary_en": "Set up an AI support agent, search knowledge, look up orders, and answer customers.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app-api.aide.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.aide/aide",
+  "thin": true
+}

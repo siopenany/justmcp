@@ -1,0 +1,19 @@
+{
+  "name": "Nubbo",
+  "repo": "https://github.com/nubbo-app/nubbo-mcp",
+  "summary_en": "Manage S3-compatible object storage buckets and objects from an MCP client.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.nubbo.app/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

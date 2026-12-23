@@ -1,0 +1,20 @@
+{
+  "name": "FinKeel",
+  "repo": "https://github.com/arctave/finkeel-ai",
+  "summary_en": "Read FinKeel income, expenses, net cash flow, and business receipt coverage.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.finkeel.app"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.finkeel/finkeel",
+  "thin": true
+}

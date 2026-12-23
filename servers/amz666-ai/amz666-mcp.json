@@ -1,0 +1,20 @@
+{
+  "name": "AMZ666 Amazon Research MCP",
+  "repo": "https://github.com/amz666-ai/amz666-mcp",
+  "summary_en": "Research Amazon US products, reviews, ABA trends, 1688 sourcing, and FBA fees.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://open.amz666.ai/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.amz666/amz666-mcp",
+  "thin": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Ganty MCP",
+  "repo": "https://github.com/homareyoshizaki/ganty-mcp",
+  "summary_en": "Build Gantt charts with critical path, dependency shifts, and task CRUD.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://ganty.app/api/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.ganty/mcp-server",
+  "thin": true
+}

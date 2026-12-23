@@ -1,0 +1,21 @@
+{
+  "name": "Ad Angle Map",
+  "repo": "https://github.com/openkrill-labs/agent-tools-plugins",
+  "summary_en": "Compare how competitors position a product before writing ads.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://adangle.openkrill.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.openkrill/ad-angle",
+  "subfolder": "plugins/commerce",
+  "thin": true
+}

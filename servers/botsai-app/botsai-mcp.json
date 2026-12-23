@@ -1,0 +1,20 @@
+{
+  "name": "BotsAI",
+  "repo": "https://github.com/botsai-app/botsai-mcp",
+  "summary_en": "Manage business chatbots for a website, WhatsApp, Telegram, and CRM lead handoff.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://botsai.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.botsai/botsai",
+  "thin": true
+}

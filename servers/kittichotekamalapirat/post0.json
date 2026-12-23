@@ -1,0 +1,20 @@
+{
+  "name": "Post0",
+  "repo": "https://github.com/KittichoteKamalapirat/post0",
+  "summary_en": "Post and schedule videos and photos to TikTok, Instagram, YouTube, and Pinterest.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://post0.ai/api/mcp-oauth-dynamic"
+  },
+  "license": "AGPL-3.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.post0/post0",
+  "thin": true
+}

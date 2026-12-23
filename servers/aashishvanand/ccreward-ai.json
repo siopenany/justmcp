@@ -1,0 +1,20 @@
+{
+  "name": "ccreward",
+  "repo": "https://github.com/aashishvanand/ccreward-ai",
+  "summary_en": "Look up India and Singapore credit-card rewards by card, spend, and merchant.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.ccreward.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.ccreward/ccreward",
+  "thin": true
+}

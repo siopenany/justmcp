@@ -1,0 +1,25 @@
+{
+  "name": "Distance Matrix & Geocoding MCP Server",
+  "repo": "https://github.com/distancematrix-ai/distance-matrix-mcp-server",
+  "summary_en": "Look up travel time, distance matrices, and geocoding results.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@distancematrix-ai/mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@distancematrix-ai/mcp-server"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.distancematrix/mcp-server",
+  "thin": true
+}

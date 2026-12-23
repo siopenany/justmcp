@@ -1,0 +1,20 @@
+{
+  "name": "Football Atlas",
+  "repo": "https://github.com/citarium/futbolatlas-mcp",
+  "summary_en": "Search Laws of the Game and major football competitions, with claims cited to sources.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://futbolatlas.app/mcp"
+  },
+  "license": "CC-BY-4.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.futbolatlas/futbol-atlas",
+  "thin": true
+}

@@ -1,0 +1,25 @@
+{
+  "name": "3dstreet",
+  "repo": "https://github.com/3DStreet/3dstreet-mcp",
+  "summary_en": "Drive an open 3DStreet scene tab from Claude Desktop or Claude Code.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "3dstreet-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "3dstreet-mcp"
+    ]
+  },
+  "license": "AGPL-3.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.3dstreet/3dstreet",
+  "thin": true
+}

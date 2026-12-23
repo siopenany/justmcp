@@ -4,9 +4,9 @@
  *   GITHUB_TOKEN=$(gh auth token) node scripts/onboard-listings.mjs --collect
  *   node scripts/onboard-listings.mjs --write --servers 81 --skills 100 --indexable 11
  *
- * Quality gates: public non-fork GitHub repo, created before 2026-12-16,
+ * Quality gates: public non-fork GitHub repo, created before 2026-12-16T11:00:00Z,
  * pushed within 12 months, accepted license, README, and a real install method.
- * New indexable rows stay English-only so each one adds a single sitemap URL.
+ * Pass --indexable 0 to write every new row as thin / noindex.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -18,7 +18,7 @@ const MODE_WRITE = process.argv.includes("--write");
 const MODE_REHYDRATE = process.argv.includes("--rehydrate");
 const CACHE = "/tmp/justmcp-onboard-candidates.json";
 const ADDED = "2026-12-23";
-const CREATED_BEFORE = Date.parse("2026-12-16T00:00:00Z");
+const CREATED_BEFORE = Date.parse("2026-12-16T11:00:00Z");
 const PUSHED_AFTER = Date.now() - 366 * 24 * 60 * 60 * 1000;
 const REGISTRY = "https://registry.modelcontextprotocol.io/v0/servers";
 const PERMISSIVE_SERVER = new Set([
@@ -89,29 +89,33 @@ function summaryFrom(description, title) {
   let sentence = strip(description).split(/(?<=[.!?])\s/)[0] || "";
   sentence = sentence.replace(/[.]+$/, "");
   sentence = sentence.replace(/^(free|the|a|an)\s+/i, "");
+  sentence = sentence.replace(/^(mcp server|model context protocol server|server)\s+(for|that|to)\s+/i, "");
   if (sentence.length < 24) sentence = strip(description);
   sentence = sentence.replace(/\bfree\b/gi, "").replace(/\$0[^.,;]*/g, "").replace(/\s+/g, " ").trim();
   if (!LEAD_VERB.test(sentence)) {
-    const head = `${title} ${sentence}`.slice(0, 80).toLowerCase();
-    let verb = "Look up";
-    if (/law|court|record|patent|permit|article|ruling|regulation|paper|doc/.test(head)) verb = "Search";
-    else if (/price|metric|sql|analytics|benchmark|report|query/.test(head)) verb = "Query";
+    const head = `${title} ${sentence}`.slice(0, 120).toLowerCase();
+    let verb = "Fetch";
+    if (/search|find|lookup|discover|query/.test(head)) verb = "Search";
+    else if (/law|court|record|patent|permit|article|ruling|regulation|paper|doc/.test(head)) verb = "Search";
+    else if (/price|metric|sql|analytics|benchmark|report/.test(head)) verb = "Query";
     else if (/crm|calendar|email|contact|inbox|task|workflow|issue/.test(head)) verb = "Manage";
     else if (/image|video|audio|film|storyboard|slide/.test(head)) verb = "Generate";
     else if (/device|android|ios|browser|chrome/.test(head)) verb = "Control";
     else if (/deploy|host/.test(head)) verb = "Deploy";
     else if (/memory|sync/.test(head)) verb = "Sync";
     else if (/code|repo|git|test|lint|build/.test(head)) verb = "Inspect";
-    sentence = `${verb} ${sentence.charAt(0).toLowerCase()}${sentence.slice(1)}`;
+    else if (/monitor|watch|alert|status/.test(head)) verb = "Monitor";
+    const rest = sentence.charAt(0).toLowerCase() + sentence.slice(1);
+    sentence = `${verb} ${rest}`;
   } else {
     sentence = sentence.charAt(0).toUpperCase() + sentence.slice(1);
   }
   let summary = clamp(sentence, 159);
   if (!/[.!?]$/.test(summary)) summary += ".";
-  if (summary.length < 20) summary = `Look up ${strip(title) || "catalog"} results for the requested task.`;
+  if (summary.length < 20) summary = `Fetch ${strip(title) || "catalog"} results for the requested task.`;
   summary = clamp(summary, 160);
   if (checkSummary(summary, "en").length) {
-    summary = `Look up ${strip(title) || "source"} records and return the matching fields.`;
+    summary = `Fetch ${strip(title) || "source"} records and return the matching fields.`;
   }
   return summary;
 }
@@ -120,7 +124,7 @@ function skillSummary(description, name) {
   let sentence = strip(description).split(/(?<=[.!?])\s/)[0] || strip(description);
   sentence = sentence.replace(/[.]+$/, "");
   if (/[\u4e00-\u9fff]/.test(sentence) || sentence.length < 24) {
-    sentence = `Apply the ${strip(name)} skill steps to finish the named task`;
+    sentence = `Follow the ${strip(name)} steps to finish the named task`;
   } else if (!LEAD_VERB.test(sentence)) {
     sentence = `Follow ${strip(name)} steps to ${sentence.charAt(0).toLowerCase()}${sentence.slice(1)}`;
   } else {
@@ -128,8 +132,8 @@ function skillSummary(description, name) {
   }
   let summary = clamp(sentence, 159);
   if (!/[.!?]$/.test(summary)) summary += ".";
-  if (summary.length < 20) summary = `Apply the ${strip(name)} skill steps to finish the named task.`;
-  if (checkSummary(summary, "en").length) summary = `Apply the ${strip(name)} skill steps to finish the named task.`;
+  if (summary.length < 20) summary = `Follow the ${strip(name)} steps to finish the named task.`;
+  if (checkSummary(summary, "en").length) summary = `Follow the ${strip(name)} steps to finish the named task.`;
   return clamp(summary, 160);
 }
 
@@ -283,7 +287,7 @@ async function remoteReachable(url) {
 
 async function collectRegistry(out) {
   let cursor = "";
-  for (let page = 0; page < 120; page += 1) {
+  for (let page = 0; page < 1200; page += 1) {
     const url = new URL(REGISTRY);
     url.searchParams.set("version", "latest");
     url.searchParams.set("limit", "100");
@@ -573,116 +577,160 @@ async function collect() {
     return response;
   }
 
+  const pendingServers = [];
+  const pendingSkills = [];
+  const queuedServers = new Set();
+  const queuedSkills = new Set();
   for (const item of raw) {
     if (!item.repo) {
       skip("no_repo");
       continue;
     }
     const repoKey = `${item.repo.owner}/${item.repo.name}`.toLowerCase();
-    if (item.kind !== "skill" && item.kind !== "skill-repo") {
-      if (existing.repos.has(repoKey) || seenRepos.has(repoKey)) {
-        skip("duplicate_server");
-        continue;
-      }
-      if (item.registry_name && existing.names.has(item.registry_name.toLowerCase())) {
-        skip("duplicate_name");
-        continue;
-      }
-      if (item.package?.npm && existing.npm.has(item.package.npm.toLowerCase())) {
-        skip("duplicate_npm");
-        continue;
-      }
-      if (item.package?.pypi && existing.pypi.has(item.package.pypi.toLowerCase())) {
-        skip("duplicate_pypi");
-        continue;
-      }
+    if (item.kind === "skill" || item.kind === "skill-repo") {
+      const skillKey = `${repoKey}@@${item.skillName || "*"}`;
+      if (queuedSkills.has(skillKey)) continue;
+      queuedSkills.add(skillKey);
+      pendingSkills.push(item);
+      continue;
     }
+    if (existing.repos.has(repoKey) || queuedServers.has(repoKey)) {
+      skip("duplicate_server");
+      continue;
+    }
+    if (item.registry_name && existing.names.has(item.registry_name.toLowerCase())) {
+      skip("duplicate_name");
+      continue;
+    }
+    if (item.package?.npm && existing.npm.has(item.package.npm.toLowerCase())) {
+      skip("duplicate_npm");
+      continue;
+    }
+    if (item.package?.pypi && existing.pypi.has(item.package.pypi.toLowerCase())) {
+      skip("duplicate_pypi");
+      continue;
+    }
+    queuedServers.add(repoKey);
+    pendingServers.push(item);
+  }
+  const sourceRank = (source) => {
+    const value = String(source || "");
+    if (value === "registry") return 0;
+    if (value === "docker") return 1;
+    if (value === "npm") return 2;
+    if (value === "pypi") return 3;
+    if (value === "awesome") return 4;
+    if (value.startsWith("github:")) return 5;
+    return 6;
+  };
+  pendingServers.sort((a, b) => sourceRank(a.source) - sourceRank(b.source));
+  pendingSkills.sort((a, b) => sourceRank(a.source) - sourceRank(b.source));
+  const needServers = numberArg("--need-servers", 250);
+  const needSkills = numberArg("--need-skills", 80);
+  process.stdout.write(`pending servers ${pendingServers.length} skills ${pendingSkills.length}\n`);
 
+  async function qualifyRepo(item) {
     const info = await repoInfo(item.repo.owner, item.repo.name);
     if (!info.ok) {
       skip(info.status === 404 ? "missing_repo" : "repo_api");
-      continue;
+      return null;
     }
     const body = info.body || {};
     if (body.private || body.fork || body.archived || body.disabled) {
       skip(body.fork ? "fork" : body.archived ? "archived" : "private");
-      continue;
+      return null;
     }
     const created = Date.parse(body.created_at || "");
     const pushed = Date.parse(body.pushed_at || "");
     if (!Number.isFinite(created) || created >= CREATED_BEFORE) {
       skip("too_new");
-      continue;
+      return null;
     }
     if (!Number.isFinite(pushed) || pushed < PUSHED_AFTER) {
       skip("stale");
-      continue;
+      return null;
     }
     const license = body.license?.spdx_id || "";
     if (!license || license === "NOASSERTION") {
       skip("no_license");
-      continue;
+      return null;
     }
     if (SPAM.test(`${body.name} ${body.description || ""}`)) {
       skip("spam");
-      continue;
+      return null;
     }
     if ((body.size || 0) === 0 && !body.description) {
       skip("empty");
-      continue;
+      return null;
     }
+    return { body, license };
+  }
 
-    if (item.kind === "skill" || item.kind === "skill-repo") {
-      if (!SKILL_LICENSES.has(license)) {
-        skip("skill_license");
+  await mapPool(pendingSkills, 6, async (item) => {
+    if (skills.length >= needSkills) return;
+    const qualified = await qualifyRepo(item);
+    if (!qualified) return;
+    const { body, license } = qualified;
+    const repoKey = `${body.owner.login}/${body.name}`.toLowerCase();
+    if (!SKILL_LICENSES.has(license)) {
+      skip("skill_license");
+      return;
+    }
+    if (seenSkillRepos.has(repoKey) && item.kind === "skill-repo") return;
+    seenSkillRepos.add(repoKey);
+    const tree = await githubTree(body.owner.login, body.name, body.default_branch);
+    const skillPaths = tree.map((entry) => entry.path).filter((file) => file.endsWith("/SKILL.md") || file === "SKILL.md");
+    for (const skillPath of skillPaths) {
+      const folder = skillPath.split("/").slice(0, -1).pop() || body.name;
+      if (/template|example-skill|skeleton|benchmarks\//i.test(skillPath)) continue;
+      if (item.skillName && folder !== item.skillName && !skillPath.includes(`/${item.skillName}/`)) continue;
+      const sourceUrl = `https://github.com/${body.owner.login}/${body.name}/blob/${body.default_branch}/${skillPath}`;
+      const repoPathKey = `https://github.com/${body.owner.login}/${body.name}@@${skillPath}`.toLowerCase();
+      if (existing.skillSources.has(sourceUrl) || existing.skillRepoPaths.has(repoPathKey)) {
+        skip("duplicate_skill");
         continue;
       }
-      if (seenSkillRepos.has(repoKey) && item.kind === "skill-repo") continue;
-      seenSkillRepos.add(repoKey);
-      const tree = await githubTree(body.owner.login, body.name, body.default_branch);
-      const skillPaths = tree.map((entry) => entry.path).filter((file) => file.endsWith("/SKILL.md") || file === "SKILL.md");
-      for (const skillPath of skillPaths) {
-        const folder = skillPath.split("/").slice(0, -1).pop() || body.name;
-        if (/template|example-skill|skeleton|benchmarks\//i.test(skillPath)) continue;
-        if (item.skillName && folder !== item.skillName && !skillPath.includes(`/${item.skillName}/`)) continue;
-        const sourceUrl = `https://github.com/${body.owner.login}/${body.name}/blob/${body.default_branch}/${skillPath}`;
-        const repoPathKey = `https://github.com/${body.owner.login}/${body.name}@@${skillPath}`.toLowerCase();
-        if (existing.skillSources.has(sourceUrl) || existing.skillRepoPaths.has(repoPathKey)) {
-          skip("duplicate_skill");
-          continue;
-        }
-        const markdown = await githubFile(body.owner.login, body.name, skillPath);
-        const meta = frontmatter(markdown);
-        if (!meta.name && !meta.description) {
-          skip("no_skill_meta");
-          continue;
-        }
-        skills.push({
-          owner: body.owner.login,
-          repoName: body.name,
-          repo: `https://github.com/${body.owner.login}/${body.name}`,
-          path: skillPath,
-          source_url: sourceUrl,
-          folder,
-          name: meta.name || folder,
-          description: meta.description || body.description || "",
-          license,
-          license_url: `https://github.com/${body.owner.login}/${body.name}/blob/${body.default_branch}/LICENSE`,
-          branch: body.default_branch,
-          stars: body.stargazers_count || 0,
-          pushed: body.pushed_at,
-          markdown,
-          files: ["SKILL.md"],
-        });
-        existing.skillSources.add(sourceUrl);
-        existing.skillRepoPaths.add(repoPathKey);
+      const markdown = await githubFile(body.owner.login, body.name, skillPath);
+      const meta = frontmatter(markdown);
+      if (!meta.name && !meta.description) {
+        skip("no_skill_meta");
+        continue;
       }
-      continue;
+      skills.push({
+        owner: body.owner.login,
+        repoName: body.name,
+        repo: `https://github.com/${body.owner.login}/${body.name}`,
+        path: skillPath,
+        source_url: sourceUrl,
+        folder,
+        name: meta.name || folder,
+        description: meta.description || body.description || "",
+        license,
+        license_url: `https://github.com/${body.owner.login}/${body.name}/blob/${body.default_branch}/LICENSE`,
+        branch: body.default_branch,
+        stars: body.stargazers_count || 0,
+        pushed: body.pushed_at,
+        markdown,
+        files: ["SKILL.md"],
+      });
+      existing.skillSources.add(sourceUrl);
+      existing.skillRepoPaths.add(repoPathKey);
     }
+  });
 
+  await mapPool(pendingServers, 8, async (item) => {
+    if (servers.length >= needServers) return;
+    const qualified = await qualifyRepo(item);
+    if (!qualified) return;
+    const { body, license } = qualified;
+    const repoKey = `${body.owner.login}/${body.name}`.toLowerCase();
+    if (existing.repos.has(repoKey) || seenRepos.has(repoKey)) {
+      skip("duplicate_server");
+      return;
+    }
     if (!PERMISSIVE_SERVER.has(license)) {
       skip("server_license");
-      continue;
+      return;
     }
     let readme = readmeCache.get(repoKey);
     if (readme === undefined) {
@@ -691,7 +739,7 @@ async function collect() {
     }
     if (!readme || readme.length < 40) {
       skip("no_readme");
-      continue;
+      return;
     }
     let chosen = item.installHint;
     if (chosen?.install?.npm && !(await packageExists("npm", chosen.install.npm))) chosen = null;
@@ -703,13 +751,14 @@ async function collect() {
     if (chosen?.install?.url && !(await remoteReachable(chosen.install.url))) chosen = null;
     if (!chosen) {
       skip("no_install");
-      continue;
+      return;
     }
     const description = strip(item.description || body.description || "");
     if (description.length < 20 && strip(readme).length < 40) {
       skip("short");
-      continue;
+      return;
     }
+    if (seenRepos.has(repoKey)) return;
     seenRepos.add(repoKey);
     servers.push({
       owner: body.owner.login,
@@ -728,9 +777,29 @@ async function collect() {
       source: item.source,
       readmeExcerpt: strip(readme).slice(0, 280),
     });
-    process.stdout.write(`server ${servers.length} ${repoKey} stars ${body.stargazers_count || 0}\n`);
-  }
+    if (servers.length % 25 === 0) process.stdout.write(`server ${servers.length} ${repoKey} stars ${body.stargazers_count || 0}\n`);
+  });
 
+  const uniqueServers = [];
+  const uniqueRepos = new Set();
+  for (const item of servers) {
+    const key = item.repo.toLowerCase();
+    if (uniqueRepos.has(key)) continue;
+    uniqueRepos.add(key);
+    uniqueServers.push(item);
+  }
+  servers.length = 0;
+  servers.push(...uniqueServers);
+  const uniqueSkills = [];
+  const uniqueSkillKeys = new Set();
+  for (const item of skills) {
+    const key = `${item.repo}@@${item.path}`.toLowerCase();
+    if (uniqueSkillKeys.has(key)) continue;
+    uniqueSkillKeys.add(key);
+    uniqueSkills.push(item);
+  }
+  skills.length = 0;
+  skills.push(...uniqueSkills);
   servers.sort((a, b) => b.stars - a.stars || a.repo.localeCompare(b.repo));
   skills.sort((a, b) => b.stars - a.stars || a.source_url.localeCompare(b.source_url));
   const payload = { servers, skills, skips, raw: raw.length };
@@ -771,6 +840,7 @@ function writeListings() {
       pathKey = `${owner}/${slug}`;
     }
     if (!slug || existing.paths.has(pathKey)) continue;
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) continue;
     const title = clamp(strip(item.title || item.repoName), 60) || item.repoName.slice(0, 60);
     if (new RegExp("market" + "place|\u5e02\u573a", "i").test(`${title} ${item.description} ${item.repo}`)) continue;
     const summary = summaryFrom(item.description || item.readmeExcerpt, title);
@@ -782,7 +852,7 @@ function writeListings() {
       primary: `${title} ${item.description}`,
       overrides,
     });
-    const indexable = indexableServers.length < indexableBudget && item.stars >= 20 && item.install;
+    const indexable = indexableBudget > 0 && indexableServers.length < indexableBudget && item.stars >= 20 && item.install;
     const entry = {
       name: title,
       repo: item.repo,
@@ -820,7 +890,7 @@ function writeListings() {
     if (new RegExp("market" + "place|\u5e02\u573a|deprecated|migrate-to-shoehorn|lark-note|video-explainer", "i").test(`${name} ${item.folder} ${item.description} ${item.repo}`)) continue;
     const summary = skillSummary(item.description, name);
     if (new RegExp("market" + "place|\u5e02\u573a|\\b(first|only|best|guaranteed)\\b|#1|number one", "i").test(`${name} ${summary}`)) continue;
-    const indexable = indexableSkills.length < remainingIndexable && item.stars >= 20;
+    const indexable = remainingIndexable > 0 && indexableSkills.length < remainingIndexable && item.stars >= 20;
     const folderPath = item.path.split("/").slice(0, -1).join("/");
     const entry = {
       slug,

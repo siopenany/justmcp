@@ -1,0 +1,26 @@
+{
+  "name": "longbook",
+  "repo": "https://github.com/MXmaster2s/longbook-code",
+  "summary_en": "Read a longbook of bills, subscriptions, and expenses and suggest changes.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@longbook/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@longbook/mcp"
+    ]
+  },
+  "license": "GPL-3.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.longbook/mcp",
+  "subfolder": "packages/mcp",
+  "thin": true
+}

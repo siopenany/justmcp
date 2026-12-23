@@ -1,0 +1,20 @@
+{
+  "name": "ConBridge",
+  "repo": "https://github.com/arven-soft/conbridge-mcp",
+  "summary_en": "Find known vulnerabilities on systems you own and apply fixes after approval.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.conbridge.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.conbridge/conbridge",
+  "thin": true
+}

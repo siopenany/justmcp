@@ -1,0 +1,20 @@
+{
+  "name": "Verificate MCP",
+  "repo": "https://github.com/VerificateAI/verificate-mcp-quickstart",
+  "summary_en": "Gate AI-written code with deterministic vetoes plus a review pass.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.verificate.ai/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.verificate/mcp",
+  "thin": true
+}

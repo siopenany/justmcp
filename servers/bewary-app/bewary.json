@@ -1,0 +1,20 @@
+{
+  "name": "Bewary: scam, phishing and fraud detection",
+  "repo": "https://github.com/bewary-app/bewary",
+  "summary_en": "Check URLs, domains, phones, emails, wallets, and IBANs for scam signals.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.bewary.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.bewary/bewary",
+  "thin": true
+}

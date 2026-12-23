@@ -1,0 +1,20 @@
+{
+  "name": "Promvia AI",
+  "repo": "https://github.com/atlaven/promvia-mcp",
+  "summary_en": "Check where ChatGPT, Perplexity, Gemini, and Google AI cite a site.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://promvia.app/api/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.promvia/promvia",
+  "thin": true
+}

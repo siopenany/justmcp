@@ -1,0 +1,20 @@
+{
+  "name": "Portofoliu",
+  "repo": "https://github.com/kronstadtsoft/portofoliu",
+  "summary_en": "Track net worth, holdings, debts, research notes, and price alerts in Portofoliu.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.portofoliu.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.portofoliu/portofoliu",
+  "thin": true
+}

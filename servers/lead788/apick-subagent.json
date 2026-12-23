@@ -1,0 +1,25 @@
+{
+  "name": "APICK Subagent",
+  "repo": "https://github.com/lead788/apick-subagent",
+  "summary_en": "Search a document inventory, extract passages, summarize, and compare with source quotes.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "apick-subagent",
+    "command": "npx",
+    "args": [
+      "-y",
+      "apick-subagent"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.apick/subagent",
+  "thin": true
+}
