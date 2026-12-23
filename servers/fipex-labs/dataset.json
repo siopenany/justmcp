@@ -1,0 +1,21 @@
+{
+  "name": "fipeX MCP",
+  "repo": "https://github.com/fipex-labs/dataset",
+  "summary_en": "Query Brazilian FIPE vehicle prices, history, and comparisons.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.fipex.com.br/mcp"
+  },
+  "license": "CC0-1.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "br.com.fipex/mcp",
+  "thin": true
+}

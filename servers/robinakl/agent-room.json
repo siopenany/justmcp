@@ -1,0 +1,20 @@
+{
+  "name": "Agent Room",
+  "repo": "https://github.com/robinAKL/agent-room",
+  "summary_en": "Open a shared room where Claude Code, Codex, Cursor, and other agents split work.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.agent-room.com/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.agent-room/agent-room",
+  "thin": true
+}

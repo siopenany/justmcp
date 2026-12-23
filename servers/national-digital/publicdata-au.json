@@ -1,0 +1,20 @@
+{
+  "name": "publicdata.au",
+  "repo": "https://github.com/National-Digital/publicdata.au",
+  "summary_en": "Search, filter, count and sum Australian government open data, with every version kept.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://publicdata.au/mcp"
+  },
+  "license": "AGPL-3.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "au.publicdata/mcp",
+  "thin": true
+}

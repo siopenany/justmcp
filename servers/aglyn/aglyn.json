@@ -1,0 +1,20 @@
+{
+  "name": "Aglyn",
+  "repo": "https://github.com/aglyn/aglyn",
+  "summary_en": "Manage work in your Aglyn workspace: sites, content, contacts and CRM, orders, forms, bookings and media.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.aglyn.com/api/mcp"
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.aglyn.app/mcp",
+  "thin": true
+}

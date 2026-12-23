@@ -1,0 +1,19 @@
+{
+  "name": "SolidInvoice",
+  "repo": "https://github.com/SolidInvoice/SolidInvoice",
+  "summary_en": "Create and send invoices and quotes, manage clients, and track payments.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://solidinvoice.app/_mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.solidinvoice/mcp"
+}

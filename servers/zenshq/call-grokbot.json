@@ -1,0 +1,25 @@
+{
+  "name": "Call Grok Bot",
+  "repo": "https://github.com/ZensHQ/call-grokbot",
+  "summary_en": "Consult existing Grok Bots from Codex and Claude Code using official Cursor browser login.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "call-grokbot",
+    "command": "npx",
+    "args": [
+      "-y",
+      "call-grokbot"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.zens/call-grokbot",
+  "thin": true
+}

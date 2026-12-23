@@ -1,0 +1,19 @@
+{
+  "name": "Vexa",
+  "repo": "https://github.com/Vexa-ai/vexa",
+  "summary_en": "Record Google Meet, Teams, and Zoom meetings and return speaker-labeled transcripts.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.cloud.vexa.ai/mcp"
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.vexa/vexa"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Flowershow",
+  "repo": "https://github.com/flowershow/flowershow",
+  "summary_en": "Publish Markdown and HTML from a session as a live website.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://flowershow.app/api/mcp"
+  },
+  "license": "AGPL-3.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.flowershow/flowershow"
+}

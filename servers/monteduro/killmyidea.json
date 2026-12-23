@@ -1,0 +1,20 @@
+{
+  "name": "Kill My Idea",
+  "repo": "https://github.com/monteduro/killmyidea",
+  "summary_en": "Score a startup or side-project idea and return a kill, fix, or ship verdict.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://killmyidea.biz/api/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "biz.killmyidea/killmyidea",
+  "thin": true
+}

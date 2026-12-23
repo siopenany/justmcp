@@ -1,0 +1,24 @@
+{
+  "name": "HKEx Filings",
+  "repo": "https://github.com/simonmak-ascent/hkex-filing-scraper",
+  "summary_en": "Fetch live HKEx regulatory filings for a Hong Kong listed company.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "hkex-filing-scraper",
+    "command": "uvx",
+    "args": [
+      "hkex-filing-scraper"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.ascent-partners/hkex-filings",
+  "thin": true
+}

@@ -1,0 +1,23 @@
+{
+  "name": "gemini-pro-mcp",
+  "repo": "https://github.com/Muzaqil555/gemini-pro-mcp",
+  "summary_en": "Use a Google AI Pro subscription from Claude, Codex, Antigravity, or Gemini CLI.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "gemini-pro-mcp",
+    "command": "uvx",
+    "args": [
+      "gemini-pro-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "thin": true
+}

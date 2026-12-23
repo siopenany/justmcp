@@ -1,0 +1,25 @@
+{
+  "name": "Australian Tax MCP",
+  "repo": "https://github.com/william-laverty/ato-mcp",
+  "summary_en": "Search cited Australian tax answers from 34,500+ ATO documents, legislation and public rulings.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "ato-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "ato-mcp"
+    ]
+  },
+  "license": "AGPL-3.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "au.com.ato-mcp/ato-mcp",
+  "thin": true
+}

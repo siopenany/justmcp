@@ -1,0 +1,19 @@
+{
+  "name": "web2mcp",
+  "repo": "https://github.com/charleswei118/web2mcp",
+  "summary_en": "Turn a website or REST API into MCP tools on Cloudflare Workers.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://web2mcp.cwei59969.workers.dev/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

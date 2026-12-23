@@ -1,0 +1,20 @@
+{
+  "name": "FrelyMCP",
+  "repo": "https://github.com/FrelyHQ/frely-cli",
+  "summary_en": "Reach your own computers, cloud tools, and agents from an MCP client after Frely login.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.frely.cloud/mcp"
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cloud.frely/frelymcp",
+  "thin": true
+}

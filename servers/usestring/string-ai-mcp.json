@@ -1,0 +1,26 @@
+{
+  "name": "String Web Access",
+  "repo": "https://github.com/usestring/string-ai-mcp",
+  "summary_en": "Search the web, fetch any URL and map a site as clean, LLM-ready Markdown.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@usestring/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@usestring/mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.usestring/web-access",
+  "thin": true
+}

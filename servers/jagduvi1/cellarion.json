@@ -1,0 +1,20 @@
+{
+  "name": "Cellarion Wine Registry",
+  "repo": "https://github.com/jagduvi1/Cellarion",
+  "summary_en": "Search a public wine registry for wines, grapes, regions, and appellations.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://cellarion.app/api/mcp/public"
+  },
+  "license": "AGPL-3.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.cellarion/wine-registry",
+  "thin": true
+}

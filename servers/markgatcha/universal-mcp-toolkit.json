@@ -1,0 +1,24 @@
+{
+  "name": "universal-mcp-toolkit",
+  "repo": "https://github.com/Markgatcha/universal-mcp-toolkit",
+  "summary_en": "Run a conformance-tested set of MCP servers from one client config.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "universal-mcp-toolkit",
+    "command": "npx",
+    "args": [
+      "-y",
+      "universal-mcp-toolkit"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "thin": true
+}

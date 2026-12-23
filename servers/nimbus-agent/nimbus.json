@@ -1,0 +1,24 @@
+{
+  "name": "Nimbus",
+  "repo": "https://github.com/nimbus-agent/Nimbus",
+  "summary_en": "Look up on-call incidents, services, and handoff notes for DevOps teams.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@nimbus-dev/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@nimbus-dev/mcp"
+    ]
+  },
+  "license": "AGPL-3.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "thin": true
+}

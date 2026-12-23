@@ -1,0 +1,21 @@
+{
+  "name": "GPU Cloud Prices",
+  "repo": "https://github.com/United-Compute/gpu-price-tracker",
+  "summary_en": "Query live rental prices and real availability for 70+ GPUs (H100, B200, RTX 5090) across 50+ clouds.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://unitedcompute.ai/mcp"
+  },
+  "license": "CC-BY-4.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.unitedcompute/gpu-prices",
+  "thin": true
+}

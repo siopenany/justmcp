@@ -1,0 +1,21 @@
+{
+  "name": "WaveHouse Cloud",
+  "repo": "https://github.com/Wave-RF/WaveHouse",
+  "summary_en": "Create orgs, projects and API keys; load and query data in managed WaveHouse + ClickHouse.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.wavehouse.cloud"
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cloud.wavehouse/mcp",
+  "thin": true
+}

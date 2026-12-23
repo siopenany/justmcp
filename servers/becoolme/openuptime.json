@@ -1,0 +1,20 @@
+{
+  "name": "openuptime",
+  "repo": "https://github.com/becoolme/openuptime",
+  "summary_en": "Manage uptime monitors, incidents and status pages from any MCP client.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://openuptime.app/api/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.openuptime/mcp",
+  "thin": true
+}

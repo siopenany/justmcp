@@ -1,0 +1,26 @@
+{
+  "name": "WilmAI",
+  "repo": "https://github.com/aikarjal/wilmai",
+  "summary_en": "Read Wilma school schedules, homework, exams, and messages for parents and students.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@wilm-ai/wilma-cli",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@wilm-ai/wilma-cli"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.wilm/wilma",
+  "subfolder": "packages/wilma-cli",
+  "thin": true
+}

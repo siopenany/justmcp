@@ -1,0 +1,20 @@
+{
+  "name": "Zooza MCP Server",
+  "repo": "https://github.com/zooza-dev/zooza-mcp-server",
+  "summary_en": "Manage Zooza class schedules, attendance, and bookings for activity businesses.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.zooza.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.zooza/mcp-server",
+  "thin": true
+}

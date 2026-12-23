@@ -1,0 +1,24 @@
+{
+  "name": "orcarouter-mcp-server",
+  "repo": "https://github.com/Continuum-AI-Corp/orcarouter-mcp-server",
+  "summary_en": "Route LLM calls through OrcaRouter with auto-routing and fallback chains.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@orcarouter/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@orcarouter/mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "thin": true
+}

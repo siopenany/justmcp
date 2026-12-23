@@ -1,0 +1,25 @@
+{
+  "name": "altmetric-mcp",
+  "repo": "https://github.com/altmetric/altmetric-mcp",
+  "summary_en": "Track research attention for a paper across news, policy, and social media.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "altmetric-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "altmetric-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.altmetric.mcp/altmetric-mcp",
+  "thin": true
+}

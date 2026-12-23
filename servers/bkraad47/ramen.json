@@ -1,0 +1,19 @@
+{
+  "name": "ramen",
+  "repo": "https://github.com/bkraad47/ramen",
+  "summary_en": "Manage a governed MCP gateway on GKE, EKS, or AKS with SSO roles, evals, and scans.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://glama.ai/mcp"
+  },
+  "license": "BSD-3-Clause",
+  "status": "active",
+  "added": "2026-12-23",
+  "thin": true
+}

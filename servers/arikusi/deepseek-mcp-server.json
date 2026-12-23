@@ -1,0 +1,24 @@
+{
+  "name": "deepseek-mcp-server",
+  "repo": "https://github.com/arikusi/deepseek-mcp-server",
+  "summary_en": "Call DeepSeek chat, thinking, function calling, JSON output, and fill-in-the-middle.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@arikusi/deepseek-mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@arikusi/deepseek-mcp-server"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "thin": true
+}

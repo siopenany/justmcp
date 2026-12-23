@@ -1,0 +1,19 @@
+{
+  "name": "Knowtis",
+  "repo": "https://github.com/jovandyaz/knowtis-app",
+  "summary_en": "Create, search, and manage collaborative Knowtis notes from an assistant.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.knowtis.app/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

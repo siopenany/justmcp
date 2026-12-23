@@ -1,0 +1,24 @@
+{
+  "name": "mcp-hub",
+  "repo": "https://github.com/ni-c/mcp-hub",
+  "summary_en": "Serve several stdio MCP servers from one container with path routing and hub tools.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@ni-c/mcp-hub",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@ni-c/mcp-hub"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

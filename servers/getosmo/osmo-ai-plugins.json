@@ -1,0 +1,20 @@
+{
+  "name": "AI Phone Calls & AI Receptionist (OsmO)",
+  "repo": "https://github.com/getosmo/osmo-ai-plugins",
+  "summary_en": "Call a listed business without an account, or sign in to call any number.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.getosmo.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.getosmo/phone-calls",
+  "thin": true
+}

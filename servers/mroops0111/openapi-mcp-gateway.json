@@ -1,0 +1,23 @@
+{
+  "name": "openapi-mcp-gateway",
+  "repo": "https://github.com/mroops0111/openapi-mcp-gateway",
+  "summary_en": "Mount any OpenAPI spec as an MCP server from one YAML file.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "openapi-mcp-gateway",
+    "command": "uvx",
+    "args": [
+      "openapi-mcp-gateway"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "thin": true
+}

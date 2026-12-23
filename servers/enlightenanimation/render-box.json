@@ -1,0 +1,23 @@
+{
+  "name": "render-box",
+  "repo": "https://github.com/enlightenanimation/render-box",
+  "summary_en": "Render films, images, 3D scenes, audio, and docs from an agent session.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "render-box-engine",
+    "command": "uvx",
+    "args": [
+      "render-box-engine"
+    ]
+  },
+  "license": "Apache-2.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "fojin \u2014 Buddhist Canon Tools",
+  "repo": "https://github.com/xr843/fojin",
+  "summary_en": "Verify Buddhist-scripture quotes verbatim, cite to the CBETA line, search the Buddhist canons.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.fojin.ai/mcp"
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.fojin/fojin-mcp",
+  "thin": true
+}

@@ -1,0 +1,24 @@
+{
+  "name": "atlas-mind",
+  "repo": "https://github.com/Anakior/atlas-mind",
+  "summary_en": "Read, write, and rewind a self-hosted git-native knowledge base.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "atlas-mind",
+    "command": "uvx",
+    "args": [
+      "atlas-mind"
+    ]
+  },
+  "license": "AGPL-3.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.anakior/atlas-mind",
+  "thin": true
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Agent402",
+  "repo": "https://github.com/MikeyPetrillo/Agent402",
+  "summary_en": "Find, pay for, and verify paid agent calls, then keep the signed receipts.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "agent402-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "agent402-mcp"
+    ]
+  },
+  "license": "AGPL-3.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "thin": true
+}

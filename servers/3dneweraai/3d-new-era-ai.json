@@ -1,0 +1,20 @@
+{
+  "name": "3D New Era AI",
+  "repo": "https://github.com/3dneweraai/3d-new-era-ai",
+  "summary_en": "Design homes with floor plans, furniture, joinery, lighting, and photos.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.3dneweraai.com/mcp"
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.3dneweraai/newera",
+  "thin": true
+}

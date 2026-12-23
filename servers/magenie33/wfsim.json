@@ -1,0 +1,20 @@
+{
+  "name": "WFSim",
+  "repo": "https://github.com/magenie33/wfsim",
+  "summary_en": "Build, simulate, and optimize a Warframe loadout against in-game runs.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.wfsim.app/mcp"
+  },
+  "license": "AGPL-3.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.wfsim/warframe",
+  "thin": true
+}
