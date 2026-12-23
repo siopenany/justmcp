@@ -1,6 +1,5 @@
 ---
-import EnglishSkills from "../components/EnglishSkills.astro";
-import QueryLinks from "../components/QueryLinks.astro";
+import ExploreMore from "../components/ExploreMore.astro";
 import Base from "../layouts/Base.astro";
 import CategoryMark from "../components/CategoryMark.astro";
 import McpCard from "../components/McpCard.astro";
@@ -179,10 +178,6 @@ const jsonLd = compactJsonLd([
     </section>
   )}
 
-  <EnglishSkills locale={locale} />
-
-  <QueryLinks locale={locale} />
-
   <section class="directory" id="directory" aria-label={zh ? "目录" : "Directory"}>
     <h2 class="visually-hidden" id="server-heading">{zh ? "MCP 服务器" : "MCP servers"}</h2>
     {!isAllPage && (
@@ -292,6 +287,8 @@ const jsonLd = compactJsonLd([
     </p>
     <a class="button" href={withLocale(locale, "/submit/")}>{zh ? "如何提交" : "How to submit"}</a>
   </section>
+
+  <ExploreMore locale={locale} skills queries />
 
   <script>
     import { cardFacts, ownerByline } from "../lib/card.ts";

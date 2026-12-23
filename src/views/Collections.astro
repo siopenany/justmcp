@@ -1,5 +1,5 @@
 ---
-import EnglishSkills from "../components/EnglishSkills.astro";
+import ExploreMore from "../components/ExploreMore.astro";
 import Base from "../layouts/Base.astro";
 import CollectionMark from "../components/CollectionMark.astro";
 import { siteCollections } from "../content/collections.ts";
@@ -57,7 +57,6 @@ const jsonLd = compactJsonLd([
 >
   <h1>{zh ? "按任务" : "By Task"}</h1>
   <p class="lede">{description}</p>
-  <EnglishSkills locale={locale} />
   <div class="grid dir-cards">
     {siteCollections().map((collection) => (
       <a class="collection-index-card" href={collectionPath(locale, collection.slug)}>
@@ -70,4 +69,5 @@ const jsonLd = compactJsonLd([
       </a>
     ))}
   </div>
+  <ExploreMore locale={locale} skills />
 </Base>
