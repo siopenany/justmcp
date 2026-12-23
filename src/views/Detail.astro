@@ -7,6 +7,7 @@ import Logo from "../components/Logo.astro";
 import Views from "../components/Views.astro";
 import { allListings, categoryBySlug, displayName, relatedListings, type Listing } from "../lib/load.ts";
 import { primaryInstallCommand } from "../lib/install.ts";
+import { detailAlternatives, detailFaqs, detailTools, detailUseCases, whatItDoes } from "../lib/detail-copy.ts";
 import { alternativesFor, comparesFor } from "../content/matchups.ts";
 import HubLinks from "../components/HubLinks.astro";
 import { hubsForServer } from "../lib/hubs.ts";
@@ -39,7 +40,11 @@ const description = zh && server.description_zh ? server.description_zh : server
 const prompts = (zh && server.example_prompts_zh?.length ? server.example_prompts_zh : server.example_prompts ?? []).filter(Boolean);
 const limits = (zh && server.limits_zh?.length ? server.limits_zh : server.limits_en ?? []).filter(Boolean);
 const tasks = (server.tasks ?? []).filter(Boolean);
-const tools = (server.tools ?? []).filter((tool) => tool?.name);
+const tools = detailTools(server);
+const useCases = detailUseCases(server, locale);
+const alternatives = detailAlternatives(server, allListings(), 5);
+const shortFaqs = detailFaqs(server, locale);
+const does = whatItDoes(server, locale);
 const category = categoryBySlug(server.categories[0]);
 const categoryName = category ? (zh ? category.name_zh : category.name_en) : server.categories[0];
 const crumbs = [
@@ -294,7 +299,7 @@ const jsonLd = compactJsonLd([
     license: server.license,
     dateModified: (server.last_updated || server.registry_updated || server.added || "").slice(0, 10) || undefined,
   }),
-  faqJsonLd([...ownFaqs, ...listingFaqs, ...extraFaqs]),
+  faqJsonLd([...shortFaqs, ...ownFaqs, ...listingFaqs, ...extraFaqs]),
   howToJsonLd({
     name: zh ? `安装 ${name}` : `Install ${name}`,
     description: answer,
@@ -407,8 +412,88 @@ const tavilyRelated = tavilyPage
       Source: <a href={fetchSource}>{fetchSource.replace(/^https:\/\//, "")}</a>
     </p>
   ) : (
-    <p class="lede">{answer}</p>
+    <p class="lede">{does || answer}</p>
   )}
+  {answer && answer !== does && !fetchPage && <p>{answer}</p>}
+
+  <h2 id="install">{zh ? "安装配置" : "Install configs"}</h2>
+  <p class="install-label">{zh ? "启动命令或远程地址" : "Start command or remote URL"}</p>
+  <div class="install-line">
+    <code id={commandId}>{command}</code>
+    <CopyButton target={commandId} zh={zh} />
+  </div>
+  <p class="muted install-note">
+    {remote
+      ? zh
+        ? "这是远程地址。下面是 Claude Desktop、Cursor、Codex 和 VS Code 的配置。"
+        : "This is the remote URL. Configs for Claude Desktop, Cursor, Codex, and VS Code are below."
+      : zh
+        ? "这是启动命令。下面是 Claude Desktop、Cursor、Codex 和 VS Code 的配置。"
+        : "This is the start command. Configs for Claude Desktop, Cursor, Codex, and VS Code are below."}
+  </p>
+  <InstallTabs server={server} locale={locale} />
+  <EnvVars env={server.install.env ?? []} locale={locale} />
+
+  {tools.length > 0 && (
+    <section>
+      <h2>{zh ? "工具" : "Tools"}</h2>
+      <div class="tool-grid">
+        {tools.map((tool) => (
+          <article class="tool-card">
+            <h3><code>{tool.name}</code></h3>
+            <p>{zh && tool.description_zh ? tool.description_zh : tool.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {useCases.length > 0 && (
+    <section>
+      <h2>{zh ? "使用场景" : "Use cases"}</h2>
+      <ul class="list">
+        {useCases.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+  )}
+
+  {alternatives.length > 0 && (
+    <section>
+      <h2>{zh ? "同类服务器" : "Alternatives"}</h2>
+      <ul class="list">
+        {alternatives.map((item) => (
+          <li>
+            <a href={serverPath(locale, item)}>{displayName(item, locale)}</a>
+            {" — "}
+            {zh && item.summary_zh ? item.summary_zh : item.summary_en}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section>
+    <h2>{zh ? "常见问题" : "FAQ"}</h2>
+    {shortFaqs.map((item) => (
+      <div>
+        <h3>{item.q}</h3>
+        <p>{item.a}</p>
+      </div>
+    ))}
+    {ownFaqs.map((item) => (
+      <div>
+        <h3>{item.q}</h3>
+        <p>{item.a}</p>
+      </div>
+    ))}
+    {extraFaqs.map((item) => (
+      <div>
+        <h3>{item.q}</h3>
+        <p>{item.a}</p>
+      </div>
+    ))}
+  </section>
+
   {fetchPage && (
     <section>
       <h2>{zh ? "README 里的安装" : "Install from the README"}</h2>
@@ -654,24 +739,6 @@ const tavilyRelated = tavilyPage
     <li><a href={withLocale(locale, `/tools/mcp-config-generator/?server=${server.owner}/${server.slug}`)}>{zh ? "MCP 配置生成器" : "MCP config generator"}</a></li>
   </ul>
 
-  <p class="install-label" id="install">{zh ? "安装" : "Install"}</p>
-  <div class="install-line">
-    <code id={commandId}>{command}</code>
-    <CopyButton target={commandId} zh={zh} />
-  </div>
-  <p class="muted install-note">
-    {remote
-      ? zh
-        ? "这是远程地址。各客户端的配置在下面。"
-        : "This is the remote URL. Client configs are below."
-      : zh
-        ? "这是启动命令。各客户端的配置在下面。"
-        : "This is the start command. Client configs are below."}
-  </p>
-
-  <InstallTabs server={server} locale={locale} />
-  <EnvVars env={server.install.env ?? []} locale={locale} />
-
     <article class="server-doc">
       {overview && (
         <section>
@@ -696,20 +763,6 @@ const tavilyRelated = tavilyPage
         </section>
       )}
 
-      {tools.length > 0 && (
-        <section>
-          <h2>{zh ? "工具" : "Tools"}</h2>
-          <div class="tool-grid">
-            {tools.map((tool) => (
-              <article class="tool-card">
-                <h3><code>{tool.name}</code></h3>
-                <p>{zh && tool.description_zh ? tool.description_zh : tool.description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
-
       {limits.length > 0 && (
         <section>
           <h2>{zh ? "限制" : "Limits"}</h2>
@@ -719,23 +772,6 @@ const tavilyRelated = tavilyPage
         </section>
       )}
 
-      {((server.faq && server.faq.length > 0) || extraFaqs.length > 0) && (
-        <section>
-          <h2>{zh ? "常见问题" : "Questions"}</h2>
-          {(server.faq || []).filter((item) => item?.q && item?.a).map((item) => (
-            <div>
-              <h3>{zh && item.q_zh ? item.q_zh : item.q}</h3>
-              <p>{zh && item.a_zh ? item.a_zh : item.a}</p>
-            </div>
-          ))}
-          {extraFaqs.map((item) => (
-            <div>
-              <h3>{item.q}</h3>
-              <p>{item.a}</p>
-            </div>
-          ))}
-        </section>
-      )}
       {relatedSkills.length > 0 && (
         <section>
           <h2>{zh ? "相关技能" : "Related skills"}</h2>

@@ -12,14 +12,15 @@ interface Props {
 const { server, locale } = Astro.props;
 const zh = locale === "zh";
 const snippets = installSnippets(server, locale);
-const ids = ["claude", "cursor", "claude-code", "codex"] as const;
+const ids = ["claude", "cursor", "codex", "vscode", "claude-code"] as const;
 ---
 
 <div class="tabs">
   <input class="tab-input" type="radio" name="install" id="tab-claude" checked />
   <input class="tab-input" type="radio" name="install" id="tab-cursor" />
-  <input class="tab-input" type="radio" name="install" id="tab-claude-code" />
   <input class="tab-input" type="radio" name="install" id="tab-codex" />
+  <input class="tab-input" type="radio" name="install" id="tab-vscode" />
+  <input class="tab-input" type="radio" name="install" id="tab-claude-code" />
   <div class="tab-bar">
     {snippets.map((snippet, index) => <label for={`tab-${ids[index]}`}>{snippet.label}</label>)}
   </div>
@@ -30,6 +31,9 @@ const ids = ["claude", "cursor", "claude-code", "codex"] as const;
         <CodeBlock id={`cfg-${server.slug}-${ids[index]}`} code={snippet.code} zh={zh} />
         {ids[index] === "codex" && (
           <p><a href={guidePath(locale, "codex")}>{zh ? "Codex 接入指南 →" : "Codex setup guide →"}</a></p>
+        )}
+        {ids[index] === "vscode" && (
+          <p><a href={guidePath(locale, "vscode")}>{zh ? "VS Code 接入指南 →" : "VS Code setup guide →"}</a></p>
         )}
       </div>
     ))}

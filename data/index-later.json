@@ -31,7 +31,7 @@
       "repo": "https://github.com/Jackalope-Dev/allmcps-server",
       "stars": 5,
       "install": "npm",
-      "summary_en": "Look up official MCP server for AllMCPs.com \u2014 submit MCP servers to the directory directly from your AI agent."
+      "summary_en": "Look up official MCP server for AllMCPs.com — submit MCP servers to the directory directly from your AI agent."
     },
     {
       "rank": 5,
@@ -319,7 +319,7 @@
       "repo": "https://github.com/GTCC777/mcp-pulsenetwork",
       "stars": 3,
       "install": "npm",
-      "summary_en": "Look up mCP server for PulseNetwork \u2014 discover & pay (x402, USDC on Base + Solana) for 73 real-time intelligence APIs (851 endpoints)."
+      "summary_en": "Look up mCP server for PulseNetwork — discover & pay (x402, USDC on Base + Solana) for 73 real-time intelligence APIs (851 endpoints)."
     },
     {
       "rank": 41,
@@ -383,7 +383,7 @@
       "repo": "https://github.com/Trusty-Squire/trusty-squire",
       "stars": 3,
       "install": "npm",
-      "summary_en": "Look up provision, ship, and pay from your coding agent \u2014 keys and cards never leave the vault."
+      "summary_en": "Look up provision, ship, and pay from your coding agent — keys and cards never leave the vault."
     },
     {
       "rank": 49,
@@ -399,7 +399,7 @@
       "repo": "https://github.com/vidofy/mcp",
       "stars": 3,
       "install": "npm",
-      "summary_en": "Generate video, images, audio and speech with Vidofy \u2014 Veo 3.1, Kling 3.0, Flux 2 and 570+ models."
+      "summary_en": "Generate video, images, audio and speech with Vidofy — Veo 3.1, Kling 3.0, Flux 2 and 570+ models."
     },
     {
       "rank": 51,
@@ -407,7 +407,7 @@
       "repo": "https://github.com/8randonpickart5/alderpost-mcp",
       "stars": 2,
       "install": "npm",
-      "summary_en": "Query Alderpost Intelligence API \u2014 8 bundled intelligence endpoints powered by premium data sources."
+      "summary_en": "Query Alderpost Intelligence API — 8 bundled intelligence endpoints powered by premium data sources."
     },
     {
       "rank": 52,
@@ -480,6 +480,78 @@
       "stars": 2,
       "install": "url",
       "summary_en": "Query real-estate video studio: floor plans and listing photos to 3D models, staging and narrated tours."
+    },
+    {
+      "id": "dos/law",
+      "repo": "https://github.com/DOS/Luat",
+      "install": "url",
+      "summary_en": "Search Vietnamese statutes and check whether a cited article is in force.",
+      "score": 107,
+      "rank": 61
+    },
+    {
+      "id": "kuhakucai/douyin-mcp",
+      "repo": "https://github.com/Kuhakucai/douyin-mcp",
+      "install": "command",
+      "summary_en": "Read one logged-in Douyin creator account's visible metrics into a local database.",
+      "score": 107,
+      "rank": 62
+    },
+    {
+      "id": "xpzouying/xiaohongshu-mcp",
+      "repo": "https://github.com/xpzouying/xiaohongshu-mcp",
+      "install": "docker",
+      "summary_en": "Publish Xiaohongshu image or video notes, comments, and likes after a local login, and search feeds.",
+      "score": 107,
+      "rank": 63
+    },
+    {
+      "id": "algovate/xhs-mcp",
+      "repo": "https://github.com/Algovate/xhs-mcp",
+      "install": "npm",
+      "summary_en": "Search, read, comment on, and publish Xiaohongshu notes with a local QR login.",
+      "score": 101,
+      "rank": 64
+    },
+    {
+      "id": "evil0ctal/douyin-tiktok-download-api",
+      "repo": "https://github.com/Evil0ctal/Douyin_TikTok_Download_API",
+      "install": "command",
+      "summary_en": "Read Douyin and TikTok posts, authors, and comments on a self-hosted API, and store media locally.",
+      "score": 101,
+      "rank": 65
+    },
+    {
+      "id": "achiya-automation/safari-mcp",
+      "repo": "https://github.com/achiya-automation/safari-mcp",
+      "install": "npm",
+      "summary_en": "Control the logged-in Safari browser on macOS, without launching a separate Chrome instance.",
+      "score": 86,
+      "rank": 66
+    },
+    {
+      "id": "aiven-open/mcp",
+      "repo": "https://github.com/Aiven-Open/mcp-aiven",
+      "install": "npm",
+      "summary_en": "Query Aiven services from the Aiven MCP server.",
+      "score": 86,
+      "rank": 67
+    },
+    {
+      "id": "ai-kaiva/postgres",
+      "repo": "https://github.com/ai-kaiva/postgres-mcp",
+      "install": "npm",
+      "summary_en": "Read-only PostgreSQL MCP server. Drop-in replacement for the archived server-postgres.",
+      "score": 85,
+      "rank": 68
+    },
+    {
+      "id": "antvis/mcp-server-chart",
+      "repo": "https://github.com/antvis/mcp-server-chart",
+      "install": "npm",
+      "summary_en": "Generate AntV charts from an MCP client.",
+      "score": 85,
+      "rank": 69
     }
   ]
 }
