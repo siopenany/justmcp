@@ -1,0 +1,20 @@
+{
+  "name": "NeedToFind",
+  "repo": "https://github.com/gray-penguin/needtofind-mcp",
+  "summary_en": "Post a wanted request, search wanted ads, and message sellers privately.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://needtofind.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.needtofind/needtofind",
+  "thin": true
+}

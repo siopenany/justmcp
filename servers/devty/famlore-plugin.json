@@ -1,0 +1,20 @@
+{
+  "name": "Famlore",
+  "repo": "https://github.com/devty/famlore-plugin",
+  "summary_en": "Keep a research record on a subject and return the next item to look up.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://famlore.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.famlore/famlore",
+  "thin": true
+}

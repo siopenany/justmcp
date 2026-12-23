@@ -1,0 +1,20 @@
+{
+  "name": "Sonarsense Assistant",
+  "repo": "https://github.com/ciddowme/sonarsense-mcp",
+  "summary_en": "Fetch meeting summaries, transcripts, Markdown exports, and profiles from SonarSense.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.sonarsense.app/api/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.sonarsense/mcp",
+  "thin": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Command Mail",
+  "repo": "https://github.com/FYN-Labs/commandmail-plugin",
+  "summary_en": "Read, sort, draft, and send mail from one inbox covering all connected addresses.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://commandmail.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.commandmail/mail",
+  "thin": true
+}

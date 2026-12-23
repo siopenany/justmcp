@@ -1,0 +1,20 @@
+{
+  "name": "Offendersearch",
+  "repo": "https://github.com/Clavaa/offendersearch-quickstart",
+  "summary_en": "Search US sex-offender registries and criminal records with per-source citations.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.offendersearch.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.offendersearch/offendersearch",
+  "thin": true
+}

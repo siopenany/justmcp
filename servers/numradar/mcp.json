@@ -1,0 +1,24 @@
+{
+  "name": "NumRadar",
+  "repo": "https://github.com/numradar/mcp",
+  "summary_en": "Check whether phone numbers are registered on WhatsApp.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@numradar/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@numradar/mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

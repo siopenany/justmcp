@@ -1,0 +1,20 @@
+{
+  "name": "GEOMETRY",
+  "repo": "https://github.com/goqolabs/geometry-mcp",
+  "summary_en": "Return calendar and date JSON for Gregorian dates from 1900 to 2100.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.geometry.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.geometry/mcp",
+  "thin": true
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Writ Cloud",
+  "repo": "https://github.com/usewrit/writ-mcp",
+  "summary_en": "Read, crawl, and act on websites while signed in as the user, then expose a site as an API.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "writ-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "writ-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.usewrit/writ-cloud",
+  "thin": true
+}

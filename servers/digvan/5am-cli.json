@@ -1,0 +1,20 @@
+{
+  "name": "5AM",
+  "repo": "https://github.com/digvan/5am-cli",
+  "summary_en": "Edit videos and photos, make motion films, and cut clips from an agent.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://5am.app/cli/docs/mcp"
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.5am/cli",
+  "thin": true
+}

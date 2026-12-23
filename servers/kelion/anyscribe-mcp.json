@@ -1,0 +1,20 @@
+{
+  "name": "AnyScribe",
+  "repo": "https://github.com/KELiON/anyscribe-mcp",
+  "summary_en": "Search and read AnyScribe transcripts and send links to an iPhone to transcribe.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.anyscribe.app"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.anyscribe/anyscribe",
+  "thin": true
+}

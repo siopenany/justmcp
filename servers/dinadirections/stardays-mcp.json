@@ -1,0 +1,20 @@
+{
+  "name": "Star Days",
+  "repo": "https://github.com/dinadirections/stardays-mcp",
+  "summary_en": "Track habits by starring chosen days and reviewing the month.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.stardays.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.stardays/star-days",
+  "thin": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Koati",
+  "repo": "https://github.com/heyderekj/koati-assistant",
+  "summary_en": "Pick up cards a team leaves for review and hand the work back to a person.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://koati.app/mcp/koati"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.koati/koati",
+  "thin": true
+}

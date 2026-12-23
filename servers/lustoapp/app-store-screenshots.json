@@ -1,0 +1,25 @@
+{
+  "name": "Lusto: App Store Screenshots",
+  "repo": "https://github.com/lustoapp/app-store-screenshots",
+  "summary_en": "Turn raw app screenshots into finished App Store and Google Play screenshot sets.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "lusto-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "lusto-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.lusto/app-store-screenshots",
+  "thin": true
+}

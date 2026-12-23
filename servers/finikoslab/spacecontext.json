@@ -1,0 +1,21 @@
+{
+  "name": "Space Context",
+  "repo": "https://github.com/finikoslab/spacecontext",
+  "summary_en": "Turn filmed spaces into cited context that an agent can retrieve.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.spacecontext.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.spacecontext/spacecontext",
+  "subfolder": "packages/mcp",
+  "thin": true
+}

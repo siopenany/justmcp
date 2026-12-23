@@ -1,0 +1,24 @@
+{
+  "name": "KediMeet",
+  "repo": "https://github.com/Kedicode-TR/kedimeet-mcp",
+  "summary_en": "Search and read call transcripts and summaries recorded by the KediMeet Mac app.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "kedimeet-mcp",
+    "command": "uvx",
+    "args": [
+      "kedimeet-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.kedimeet/kedimeet",
+  "thin": true
+}

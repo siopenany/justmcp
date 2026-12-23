@@ -1,0 +1,21 @@
+{
+  "name": "Property Hazard MCP",
+  "repo": "https://github.com/ericshenus/us-property-hazard-risk",
+  "summary_en": "Look up flood, wildfire, earthquake, and coastal-storm hazard for a US property.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.zipquote.ai/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.zipquote/us-property-hazard-risk",
+  "thin": true
+}

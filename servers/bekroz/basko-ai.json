@@ -1,0 +1,20 @@
+{
+  "name": "Basko",
+  "repo": "https://github.com/bekroz/basko-ai",
+  "summary_en": "Compare grocery, pharmacy, and electronics prices across stores in several countries.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.basko.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.basko/basko",
+  "thin": true
+}

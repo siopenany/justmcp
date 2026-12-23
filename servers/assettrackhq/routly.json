@@ -1,0 +1,20 @@
+{
+  "name": "FleetSight",
+  "repo": "https://github.com/assettrackhq/routly",
+  "summary_en": "Track dashcams and vehicle units: list events and trips, pull footage, and share clips.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.fleetsight.app/v1/mcp"
+  },
+  "license": "AGPL-3.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.fleetsight/fleetsight",
+  "thin": true
+}

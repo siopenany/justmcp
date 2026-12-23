@@ -1,0 +1,20 @@
+{
+  "name": "Hostilo",
+  "repo": "https://github.com/hostilo/hostilo-mcp",
+  "summary_en": "Publish sites and PDFs from chat, including ZIPs, templates, versions, and domains.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://hostilo.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.hostilo/hostilo",
+  "thin": true
+}

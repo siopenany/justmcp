@@ -1,0 +1,20 @@
+{
+  "name": "The Agentcy",
+  "repo": "https://github.com/KaizerApp/theagentcy-plugin",
+  "summary_en": "Design, edit, and schedule on-brand social posts in a The Agentcy workspace.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://theagentcy.app/api/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.theagentcy/theagentcy",
+  "thin": true
+}

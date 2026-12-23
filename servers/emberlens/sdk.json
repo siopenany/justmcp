@@ -1,0 +1,20 @@
+{
+  "name": "Emberlens",
+  "repo": "https://github.com/emberlens/sdk",
+  "summary_en": "Check if an on-device model fits, plan photos to take, and edit an Emberlens project file.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.emberlens.app/mcp"
+  },
+  "license": "BSD-3-Clause",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.emberlens/emberlens",
+  "thin": true
+}

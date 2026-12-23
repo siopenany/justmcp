@@ -1,0 +1,20 @@
+{
+  "name": "LexAtlas",
+  "repo": "https://github.com/creatoraapp-cpu/lexatlas-mcp",
+  "summary_en": "Search, read, and verify statutes and citations as structured legal data.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.lexatlas.creatora.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.creatora.lexatlas/lexatlas-mcp",
+  "thin": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "grow8",
+  "repo": "https://github.com/grow8-app/skills",
+  "summary_en": "Build a marketing map for a product from documented startup customer-acquisition cases.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://grow8.app/api/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.grow8/grow8",
+  "thin": true
+}

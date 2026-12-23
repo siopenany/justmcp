@@ -1,0 +1,20 @@
+{
+  "name": "Forge Engine",
+  "repo": "https://github.com/alongkornonline2019/forge-mcp",
+  "summary_en": "Inspect a design spec and milestones, flag drift, and review changes before agents build.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mmvdabzadclebfxyzudg.supabase.co/functions/v1/forge-mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.forgeengine/forge",
+  "thin": true
+}

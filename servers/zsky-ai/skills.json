@@ -1,0 +1,20 @@
+{
+  "name": "ZSky",
+  "repo": "https://github.com/zsky-ai/skills",
+  "summary_en": "Generate images and short videos with sound from a zSky account.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.zsky.ai/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.zsky/zsky",
+  "thin": true
+}

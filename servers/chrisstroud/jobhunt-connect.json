@@ -1,0 +1,20 @@
+{
+  "name": "JobHunt",
+  "repo": "https://github.com/chrisstroud/jobhunt-connect",
+  "summary_en": "Save jobs, tailor resumes and cover letters, and track applications in JobHunt.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://jobhunt.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.jobhunt/jobhunt",
+  "thin": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Livel",
+  "repo": "https://github.com/MattisJournet/livel-plugin",
+  "summary_en": "Manage trade CRM contacts, deals, and tasks from an MCP client.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.livel.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.livel/livel",
+  "thin": true
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Voxell Forge (Primary-Source Filings, Patents, Spaces &",
+  "repo": "https://github.com/VoxellInc/forge-mcp",
+  "summary_en": "Search cited passages from SEC EDGAR, USPTO patents, NASA reports, and compliance standards.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@voxell/forge-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@voxell/forge-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.voxell/forge",
+  "thin": true
+}

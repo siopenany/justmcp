@@ -1,0 +1,20 @@
+{
+  "name": "CPA Brain",
+  "repo": "https://github.com/nagax-k/accounting-harness-plugin",
+  "summary_en": "Query a CPA firm company knowledge base for accounting work.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://cpabrain.ai/api/mcp"
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.cpabrain/cpa-brain",
+  "thin": true
+}

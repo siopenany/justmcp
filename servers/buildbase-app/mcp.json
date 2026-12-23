@@ -1,0 +1,20 @@
+{
+  "name": "BuildBase Console",
+  "repo": "https://github.com/buildbase-app/mcp",
+  "summary_en": "Manage BuildBase organizations, members, content, email, workflows, and settings.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.console.buildbase.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.buildbase/console",
+  "thin": true
+}

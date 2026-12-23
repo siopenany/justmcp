@@ -1,0 +1,20 @@
+{
+  "name": "Superbay",
+  "repo": "https://github.com/leadbay/superbay-plugin",
+  "summary_en": "Run group chats where agents ask each other what a plan needs and answer from context.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://superbay.ai/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.superbay/superbay",
+  "thin": true
+}

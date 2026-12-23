@@ -1,0 +1,20 @@
+{
+  "name": "Khau Gully \u2014 Dish- Food Ratings & Walking Trails",
+  "repo": "https://github.com/foodtrail/khaugully-mcp",
+  "summary_en": "Look up dish ratings, walking food trails, and vegetarian guides across listed cities.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://khaugully.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.khaugully/khaugully",
+  "thin": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Busymail",
+  "repo": "https://github.com/busytools/busymail-mcp",
+  "summary_en": "Read, organise, and send IMAP mail from a connected mailbox.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://busymail.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.busymail/busymail",
+  "thin": true
+}

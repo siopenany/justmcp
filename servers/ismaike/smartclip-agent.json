@@ -1,0 +1,25 @@
+{
+  "name": "SmartClip MCP",
+  "repo": "https://github.com/ismaike/smartclip-agent",
+  "summary_en": "Read logged-in Chrome tabs as Markdown and clip pages to connected note apps.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "smartclip-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "smartclip-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.smartclip/smartclip-mcp",
+  "thin": true
+}

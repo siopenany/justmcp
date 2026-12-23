@@ -1,0 +1,25 @@
+{
+  "name": "ToolSnap MCP",
+  "repo": "https://github.com/ToolSnap-app/toolsnap-mcp",
+  "summary_en": "Run deterministic agent microtools that do not require an account or API key.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "toolsnap",
+    "command": "npx",
+    "args": [
+      "-y",
+      "toolsnap"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.toolsnap/toolsnap-mcp",
+  "thin": true
+}

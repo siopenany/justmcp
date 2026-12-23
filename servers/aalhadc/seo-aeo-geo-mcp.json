@@ -1,0 +1,20 @@
+{
+  "name": "SEO\u00b7AEO\u00b7GEO",
+  "repo": "https://github.com/aalhadc/seo-aeo-geo-mcp",
+  "summary_en": "Audit a page for Google and AI search and return checks plus a fix pack.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://seoaeogeo.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.seoaeogeo/seo-aeo-geo",
+  "thin": true
+}

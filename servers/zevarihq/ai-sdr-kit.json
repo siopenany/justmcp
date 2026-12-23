@@ -1,0 +1,20 @@
+{
+  "name": "AI SDR Kit by Zevari",
+  "repo": "https://github.com/zevarihq/ai-sdr-kit",
+  "summary_en": "Read an outbound SOP and sequence playbook for an AI SDR workflow.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://kit.zevari.ai/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.zevari/ai-sdr-kit",
+  "thin": true
+}

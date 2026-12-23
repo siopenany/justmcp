@@ -1,0 +1,42 @@
+{
+  "name": "rainbowgore-stealthee-mcp-tools",
+  "repo": "https://github.com/astraltrekkin/stealthee-mcp-tools",
+  "summary_en": "Find pre-launch products before they trend.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "web search",
+    "page extraction"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "python",
+    "args": ["mcp_server_stdio.py"],
+    "env": [
+      {
+        "name": "TAVILY_API_KEY",
+        "secret": true,
+        "required": true,
+        "description": "Tavily API key used by web_search."
+      },
+      {
+        "name": "OPENAI_API_KEY",
+        "secret": true,
+        "required": true,
+        "description": "OpenAI API key used by score_signal."
+      },
+      {
+        "name": "NIMBLE_API_KEY",
+        "secret": true,
+        "required": true,
+        "description": "Nimble API key used by parse_fields."
+      }
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.smithery/rainbowgore-stealthee-mcp-tools",
+  "thin": true
+}

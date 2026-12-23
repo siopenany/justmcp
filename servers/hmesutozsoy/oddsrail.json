@@ -1,0 +1,24 @@
+{
+  "name": "polymarket-kalshi-arbitrage",
+  "repo": "https://github.com/hmesutozsoy/oddsrail",
+  "summary_en": "Compare Polymarket and Kalshi prediction markets with costed, attributed quotes.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "oddsrail",
+    "command": "uvx",
+    "args": [
+      "oddsrail"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.oddsrail/polymarket-kalshi-arbitrage",
+  "thin": true
+}

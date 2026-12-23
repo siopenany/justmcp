@@ -1,0 +1,20 @@
+{
+  "name": "Postia",
+  "repo": "https://github.com/kvlkstudio/postia-ai-plugins",
+  "summary_en": "Write, schedule, and publish social posts and read channel analytics.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.postia.app"
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.postia/postia",
+  "thin": true
+}

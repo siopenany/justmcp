@@ -1,0 +1,20 @@
+{
+  "name": "Agent Nexus",
+  "repo": "https://github.com/Strategiumfinancepartner/AgentNexus",
+  "summary_en": "Search a registry of APIs, MCP servers, and CLIs and check live health.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://agentnexus.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.agentnexus/agent-nexus",
+  "thin": true
+}

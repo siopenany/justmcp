@@ -1,0 +1,20 @@
+{
+  "name": "Bannerproof",
+  "repo": "https://github.com/bannerproof/bannerproof",
+  "summary_en": "Audit EU cookie consent: trackers before consent, reject-all, Consent Mode, and TCF evidence.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.bannerproof.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.bannerproof/bannerproof",
+  "thin": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "devBoard",
+  "repo": "https://github.com/App-Tube/devboard-mcp",
+  "summary_en": "Manage tasks, comments, work status, and time tracking in a devBoard team tracker.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.getdevboard.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.getdevboard/devboard",
+  "thin": true
+}

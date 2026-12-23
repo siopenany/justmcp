@@ -1,0 +1,20 @@
+{
+  "name": "PivotBank",
+  "repo": "https://github.com/mgulraize/pivotbank-mcp",
+  "summary_en": "Convert bank statement PDFs to Excel, CSV, OFX, or QBO and check rows against balances.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://pivotbank.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.pivotbank/pivotbank",
+  "thin": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Wandura AI",
+  "repo": "https://github.com/Apero-Builder-Lab/wandura-mcp",
+  "summary_en": "Generate ads, short films, video, image, and audio in Wandura and check the price.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.wandura.ai/api/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.wandura/mcp",
+  "thin": true
+}

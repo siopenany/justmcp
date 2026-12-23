@@ -1,0 +1,20 @@
+{
+  "name": "JoinLayer",
+  "repo": "https://github.com/joinlayer/agent-toolkit",
+  "summary_en": "Operate JoinLayer data pipelines through delegated OAuth.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.joinlayer.app/mcp"
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.joinlayer/mcp",
+  "thin": true
+}

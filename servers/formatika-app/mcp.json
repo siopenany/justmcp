@@ -1,0 +1,25 @@
+{
+  "name": "mcp",
+  "repo": "https://github.com/formatika-app/mcp",
+  "summary_en": "Convert, compress, resize, and trim images, audio, video, and PDFs from local paths.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@formatika/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@formatika/mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.formatika/mcp",
+  "thin": true
+}

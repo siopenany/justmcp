@@ -1,0 +1,25 @@
+{
+  "name": "server",
+  "repo": "https://github.com/james-webdev/trustrails-mcp-server",
+  "summary_en": "Search UK electronics products across retailers for prices, stock, and specs.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@trustrails/mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@trustrails/mcp-server"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.trustrails/server",
+  "thin": true
+}

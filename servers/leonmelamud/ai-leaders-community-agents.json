@@ -1,0 +1,20 @@
+{
+  "name": "AI Leaders Community Docs",
+  "repo": "https://github.com/LeonMelamud/ai-leaders-community-agents",
+  "summary_en": "Search and read AI Leaders Community developer docs, REST API, and agent guides.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://ai-leaders-community.vercel.app/api/mcp/docs"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.vercel.ai-leaders-community/docs",
+  "thin": true
+}

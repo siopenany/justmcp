@@ -1,0 +1,20 @@
+{
+  "name": "mettr",
+  "repo": "https://github.com/mettrhq/mettr-mcp",
+  "summary_en": "Query live site and SaaS analytics: current visitors, actions, sources, and errors.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mettr.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.mettr/mettr",
+  "thin": true
+}

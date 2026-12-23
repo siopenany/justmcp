@@ -1,0 +1,20 @@
+{
+  "name": "Mailtea",
+  "repo": "https://github.com/mailtea-app/mailtea-agent-plugin",
+  "summary_en": "Send email and newsletters with Mailtea, plus skills for email and site design.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.mailtea.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.mailtea/mailtea",
+  "thin": true
+}

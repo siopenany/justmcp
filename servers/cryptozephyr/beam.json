@@ -1,0 +1,25 @@
+{
+  "name": "beam",
+  "repo": "https://github.com/CryptoZephyr/beam",
+  "summary_en": "Compare Kane CLI verdicts with the app's own state so agents can catch false greens.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "kane-beam",
+    "command": "npx",
+    "args": [
+      "-y",
+      "kane-beam"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.vercel.kane-beam/beam",
+  "thin": true
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Tingdong",
+  "repo": "https://github.com/grep24/tingdong-agent-plugin",
+  "summary_en": "Read Tingdong memories, summaries, transcripts, and to-dos.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "tingdong-agent",
+    "command": "npx",
+    "args": [
+      "-y",
+      "tingdong-agent"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.tingdong/mcp",
+  "thin": true
+}

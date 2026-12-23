@@ -1,0 +1,20 @@
+{
+  "name": "Jynx: Voice for AI Coding Agents",
+  "repo": "https://github.com/jynxapp/jynx",
+  "summary_en": "Add a voice layer for coding agents: session summaries, control, and persona replies.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.getjynx.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.getjynx/jynx",
+  "thin": true
+}

@@ -1,0 +1,25 @@
+{
+  "name": "uploadcheck",
+  "repo": "https://github.com/ajantoniou/uploadcheck-mcp",
+  "summary_en": "Check videos, podcasts, and clips before upload and return timestamped repair flags.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@drantoniou/uploadcheck-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@drantoniou/uploadcheck-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.uploadcheck/uploadcheck",
+  "thin": true
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Love Oracle \u2014 Tarot",
+  "repo": "https://github.com/Misko4b/love-oracle-tarot-dataset",
+  "summary_en": "Look up tarot card meanings for love questions in multiple languages.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.loveoracle.app/api/mcp"
+  },
+  "license": "CC-BY-4.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.loveoracle/tarot",
+  "thin": true
+}
