@@ -1,0 +1,20 @@
+{
+  "name": "ArcadeDB MCP Server",
+  "repo": "https://github.com/ArcadeData/arcadedb",
+  "summary_en": "Query ArcadeDB graphs, documents, vectors, and time-series through the built-in MCP server.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "stdio",
+  "install": {
+    "docker": "arcadedata/arcadedb"
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.arcadedb/mcp-server"
+}

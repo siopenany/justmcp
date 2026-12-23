@@ -1,0 +1,20 @@
+{
+  "name": "Aiqbee Brain",
+  "repo": "https://github.com/Aiqbee/aiqbee-ai",
+  "summary_en": "Query an AI knowledge graph for architecture, portfolio, and digital strategy.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.aiqbee.com/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.aiqbee/brain",
+  "thin": true
+}

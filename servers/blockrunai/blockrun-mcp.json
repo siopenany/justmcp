@@ -1,0 +1,24 @@
+{
+  "name": "blockrun-mcp",
+  "repo": "https://github.com/BlockRunAI/blockrun-mcp",
+  "summary_en": "Search live web, research, market, crypto, and X data for an agent.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@blockrun/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@blockrun/mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "thin": true
+}

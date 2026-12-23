@@ -1,0 +1,26 @@
+{
+  "name": "SwipeUI",
+  "repo": "https://github.com/Kirt22/SwipeUI",
+  "summary_en": "Read SwipeUI components, themes, and guidance for React Native and Expo apps.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@swipeui/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@swipeui/mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.swipeui/mcp",
+  "subfolder": "packages/mcp",
+  "thin": true
+}

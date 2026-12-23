@@ -1,0 +1,20 @@
+{
+  "name": "Willder",
+  "repo": "https://github.com/willderai/willder-core",
+  "summary_en": "Sync one memory for your AI agents: scoped, expiring, revocable per-agent tokens and an audit log.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://willder.ai/api/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.willder/willder",
+  "thin": true
+}

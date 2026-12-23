@@ -1,0 +1,20 @@
+{
+  "name": "madOps",
+  "repo": "https://github.com/hachly/madops",
+  "summary_en": "Manage agency CRM: run each client's contacts, inbox, workflows, bookings and sites from your AI assistant.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.madops.ai"
+  },
+  "license": "AGPL-3.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.mados/mados",
+  "thin": true
+}

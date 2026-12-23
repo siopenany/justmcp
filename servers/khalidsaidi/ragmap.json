@@ -1,0 +1,24 @@
+{
+  "name": "ragmap",
+  "repo": "https://github.com/khalidsaidi/ragmap",
+  "summary_en": "Find a retrieval MCP server that works today: a daily-checked list of MCP servers that search knowledge.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@khalidsaidi/ragmap-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@khalidsaidi/ragmap-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "thin": true
+}

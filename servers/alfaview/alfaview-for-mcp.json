@@ -1,0 +1,25 @@
+{
+  "name": "alfaview",
+  "repo": "https://github.com/alfaview/alfaview-for-mcp",
+  "summary_en": "Manage alfaview rooms, guest links, meetings, and attendance.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@alfaview-integrations/alfaview-for-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@alfaview-integrations/alfaview-for-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.alfaview/alfaview-for-mcp",
+  "thin": true
+}

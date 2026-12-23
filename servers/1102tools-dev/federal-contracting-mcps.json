@@ -1,0 +1,25 @@
+{
+  "name": "USASpending.gov",
+  "repo": "https://github.com/1102tools-dev/federal-contracting-mcps",
+  "summary_en": "Search USAspending.gov contracts, grants, loans, subawards, recipients, and agencies.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "usaspending-gov-mcp",
+    "command": "uvx",
+    "args": [
+      "usaspending-gov-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.1102tools/usaspending-gov-mcp",
+  "subfolder": "servers/usaspending-gov-mcp",
+  "thin": true
+}

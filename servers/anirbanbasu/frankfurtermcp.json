@@ -1,0 +1,24 @@
+{
+  "name": "frankfurtermcp",
+  "repo": "https://github.com/anirbanbasu/frankfurtermcp",
+  "summary_en": "Look up currency exchange rates from the Frankfurter API.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "frankfurtermcp",
+    "command": "uvx",
+    "args": [
+      "frankfurtermcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.smithery/anirbanbasu-frankfurtermcp",
+  "thin": true
+}

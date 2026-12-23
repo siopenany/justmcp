@@ -1,0 +1,18 @@
+{
+  "name": "MCPJungle",
+  "repo": "https://github.com/mcpjungle/MCPJungle",
+  "summary_en": "Register MCP servers in one gateway and connect clients to that shared endpoint.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://docs.mcpjungle.com/mcp"
+  },
+  "license": "MPL-2.0",
+  "status": "active",
+  "added": "2026-12-23"
+}

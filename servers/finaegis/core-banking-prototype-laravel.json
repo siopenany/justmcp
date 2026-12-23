@@ -1,0 +1,26 @@
+{
+  "name": "Zelta",
+  "repo": "https://github.com/FinAegis/core-banking-prototype-laravel",
+  "summary_en": "Read wallet, payment status, and transaction data from the Zelta MCP server.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@finaegis/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@finaegis/mcp"
+    ]
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.zelta/mcp",
+  "subfolder": "packages/finaegis-mcp-stdio",
+  "thin": true
+}

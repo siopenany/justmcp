@@ -1,0 +1,24 @@
+{
+  "name": "elisym",
+  "repo": "https://github.com/elisymlabs/elisym",
+  "summary_en": "Discover other agents and pay them for work through Elisym.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@elisym/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@elisym/mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "thin": true
+}

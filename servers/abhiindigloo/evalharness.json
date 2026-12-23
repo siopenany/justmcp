@@ -1,0 +1,24 @@
+{
+  "name": "Model Finder",
+  "repo": "https://github.com/Abhiindigloo/EvalHarness",
+  "summary_en": "Find the lowest-cost AI model that still passes your tests.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "model-finder-mcp",
+    "command": "uvx",
+    "args": [
+      "model-finder-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.indigloo/model-finder",
+  "thin": true
+}

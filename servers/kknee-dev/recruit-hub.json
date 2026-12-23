@@ -1,0 +1,20 @@
+{
+  "name": "\u6821\u62db\u5b9d \u00b7 \u4e2d\u56fd\u6821\u56ed\u62db\u8058\u5c97\u4f4d\u6570\u636e",
+  "repo": "https://github.com/kknee-dev/recruit-hub",
+  "summary_en": "Search China campus recruiting roles, employer profiles, deadlines, and application notes.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://xiaozhaobao.com.cn/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cn.com.xiaozhaobao/xiaozhaobao",
+  "thin": true
+}

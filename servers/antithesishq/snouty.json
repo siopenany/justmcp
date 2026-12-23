@@ -1,0 +1,25 @@
+{
+  "name": "snouty",
+  "repo": "https://github.com/antithesishq/snouty",
+  "summary_en": "Launch and triage Antithesis runs, inspect a moment in a run, and search the docs.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "snouty",
+    "command": "npx",
+    "args": [
+      "-y",
+      "snouty"
+    ]
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.antithesis/snouty",
+  "thin": true
+}

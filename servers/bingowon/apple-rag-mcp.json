@@ -1,0 +1,20 @@
+{
+  "name": "apple-rag-mcp",
+  "repo": "https://github.com/BingoWon/apple-rag-mcp",
+  "summary_en": "Find Apple docs and WWDC with RAG retrieval and Jev relevance ranking.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.apple-rag.com"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.apple-rag/mcp-server",
+  "thin": true
+}

@@ -1,0 +1,23 @@
+{
+  "name": "1MCP",
+  "repo": "https://github.com/1mcp-app/agent",
+  "summary_en": "Aggregate several MCP servers behind one runtime and inspect or run their tools.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@1mcp/agent",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@1mcp/agent"
+    ]
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "claude-skills-mcp",
+  "repo": "https://github.com/K-Dense-AI/claude-skills-mcp",
+  "summary_en": "Search and retrieve scientific agent skills with vector search.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "claude-skills-mcp",
+    "command": "uvx",
+    "args": [
+      "claude-skills-mcp"
+    ]
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "thin": true
+}

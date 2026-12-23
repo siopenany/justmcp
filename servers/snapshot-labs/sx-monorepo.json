@@ -1,0 +1,21 @@
+{
+  "name": "Snapshot",
+  "repo": "https://github.com/snapshot-labs/sx-monorepo",
+  "summary_en": "Query Snapshot governance data, and vote, propose or follow spaces for the user.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.snapshot.box"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "box.snapshot/mcp",
+  "subfolder": "apps/mcp",
+  "thin": true
+}

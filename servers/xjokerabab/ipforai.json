@@ -1,0 +1,26 @@
+{
+  "name": "IP for AI",
+  "repo": "https://github.com/xjokerabab/ipforai",
+  "summary_en": "Check exit IP, AI service status, regional reachability, ASN, and test addresses.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "ipforai-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "ipforai-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cc.ipforai/ipforai",
+  "subfolder": "mcp",
+  "thin": true
+}

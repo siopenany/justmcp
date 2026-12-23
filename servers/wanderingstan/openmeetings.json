@@ -1,0 +1,20 @@
+{
+  "name": "Open Meetings",
+  "repo": "https://github.com/wanderingstan/openmeetings",
+  "summary_en": "Bring an agent into a Google Meet, Zoom, or Teams call to listen, talk, and draw.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.openmeetings.ai/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.openmeetings/hosted",
+  "thin": true
+}

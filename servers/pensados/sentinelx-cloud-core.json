@@ -1,0 +1,20 @@
+{
+  "name": "SentinelX MCP",
+  "repo": "https://github.com/pensados/sentinelx-cloud-core",
+  "summary_en": "Operate Linux, macOS and Windows from your LLM.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.sentinelx.app/mcp/mcp"
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.sentinelx/sentinelx",
+  "thin": true
+}

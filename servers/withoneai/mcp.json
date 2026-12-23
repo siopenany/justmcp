@@ -1,0 +1,25 @@
+{
+  "name": "One",
+  "repo": "https://github.com/withoneai/mcp",
+  "summary_en": "Find, document and execute authenticated API calls across 1000+ apps via one MCP server.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@withone/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@withone/mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.withone/mcp",
+  "thin": true
+}

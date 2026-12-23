@@ -1,0 +1,25 @@
+{
+  "name": "memory-journal-mcp",
+  "repo": "https://github.com/neverinfamous/memory-journal-mcp",
+  "summary_en": "Track project and personal notes in a Git-backed memory journal.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "memory-journal-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "memory-journal-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.smithery/neverinfamous-memory-journal-mcp",
+  "thin": true
+}

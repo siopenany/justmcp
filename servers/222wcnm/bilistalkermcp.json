@@ -1,0 +1,24 @@
+{
+  "name": "BiliStalkerMCP",
+  "repo": "https://github.com/222wcnm/BiliStalkerMCP",
+  "summary_en": "Track Bilibili creators and get the latest updates on videos, dynamics, and articles.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "bili-stalker-mcp",
+    "command": "uvx",
+    "args": [
+      "bili-stalker-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.smithery/222wcnm-bilistalkermcp",
+  "thin": true
+}

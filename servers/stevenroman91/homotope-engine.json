@@ -1,0 +1,20 @@
+{
+  "name": "homotope-engine",
+  "repo": "https://github.com/stevenroman91/homotope-engine",
+  "summary_en": "Vectorize images to SVG, PDF, EPS, or DXF, and check a DXF before cutting.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://homotope.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.homotope/homotope",
+  "thin": true
+}

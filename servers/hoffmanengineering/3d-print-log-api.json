@@ -1,0 +1,20 @@
+{
+  "name": "3D Print Log",
+  "repo": "https://github.com/HoffmanEngineering/3d-print-log-api",
+  "summary_en": "Log and query 3D prints, printers, filament, and projects on 3dprintlog.com, and search its docs.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.3dprintlog.com/mcp"
+  },
+  "license": "AGPL-3.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.3dprintlog/printlog",
+  "thin": true
+}

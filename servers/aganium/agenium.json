@@ -1,0 +1,19 @@
+{
+  "name": "agenium",
+  "repo": "https://github.com/Aganium/agenium",
+  "summary_en": "Look up agent identity, trust, and discovery records on the Agenium network.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://npm.im/@agenium/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "thin": true
+}

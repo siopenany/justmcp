@@ -1,0 +1,20 @@
+{
+  "name": "Remote Desktop Commander",
+  "repo": "https://github.com/desktop-commander/remote-desktop-commander",
+  "summary_en": "Use files, a terminal, and processes on your own computers from an MCP client.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.desktopcommander.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.desktopcommander/remote-desktop-commander",
+  "thin": true
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Grok-MCP",
+  "repo": "https://github.com/merterbak/Grok-MCP",
+  "summary_en": "Call xAI\u2019s Grok API with Web/X search, vision, image/video generation and file support.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://glama.ai/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "thin": true
+}

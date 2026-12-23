@@ -1,0 +1,24 @@
+{
+  "name": "forage",
+  "repo": "https://github.com/isaac-levine/forage",
+  "summary_en": "Discover tools an agent can call and keep the useful ones for later tasks.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "forage-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "forage-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "thin": true
+}

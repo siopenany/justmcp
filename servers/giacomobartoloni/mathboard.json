@@ -1,0 +1,20 @@
+{
+  "name": "MathBoard",
+  "repo": "https://github.com/giacomobartoloni/mathboard",
+  "summary_en": "Create, edit and observe shareable interactive math boards with formulas and plots.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.mathboard.app/mcp"
+  },
+  "license": "AGPL-3.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.mathboard/mathboard",
+  "thin": true
+}

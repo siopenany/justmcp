@@ -1,0 +1,25 @@
+{
+  "name": "Himalayas Remote Jobs",
+  "repo": "https://github.com/Himalayas-App/himalayas-mcp",
+  "summary_en": "Search remote jobs, salary data, and applications, or post a job.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@himalayas/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@himalayas/mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.himalayas/mcp",
+  "thin": true
+}

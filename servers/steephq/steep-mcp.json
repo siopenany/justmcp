@@ -1,0 +1,20 @@
+{
+  "name": "Steep",
+  "repo": "https://github.com/SteepHq/steep-mcp",
+  "summary_en": "Query metrics, targets, entities, and team data in your Steep workspace via MCP.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.steep.app/mcp"
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.steep/mcp",
+  "thin": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Trent",
+  "repo": "https://github.com/trnt-ai/trent-agent-plugin",
+  "summary_en": "Run security reviews and threat models over a repo or website, then track fixes.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.trent.ai/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.trent/trent",
+  "thin": true
+}

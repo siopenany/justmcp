@@ -1,0 +1,25 @@
+{
+  "name": "Smart-Thinking",
+  "repo": "https://github.com/Leghis/Smart-Thinking",
+  "summary_en": "Find relevant Smart\u2011Thinking memories fast.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "smart-thinking-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "smart-thinking-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.smithery/Leghis-smart-thinking",
+  "thin": true
+}

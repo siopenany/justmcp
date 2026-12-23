@@ -1,0 +1,25 @@
+{
+  "name": "Wiro AI",
+  "repo": "https://github.com/wiroai/Wiro-MCP",
+  "summary_en": "Run Wiro AI models, build and run workflows, and talk to Studio and your Wiro agents.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@wiro-ai/wiro-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@wiro-ai/wiro-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.wiro/mcp",
+  "thin": true
+}

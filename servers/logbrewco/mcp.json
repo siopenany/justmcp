@@ -1,0 +1,19 @@
+{
+  "name": "LogBrew",
+  "repo": "https://github.com/LogBrewCo/mcp",
+  "summary_en": "Read LogBrew errors, slow traces, logs, and product analytics, then triage the issue.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://logbrew.co/mcp"
+  },
+  "license": "Apache-2.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

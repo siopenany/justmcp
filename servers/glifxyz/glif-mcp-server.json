@@ -1,0 +1,20 @@
+{
+  "name": "Glif",
+  "repo": "https://github.com/glifxyz/glif-mcp-server",
+  "summary_en": "Generate images, video, and audio with Glif's media-generation agent.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://glif.app/api/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.glif/glif",
+  "thin": true
+}

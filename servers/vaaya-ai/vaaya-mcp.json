@@ -1,0 +1,25 @@
+{
+  "name": "Vaaya",
+  "repo": "https://github.com/vaaya-ai/vaaya-mcp",
+  "summary_en": "Give an agent a prepaid wallet and spending limits for paid API endpoints.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@vaaya/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@vaaya/mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.vaaya/mcp",
+  "thin": true
+}

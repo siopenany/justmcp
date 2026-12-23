@@ -1,0 +1,20 @@
+{
+  "name": "The Scribble Thing",
+  "repo": "https://github.com/Boring-Stuff-Club/the-scribble-thing-skill",
+  "summary_en": "Turn one line-art image into a prompt-directed, hand-drawn scribe animation MP4.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://scribble.boringstuff.club/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "club.boringstuff/the-scribble-thing",
+  "thin": true
+}

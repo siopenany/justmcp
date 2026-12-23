@@ -1,0 +1,19 @@
+{
+  "name": "neurolink",
+  "repo": "https://github.com/juspay/neurolink",
+  "summary_en": "Call generate and stream inference through one Neurolink provider interface.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.githubcopilot.com/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "thin": true
+}

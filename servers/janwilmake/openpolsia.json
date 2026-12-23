@@ -1,0 +1,20 @@
+{
+  "name": "Firmkit",
+  "repo": "https://github.com/janwilmake/openpolsia",
+  "summary_en": "Start and run a company: website, apps, domain, email, payments, and analytics.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://firmkit.cc/mcp"
+  },
+  "license": "AGPL-3.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cc.firmkit/firmkit",
+  "thin": true
+}

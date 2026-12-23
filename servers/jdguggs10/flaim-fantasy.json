@@ -1,0 +1,20 @@
+{
+  "name": "Flaim Fantasy",
+  "repo": "https://github.com/jdguggs10/flaim-fantasy",
+  "summary_en": "Analyze fantasy lineups and matchups for ESPN, Yahoo, and Sleeper leagues.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.flaim.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.flaim/mcp",
+  "thin": true
+}

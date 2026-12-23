@@ -1,0 +1,20 @@
+{
+  "name": "Trade It",
+  "repo": "https://github.com/trade-it-inc/trade-it-mcp",
+  "summary_en": "Connect brokerage accounts to AI assistants: holdings, orders, asset lookup, and approved trading.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.tradeit.app/mcp"
+  },
+  "license": "CC0-1.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.tradeit/mcp",
+  "thin": true
+}

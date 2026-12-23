@@ -1,0 +1,25 @@
+{
+  "name": "mcp-dadosbr",
+  "repo": "https://github.com/cristianoaredes/mcp-dadosbr",
+  "summary_en": "Look up Brazilian public datasets through the DadosBR MCP server.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@aredes.me/mcp-dadosbr",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@aredes.me/mcp-dadosbr"
+    ]
+  },
+  "license": "AGPL-3.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.smithery/cristianoaredes-mcp-dadosbr",
+  "thin": true
+}

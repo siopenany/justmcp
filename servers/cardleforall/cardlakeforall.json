@@ -1,0 +1,20 @@
+{
+  "name": "Cardlake",
+  "repo": "https://github.com/cardleforall/cardlakeforall",
+  "summary_en": "Read and write a self-hosted feed of reminders, learnings, and work items.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://cardlake.app/api/mcp"
+  },
+  "license": "AGPL-3.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.cardlake/cardlake",
+  "thin": true
+}

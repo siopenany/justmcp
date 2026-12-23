@@ -1,0 +1,20 @@
+{
+  "name": "Windsor.ai MCP",
+  "repo": "https://github.com/windsor-ai/windsor_mcp",
+  "summary_en": "Query and analyze marketing, sales, and business data from 325+ platforms via Windsor.ai.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "sse",
+  "install": {
+    "url": "https://mcp.windsor.ai/sse"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.windsor/windsor-mcp",
+  "thin": true
+}

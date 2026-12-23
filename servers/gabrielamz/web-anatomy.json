@@ -1,0 +1,20 @@
+{
+  "name": "WebAnatomy",
+  "repo": "https://github.com/GabrielAmz/web-anatomy",
+  "summary_en": "Review a landing page against scored sections and real page examples.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.webanatomy.ai/dashboard/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.webanatomy/webanatomy",
+  "thin": true
+}

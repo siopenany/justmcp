@@ -1,0 +1,25 @@
+{
+  "name": "simulator-use",
+  "repo": "https://github.com/NoMac-app/simulator-use",
+  "summary_en": "Control iOS Simulator for coding agents: build Xcode projects, read the screen as text, tap by label.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "simulator-use",
+    "command": "npx",
+    "args": [
+      "-y",
+      "simulator-use"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.nomac/simulator-use",
+  "thin": true
+}

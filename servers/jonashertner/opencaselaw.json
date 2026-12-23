@@ -1,0 +1,20 @@
+{
+  "name": "OpenCaseLaw \u2014 Swiss Caselaw, Statutes & Doctrine",
+  "repo": "https://github.com/jonashertner/opencaselaw",
+  "summary_en": "Search 1M+ Swiss court decisions, statutes & doctrine with citation graph (DE/FR/IT).",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.opencaselaw.ch"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ch.opencaselaw/swiss-caselaw",
+  "thin": true
+}

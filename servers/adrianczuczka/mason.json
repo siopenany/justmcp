@@ -1,0 +1,25 @@
+{
+  "name": "mason",
+  "repo": "https://github.com/adrianczuczka/mason",
+  "summary_en": "Search engineering decisions, change impact, documentation audits, and CI evidence for coding assistants.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "mason-context",
+    "command": "npx",
+    "args": [
+      "-y",
+      "mason-context"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.adrianczuczka/mason",
+  "thin": true
+}

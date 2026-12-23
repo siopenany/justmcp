@@ -1,0 +1,20 @@
+{
+  "name": "Postfalcon",
+  "repo": "https://github.com/postfalcon/postfalcon",
+  "summary_en": "Schedule and publish social media posts to 10 networks, and read post analytics.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://postfalcon.co/mcp"
+  },
+  "license": "AGPL-3.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.postfalcon/postfalcon",
+  "thin": true
+}

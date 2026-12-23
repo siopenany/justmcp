@@ -1,0 +1,21 @@
+{
+  "name": "Nuon",
+  "repo": "https://github.com/nuonco/nuon",
+  "summary_en": "Inspect, deploy, and troubleshoot software in a customer's cloud account.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.nuon.co/mcp"
+  },
+  "license": "AGPL-3.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.nuon/mcp",
+  "subfolder": "services/ctl-api/internal/app/mcp",
+  "thin": true
+}

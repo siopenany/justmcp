@@ -1,0 +1,24 @@
+{
+  "name": "clirank-mcp-server",
+  "repo": "https://github.com/alexanderclapp/clirank-mcp-server",
+  "summary_en": "Search, compare, and read docs for APIs ranked by how well agents can call them.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "clirank-mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "clirank-mcp-server"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "thin": true
+}

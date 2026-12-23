@@ -1,0 +1,25 @@
+{
+  "name": "Appfigures",
+  "repo": "https://github.com/appfigures/cli",
+  "summary_en": "Read your app analytics, ASO tools, and app market intelligence with Appfigures.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@appfigures/cli",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@appfigures/cli"
+    ]
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.appfigures/mcp",
+  "thin": true
+}

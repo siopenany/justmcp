@@ -1,0 +1,19 @@
+{
+  "name": "MoeMail",
+  "repo": "https://github.com/beilunyang/moemail",
+  "summary_en": "Create a disposable mailbox, wait for a verification code, and delete the inbox afterward.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://moemail.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.moemail/mcp"
+}
