@@ -1,7 +1,7 @@
 ---
 import Logo from "./Logo.astro";
 import Views from "./Views.astro";
-import { displayName, displaySummary, type Listing } from "../lib/load.ts";
+import { categoryBySlug, displayName, displaySummary, type Listing } from "../lib/load.ts";
 import { serverPath } from "../lib/paths.ts";
 import { relativeTime } from "../lib/views.ts";
 import type { Locale } from "../site.config.ts";
@@ -21,20 +21,25 @@ const summary = displaySummary(server, shown);
 const letter = (name.trim().charAt(0) || "?").toUpperCase();
 const id = `${server.owner}/${server.slug}`;
 const when = server.added ? relativeTime(server.added, Date.now(), locale === "zh") : "";
+const firstCategory = server.categories?.[0] ? categoryBySlug(server.categories[0]) : undefined;
+const categoryLabel = firstCategory ? (locale === "zh" ? firstCategory.name_zh : firstCategory.name_en) : "";
 ---
 
 <a class:list={["server-card", compact && "compact", embedded && "embedded"]} href={href}>
-  <Logo
-    owner={server.owner}
-    letter={letter}
-    src={server.logo}
-    webp={server.logo_webp}
-    localOnly={server.source === "community"}
-  />
-  <span class="server-card-id">
-    <span class="server-card-name">{name}</span>
-    {!compact && <span class="server-card-author">{server.owner}</span>}
+  <span class="server-card-head">
+    <Logo
+      owner={server.owner}
+      letter={letter}
+      src={server.logo}
+      webp={server.logo_webp}
+      localOnly={server.source === "community"}
+    />
+    <span class="server-card-id">
+      <span class="server-card-name">{name}</span>
+      {!compact && <span class="server-card-author">{server.owner}</span>}
+    </span>
   </span>
+  {!compact && categoryLabel && <span class="server-card-category">{categoryLabel}</span>}
   {!compact && <p class="server-card-summary">{summary}</p>}
   <span class="server-card-foot">
     <Views id={id} />

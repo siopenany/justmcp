@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { allListings, displayName, displaySummary } from "../lib/load.ts";
+import { allListings, categoryBySlug, displayName, displaySummary } from "../lib/load.ts";
 import { serverPath, withLocale } from "../lib/paths.ts";
 import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import type { Locale } from "../site.config.ts";
@@ -22,6 +22,10 @@ const directory = allListings().map((server) => {
     owner: server.owner,
     added: server.added || "",
     letter: (name.trim().charAt(0) || "?").toUpperCase(),
+    category: (() => {
+      const first = server.categories?.[0] ? categoryBySlug(server.categories[0]) : undefined;
+      return first ? (zh ? first.name_zh : first.name_en) : "";
+    })(),
     avatar: server.logo || (server.source === "community" ? "" : `https://github.com/${server.owner}.png?size=96`),
     haystack: [server.name, server.name_zh, server.summary_en, server.summary_zh, server.owner, server.slug, ...(server.tasks ?? [])]
       .filter(Boolean)
@@ -77,6 +81,7 @@ const payload = JSON.stringify(directory).replace(/</g, "\\u003c");
       added: string;
       letter: string;
       avatar: string;
+      category: string;
       haystack: string;
     }[];
     const params = new URLSearchParams(location.search);
@@ -86,6 +91,8 @@ const payload = JSON.stringify(directory).replace(/</g, "\\u003c");
       const link = document.createElement("a");
       link.className = "server-card";
       link.href = item.href;
+      const head = document.createElement("span");
+      head.className = "server-card-head";
       const logo = document.createElement("span");
       logo.className = "logo";
       if (!item.avatar) {
@@ -97,8 +104,8 @@ const payload = JSON.stringify(directory).replace(/</g, "\\u003c");
         const img = document.createElement("img");
         img.src = item.avatar;
         img.alt = "";
-        img.width = 48;
-        img.height = 48;
+        img.width = 56;
+        img.height = 56;
         img.loading = "lazy";
         img.dataset.letter = item.letter;
         logo.append(img);
@@ -112,6 +119,7 @@ const payload = JSON.stringify(directory).replace(/</g, "\\u003c");
       author.className = "server-card-author";
       author.textContent = item.owner;
       id.append(name, author);
+      head.append(logo, id);
       const summary = document.createElement("p");
       summary.className = "server-card-summary";
       summary.textContent = item.summary;
@@ -130,7 +138,14 @@ const payload = JSON.stringify(directory).replace(/</g, "\\u003c");
         time.textContent = item.added;
         foot.append(time);
       }
-      link.append(logo, id, summary, foot);
+      link.append(head);
+      if (item.category) {
+        const category = document.createElement("span");
+        category.className = "server-card-category";
+        category.textContent = item.category;
+        link.append(category);
+      }
+      link.append(summary, foot);
       return link;
     }
 

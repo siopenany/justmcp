@@ -23,6 +23,7 @@ export function directoryEntries(locale: Locale): DirectoryEntry[] {
       const id = `${server.owner}/${server.slug}`;
       const tasks = server.tasks ?? [];
       const categories = server.categories ?? [];
+      const firstCategory = categories[0] ? categoryBySlug(categories[0]) : undefined;
       const catNames = categories.flatMap((slug) => {
         const category = categoryBySlug(slug);
         return category ? [category.name_en, category.name_zh, category.slug] : [slug];
@@ -37,6 +38,7 @@ export function directoryEntries(locale: Locale): DirectoryEntry[] {
         letter: (name.trim().charAt(0) || "?").toUpperCase(),
         tasks,
         categories: catNames,
+        categoryLabel: firstCategory ? (locale === "zh" ? firstCategory.name_zh : firstCategory.name_en) : "",
         collections: collectionsById.get(id) ?? [],
         added: server.added || "",
         listed: listedDate(server),

@@ -45,6 +45,8 @@ export interface DirectoryEntry {
   letter: string;
   tasks: string[];
   categories: string[];
+  /** Display name of the first listing category, for the card pill. */
+  categoryLabel?: string;
   collections: string[];
   added: string;
   /** Best listing date: registry updatedAt, then the listing added date, then repo push date. */
