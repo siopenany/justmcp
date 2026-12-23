@@ -173,6 +173,14 @@ const crumbLd =
       <p class="footer-tagline">
         {locale === "zh" ? "按任务找到合适的 MCP。" : "Find an MCP by the task."}
       </p>
+      <div class="footer-submit">
+        <p>
+          {locale === "zh"
+            ? "维护 MCP 服务器或 Skill？提交收录，页面会链回你的仓库。"
+            : "Maintain an MCP server or a skill? Submit a listing. The page links back to your repository."}
+        </p>
+        <a class="button" href={submitHref}>{locale === "zh" ? "提交你的 MCP" : "Submit your MCP"}</a>
+      </div>
       <div class="footer-top">
         <div class="footer-brand">
           <a class="footer-logo" href={home}>

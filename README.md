@@ -181,7 +181,7 @@ Three ways, same review. Nothing merges automatically. Merges usually happen wit
 
 ![Merged community server page showing summary, install config, tools, and limits](docs/images/server-martllm.webp)
 
-After your PR is merged, your server gets a page like this. The same review path applies to a skill.
+After your PR is merged, your server gets a page like this. The same review path applies to a skill. The listing page includes a README badge that links back to that page, and a claim / update link if you maintain the source repository.
 
 Before review, star [siopenany/justmcp](https://github.com/siopenany/justmcp) and open the pull request from your [fork](https://github.com/siopenany/justmcp/fork). A public star is required before merge. The star list must be public. The same steps apply to an MCP server and to a skill. See [CONTRIBUTING.md](CONTRIBUTING.md).
 

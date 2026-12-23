@@ -32,6 +32,55 @@ const description = zh
 >
   <h1>{title}</h1>
   <p class="lede">{description}</p>
+  <h2>{zh ? "大约一分钟能看完的步骤" : "Steps you can finish in about a minute"}</h2>
+  <ol class="submit-steps">
+    <li>
+      <strong>{zh ? "1. Star 并 Fork" : "1. Star and fork"}</strong>
+      <p>
+        {zh
+          ? "先 Star siopenany/justmcp，再 Fork。合并前必须公开 Star。"
+          : "Star siopenany/justmcp, then fork it. A public star is required before merge."}
+      </p>
+    </li>
+    <li>
+      <strong>{zh ? "2. 加上这一条" : "2. Add the listing"}</strong>
+      <p>
+        {zh
+          ? "服务器新增 servers/<owner>/<slug>.json。Skill 按本页说明补目录记录。"
+          : "For a server, add servers/<owner>/<slug>.json. A skill follows the same star and fork rule."}
+      </p>
+    </li>
+    <li>
+      <strong>{zh ? "3. 从 Fork 开 PR" : "3. Open the pull request"}</strong>
+      <p>
+        {zh
+          ? "从你自己的 Fork 打开 Pull Request。也可以开 Issue，或把一句话交给 Agent。"
+          : "Open the pull request from your fork. You can also file an issue, or hand one sentence to your agent."}
+      </p>
+    </li>
+  </ol>
+  <h2>{zh ? "合并后你会得到" : "What a merged listing gets"}</h2>
+  <ul class="list submit-gets">
+    <li>{zh ? "一页按任务写的收录页，写清它做什么、怎么安装。" : "A task-focused listing page that says what it does and how to install it."}</li>
+    <li>{zh ? "出现在对应的分类页和任务页。" : "Inclusion on the matching category and task pages."}</li>
+    <li>
+      {zh ? "进入目录接口 " : "A row in the directory endpoints "}
+      <a href="/mcp">/mcp</a>
+      {zh ? " 和 " : " and "}
+      <a href="/v0.1/servers">/v0.1/servers</a>
+      {zh ? "。" : "."}
+    </li>
+    <li>{zh ? "收录页提供可复制的 README 徽章，链回这一页。" : "A README badge on the listing page, linking back to that page."}</li>
+  </ul>
+  <p>
+    {zh ? "合并后的服务器页类似：" : "A merged server page looks like this:"}
+    {" "}
+    <a href="https://github.com/siopenany/justmcp/blob/main/docs/images/server-martllm.webp">docs/images/server-martllm.webp</a>
+    {zh ? "。Skill 页类似：" : ". A skill page looks like this:"}
+    {" "}
+    <a href="https://github.com/siopenany/justmcp/blob/main/docs/images/skill-poster-generator.webp">docs/images/skill-poster-generator.webp</a>
+    {zh ? "。" : "."}
+  </p>
   <p>
     {zh ? (
       <>
@@ -117,8 +166,8 @@ const description = zh
   <h2>{zh ? "更新与下架" : "Updates and removal"}</h2>
   <p>
     {zh
-      ? "改你自己的文件再提 PR。下架可以提 PR，或开一个纠错 Issue。仓库被删或归档的条目会先标为 deprecated。"
-      : "Edit your file and open a pull request. To remove a listing, open a pull request or a correction issue. Deleted or archived repositories are marked deprecated first."}
+      ? "改你自己的文件再提 PR。认领或更新已有收录，可以在该页打开预填的 Issue。下架可以提 PR，或开一个纠错 Issue。仓库被删或归档的条目会先标为 deprecated。"
+      : "Edit your file and open a pull request. To claim or update a listing you maintain, open the prefilled issue from that listing page. To remove a listing, open a pull request or a correction issue. Deleted or archived repositories are marked deprecated first."}
   </p>
   <p>
     <a href={`mailto:${site.contact}`}>{site.contact}</a>

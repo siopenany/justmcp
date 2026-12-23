@@ -58,7 +58,11 @@ const thirdHtml = fs.readFileSync(path.join(dist, "servers", thirdOwner, thirdSl
 const main = (html) => html.split("<main")[1]?.split("</main>")[0] ?? "";
 const thirdMain = main(thirdHtml)
   .replaceAll("https://justmcp.openany.si/badges/", "")
-  .replaceAll("https://justmcp.openany.si/servers/", "");
+  .replaceAll("https://justmcp.openany.si/badge.svg", "")
+  .replaceAll("https://justmcp.openany.si/servers/", "")
+  .replaceAll("https%3A%2F%2Fjustmcp.openany.si%2Fbadge.svg", "")
+  .replaceAll("https%3A%2F%2Fjustmcp.openany.si%2Fservers%2F", "")
+  .replaceAll("https%3A%2F%2Fjustmcp.openany.si%2Fskills%2F", "");
 if (thirdMain.includes("openany.si")) {
   throw new Error("Third-party page main content links to openany.si");
 }
@@ -175,7 +179,7 @@ const chineseIds = new Set(builtServerIds(path.join(dist, "zh", "servers")));
 const noZhIds = [...englishIds].filter((id) => !chineseIds.has(id)).sort();
 fs.writeFileSync(path.join(ROOT, "worker/no-zh-servers.json"), `${JSON.stringify(noZhIds)}\n`);
 
-for (const file of ["favicon.ico", "favicon.svg", "apple-touch-icon.png"]) {
+for (const file of ["favicon.ico", "favicon.svg", "apple-touch-icon.png", "badge.svg"]) {
   if (!fs.existsSync(path.join(dist, file))) throw new Error(`Missing static icon ${file}`);
 }
 

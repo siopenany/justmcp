@@ -1,0 +1,55 @@
+name: Claim or update a listing
+description: Claim a JustMCP listing you maintain, or ask for that listing to be updated.
+title: "Claim listing: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when you maintain the MCP server or skill on the linked JustMCP page.
+        To change the listing data, you can also edit the file and open a pull request from your fork of siopenany/justmcp.
+        A public star on siopenany/justmcp is required before a listing pull request is merged.
+  - type: input
+    id: listing
+    attributes:
+      label: Listing id
+      description: Server ids look like owner/slug. Skill ids look like skills/slug.
+      placeholder: owner/slug
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Listing URL
+      placeholder: https://justmcp.openany.si/servers/owner/slug/
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Request
+      options:
+        - Claim this listing
+        - Update this listing
+        - Claim and update this listing
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Source repository
+      description: Public GitHub repository for this MCP server or skill.
+      placeholder: https://github.com/owner/name
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should change
+      description: For a claim, say how you maintain the source repository. For an update, name the fields that should change.
+    validations:
+      required: true
+  - type: textarea
+    id: contact
+    attributes:
+      label: How to reach you
+      description: Optional. You can also email team@openany.si.

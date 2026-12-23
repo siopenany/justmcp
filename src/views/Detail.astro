@@ -22,6 +22,8 @@ import { GUIDES } from "../content/guides.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import { relativeTime } from "../lib/views.ts";
 import { badgeEligible, badgePath, badgePhrase, embedMarkdown, verificationFor, verificationLines } from "../lib/verification.ts";
+import ListedOn from "../components/ListedOn.astro";
+import { serverListingId } from "../lib/listed.ts";
 import { site, type Locale } from "../site.config.ts";
 
 interface Props {
@@ -688,6 +690,8 @@ const tavilyRelated = tavilyPage
           </p>
         </section>
       )}
+
+      <ListedOn locale={locale} listingId={serverListingId(server.owner, server.slug)} listingUrl={pageUrl} />
 
       <p>
         <a href={`${site.issues}/new?template=correction.yml&title=${encodeURIComponent(`Correction: ${server.owner}/${server.slug}`)}`}>

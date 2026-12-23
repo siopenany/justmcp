@@ -1,0 +1,54 @@
+---
+import CopyButton from "./CopyButton.astro";
+import {
+  LISTED_BADGE_ALT,
+  LISTED_BADGE_PATH,
+  claimIssueUrl,
+  listedHtml,
+  listedMarkdown,
+  snippetId,
+} from "../lib/listed.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+  listingId: string;
+  listingUrl: string;
+}
+const { locale, listingId, listingUrl } = Astro.props;
+const zh = locale === "zh";
+const markdown = listedMarkdown(listingUrl);
+const html = listedHtml(listingUrl);
+const markdownId = snippetId("listed-md", listingId);
+const htmlId = snippetId("listed-html", listingId);
+const claimHref = claimIssueUrl(listingId, listingUrl);
+---
+
+<section class="listed-badge" id="listed-badge">
+  <h2>{zh ? "把徽章加到 README" : "Add a badge to your README"}</h2>
+  <p class="listed-badge-preview">
+    <a href={listingUrl}>
+      <img src={LISTED_BADGE_PATH} alt={LISTED_BADGE_ALT} height="20" width="148" />
+    </a>
+  </p>
+  <p class="muted listed-badge-note">
+    {zh
+      ? "把下面的片段贴进仓库 README。徽章链到这一页。"
+      : "Paste a snippet into the repository README. The badge links to this listing."}
+  </p>
+  <p class="install-label">{zh ? "Markdown" : "Markdown"}</p>
+  <div class="install-line">
+    <code id={markdownId}>{markdown}</code>
+    <CopyButton target={markdownId} zh={zh} />
+  </div>
+  <p class="install-label">{zh ? "HTML" : "HTML"}</p>
+  <div class="install-line">
+    <code id={htmlId}>{html}</code>
+    <CopyButton target={htmlId} zh={zh} />
+  </div>
+  <p class="claim-listing">
+    <a href={claimHref}>
+      {zh ? "这是你的项目？认领或更新这条收录" : "Is this yours? Claim / update this listing"}
+    </a>
+  </p>
+</section>
