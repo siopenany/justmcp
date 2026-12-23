@@ -207,6 +207,12 @@ const jsonLd = compactJsonLd([
             installLabel={installLabel}
             logo={entry.logo}
             logoWebp={entry.logoWebp}
+            category={entry.categoryLabel}
+            categorySlug={entry.categorySlug}
+            tools={entry.tools}
+            transport={entry.transport}
+            license={entry.license}
+            zh={zh}
             added={entry.added}
             when={entry.added ? relativeTime(entry.added, Date.now(), zh) : ""}
           />
@@ -288,6 +294,7 @@ const jsonLd = compactJsonLd([
   </section>
 
   <script>
+    import { cardFacts, ownerByline } from "../lib/card.ts";
     import { directorySearch, PAGE_SIZE, type DirectoryEntry, type DirectorySearch } from "../lib/directory.ts";
     import { retryQueries, searchNotice } from "../lib/search-text.ts";
     import { relativeTime } from "../lib/views.ts";
@@ -325,18 +332,13 @@ const jsonLd = compactJsonLd([
       if (savedScroll && (savedScroll.shown || 0) > PAGE_SIZE) state.shown = savedScroll.shown || PAGE_SIZE;
     }
 
-    function hue(owner: string) {
-      let sum = 0;
-      for (const char of owner) sum += char.charCodeAt(0);
-      return String(sum % 6);
-    }
-
     function card(item: DirectoryEntry) {
       const article = document.createElement("article");
       article.className = "mcp-card";
+      const head = document.createElement("span");
+      head.className = "mcp-card-head";
       const logo = document.createElement("span");
       logo.className = "logo";
-      logo.dataset.hue = hue(item.owner);
       if (item.useLetter) {
         const fallback = document.createElement("span");
         fallback.className = "logo-fallback";
@@ -346,8 +348,8 @@ const jsonLd = compactJsonLd([
         const img = document.createElement("img");
         img.src = item.logo || `https://github.com/${item.owner}.png?size=64`;
         img.alt = "";
-        img.width = 48;
-        img.height = 48;
+        img.width = 56;
+        img.height = 56;
         img.loading = "lazy";
         img.decoding = "async";
         img.dataset.letter = item.letter;
@@ -356,14 +358,15 @@ const jsonLd = compactJsonLd([
       const idBlock = document.createElement("span");
       idBlock.className = "mcp-card-id";
       const name = document.createElement("a");
-      name.className = "mcp-card-name";
+      name.className = "mcp-card-name card-primary";
       name.href = item.href;
       name.title = item.name;
       name.textContent = item.name;
       const author = document.createElement("span");
       author.className = "mcp-card-author";
-      author.textContent = item.owner;
+      author.textContent = ownerByline(item.owner, zhUi);
       idBlock.append(name, author);
+      head.append(logo, idBlock);
       const summary = document.createElement("p");
       summary.className = "mcp-card-summary";
       summary.title = item.summary;
@@ -375,22 +378,54 @@ const jsonLd = compactJsonLd([
       views.dataset.views = item.id;
       views.innerHTML =
         '<svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.75"></path><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.75"></circle></svg><span class="views-num">0</span>';
+      const actions = document.createElement("span");
+      actions.className = "mcp-card-actions";
       const details = document.createElement("a");
+      details.className = "card-btn card-btn-outline";
       details.href = item.href;
       details.textContent = detailsLabel;
       const install = document.createElement("a");
+      install.className = "card-btn card-btn-primary";
       install.href = `${item.href}#install`;
       install.textContent = installLabel;
+      actions.append(details, install);
+      meta.append(views);
       if (showDates && item.added) {
         const time = document.createElement("time");
         time.dataset.added = item.added;
         time.dateTime = item.added;
         time.textContent = relativeTime(item.added, Date.now(), zhUi);
-        meta.append(views, details, install, time);
-      } else {
-        meta.append(views, details, install);
+        meta.append(time);
       }
-      article.append(logo, idBlock, summary, meta);
+      meta.append(actions);
+      article.append(head);
+      if (item.categoryLabel) {
+        const category = document.createElement("span");
+        category.className = "mcp-card-category";
+        if (item.categorySlug) category.dataset.cat = item.categorySlug;
+        category.textContent = item.categoryLabel;
+        article.append(category);
+      }
+      article.append(summary);
+      if (item.tools?.length) {
+        const tools = document.createElement("span");
+        tools.className = "mcp-card-tools";
+        for (const tool of item.tools.slice(0, 3)) {
+          const chip = document.createElement("code");
+          chip.className = "mcp-card-tool";
+          chip.textContent = tool;
+          tools.append(chip);
+        }
+        article.append(tools);
+      }
+      const facts = cardFacts(item.transport, item.license, zhUi);
+      if (facts) {
+        const line = document.createElement("p");
+        line.className = "mcp-card-facts";
+        line.textContent = facts;
+        article.append(line);
+      }
+      article.append(meta);
       return article;
     }
 

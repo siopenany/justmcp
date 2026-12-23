@@ -1,5 +1,6 @@
 import { siteCollections } from "../content/collections.ts";
 import { applyDirectory, PAGE_SIZE, type DirectoryEntry } from "./directory.ts";
+import { listingToolNames } from "./card.ts";
 import { allListings, categoryBySlug, displayName, displaySummary } from "./load.ts";
 import { serverPath } from "./paths.ts";
 import { listedDate } from "./recent.ts";
@@ -23,6 +24,7 @@ export function directoryEntries(locale: Locale): DirectoryEntry[] {
       const id = `${server.owner}/${server.slug}`;
       const tasks = server.tasks ?? [];
       const categories = server.categories ?? [];
+      const firstCategory = categories[0] ? categoryBySlug(categories[0]) : undefined;
       const catNames = categories.flatMap((slug) => {
         const category = categoryBySlug(slug);
         return category ? [category.name_en, category.name_zh, category.slug] : [slug];
@@ -37,6 +39,11 @@ export function directoryEntries(locale: Locale): DirectoryEntry[] {
         letter: (name.trim().charAt(0) || "?").toUpperCase(),
         tasks,
         categories: catNames,
+        categoryLabel: firstCategory ? (locale === "zh" ? firstCategory.name_zh : firstCategory.name_en) : "",
+        categorySlug: firstCategory?.slug || categories[0] || "",
+        tools: listingToolNames(server),
+        transport: server.transport || "",
+        license: server.license || "",
         collections: collectionsById.get(id) ?? [],
         added: server.added || "",
         listed: listedDate(server),

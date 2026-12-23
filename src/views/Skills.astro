@@ -32,10 +32,6 @@ const jsonLd = compactJsonLd([
   ),
 ]);
 
-function hue(name: string): number {
-  return [...name].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 6;
-}
-
 function repoName(repo: string): string {
   return repo.replace("https://github.com/", "");
 }
@@ -45,6 +41,11 @@ function haystack(skill: (typeof skills)[number]): string {
     .filter(Boolean)
     .join(" ")
     .toLowerCase();
+}
+
+function groupLabel(groupId: string): string {
+  const group = SKILL_GROUPS.find((item) => item.id === groupId);
+  return group ? (zh ? group.zh : group.en) : "";
 }
 ---
 
@@ -101,24 +102,30 @@ function haystack(skill: (typeof skills)[number]): string {
           data-tag={skill.group}
           data-hay={haystack(skill)}
         >
-          <span class="logo" data-hue={hue(skill.author || skill.name)}>
-            {skill.logo ? (
-              <picture>
-                {skill.logo_webp && <source srcset={skill.logo_webp} type="image/webp" />}
-                <img src={skill.logo} alt="" width="48" height="48" loading="lazy" decoding="async" data-letter={skill.name.trim().charAt(0).toUpperCase()} />
-              </picture>
-            ) : (
-              <span class="logo-fallback">{skill.name.trim().charAt(0).toUpperCase()}</span>
-            )}
+          <span class="mcp-card-head">
+            <span class="logo">
+              {skill.logo ? (
+                <picture>
+                  {skill.logo_webp && <source srcset={skill.logo_webp} type="image/webp" />}
+                  <img src={skill.logo} alt="" width="56" height="56" loading="lazy" decoding="async" data-letter={skill.name.trim().charAt(0).toUpperCase()} />
+                </picture>
+              ) : (
+                <span class="logo-fallback">{skill.name.trim().charAt(0).toUpperCase()}</span>
+              )}
+            </span>
+            <span class="mcp-card-id">
+              <a class="mcp-card-name card-primary" href={skillPagePath(locale, skill)}>{skill.name}</a>
+              <span class="mcp-card-author">{zh ? `作者 ${skill.author || repoName(skill.repo)}` : `by ${skill.author || repoName(skill.repo)}`}</span>
+            </span>
           </span>
-          <span class="mcp-card-id">
-            <a class="mcp-card-name" href={skillPagePath(locale, skill)}>{skill.name}</a>
-            <span class="mcp-card-author">{skill.author || repoName(skill.repo)}</span>
-          </span>
+          {groupLabel(skill.group) && <span class="mcp-card-category" data-cat={skill.group}>{groupLabel(skill.group)}</span>}
           <p class="mcp-card-summary">{zh && skill.summary_zh ? skill.summary_zh : skill.summary_en}</p>
+          {skill.license && <p class="mcp-card-facts">{skill.license}</p>}
           <p class="mcp-card-meta">
             <span class="skill-id">{repoName(skill.repo)}</span>
-            <span>{skill.license}</span>
+            <span class="mcp-card-actions">
+              <a class="card-btn card-btn-outline" href={skillPagePath(locale, skill)}>{zh ? "详情" : "Details"}</a>
+            </span>
           </p>
         </article>
       ))}
