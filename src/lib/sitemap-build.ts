@@ -7,7 +7,8 @@ import { SKILLS } from "../data/skills.ts";
 import { authorHubPages, serviceHubPages } from "./hubs.ts";
 import { directorySitemapPageCount } from "./directory-data.ts";
 import { allListings, CATEGORIES, categoryIndexable, listingsInCategory } from "./load.ts";
-import { digestIndexable, issuesForSitemap, newPageEntries, weeklyIssues } from "./digest.ts";
+import { digestIndexable, issuesForSitemap, weeklyIssues } from "./digest.ts";
+import { archivesForSitemap, newPageEntries, newPageIndexable } from "./new-archive.ts";
 import { latestDay, urlEntry, utcDay } from "./sitemap.ts";
 
 export function sitemapGroups(today = utcDay()) {
@@ -40,19 +41,23 @@ export function sitemapGroups(today = utcDay()) {
   const dayFor = (path: string, fallback?: string) => (touched(path) ? today : fallback);
   const fresh = newPageEntries(today);
   const freshDay = latestDay(
-    fresh.flatMap((entry) => [entry.added, entry.verified]),
+    fresh.map((entry) => entry.added),
     today,
   );
   const issues = weeklyIssues(today);
   const issueRows = issuesForSitemap(issues.map((issue) => ({ id: issue.id, count: issue.entries.length, lastmod: issue.lastmod })));
   const weeklyDay = latestDay(issueRows.map((issue) => issue.lastmod), today);
-  const digestUrls = digestIndexable()
-    ? [
-        urlEntry("/new/", true, freshDay || contentDay),
-        urlEntry("/weekly/", true, weeklyDay || contentDay),
-        ...issueRows.map((issue) => urlEntry(`/weekly/${issue.id}/`, true, issue.lastmod)),
-      ]
-    : [];
+  const archiveRows = archivesForSitemap(today);
+  const digestUrls = [
+    ...(newPageIndexable() ? [urlEntry("/new/", true, freshDay || contentDay)] : []),
+    ...archiveRows.map((archive) => urlEntry(`/new/${archive.slug}/`, true, archive.lastmod)),
+    ...(digestIndexable()
+      ? [
+          urlEntry("/weekly/", true, weeklyDay || contentDay),
+          ...issueRows.map((issue) => urlEntry(`/weekly/${issue.id}/`, true, issue.lastmod)),
+        ]
+      : []),
+  ];
   const core = [
     urlEntry("/", true, dayFor("/")),
     urlEntry("/all/", true, contentDay),

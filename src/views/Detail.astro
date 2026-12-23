@@ -24,6 +24,8 @@ import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts
 import { relativeTime } from "../lib/views.ts";
 import { badgeEligible, badgePath, badgePhrase, embedMarkdown, verificationFor, verificationLines } from "../lib/verification.ts";
 import ListedOn from "../components/ListedOn.astro";
+import ShareOnX from "../components/ShareOnX.astro";
+import { featuredByAuthor, featuredLabel } from "../lib/author-badge.ts";
 import { serverListingId } from "../lib/listed.ts";
 import { site, type Locale } from "../site.config.ts";
 
@@ -389,13 +391,16 @@ const tavilyRelated = tavilyPage
       <div>
         <h1>{heading}</h1>
         <p class="detail-author">{server.owner}</p>
+        {featuredByAuthor(listingId) && <p><span class="tag plain">{featuredLabel(zh)}</span></p>}
       </div>
     </div>
     <div class="detail-actions">
       <a href={server.repo} rel="nofollow ugc">{zh ? "仓库" : "Repository"}</a>
       {sourceHref !== server.repo && <a href={sourceHref} rel="nofollow ugc">{zh ? "来源" : "Source"}</a>}
       <a href="#install">{zh ? "安装" : "Install"}</a>
+      <a href="#listed-badge">{zh ? "添加徽章" : "Add badge"}</a>
     </div>
+    <ShareOnX locale={locale} name={name} pageUrl={pageUrl} />
   </div>
   {server.publisher === "unofficial" && server.owner === "siopenany" && server.slug === "stackoverflow-question-research-mcp" && (
     <p class="publisher-note">

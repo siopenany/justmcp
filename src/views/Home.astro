@@ -16,7 +16,7 @@ import {
 } from "../lib/load.ts";
 import { popularCards } from "../lib/popular.ts";
 import { allMcpPath, allPagePath, categoryPath, collectionPath, submitDirectoriesPath, withLocale } from "../lib/paths.ts";
-import { FEED_PATH } from "../lib/digest.ts";
+import { feedPath } from "../lib/new-archive.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import { homeDescription, homeTitle } from "../lib/titles.ts";
 import type { Locale } from "../site.config.ts";
@@ -108,7 +108,7 @@ const jsonLd = compactJsonLd([
   indexable={variant !== "all" || directoryPageIndexable(page, locale)}
   wide={true}
   jsonLd={jsonLd}
-  feed={variant === "home" ? { href: absolute(FEED_PATH), title: zh ? "新收录" : "New listings" } : undefined}
+  feed={variant === "home" ? { href: absolute(feedPath(locale)), title: zh ? "新收录" : "New listings" } : undefined}
 >
   <section class="hero hero-home hero-directory">
     <div class="hero-panel">
@@ -240,6 +240,7 @@ const jsonLd = compactJsonLd([
             transport={entry.transport}
             license={entry.license}
             zh={zh}
+            featured={entry.featured}
             added={entry.added}
             when={entry.added ? relativeTime(entry.added, Date.now(), zh) : ""}
           />
@@ -428,6 +429,12 @@ const jsonLd = compactJsonLd([
       }
       meta.append(actions);
       article.append(head);
+      if (item.featured) {
+        const featured = document.createElement("span");
+        featured.className = "tag plain";
+        featured.textContent = zhUi ? "作者推荐" : "Featured by author";
+        article.append(featured);
+      }
       if (item.categoryLabel) {
         const category = document.createElement("span");
         category.className = "mcp-card-category";

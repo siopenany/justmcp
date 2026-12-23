@@ -9,6 +9,7 @@ import { pairsTouching } from "../content/matchups.ts";
 import { allListings, displayName, type Listing } from "../lib/load.ts";
 import { compactJsonLd, faqJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
 import { collectionPath, comparePath, guidePath, serverPath, withLocale } from "../lib/paths.ts";
+import { featuredFirst } from "../lib/author-badge.ts";
 import { sortServers } from "../lib/rank.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import { badgeEligible, badgePath, badgePhrase, verificationFor, verificationLines } from "../lib/verification.ts";
@@ -27,12 +28,15 @@ const found = collection.members.map((member) => {
   if (!server) throw new Error(`Missing listing for collection ${collection.slug}: ${member.id}`);
   return { member, server };
 });
-const ordered = collection.listed_order
-  ? found
-  : sortServers(found.map((item) => item.server)).map((server) => {
-      const member = found.find((item) => item.server.owner === server.owner && item.server.slug === server.slug)!;
-      return { ...member, server };
-    });
+const ordered = featuredFirst(
+  collection.listed_order
+    ? found
+    : sortServers(found.map((item) => item.server)).map((server) => {
+        const member = found.find((item) => item.server.owner === server.owner && item.server.slug === server.slug)!;
+        return { ...member, server };
+      }),
+  (item) => `${item.server.owner}/${item.server.slug}`,
+);
 const firstPartyCount = ordered.filter((item) => item.server.first_party).length;
 const title = zh ? collection.title_zh : collection.title_en;
 const documentTitle = collectionPageTitle(collection.slug, title, locale);

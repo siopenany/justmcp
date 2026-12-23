@@ -11,6 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { qualityTier } from "../src/lib/quality.ts";
 import { listingKey, pickAlternatives, scoreListing } from "../src/lib/page-gate.ts";
+import { weekArchives } from "../src/lib/new-archive.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const WRITE = process.argv.includes("--write-later");
@@ -111,14 +112,31 @@ if (WRITE) {
     .sort((a, b) => (b.score ?? 0) - (a.score ?? 0) || String(a.id).localeCompare(String(b.id)));
   const merged = [...kept, ...added];
   const ranked = merged.map((row, index) => ({ ...row, rank: index + 1 }));
+  const previousPages = Array.isArray(existing.pages) ? existing.pages : [];
+  const pageByPath = new Map();
+  for (const row of previousPages) {
+    if (row?.path) pageByPath.set(row.path, row);
+  }
+  for (const archive of weekArchives()) {
+    const pathName = `/new/${archive.slug}/`;
+    if (pageByPath.has(pathName)) continue;
+    pageByPath.set(pathName, {
+      path: pathName,
+      zh: `/zh/new/${archive.slug}/`,
+      week: archive.slug,
+      hold: true,
+    });
+  }
   const next = {
     note:
       existing.note ||
       "Noindex listings that pass the detail-page quality gate. Flip about 25 per day. This file does not change live indexability.",
     listings: ranked,
+    pages: [...pageByPath.values()],
   };
   fs.writeFileSync(laterPath, `${JSON.stringify(next, null, 2)}\n`);
   report.wroteIndexLater = ranked.length;
+  report.wroteArchivePages = next.pages.length;
 }
 
 if (JSON_OUT) {

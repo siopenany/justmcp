@@ -1,0 +1,16 @@
+---
+import { shareOnXLabel, shareOnXUrl } from "../lib/share.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+  name: string;
+  pageUrl: string;
+}
+const { locale, name, pageUrl } = Astro.props;
+const zh = locale === "zh";
+---
+
+<p class="share-x">
+  <a href={shareOnXUrl(name, pageUrl)} rel="noopener noreferrer">{shareOnXLabel(zh)}</a>
+</p>

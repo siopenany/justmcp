@@ -42,7 +42,7 @@ The home page (`/`) is titled “Find an MCP by the task”. A search box matche
 
 After a listing is merged, it appears in the directory, including `/all/`.
 
-`/new/` lists recently added servers and skills. `/weekly/` groups those additions by week. `/feeds/new.xml` is the Atom feed for new listings.
+`/new/` lists servers and skills added in the latest 7 days. `/new/YYYY-wNN/` is the archive for that ISO week. `/feed.xml` and `/zh/feed.xml` are the Atom feeds for new listings. `/weekly/` still groups additions and install checks by week.
 
 ### Server pages
 
