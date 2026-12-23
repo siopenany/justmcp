@@ -30,6 +30,8 @@ export interface LeadLink {
 
 export interface CollectionDef {
   slug: string;
+  /** False keeps the page reachable and out of the sitemap. Omitted means indexable when it has three members. */
+  indexable?: boolean;
   title_en: string;
   title_zh: string;
   lede_en: string;
@@ -73,6 +75,9 @@ export const COLLECTIONS: CollectionDef[] = [
   {
     slug: "seo",
     title_en: "SEO MCP servers for keyword research and competitor analysis",
+    lead_links: [
+      { href: "/best/keyword-research/", label_en: "Keyword research MCP", label_zh: "关键词研究 MCP" },
+    ],
     title_zh: "SEO 与关键词研究 MCP",
     lede_en:
       "Use these servers to pull ranked-keyword samples, backlink summaries, AI-search mentions, or a page audit. They read data. They do not publish pages or raise rankings.",
@@ -807,6 +812,10 @@ bash ./easy-install.sh
   {
     slug: "databases",
     title_en: "Database MCP servers for PostgreSQL, MySQL, and SQLite",
+    lead_links: [
+      { href: "/mcp/supabase/", label_en: "Supabase MCP", label_zh: "Supabase MCP" },
+      { href: "/skills/supabase-postgres-best-practices/", label_en: "Supabase best practices", label_zh: "Supabase 最佳实践" },
+    ],
     title_zh: "数据库 MCP（PostgreSQL、MySQL、SQLite）",
     lede_en:
       "DBHub is the server whose README documents PostgreSQL, MySQL, and SQLite in one process. The older reference Postgres server is archived, so it is not listed.",
@@ -905,6 +914,10 @@ bash ./easy-install.sh
   {
     slug: "sourcing",
     title_en: "Sourcing MCP servers for Taobao, 1688, Amazon, and Walmart",
+    lead_links: [
+      { href: "/servers/siopenany/taobao-product-research-mcp/", label_en: "Taobao MCP", label_zh: "淘宝 MCP" },
+      { href: "/servers/siopenany/1688-sourcing-research-mcp/", label_en: "1688 MCP", label_zh: "1688 MCP" },
+    ],
     title_zh: "选品 MCP：商品与供应商样本",
     lede_en:
       "Sourcing MCP servers read product, review, factory, or showcase samples from Taobao, 1688, Amazon, AliExpress, or TikTok Shop. They do not place orders.",
@@ -1100,4 +1113,8 @@ export function siteCollections(): CollectionDef[] {
 
 export function collectionBySlug(slug: string): CollectionDef | undefined {
   return siteCollections().find((item) => item.slug === slug);
+}
+
+export function collectionIndexable(collection: CollectionDef): boolean {
+  return collection.indexable !== false && collection.members.length >= 3;
 }

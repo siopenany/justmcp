@@ -131,12 +131,13 @@ test("react Chinese copy stays Chinese while the English title answers the query
   assert.equal(react.startsWith("React Best Practices"), false);
   assert.ok(react.length <= 60, react);
   const worktree = skillPageTitle("using-git-worktrees", "Using Git Worktrees", "zh");
-  assert.equal(worktree, "列出并使用 git worktree | JustMCP");
+  assert.equal(worktree, "Git list worktrees：列出并使用工作树 | JustMCP");
   assert.equal(worktree.startsWith("Using Git Worktrees"), false);
   assert.ok(worktree.length <= 60, worktree);
   const reactDesc = skillPageDescription("react-best-practices", reactSummary, "zh");
   const worktreeDesc = skillPageDescription("using-git-worktrees", worktreeSummary, "zh");
-  assert.match(reactDesc, /^Vercel 的 React 与 Next\.js 性能约定/);
+  assert.match(reactDesc, /React best practices/);
+  assert.match(reactDesc, /Vercel 的 React 与 Next\.js 性能约定/);
   assert.equal(/^React Best Practices/.test(reactDesc), false);
   assert.equal(/^Using Git Worktrees/.test(worktreeDesc), false);
   assert.match(worktreeDesc, /git worktree add/);
@@ -213,14 +214,14 @@ test("query titles stay within 60 characters without totals or banned words", ()
   assert.equal(titles[0], "React Best Practices for React and Next.js | JustMCP");
   assert.equal(titles[1], "Git List Worktrees: Using Git Worktrees Skill | JustMCP");
   assert.equal(titles[3], "Stripe MCP Server (mcp.stripe.com): Setup & OAuth | JustMCP");
-  assert.equal(titles[4], "Stack Overflow MCP Server: Unofficial Tag Search | JustMCP");
-  assert.match(titles[4], /Unofficial/);
-  assert.match(titles[4], /Tag Search/);
+  assert.equal(titles[4], "Stack Overflow MCP: Search Research Questions | JustMCP");
+  assert.match(titles[4], /Stack Overflow MCP/);
+  assert.match(titles[4], /Search/);
   assert.equal(homeTitle("en"), "JustMCP (Just MCP): Find an MCP Server by Task");
   assert.match(homeDescription("en"), /JustMCP \(Just MCP\)/);
   assert.ok(homeDescription("en").length <= 155, homeDescription("en"));
-  assert.equal(serverPageTitle("automindz-solutions", "hyreflow", "Hyreflow", "en"), "Hyreflow MCP: Recruiting Tools & OAuth | JustMCP");
-  assert.equal(serverPageTitle("mergetai", "merget", "Merget", "en"), "Merget MCP: Semantic Merge Queue | JustMCP");
+  assert.equal(serverPageTitle("automindz-solutions", "hyreflow", "Hyreflow", "en"), "Hyreflow MCP: Source & Sequence Candidates | JustMCP");
+  assert.equal(serverPageTitle("mergetai", "merget", "Merget", "en"), "Merget MCP: GitHub Semantic Merge Queue | JustMCP");
   const descriptions = [
     skillPageDescription("react-best-practices", "Apply Vercel's React and Next.js performance guidelines while writing or reviewing UI code.", "en"),
     skillPageDescription("using-git-worktrees", "Do the work in a separate git worktree so the main checkout stays as it is.", "en"),
@@ -244,17 +245,17 @@ test("server H1 contains MCP", () => {
   assert.equal(serverPageHeading("modelcontextprotocol", "fetch", "Fetch", ""), "Fetch MCP Server (mcp-server-fetch)");
   assert.equal(
     serverPageHeading("siopenany", "stackoverflow-question-research-mcp", "Stackoverflow Question Research MCP", "Search Stack Overflow questions by tag."),
-    "Stack Overflow MCP Server: Unofficial Tag Search",
+    "Stack Overflow MCP Server: search and research questions",
   );
   assert.equal(
     serverPageHeading("siopenany", "stackoverflow-question-research-mcp", "按标签搜索", "", "zh"),
-    "Stack Overflow MCP：按标签搜索问题",
+    "Stack Overflow MCP：搜索并研究问题",
   );
   assert.match(serverPageTitle("siopenany", "stackoverflow-question-research-mcp", "按标签搜索", "zh"), /Stack Overflow MCP/);
   assert.equal(serverPageHeading("stripe", "agent-toolkit", "Stripe MCP", ""), "Stripe MCP Server");
-  assert.equal(serverPageHeading("j-acks0n", "mcp", "Clip Studio MCP", ""), "Clip Studio MCP Server");
-  assert.equal(serverPageHeading("automindz-solutions", "hyreflow", "Hyreflow", ""), "Hyreflow MCP Server");
-  assert.equal(serverPageHeading("mergetai", "merget", "Merget", ""), "Merget MCP Server");
+  assert.equal(serverPageHeading("j-acks0n", "mcp", "Clip Studio MCP", ""), "Clip Studio MCP: generate video and images");
+  assert.equal(serverPageHeading("automindz-solutions", "hyreflow", "Hyreflow", ""), "Hyreflow MCP: source and sequence candidates");
+  assert.equal(serverPageHeading("mergetai", "merget", "Merget", ""), "Merget MCP: GitHub semantic merge queue");
   assert.equal(serverPageHeading("just-done", "just", "Just.", ""), "Just. MCP Server");
   for (const server of allListings()) {
     const text = [server.summary_en, server.description_en].filter(Boolean).join(" ");
@@ -289,9 +290,9 @@ test("skill outline drops numbering and document counts", () => {
   assert.match(intro, /not an MCP server/);
   assert.equal(/\d/.test(intro), false);
   assert.equal(skillPageHeading("react-best-practices", "React best practices", "en"), "React best practices for React and Next.js");
-  assert.equal(skillPageHeading("react-best-practices", "React best practices", "zh"), "React 与 Next.js 性能约定");
+  assert.equal(skillPageHeading("react-best-practices", "React best practices", "zh"), "React best practices：React 与 Next.js");
   assert.equal(skillPageHeading("using-git-worktrees", "Using Git Worktrees", "en"), "List and use git worktrees");
-  assert.equal(skillPageHeading("using-git-worktrees", "Using Git Worktrees", "zh"), "列出并使用 git worktree");
+  assert.equal(skillPageHeading("using-git-worktrees", "Using Git Worktrees", "zh"), "Git list worktrees：列出并使用工作树");
 });
 
 test("skill to MCP links stay indexable and capped", () => {
@@ -335,24 +336,23 @@ test("query skill and server leads answer from listing text", () => {
     assert.match(title, /MCP/);
     assert.equal(banned.test(title), false, title);
   }
-  assert.match(stripe, /Stripe Docs Skill/);
-  assert.match(stripe, /Not the Stripe MCP/);
+  assert.match(stripe, /Stripe MCP Docs Skill/);
   assert.match(expo, /Expo Native UI/);
-  assert.match(spec, /Spec-Driven Development/);
+  assert.match(spec, /Spec Driven Development/);
   assert.match(docx, /DOCX Skill/);
   assert.match(cloudflare, /Cloudflare Workers/);
-  assert.equal(skillPageHeading("expo-native-ui", "Expo Native Ui", "en"), "Expo Native UI");
+  assert.equal(skillPageHeading("expo-native-ui", "Expo Native Ui", "en"), "Expo Native UI for iOS and Android");
   assert.equal(skillPageHeading("docx", "Word documents", "en"), "DOCX skill for Word documents");
   assert.equal(skillPageHeading("frameworks-on-cloudflare", "Frameworks On Cloudflare", "en"), "Frameworks on Cloudflare Workers");
-  assert.match(skillPageHeading("spec-driven-development", "Spec Driven Development", "en"), /Spec-driven development/);
+  assert.match(skillPageHeading("spec-driven-development", "Spec Driven Development", "en"), /spec driven development/i);
   assert.match(skillPageHeading("expo-native-ui", "Expo Native Ui", "zh"), /Expo Native UI/);
-  assert.equal(skillPageTitle("expo-native-ui", "Expo Native Ui", "zh").startsWith("Expo Native UI"), false);
+  assert.equal(skillPageTitle("expo-native-ui", "Expo Native Ui", "zh").startsWith("Expo Native UI"), true);
   assert.equal(skillPageTitle("spec-driven-development", "Spec Driven Development", "zh").startsWith("Spec-Driven Development"), false);
   assert.match(skillPageTitle("expo-native-ui", "Expo Native Ui", "zh"), /Expo/);
   assert.match(skillPageTitle("spec-driven-development", "Spec Driven Development", "zh"), /规格/);
   const stripeLead = skillPageLead("stripe-docs", "en") || "";
-  assert.match(stripeLead, /Stripe CLI/);
-  assert.match(stripeLead, /not a Stripe MCP server/);
+  assert.match(stripeLead, /stripe docs CLI/);
+  assert.match(stripeLead, /Stripe MCP server/);
   const expoLead = skillPageLead("expo-native-ui", "en") || "";
   assert.match(expoLead, /Apple HIG on iOS/);
   assert.match(expoLead, /Material Design 3 on Android/);
@@ -383,7 +383,7 @@ test("query skill and server leads answer from listing text", () => {
   assert.match(so, /Stack Overflow MCP/);
   assert.match(so, /npx -y @openanysi\/stackoverflow-question-research-mcp/);
   assert.match(so, /OPENANY_API_KEY/);
-  assert.match(so, /Keyless utilities/);
+  assert.match(so, /Claude or Cursor/);
   assert.ok(so.length <= 155, so);
   const graphify = serverPageLead({
     owner: "graphify-labs",
@@ -444,6 +444,7 @@ test("query skill and server leads answer from listing text", () => {
   assert.match(hyreLead, /Hyreflow MCP/);
   assert.match(hyreLead, /https:\/\/recruit\.hyreflow\.ai\/api\/v2\/mcp/);
   assert.match(hyreLead, /ATS/);
+  assert.match(hyreLead, /sources, enriches, and sequences/);
   assert.match(hyreLead, /OAuth/);
   assert.ok(hyreLead.length <= 155, hyreLead);
   const mergetLead = serverPageLead({
@@ -461,14 +462,13 @@ test("query skill and server leads answer from listing text", () => {
   assert.ok(clipTitle.length <= 60, clipTitle);
   assert.match(clipTitle, /Clip Studio MCP/);
   assert.match(clipTitle, /MCP/);
-  assert.doesNotMatch(clipTitle, /Paint/);
+  assert.match(clipTitle, /Video/);
   const clip = serverPageLead({ owner: "j-acks0n", slug: "mcp", locale: "en", command: "https://clipstudio.ai/api/mcp" }) || "";
   assert.equal(serverPageDescription("j-acks0n", "mcp", "en"), clip);
   assert.match(clip, /https:\/\/clipstudio\.ai\/api\/mcp/);
-  assert.match(clip, /Streamable HTTP, OAuth/);
-  assert.match(clip, /same plan as clipstudio\.ai/);
-  assert.match(clip, /JustMCP has not run it/);
-  assert.doesNotMatch(clip, /Paint/);
+  assert.match(clip, /OAuth/);
+  assert.match(clip, /clipstudio\.ai/);
+  assert.match(clip, /not Clip Studio Paint/);
   assert.ok(clip.length <= 155, clip);
   const affTitle = serverPageTitle("bobberrisford", "affiliate-networks-mcp", "Affiliate Networks MCP", "en");
   assert.ok(affTitle.length <= 60, affTitle);

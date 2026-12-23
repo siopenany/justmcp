@@ -72,8 +72,8 @@ function groupLabel(groupId: string): string {
       {reactSkill && (
         <p class="hero-lead">
           {zh ? "开发：" : "Development: "}
-          <a href={skillDetailPath(locale, reactSkill.slug)}>
-            {skillPageHeading(reactSkill.slug, reactSkill.name, locale)}
+          <a href={skillDetailPath("en", reactSkill.slug)}>
+            {zh ? "React best practices（英文）" : skillPageHeading(reactSkill.slug, reactSkill.name, locale)}
           </a>
         </p>
       )}

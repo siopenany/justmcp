@@ -88,7 +88,7 @@ export function sitemapGroups(today = utcDay()) {
       return urlEntry(path, true, dayFor(path, latestDay(listingsInCategory(item.slug).map(serverDay), today)));
     }),
     ...siteCollections()
-      .filter((item) => item.members.length >= 3)
+      .filter((item) => item.indexable !== false && item.members.length >= 3)
       .map((item) => {
       const path = `/best/${item.slug}/`;
       return urlEntry(
@@ -98,7 +98,7 @@ export function sitemapGroups(today = utcDay()) {
       );
     }),
     urlEntry("/compare/", true, contentDay),
-    ...MATCH_PAIRS.map((pair) => urlEntry(`/compare/${pair.slug}/`, true, contentDay)),
+    ...MATCH_PAIRS.filter((pair) => pair.indexable !== false).map((pair) => urlEntry(`/compare/${pair.slug}/`, true, contentDay)),
     urlEntry("/alternatives/", true, contentDay),
     ...ALTERNATIVE_PAGES.map((page) => urlEntry(`/alternatives/${page.slug}/`, true, contentDay)),
     ...GUIDES.map((item) => urlEntry(`/use-with/${item.slug}/`, true, dayFor(`/use-with/${item.slug}/`, contentDay))),

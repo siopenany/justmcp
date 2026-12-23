@@ -1,4 +1,4 @@
-import { listingTools, listingUseCases, pickAlternatives, type GateListing } from "./page-gate.ts";
+import { detailUseCasesFromListing, listingTools, pickAlternatives, type GateListing } from "./page-gate.ts";
 import { primaryInstallCommand } from "./install.ts";
 import type { Listing } from "./load.ts";
 import type { Locale } from "../site.config.ts";
@@ -14,10 +14,10 @@ export function detailTools(listing: Listing) {
 
 export function detailUseCases(listing: Listing, locale: Locale): string[] {
   if (locale === "zh" && listing.example_prompts_zh?.length) {
-    const zh = listing.example_prompts_zh.filter(Boolean);
-    if (zh.length) return zh.slice(0, 8);
+    const zh = listing.example_prompts_zh.filter((item) => item && item.replace(/\s+/g, " ").trim().length >= 8);
+    if (zh.length >= 3) return zh.slice(0, 6);
   }
-  return listingUseCases(listing);
+  return detailUseCasesFromListing(listing);
 }
 
 export function detailAlternatives(listing: Listing, catalog: Listing[], limit = 5): Listing[] {

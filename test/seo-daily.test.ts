@@ -104,7 +104,7 @@ test("Codex, sourcing, and PDF hub copy stay within snippet limits", () => {
   assert.ok(codex.lede_en.length <= 155, codex.lede_en);
   assert.match(codex.lede_en, /Add MCP to Codex/);
   const sourcingTitle = collectionPageTitle("sourcing", "Sourcing", "en");
-  assert.equal(sourcingTitle, "Sourcing MCP Servers: Taobao, 1688, Amazon | JustMCP");
+  assert.equal(sourcingTitle, "Sourcing MCP: Taobao, 1688, Amazon, Walmart | JustMCP");
   const sourcing = siteCollections().find((item) => item.slug === "sourcing");
   assert.ok(sourcing);
   assert.ok(sourcing.lede_en.length <= 155, sourcing.lede_en);

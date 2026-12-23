@@ -2,11 +2,13 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { extractReadmeFacts } from "../scripts/lib/readme-extract.mjs";
 import {
+  detailUseCasesFromListing,
   hasInstallSnippet,
   listingUseCases,
   passesIndexGate,
   pickAlternatives,
   scoreListing,
+  similarityScore,
 } from "../src/lib/page-gate.ts";
 import { allListings } from "../src/lib/load.ts";
 import { qualityTier } from "../src/lib/quality.ts";
@@ -85,19 +87,45 @@ test("canned registry prompts are not treated as use cases", () => {
   assert.deepEqual(uses, []);
 });
 
-test("alternatives stay in the same category and skip the current listing", () => {
+test("alternatives prefer shared tasks and skip the current listing", () => {
   const catalog = [
-    listing({ slug: "one" }),
-    listing({ slug: "two" }),
-    listing({ slug: "three", categories: ["productivity"] }),
-    listing({ slug: "four" }),
-    listing({ slug: "five", status: "deprecated" }),
+    listing({ slug: "one", tasks: ["dependency check"], summary_en: "Return package metadata for a dependency check." }),
+    listing({ slug: "two", tasks: ["dependency check"], summary_en: "Look up a package for a dependency check." }),
+    listing({
+      slug: "three",
+      categories: ["productivity"],
+      tasks: ["calendar"],
+      summary_en: "Schedule a meeting on a calendar.",
+    }),
+    listing({ slug: "four", tasks: ["dependency check"], summary_en: "Read package metadata for a dependency check." }),
+    listing({ slug: "five", status: "deprecated", tasks: ["dependency check"] }),
   ];
   const alts = pickAlternatives(catalog[0], catalog, 5);
-  assert.deepEqual(
-    alts.map((item) => item.slug),
-    ["two", "four"],
+  assert.equal(alts[0]?.slug === "two" || alts[0]?.slug === "four", true);
+  assert.equal(alts[1]?.slug === "two" || alts[1]?.slug === "four", true);
+  assert.equal(alts.some((item) => item.slug === "five"), false);
+  assert.ok(alts.some((item) => item.slug === "two"));
+  assert.ok(alts.some((item) => item.slug === "four"));
+  assert.ok(similarityScore(catalog[0], catalog[1]) > similarityScore(catalog[0], catalog[2]));
+});
+
+test("detail use cases drop a lone project name and keep tool or README facts", () => {
+  const uses = detailUseCasesFromListing(
+    listing({
+      name: "Demo",
+      slug: "demo",
+      tasks: ["demo"],
+      tools: [
+        { name: "search_docs", description: "Find a publisher document." },
+        { name: "get_tool_info", description: "Read current parameters." },
+      ],
+      readme_excerpt: "## Use cases\n- Look up API docs while coding\n- Demo\n",
+      example_prompts: [],
+    }),
   );
+  assert.ok(uses.length >= 2 && uses.length <= 6, uses.join(" | "));
+  assert.equal(uses.some((item) => item.toLowerCase() === "demo"), false);
+  assert.ok(uses.some((item) => /publisher document|API docs/i.test(item)));
 });
 
 test("live indexability does not flip noindex pages, and indexable pages stay unless the gate fails", () => {

@@ -1,10 +1,11 @@
 ---
 import Base from "../../../layouts/Base.astro";
-import { siteCollections } from "../../../content/collections.ts";
+import { collectionIndexable, siteCollections } from "../../../content/collections.ts";
 import { collectionPath } from "../../../lib/paths.ts";
 import { alternatesFor, canonicalFor, switchHref } from "../../../lib/seo.ts";
 
 const pages = siteCollections().filter((item) => item.members.length >= 3);
+const indexed = pages.filter((item) => collectionIndexable(item));
 ---
 <Base
   locale="zh"
@@ -13,7 +14,7 @@ const pages = siteCollections().filter((item) => item.members.length >= 3);
   canonical={canonicalFor("zh", "/best/")}
   alternates={alternatesFor("/best/", true)}
   alternateHref={switchHref("zh", "/best/", true)}
-  indexable={pages.length >= 3}
+  indexable={indexed.length >= 3}
   crumbs={[{ name: "JustMCP", href: "/zh/" }, { name: "任务页", href: "/zh/best/" }]}
 >
   <h1>按任务找 MCP</h1>
