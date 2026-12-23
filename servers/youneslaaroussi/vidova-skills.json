@@ -1,0 +1,20 @@
+{
+  "name": "Vidova",
+  "repo": "https://github.com/youneslaaroussi/vidova-skills",
+  "summary_en": "Query agentic AI video editor: edit a real timeline, generate clips, music and voice, then render.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.vidova.ai/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.vidova/vidova"
+}

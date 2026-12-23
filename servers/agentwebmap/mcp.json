@@ -1,0 +1,20 @@
+{
+  "name": "mcp",
+  "repo": "https://github.com/AgentWebMap/mcp",
+  "summary_en": "Find publisher documentation via llms.txt, with source links, evidence and check dates.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://agentwebmap.com/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.agentwebmap/agentwebmap"
+}

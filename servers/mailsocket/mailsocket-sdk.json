@@ -1,0 +1,25 @@
+{
+  "name": "mailsocket",
+  "repo": "https://github.com/mailsocket/mailsocket-sdk",
+  "summary_en": "Look up test inboxes for AI agents testing your app: block until the OTP or magic link arrives.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "mailsocket-mcp",
+    "command": "uvx",
+    "args": [
+      "mailsocket-mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.mailsocket/mailsocket-mcp",
+  "subfolder": "mcp"
+}

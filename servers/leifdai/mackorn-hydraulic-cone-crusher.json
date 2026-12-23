@@ -1,0 +1,25 @@
+{
+  "name": "MACKORN Hydraulic Cone Crusher Selection",
+  "repo": "https://github.com/LeifDai/MACKORN-hydraulic-cone-crusher",
+  "summary_en": "Look up cone crusher selection & plant design NH/NS for iron, copper, moly, lead-zinc, granite, basalt, lime.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "mackorn-cone-crusher",
+    "command": "npx",
+    "args": [
+      "-y",
+      "mackorn-cone-crusher"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cn.mackorn/mackorn-cone-crusher"
+}

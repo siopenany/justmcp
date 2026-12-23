@@ -1,0 +1,25 @@
+{
+  "name": "Spatial Compiler",
+  "repo": "https://github.com/applied-manifold/mcp-npm",
+  "summary_en": "Look up your agent gets fully simulated, engine-ready 3D in seconds, from one call.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@applied-manifold/spatial-compiler",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@applied-manifold/spatial-compiler"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.appliedmanifold/spatial-compiler"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "agentbodega",
+  "repo": "https://github.com/agentbodegastore/agentbodega",
+  "summary_en": "Query agentBodega MCP discovery package and public registry metadata.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@agentbodega/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@agentbodega/mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

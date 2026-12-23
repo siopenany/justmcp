@@ -1,0 +1,20 @@
+{
+  "name": "agenttune",
+  "repo": "https://github.com/bernardjhuang/agenttune",
+  "summary_en": "Look up 12 read- MCP tools for AI communication rules, instruction linting & 25-model benchmarks.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://agent-tune.com/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.agent-tune/agenttune"
+}

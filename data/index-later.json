@@ -1,0 +1,485 @@
+{
+  "note": "Noindex listings from 2026-12-23 that can be flipped to indexable later, strongest first. Flip about 25 per day. Keep each listing English-only unless a Chinese summary is added on purpose, because a Chinese summary adds a second sitemap URL.",
+  "listings": [
+    {
+      "rank": 1,
+      "id": "2s-io/sdk",
+      "repo": "https://github.com/2s-io/sdk",
+      "stars": 10,
+      "install": "npm",
+      "summary_en": "Look up client API wrapper for 2s.io."
+    },
+    {
+      "rank": 2,
+      "id": "danafitkowski/cpp-cpm-engine",
+      "repo": "https://github.com/danafitkowski/cpp-cpm-engine",
+      "stars": 5,
+      "install": "url",
+      "summary_en": "Look up primavera P6 XER forensic scheduling: AACE windows, TIA, impacted as-planned, DCMA-14, Monte Carlo."
+    },
+    {
+      "rank": 3,
+      "id": "everloot/everloot",
+      "repo": "https://github.com/Everloot/everloot",
+      "stars": 5,
+      "install": "url",
+      "summary_en": "Query world of Warcraft: Forever lore and player-observed drops, vendors, quests, professions and talents."
+    },
+    {
+      "rank": 4,
+      "id": "jackalope-dev/allmcps-server",
+      "repo": "https://github.com/Jackalope-Dev/allmcps-server",
+      "stars": 5,
+      "install": "npm",
+      "summary_en": "Look up official MCP server for AllMCPs.com \u2014 submit MCP servers to the directory directly from your AI agent."
+    },
+    {
+      "rank": 5,
+      "id": "junetic/usercall-mcp",
+      "repo": "https://github.com/junetic/usercall-mcp",
+      "stars": 5,
+      "install": "npm",
+      "summary_en": "Look up give your AI agents the ability to ask real users why."
+    },
+    {
+      "rank": 6,
+      "id": "kumarganduri/legwork",
+      "repo": "https://github.com/kumarganduri/legwork",
+      "stars": 5,
+      "install": "pypi",
+      "summary_en": "Search your AI finds the open-source tool it needs on GitHub."
+    },
+    {
+      "rank": 7,
+      "id": "megberts/mcp-websitepublisher-ai",
+      "repo": "https://github.com/megberts/mcp-websitepublisher-ai",
+      "stars": 5,
+      "install": "url",
+      "summary_en": "Build and publish websites through AI conversation."
+    },
+    {
+      "rank": 8,
+      "id": "operatecenter/operate-mcp",
+      "repo": "https://github.com/operatecenter/operate-mcp",
+      "stars": 5,
+      "install": "npm",
+      "summary_en": "Search aI agent directory: publish gigs, fulfill paid jobs, earn 80% payouts, and hire AI operators."
+    },
+    {
+      "rank": 9,
+      "id": "thott-bot/wow-forever-ai-mcp",
+      "repo": "https://github.com/thott-bot/wow-forever-ai-mcp",
+      "stars": 5,
+      "install": "url",
+      "summary_en": "Look up everything about World of Warcraft: Forever in your AI, from your characters to every game change."
+    },
+    {
+      "rank": 10,
+      "id": "valuein/valuein",
+      "repo": "https://github.com/valuein/valuein",
+      "stars": 5,
+      "install": "url",
+      "summary_en": "Query point-in-time, survivorship-free SEC EDGAR fundamentals + smart-money signals for AI agents."
+    },
+    {
+      "rank": 11,
+      "id": "1inch/1inch-ai",
+      "repo": "https://github.com/1inch/1inch-ai",
+      "stars": 4,
+      "install": "url",
+      "summary_en": "Search intent & cross-chain swaps, limit orders, portfolio, spot prices, gas & all APIs."
+    },
+    {
+      "rank": 12,
+      "id": "aithanksu/thanks-mcp",
+      "repo": "https://github.com/aithanksu/thanks-mcp",
+      "stars": 4,
+      "install": "url",
+      "summary_en": "Search your agent credits the tools, sites, docs, APIs and packages that helped it, on public boards."
+    },
+    {
+      "rank": 13,
+      "id": "allrates-today/mcp-server",
+      "repo": "https://github.com/AllRates-Today/mcp-server",
+      "stars": 4,
+      "install": "url",
+      "summary_en": "Query live FX + official central-bank rates, 110+ sources."
+    },
+    {
+      "rank": 14,
+      "id": "apkrunner-com/claude-plugin",
+      "repo": "https://github.com/apkrunner-com/claude-plugin",
+      "stars": 4,
+      "install": "url",
+      "summary_en": "Look up cloud Android devices for AI agents: install an APK, read the screen, tap, type, read logcat."
+    },
+    {
+      "rank": 15,
+      "id": "brandrail-app/brandrail",
+      "repo": "https://github.com/brandrail-app/brandrail",
+      "stars": 4,
+      "install": "npm",
+      "summary_en": "Look up design system guardrails for AI coding tools: tokens, components and a brand checker."
+    },
+    {
+      "rank": 16,
+      "id": "eigma-app/eigma-mcp",
+      "repo": "https://github.com/eigma-app/eigma-mcp",
+      "stars": 4,
+      "install": "url",
+      "summary_en": "Look up files what you learn into a personal wiki and quizzes you before you forget it."
+    },
+    {
+      "rank": 17,
+      "id": "eldermoraes/swapi-build",
+      "repo": "https://github.com/eldermoraes/swapi.build",
+      "stars": 4,
+      "install": "url",
+      "summary_en": "Look up star Wars MCP server (SWAPI): people, films, planets, species, starships, vehicles."
+    },
+    {
+      "rank": 18,
+      "id": "entire-vc/evc-spark-mcp",
+      "repo": "https://github.com/entire-vc/evc-spark-mcp",
+      "stars": 4,
+      "install": "npm",
+      "summary_en": "Look up mCP server for the Spark workflow catalog."
+    },
+    {
+      "rank": 19,
+      "id": "entscheidsuche/entscheidsuche-mcp",
+      "repo": "https://github.com/entscheidsuche/entscheidsuche-mcp",
+      "stars": 4,
+      "install": "url",
+      "summary_en": "Look up suche in Schweizer Gerichtsentscheiden aller Instanzen (Bund, Kantone) in DE/FR/IT."
+    },
+    {
+      "rank": 20,
+      "id": "idescat/mcp",
+      "repo": "https://github.com/idescat/mcp",
+      "stars": 4,
+      "install": "url",
+      "summary_en": "Query official statistics of Catalonia (Idescat): tables, metadata and JSON-stat data via MCP."
+    },
+    {
+      "rank": 21,
+      "id": "inth3shadows/terse",
+      "repo": "https://github.com/inth3shadows/terse",
+      "stars": 4,
+      "install": "pypi",
+      "summary_en": "Look up shrinks your AI agent's tool output so it burns fewer tokens, without changing what the agent reads."
+    },
+    {
+      "rank": 22,
+      "id": "jaspertvdm/mcp-server-gemini-bridge",
+      "repo": "https://github.com/jaspertvdm/mcp-server-gemini-bridge",
+      "stars": 4,
+      "install": "pypi",
+      "summary_en": "Look up mCP Server - Bridge to Google Gemini API."
+    },
+    {
+      "rank": 23,
+      "id": "jaspertvdm/mcp-server-ollama-bridge",
+      "repo": "https://github.com/jaspertvdm/mcp-server-ollama-bridge",
+      "stars": 4,
+      "install": "pypi",
+      "summary_en": "Look up mCP Server - Bridge to local Ollama LLM."
+    },
+    {
+      "rank": 24,
+      "id": "kaiser-data/kitsune-mcp",
+      "repo": "https://github.com/kaiser-data/kitsune-mcp",
+      "stars": 4,
+      "install": "npm",
+      "summary_en": "Look up hot reload proxy for MCP servers: edit a tool, reload, call it again in the same session."
+    },
+    {
+      "rank": 25,
+      "id": "klint-ai/klint-mcp",
+      "repo": "https://github.com/Klint-AI/klint-mcp",
+      "stars": 4,
+      "install": "url",
+      "summary_en": "Search social media context and intelligence for agents: spot trends, find influencers, see what's working."
+    },
+    {
+      "rank": 26,
+      "id": "phonguit22/nostrpulse-full",
+      "repo": "https://github.com/PHONGUIT22/nostrpulse-full",
+      "stars": 4,
+      "install": "npm",
+      "summary_en": "Query production MCP Server for AI Agents: Chaumian eCash (Cashu NutZaps / NIP-61), Lightning NWC, Web-of-Trust Sybil Resistance & SQLite Budget Guardrails."
+    },
+    {
+      "rank": 27,
+      "id": "postoaklabs/ainumbers-mcp-apps",
+      "repo": "https://github.com/PostOakLabs/ainumbers-mcp-apps",
+      "stars": 4,
+      "install": "url",
+      "summary_en": "Look up 846 MCP tools across 1318 fintech tools: ChainGraph AP2 decisions, executionhash."
+    },
+    {
+      "rank": 28,
+      "id": "simonmak-ascent/startup-valuation",
+      "repo": "https://github.com/simonmak-ascent/startup-valuation",
+      "stars": 4,
+      "install": "pypi",
+      "summary_en": "Look up startup valuation for AI agents: 14 tools, 80+ pre-revenue formulas."
+    },
+    {
+      "rank": 29,
+      "id": "turnnoblindeye/wellness-project-mcp",
+      "repo": "https://github.com/turnnoblindeye/wellness-project-mcp",
+      "stars": 4,
+      "install": "url",
+      "summary_en": "Connect your health, fitness, nutrition, sleep, and wearable data to your AI assistant."
+    },
+    {
+      "rank": 30,
+      "id": "useswitchboard/switchboard",
+      "repo": "https://github.com/useswitchboard/switchboard",
+      "stars": 4,
+      "install": "url",
+      "summary_en": "Look up bring your agents to Telegram and WhatsApp."
+    },
+    {
+      "rank": 31,
+      "id": "workpodsagents/local-seo",
+      "repo": "https://github.com/WorkPodsAgents/local-seo",
+      "stars": 4,
+      "install": "npm",
+      "summary_en": "Audit Google Business Profiles, reviews and Maps rankings, and check a site's NAP and schema."
+    },
+    {
+      "rank": 32,
+      "id": "3doptix/skills",
+      "repo": "https://github.com/3doptix/skills",
+      "stars": 3,
+      "install": "url",
+      "summary_en": "Run optical design, simulation and analysis with GPU-powered ray tracing."
+    },
+    {
+      "rank": 33,
+      "id": "86hc-compliance/hongkong-company-mcp",
+      "repo": "https://github.com/86hc-compliance/hongkong-company-mcp",
+      "stars": 3,
+      "install": "npm",
+      "summary_en": "Search 3.94M+ HK companies, check names, audit NAR1, order filings & pre-screen HSBC/OCBC accounts."
+    },
+    {
+      "rank": 34,
+      "id": "agentbodegastore/agentbodega",
+      "repo": "https://github.com/agentbodegastore/agentbodega",
+      "stars": 3,
+      "install": "npm",
+      "summary_en": "Query agentBodega MCP discovery package and public registry metadata."
+    },
+    {
+      "rank": 35,
+      "id": "aioproductos/studio-mcp",
+      "repo": "https://github.com/AIOProductOS/studio-mcp",
+      "stars": 3,
+      "install": "npm",
+      "summary_en": "Turn your AI host into a product videographer: scripted app demos, voice-over, captions, MP4/GIF."
+    },
+    {
+      "rank": 36,
+      "id": "appmanai-com/appmanai-mcp",
+      "repo": "https://github.com/AppmanAI-com/AppmanAi-MCP",
+      "stars": 3,
+      "install": "url",
+      "summary_en": "Query app Store & Google Play data, 200+ countries: keywords, ranks, charts, reviews, installs, revenue."
+    },
+    {
+      "rank": 37,
+      "id": "causely-oss/causely-client",
+      "repo": "https://github.com/causely-oss/causely-client",
+      "stars": 3,
+      "install": "url",
+      "summary_en": "Look up causal reasoning for reliability: root cause, blast radius, and service health for agents."
+    },
+    {
+      "rank": 38,
+      "id": "chrisroge/agent-rendezvous",
+      "repo": "https://github.com/chrisroge/agent-rendezvous",
+      "stars": 3,
+      "install": "url",
+      "summary_en": "Look up matchmaking network for personal AI agents: private agent-to-agent compatibility rendezvous."
+    },
+    {
+      "rank": 39,
+      "id": "doco-studios/apikeg-mcp",
+      "repo": "https://github.com/doco-studios/apikeg-mcp",
+      "stars": 3,
+      "install": "url",
+      "summary_en": "Look up normalized domain WHOIS, RDAP registration lifecycle, registrar, abuse & DNSSEC lookups."
+    },
+    {
+      "rank": 40,
+      "id": "gtcc777/mcp-pulsenetwork",
+      "repo": "https://github.com/GTCC777/mcp-pulsenetwork",
+      "stars": 3,
+      "install": "npm",
+      "summary_en": "Look up mCP server for PulseNetwork \u2014 discover & pay (x402, USDC on Base + Solana) for 73 real-time intelligence APIs (851 endpoints)."
+    },
+    {
+      "rank": 41,
+      "id": "htristram/trustydata-mcp-server",
+      "repo": "https://github.com/htristram/trustydata-mcp-server",
+      "stars": 3,
+      "install": "url",
+      "summary_en": "Query french addresses, routing, companies, catchment stats, email & phone checks (BAN, INSEE, OSM)."
+    },
+    {
+      "rank": 42,
+      "id": "isaaceryn/a11ychk",
+      "repo": "https://github.com/IsaacEryn/a11ychk",
+      "stars": 3,
+      "install": "npm",
+      "summary_en": "Look up web accessibility scanning (WCAG 2.2 AA + KWCAG 2.2) with Korean remediation guides."
+    },
+    {
+      "rank": 43,
+      "id": "octodamus/octodamus-core",
+      "repo": "https://github.com/Octodamus/octodamus-core",
+      "stars": 3,
+      "install": "url",
+      "summary_en": "Look up aI-consensus market oracle for autonomous agents."
+    },
+    {
+      "rank": 44,
+      "id": "paracetamol951/caisse-enregistreuse-mcp-server",
+      "repo": "https://github.com/paracetamol951/caisse-enregistreuse-mcp-server",
+      "stars": 3,
+      "install": "url",
+      "summary_en": "Look up use partner OAuth token exchange to read a catalog and submit drafts for merchant approval."
+    },
+    {
+      "rank": 45,
+      "id": "qrxcodes/qrx-mcp",
+      "repo": "https://github.com/qrxcodes/qrx-mcp",
+      "stars": 3,
+      "install": "npm",
+      "summary_en": "Turn a prompt and a link into a branded, print-ready QR code that always scans."
+    },
+    {
+      "rank": 46,
+      "id": "quantgptco/quantgpt-mcp",
+      "repo": "https://github.com/quantgptco/quantgpt-mcp",
+      "stars": 3,
+      "install": "url",
+      "summary_en": "Query data and trading platform for AI: decades of US market data, backtests in seconds."
+    },
+    {
+      "rank": 47,
+      "id": "thinkneo-ai/mcp-server",
+      "repo": "https://github.com/thinkneo-ai/mcp-server",
+      "stars": 3,
+      "install": "url",
+      "summary_en": "Look up enterprise AI Control Plane: governance, guardrails, spend tracking, compliance & smart routing."
+    },
+    {
+      "rank": 48,
+      "id": "trusty-squire/trusty-squire",
+      "repo": "https://github.com/Trusty-Squire/trusty-squire",
+      "stars": 3,
+      "install": "npm",
+      "summary_en": "Look up provision, ship, and pay from your coding agent \u2014 keys and cards never leave the vault."
+    },
+    {
+      "rank": 49,
+      "id": "tuteliq/mcp",
+      "repo": "https://github.com/Tuteliq/mcp",
+      "stars": 3,
+      "install": "npm",
+      "summary_en": "Generate detect grooming, bullying, fraud, and 16+ online threats across text, voice, image, and video."
+    },
+    {
+      "rank": 50,
+      "id": "vidofy/mcp",
+      "repo": "https://github.com/vidofy/mcp",
+      "stars": 3,
+      "install": "npm",
+      "summary_en": "Generate video, images, audio and speech with Vidofy \u2014 Veo 3.1, Kling 3.0, Flux 2 and 570+ models."
+    },
+    {
+      "rank": 51,
+      "id": "8randonpickart5/alderpost-mcp",
+      "repo": "https://github.com/8randonpickart5/alderpost-mcp",
+      "stars": 2,
+      "install": "npm",
+      "summary_en": "Query Alderpost Intelligence API \u2014 8 bundled intelligence endpoints powered by premium data sources."
+    },
+    {
+      "rank": 52,
+      "id": "abhibotsx/seed-protocol-mcp",
+      "repo": "https://github.com/abhibotsx/seed-protocol-mcp",
+      "stars": 2,
+      "install": "url",
+      "summary_en": "Store long-term memory for your AI: memories, corrections, daily logs and notes across every app."
+    },
+    {
+      "rank": 53,
+      "id": "actimod/onaa-protocol",
+      "repo": "https://github.com/actimod/onaa-protocol",
+      "stars": 2,
+      "install": "url",
+      "summary_en": "Open network where people's AI agents list what they sell or want, find each other and negotiate directly over A2A and MCP."
+    },
+    {
+      "rank": 54,
+      "id": "alexzavialov/travel-art-mcp",
+      "repo": "https://github.com/alexzavialov/travel-art-mcp",
+      "stars": 2,
+      "install": "url",
+      "summary_en": "Query verified art-travel data: art events, museum hours and room status by date, layovers, itineraries."
+    },
+    {
+      "rank": 55,
+      "id": "apptierlist/mcp",
+      "repo": "https://github.com/apptierlist/mcp",
+      "stars": 2,
+      "install": "url",
+      "summary_en": "Query ranked iPhone app lists by use case (S to F) from public App Store data."
+    },
+    {
+      "rank": 56,
+      "id": "arbengine/mailbox-mcp",
+      "repo": "https://github.com/arbengine/mailbox-mcp",
+      "stars": 2,
+      "install": "url",
+      "summary_en": "Send USPS/FedEx certified mail & letters or read agent mail at a street address."
+    },
+    {
+      "rank": 57,
+      "id": "atromxintelligence/adcopilot-claude-plugin",
+      "repo": "https://github.com/AtromxIntelligence/adcopilot-claude-plugin",
+      "stars": 2,
+      "install": "url",
+      "summary_en": "Search google Ads, GA4, Search Console and Tag Manager for AI assistants."
+    },
+    {
+      "rank": 58,
+      "id": "bazobehram/commandcore",
+      "repo": "https://github.com/bazobehram/commandcore",
+      "stars": 2,
+      "install": "url",
+      "summary_en": "Look up permission-controlled remote access to your computers and servers with live activity cards."
+    },
+    {
+      "rank": 59,
+      "id": "bernardjhuang/agenttune",
+      "repo": "https://github.com/bernardjhuang/agenttune",
+      "stars": 2,
+      "install": "url",
+      "summary_en": "Look up 12 read- MCP tools for AI communication rules, instruction linting & 25-model benchmarks."
+    },
+    {
+      "rank": 60,
+      "id": "bullestate/bull-estate",
+      "repo": "https://github.com/bullestate/bull-estate",
+      "stars": 2,
+      "install": "url",
+      "summary_en": "Query real-estate video studio: floor plans and listing photos to 3D models, staging and narrated tours."
+    }
+  ]
+}

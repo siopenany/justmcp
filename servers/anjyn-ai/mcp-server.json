@@ -1,0 +1,25 @@
+{
+  "name": "Anjyn Brand MCP Server",
+  "repo": "https://github.com/anjyn-ai/mcp-server",
+  "summary_en": "Read- MCP server for Anjyn verified brand profiles, facts, FAQs, and AI visibility snapshots.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@anjyn/mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@anjyn/mcp-server"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.anjyn/mcp-server"
+}

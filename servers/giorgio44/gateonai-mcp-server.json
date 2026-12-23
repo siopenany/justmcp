@@ -1,0 +1,23 @@
+{
+  "name": "gateonai-mcp-server",
+  "repo": "https://github.com/giorgio44/gateonai-mcp-server",
+  "summary_en": "Search mCP server for GateOnAI: search the AI tools listed on GateOnAI, compare them, build AI workflows, and find tools whose providers refer to the GDPR or.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "gateonai-mcp-server",
+    "command": "uvx",
+    "args": [
+      "gateonai-mcp-server"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "evc-spark-mcp",
+  "repo": "https://github.com/entire-vc/evc-spark-mcp",
+  "summary_en": "Look up mCP server for the Spark workflow catalog.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "evc-spark-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "evc-spark-mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

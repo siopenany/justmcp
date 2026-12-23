@@ -1,0 +1,20 @@
+{
+  "name": "Tresca",
+  "repo": "https://github.com/northlarkhq/tresca-mcp",
+  "summary_en": "Read- search of MCP servers and agent skills for engineering software, with sourced facts.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://tresca.app/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.tresca/catalog"
+}

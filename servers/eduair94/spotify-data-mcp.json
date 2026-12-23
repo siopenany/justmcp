@@ -1,0 +1,24 @@
+{
+  "name": "Spotify Data",
+  "repo": "https://github.com/eduair94/spotify-data-mcp",
+  "summary_en": "Query spotify play counts, monthly listeners, charts, artist stats, albums, playlists and ISRC lookup.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "checkleaked-spotify-mcp",
+    "command": "uvx",
+    "args": [
+      "checkleaked-spotify-mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cc.checkleaked/spotify-data"
+}

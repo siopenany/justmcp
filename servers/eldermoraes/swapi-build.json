@@ -1,0 +1,20 @@
+{
+  "name": "Star Wars API & MCP server (swapi.build)",
+  "repo": "https://github.com/eldermoraes/swapi.build",
+  "summary_en": "Look up star Wars MCP server (SWAPI): people, films, planets, species, starships, vehicles.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://swapi.build/mcp"
+  },
+  "license": "Apache-2.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "build.swapi/star-wars"
+}

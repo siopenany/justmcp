@@ -1,0 +1,20 @@
+{
+  "name": "Klint",
+  "repo": "https://github.com/Klint-AI/klint-mcp",
+  "summary_en": "Search social media context and intelligence for agents: spot trends, find influencers, see what's working.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.tryklint.ai/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.tryklint/klint"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "krova-node",
+  "repo": "https://github.com/krovacloud/krova-node",
+  "summary_en": "Manage provision and manage Krova Cloud Cubes — Firecracker microVMs with sudo SSH, domains and TCP ports.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@krovacloud/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@krovacloud/mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cloud.krova/mcp",
+  "subfolder": "packages/mcp"
+}

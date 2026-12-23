@@ -5,7 +5,7 @@ import CategoryMark from "../components/CategoryMark.astro";
 import McpCard from "../components/McpCard.astro";
 import { siteCollections } from "../content/collections.ts";
 import { PAGE_SIZE, taskChipIds, taskLabel } from "../lib/directory.ts";
-import { directoryCatalog, directoryEntries, directoryJsonPath, directoryPageCount } from "../lib/directory-data.ts";
+import { directoryCatalog, directoryEntries, directoryJsonPath, directoryPageCount, directoryPageIndexable } from "../lib/directory-data.ts";
 import { relativeTime } from "../lib/views.ts";
 import { compactJsonLd, itemListJsonLd, organizationJsonLd, websiteJsonLd } from "../lib/jsonld.ts";
 import {
@@ -105,7 +105,7 @@ const jsonLd = compactJsonLd([
   alternateHref={switchHref(locale, path, true)}
   prevHref={prevHref ? absolute(prevHref) : undefined}
   nextHref={nextHref ? absolute(nextHref) : undefined}
-  indexable={true}
+  indexable={variant !== "all" || directoryPageIndexable(page, locale)}
   wide={true}
   jsonLd={jsonLd}
   feed={variant === "home" ? { href: absolute(FEED_PATH), title: zh ? "新收录" : "New listings" } : undefined}

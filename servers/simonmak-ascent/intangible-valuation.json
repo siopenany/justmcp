@@ -1,0 +1,24 @@
+{
+  "name": "Intangible Asset Valuation MCP Server",
+  "repo": "https://github.com/simonmak-ascent/intangible-valuation",
+  "summary_en": "Look up intangible asset valuation: 14 tools, 124+ formulas for IP, technology, goodwill, PPA, impairment.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "intangible-valuation",
+    "command": "uvx",
+    "args": [
+      "intangible-valuation"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.ascent-partners/intangible-valuation"
+}

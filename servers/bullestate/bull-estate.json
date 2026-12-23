@@ -1,0 +1,20 @@
+{
+  "name": "Bull Estate",
+  "repo": "https://github.com/bullestate/bull-estate",
+  "summary_en": "Query real-estate video studio: floor plans and listing photos to 3D models, staging and narrated tours.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.bullestate.co/mcp"
+  },
+  "license": "Apache-2.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.bullestate/bull-estate"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "YouxAI",
+  "repo": "https://github.com/Ar5en1c/youxai-mcp",
+  "summary_en": "Search fresh roles from employers' own sites, an H-1B filing lookup, and your job search in one place.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.youxai.app/account"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.youxai/youxai"
+}

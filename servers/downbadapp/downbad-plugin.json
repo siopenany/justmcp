@@ -1,0 +1,20 @@
+{
+  "name": "DownBad",
+  "repo": "https://github.com/downbadapp/downbad-plugin",
+  "summary_en": "Look up uptime monitoring: read monitors and incidents, diagnose a failure, recheck after a fix.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.downbad.app/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.downbad/mcp"
+}

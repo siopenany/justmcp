@@ -1,0 +1,25 @@
+{
+  "name": "GuildControl MCP",
+  "repo": "https://github.com/j-256/guildcontrol",
+  "summary_en": "Manage discord server management through MCP, with scoped access, reviewed changes, and verified outcomes.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "guildctl",
+    "command": "npx",
+    "args": [
+      "-y",
+      "guildctl"
+    ]
+  },
+  "license": "AGPL-3.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.lasers.guildcontrol/discord"
+}

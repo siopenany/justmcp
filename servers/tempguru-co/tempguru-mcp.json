@@ -1,0 +1,25 @@
+{
+  "name": "TempGuru Event Staffing",
+  "repo": "https://github.com/Tempguru-co/tempguru-mcp",
+  "summary_en": "Look up w-2 staffing: 300+ U.S.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "tempguru-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "tempguru-mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.tempguru/event-staffing"
+}

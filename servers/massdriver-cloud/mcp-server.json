@@ -1,0 +1,20 @@
+{
+  "name": "Massdriver",
+  "repo": "https://github.com/massdriver-cloud/mcp-server",
+  "summary_en": "Manage the Massdriver infrastructure platform: projects, environments, deployments, and more.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "docker": "docker.io/massdrivercloud/mcp-server:0.2.1"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cloud.massdriver/mcp-server"
+}

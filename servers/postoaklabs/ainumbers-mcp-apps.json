@@ -1,0 +1,20 @@
+{
+  "name": "AINumbers Fintech Intelligence Suite",
+  "repo": "https://github.com/PostOakLabs/ainumbers-mcp-apps",
+  "summary_en": "Look up 846 MCP tools across 1318 fintech tools: ChainGraph AP2 decisions, executionhash.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.ainumbers.co/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.ainumbers/tools"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "My Cahut",
+  "repo": "https://github.com/cahutcloud/cahut",
+  "summary_en": "Publish the documents, decks and dashboards your AI makes to my.cahut.cloud, and share them by link.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://my.cahut.cloud/mcp"
+  },
+  "license": "AGPL-3.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cloud.cahut/my-cahut"
+}

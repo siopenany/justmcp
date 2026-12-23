@@ -1,0 +1,20 @@
+{
+  "name": "mailbox.bot",
+  "repo": "https://github.com/arbengine/mailbox-mcp",
+  "summary_en": "Send USPS/FedEx certified mail & letters or read agent mail at a street address.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mailbox.bot/api/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "bot.mailbox/mailbox"
+}

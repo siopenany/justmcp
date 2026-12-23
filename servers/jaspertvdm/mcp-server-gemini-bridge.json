@@ -1,0 +1,23 @@
+{
+  "name": "mcp-server-gemini-bridge",
+  "repo": "https://github.com/jaspertvdm/mcp-server-gemini-bridge",
+  "summary_en": "Look up mCP Server - Bridge to Google Gemini API.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "mcp-server-gemini-bridge",
+    "command": "uvx",
+    "args": [
+      "mcp-server-gemini-bridge"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

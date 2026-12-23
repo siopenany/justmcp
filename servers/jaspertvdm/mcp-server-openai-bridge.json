@@ -1,0 +1,23 @@
+{
+  "name": "mcp-server-openai-bridge",
+  "repo": "https://github.com/jaspertvdm/mcp-server-openai-bridge",
+  "summary_en": "Look up mCP Server - Bridge to OpenAI API.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "mcp-server-openai-bridge",
+    "command": "uvx",
+    "args": [
+      "mcp-server-openai-bridge"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

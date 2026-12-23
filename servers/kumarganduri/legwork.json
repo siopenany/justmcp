@@ -1,0 +1,23 @@
+{
+  "name": "legwork",
+  "repo": "https://github.com/kumarganduri/legwork",
+  "summary_en": "Search your AI finds the open-source tool it needs on GitHub.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "legwork-mcp",
+    "command": "uvx",
+    "args": [
+      "legwork-mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

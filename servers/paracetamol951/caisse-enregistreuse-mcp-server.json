@@ -1,0 +1,20 @@
+{
+  "name": "Kash.click for partner applications",
+  "repo": "https://github.com/paracetamol951/caisse-enregistreuse-mcp-server",
+  "summary_en": "Look up use partner OAuth token exchange to read a catalog and submit drafts for merchant approval.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.kash.click/mcp/partner"
+  },
+  "license": "GPL-3.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "click.kash/kash-partner-application"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "mcp",
+  "repo": "https://github.com/Tuteliq/mcp",
+  "summary_en": "Generate detect grooming, bullying, fraud, and 16+ online threats across text, voice, image, and video.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@tuteliq/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@tuteliq/mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.tuteliq/mcp"
+}

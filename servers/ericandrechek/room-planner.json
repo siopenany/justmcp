@@ -1,0 +1,20 @@
+{
+  "name": "Room Planner",
+  "repo": "https://github.com/EricAndrechek/Room-Planner",
+  "summary_en": "Look up lay out a room to scale, check furniture, doors and clearances, and get a link to edit the plan.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://room-planner.andrechek.com/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.andrechek.room-planner/room-planner"
+}

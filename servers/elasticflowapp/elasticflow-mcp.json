@@ -1,0 +1,20 @@
+{
+  "name": "Elasticflow",
+  "repo": "https://github.com/elasticflowapp/elasticflow-mcp",
+  "summary_en": "Search aI-native team workspace — tables, documents, workflow automation, live dashboards & analytics.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.elasticflow.app/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.elasticflow/mcp"
+}

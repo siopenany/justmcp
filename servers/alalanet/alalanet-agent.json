@@ -1,0 +1,20 @@
+{
+  "name": "alalanet guard — check before you install",
+  "repo": "https://github.com/alalanet/alalanet-agent",
+  "summary_en": "Check packages, repositories, skills and MCP servers before agents install or connect.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://alalanet.com/mcp/guard"
+  },
+  "license": "Apache-2.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.alalanet/guard"
+}

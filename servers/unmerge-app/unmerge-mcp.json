@@ -1,0 +1,20 @@
+{
+  "name": "Unmerge",
+  "repo": "https://github.com/unmerge-app/unmerge-mcp",
+  "summary_en": "Generate split a flat image into up to 100 transparent PNG layers.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://unmerge.app/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.unmerge/unmerge"
+}

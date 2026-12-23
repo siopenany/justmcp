@@ -1,0 +1,24 @@
+{
+  "name": "Startup Valuation MCP Server",
+  "repo": "https://github.com/simonmak-ascent/startup-valuation",
+  "summary_en": "Look up startup valuation for AI agents: 14 tools, 80+ pre-revenue formulas.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "startup-valuation",
+    "command": "uvx",
+    "args": [
+      "startup-valuation"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.ascent-partners/startup-valuation"
+}

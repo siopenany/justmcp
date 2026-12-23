@@ -1,0 +1,25 @@
+{
+  "name": "GatherGate",
+  "repo": "https://github.com/FAAS19/gathergate",
+  "summary_en": "Search self-hosted client document checklist, validator, and auto-chaser with metadata- MCP tools.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "gathergate",
+    "command": "npx",
+    "args": [
+      "-y",
+      "gathergate"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.gathergate/gathergate"
+}

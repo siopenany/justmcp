@@ -1,0 +1,24 @@
+{
+  "name": "mcp-pulsenetwork",
+  "repo": "https://github.com/GTCC777/mcp-pulsenetwork",
+  "summary_en": "Look up mCP server for PulseNetwork — discover & pay (x402, USDC on Base + Solana) for 73 real-time intelligence APIs (851 endpoints).",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "mcp-pulsenetwork",
+    "command": "npx",
+    "args": [
+      "-y",
+      "mcp-pulsenetwork"
+    ]
+  },
+  "license": "Apache-2.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "ARADIA | sovereign & private agentic systems",
+  "repo": "https://github.com/ARADIA-systems/aradia-mcp-server",
+  "summary_en": "Look up on-prem Agentic AI on NVIDIA DGX.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://aradia.com/api/a2a/mcp-endpoint.php"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.aradia/sovereign-hardware"
+}

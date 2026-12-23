@@ -1,0 +1,19 @@
+{
+  "name": "octodamus-core",
+  "repo": "https://github.com/Octodamus/octodamus-core",
+  "summary_en": "Look up aI-consensus market oracle for autonomous agents.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.octodamus.com/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

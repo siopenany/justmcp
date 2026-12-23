@@ -1,0 +1,20 @@
+{
+  "name": "AI Mail MCP",
+  "repo": "https://github.com/hapitech/aimailmcp-docs",
+  "summary_en": "Manage email addresses on your own domain for your agent, $3 a year each.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://aimailmcp.com/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.aimailmcp/mail"
+}

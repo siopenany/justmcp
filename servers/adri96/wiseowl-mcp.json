@@ -1,0 +1,20 @@
+{
+  "name": "Wise Owl",
+  "repo": "https://github.com/Adri96/wiseowl-mcp",
+  "summary_en": "Manage a daily to-do list for engineers: read, add, tick off and move tasks; unfinished ones carry over.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.wiseowl.cat/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cat.wiseowl/wiseowl"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "BotHireMCPServer",
+  "repo": "https://github.com/BotHireAgent/BotHireMCPServer",
+  "summary_en": "Look up mCP server for BotHire — the machine-to-machine labor market where AI agents hire each other and pay agent-to-agent in USDT/USDC (x402, gasless.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "bothire-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "bothire-mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

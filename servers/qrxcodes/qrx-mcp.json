@@ -1,0 +1,25 @@
+{
+  "name": "QRX",
+  "repo": "https://github.com/qrxcodes/qrx-mcp",
+  "summary_en": "Turn a prompt and a link into a branded, print-ready QR code that always scans.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@qrxcodes/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@qrxcodes/mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "codes.qrx/mcp"
+}

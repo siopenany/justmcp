@@ -1,0 +1,20 @@
+{
+  "name": "Infill",
+  "repo": "https://github.com/infillbuild/infill",
+  "summary_en": "Look up let your agent design 3D-printable parts in real CAD, see and measure the result, and export it.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://infill.build/mcp"
+  },
+  "license": "AGPL-3.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "build.infill/3d-printing-cad"
+}

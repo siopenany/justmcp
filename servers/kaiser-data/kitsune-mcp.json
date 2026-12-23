@@ -1,0 +1,24 @@
+{
+  "name": "kitsune-mcp",
+  "repo": "https://github.com/kaiser-data/kitsune-mcp",
+  "summary_en": "Look up hot reload proxy for MCP servers: edit a tool, reload, call it again in the same session.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "kitsune-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "kitsune-mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

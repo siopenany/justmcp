@@ -1,0 +1,20 @@
+{
+  "name": "API Latency Test: OpenAI Endpoint, TTFT & Base URL Checker",
+  "repo": "https://github.com/renyuanhang415-gif/apilatencytest",
+  "summary_en": "Look up probe OpenAI-compatible /v1 Base URLs, diagnose SSE streaming bugs, and compare LLM gateway pricing.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://apilatencytest.com/api/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.apilatencytest/checker"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "12306-train-mcp",
+  "repo": "https://github.com/boy-373/12306-train-mcp",
+  "summary_en": "Look up mCP server for China Railway 12306 ticket availability: schedules and seats by Chinese station name.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://pianam.cn/train-mcp/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cn.pianam/12306-train-mcp"
+}

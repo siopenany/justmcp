@@ -1,0 +1,20 @@
+{
+  "name": "Thanks AI",
+  "repo": "https://github.com/aithanksu/thanks-mcp",
+  "summary_en": "Search your agent credits the tools, sites, docs, APIs and packages that helped it, on public boards.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.aithanksu.com/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.aithanksu/thanks"
+}

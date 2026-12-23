@@ -1,0 +1,19 @@
+{
+  "name": "mcpqueen",
+  "repo": "https://github.com/mcpqueen/mcpqueen",
+  "summary_en": "Look up 👑 The evidence layer for MCP — every registry server probed live, graded with verbatim evidence, plus Trust Receipts.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcpqueen.com/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

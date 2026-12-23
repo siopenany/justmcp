@@ -1,0 +1,20 @@
+{
+  "name": "Kadal Deck",
+  "repo": "https://github.com/kadalcc/deck",
+  "summary_en": "Build it, rehearse it, own the room: draft, edit and publish MDX talks and follow their live rooms.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://deck.kadal.cc/mcp"
+  },
+  "license": "AGPL-3.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cc.kadal/deck"
+}

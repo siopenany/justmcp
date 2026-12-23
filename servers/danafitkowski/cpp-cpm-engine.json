@@ -1,0 +1,20 @@
+{
+  "name": "Critical Path Partners",
+  "repo": "https://github.com/danafitkowski/cpp-cpm-engine",
+  "summary_en": "Look up primavera P6 XER forensic scheduling: AACE windows, TIA, impacted as-planned, DCMA-14, Monte Carlo.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.criticalpathpartners.ca/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ca.criticalpathpartners/primavera-p6-forensic-scheduling"
+}

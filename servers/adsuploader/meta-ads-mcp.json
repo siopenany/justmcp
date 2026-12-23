@@ -1,0 +1,25 @@
+{
+  "name": "Ads Uploader for Meta Ads",
+  "repo": "https://github.com/adsuploader/meta-ads-mcp",
+  "summary_en": "Upload Meta Ads connector for AI agents.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@adsuploader/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@adsuploader/mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.adsuploader/mcp"
+}

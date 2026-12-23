@@ -1,0 +1,20 @@
+{
+  "name": "Manage Bet Codes",
+  "repo": "https://github.com/kayceepeece/managebetcodes-mcp",
+  "summary_en": "Convert, view, split, merge and track bet codes, record a bankroll, check results across bookmakers.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.managebetcodes.app/v1/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.managebetcodes/managebetcodes-mcp"
+}

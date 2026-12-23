@@ -62,6 +62,20 @@ export function directoryPageCount(locale: Locale = "en"): number {
   return Math.max(1, Math.ceil(directoryCatalog(locale).length / PAGE_SIZE));
 }
 
+/**
+ * Pages already published in the sitemap stay indexable.
+ * Later /all/page/N/ pages stay reachable and noindex until the daily index budget allows them.
+ */
+export const DIRECTORY_SITEMAP_PAGES = 71;
+
+export function directorySitemapPageCount(locale: Locale = "en"): number {
+  return Math.min(directoryPageCount(locale), DIRECTORY_SITEMAP_PAGES);
+}
+
+export function directoryPageIndexable(page: number, locale: Locale = "en"): boolean {
+  return page >= 1 && page <= directorySitemapPageCount(locale);
+}
+
 export function directoryPage(locale: Locale, page: number): DirectoryEntry[] {
   const catalog = directoryCatalog(locale);
   const start = (Math.max(1, page) - 1) * PAGE_SIZE;

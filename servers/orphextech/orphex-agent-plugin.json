@@ -1,0 +1,20 @@
+{
+  "name": "Orphex",
+  "repo": "https://github.com/OrphexTech/orphex-agent-plugin",
+  "summary_en": "Look up analyze ad performance across platforms and execute changes after your approval.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.orphex.co/api/interaction-gateway/v1/mcp"
+  },
+  "license": "Apache-2.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.orphex/mcp"
+}

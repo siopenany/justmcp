@@ -1,0 +1,20 @@
+{
+  "name": "Eigma",
+  "repo": "https://github.com/eigma-app/eigma-mcp",
+  "summary_en": "Look up files what you learn into a personal wiki and quizzes you before you forget it.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://my.eigma.app/api/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.eigma/eigma"
+}

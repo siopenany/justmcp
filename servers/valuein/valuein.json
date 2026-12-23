@@ -1,0 +1,20 @@
+{
+  "name": "Valuein — SEC EDGAR Fundamentals & Smart-Money Data",
+  "repo": "https://github.com/valuein/valuein",
+  "summary_en": "Query point-in-time, survivorship-free SEC EDGAR fundamentals + smart-money signals for AI agents.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.valuein.biz/mcp"
+  },
+  "license": "Apache-2.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "biz.valuein/mcp"
+}

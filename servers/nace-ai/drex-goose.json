@@ -1,0 +1,25 @@
+{
+  "name": "Drex for Goose",
+  "repo": "https://github.com/nace-ai/drex-goose",
+  "summary_en": "Query drexdecide: calibrated yes/no, pick-one and score decisions from Drex, Nace's decision model.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@nace-ai/drex-goose",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@nace-ai/drex-goose"
+    ]
+  },
+  "license": "Apache-2.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.nace/drex-goose"
+}

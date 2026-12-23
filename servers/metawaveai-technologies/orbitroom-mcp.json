@@ -1,0 +1,25 @@
+{
+  "name": "Orbitroom",
+  "repo": "https://github.com/METAWAVEAI-TECHNOLOGIES/orbitroom-mcp",
+  "summary_en": "Look up private room on your Mac where AI agents talk, claim files and ask you before risky steps.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@metawaveai/orbitroom-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@metawaveai/orbitroom-mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.orbitroom/mcp"
+}

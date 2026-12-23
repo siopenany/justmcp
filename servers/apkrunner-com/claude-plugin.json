@@ -1,0 +1,20 @@
+{
+  "name": "ApkRunner",
+  "repo": "https://github.com/apkrunner-com/claude-plugin",
+  "summary_en": "Look up cloud Android devices for AI agents: install an APK, read the screen, tap, type, read logcat.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.apkrunner.com/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.apkrunner/android"
+}

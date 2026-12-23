@@ -1,0 +1,24 @@
+{
+  "name": "allmcps-server",
+  "repo": "https://github.com/Jackalope-Dev/allmcps-server",
+  "summary_en": "Look up official MCP server for AllMCPs.com — submit MCP servers to the directory directly from your AI agent.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "allmcps-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "allmcps-server"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

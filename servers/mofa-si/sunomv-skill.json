@@ -1,0 +1,20 @@
+{
+  "name": "SunoMV Music Video Generator",
+  "repo": "https://github.com/mofa-si/sunomv-skill",
+  "summary_en": "Turn a Suno song into a lyric-synced music video: stills, video clips, lip-sync, export by email.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://suno.bi/api/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "bi.suno/music-video-generator"
+}

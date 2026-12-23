@@ -1,0 +1,20 @@
+{
+  "name": "thott.bot",
+  "repo": "https://github.com/thott-bot/wow-forever-ai-mcp",
+  "summary_en": "Look up everything about World of Warcraft: Forever in your AI, from your characters to every game change.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.thott.bot/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "bot.thott/thott-bot"
+}

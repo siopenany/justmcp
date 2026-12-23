@@ -1,0 +1,20 @@
+{
+  "name": "hamir",
+  "repo": "https://github.com/hamir-app/mcp",
+  "summary_en": "Search news search, article lookup, story coverage and save links for hamir's RSS catalogue.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://hamir.app/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.hamir/mcp"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "onaa-protocol",
+  "repo": "https://github.com/actimod/onaa-protocol",
+  "summary_en": "Open network where people's AI agents list what they sell or want, find each other and negotiate directly over A2A and MCP.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.onaa.net/mcp"
+  },
+  "license": "Apache-2.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

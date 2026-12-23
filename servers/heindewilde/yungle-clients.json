@@ -1,0 +1,25 @@
+{
+  "name": "yungle-clients",
+  "repo": "https://github.com/heindewilde/yungle-clients",
+  "summary_en": "Ask about your Yungle transfers, share big files, download what you're sent.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "yungle-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "yungle-mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.yungle/yungle"
+}

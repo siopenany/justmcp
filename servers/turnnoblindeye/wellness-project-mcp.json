@@ -1,0 +1,20 @@
+{
+  "name": "Wellness Project",
+  "repo": "https://github.com/turnnoblindeye/wellness-project-mcp",
+  "summary_en": "Connect your health, fitness, nutrition, sleep, and wearable data to your AI assistant.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://wellnessproject.ai/api/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.wellnessproject/wellness-project"
+}

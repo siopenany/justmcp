@@ -1,0 +1,20 @@
+{
+  "name": "Entscheidsuche — Schweizer Gerichtsentscheide",
+  "repo": "https://github.com/entscheidsuche/entscheidsuche-mcp",
+  "summary_en": "Look up suche in Schweizer Gerichtsentscheiden aller Instanzen (Bund, Kantone) in DE/FR/IT.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.entscheidsuche.ch/mcp"
+  },
+  "license": "Apache-2.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ch.entscheidsuche/mcp"
+}

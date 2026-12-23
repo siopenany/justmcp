@@ -1,0 +1,20 @@
+{
+  "name": "6DuckLearn MCP",
+  "repo": "https://github.com/kit18/6ducklearn-mcp",
+  "summary_en": "Connect agents to 6DuckLearn memory, approvals, and runtime control.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://6ducklearn.com/mcp"
+  },
+  "license": "Apache-2.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.6ducklearn/mcp"
+}

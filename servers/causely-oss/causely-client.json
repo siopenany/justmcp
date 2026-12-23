@@ -1,0 +1,20 @@
+{
+  "name": "causely-client",
+  "repo": "https://github.com/causely-oss/causely-client",
+  "summary_en": "Look up causal reasoning for reliability: root cause, blast radius, and service health for agents.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.causely.app/mcp"
+  },
+  "license": "Apache-2.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.causely/causely"
+}

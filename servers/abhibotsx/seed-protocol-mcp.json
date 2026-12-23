@@ -1,0 +1,20 @@
+{
+  "name": "SEED",
+  "repo": "https://github.com/abhibotsx/seed-protocol-mcp",
+  "summary_en": "Store long-term memory for your AI: memories, corrections, daily logs and notes across every app.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://seed.abhibots.com/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.abhibots.seed/seed"
+}

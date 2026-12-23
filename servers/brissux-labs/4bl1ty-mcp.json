@@ -1,0 +1,20 @@
+{
+  "name": "4bl1ty",
+  "repo": "https://github.com/Brissux-Labs/4bl1ty-mcp",
+  "summary_en": "Look up hire humans for physical-world tasks from your AI agent: missions, claims, proof, KYC status.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.4bl1ty.com/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.4bl1ty/mcp"
+}

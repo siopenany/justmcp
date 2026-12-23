@@ -1,0 +1,25 @@
+{
+  "name": "Ad-o-matic Free Cross-Promotion (Apps & Websites)",
+  "repo": "https://github.com/ad-o-matic/ad-o-matic-sdk",
+  "summary_en": "Publish a 1-line cross-promotion for mobile apps and verified websites via AI agents.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "adomatic-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "adomatic-mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.ad-o-matic/adomatic"
+}

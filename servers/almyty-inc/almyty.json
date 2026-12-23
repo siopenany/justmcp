@@ -1,0 +1,26 @@
+{
+  "name": "almyty",
+  "repo": "https://github.com/almyty-inc/almyty",
+  "summary_en": "Connect an MCP client to your almyty tools, skills and agents over stdio.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@almyty/mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@almyty/mcp-server"
+    ]
+  },
+  "license": "Apache-2.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.almyty/mcp-server",
+  "subfolder": "packages/mcp-server"
+}

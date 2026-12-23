@@ -1,0 +1,24 @@
+{
+  "name": "2s.io",
+  "repo": "https://github.com/2s-io/sdk",
+  "summary_en": "Call the 2s.io client API for the task named in the request.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@2sio/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@2sio/mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23"
+}

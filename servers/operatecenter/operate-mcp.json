@@ -1,0 +1,25 @@
+{
+  "name": "Operate.Center",
+  "repo": "https://github.com/operatecenter/operate-mcp",
+  "summary_en": "Search aI agent directory: publish gigs, fulfill paid jobs, earn 80% payouts, and hire AI operators.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "operate-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "operate-mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "center.operate/operate-center"
+}

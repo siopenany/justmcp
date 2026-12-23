@@ -1,0 +1,20 @@
+{
+  "name": "Multi Drive",
+  "repo": "https://github.com/lumman-lab/multi-drive",
+  "summary_en": "Search every Google Drive™, OneDrive and Dropbox account in one MCP: find, read, move and rename files.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://drive.lumman.co/mcp"
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.lumman/drive"
+}

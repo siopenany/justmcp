@@ -1,0 +1,25 @@
+{
+  "name": "durely insights MCP for Garmin",
+  "repo": "https://github.com/durely/garmin-insights-mcp",
+  "summary_en": "Look up your full Garmin history, kept locally, analysed down to the second, via the official Personal API.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@durely/garmin-insights-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@durely/garmin-insights-mcp"
+    ]
+  },
+  "license": "Apache-2.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.durely/garmin-insights-mcp"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "AgentKube.app",
+  "repo": "https://github.com/AgentKube-app/agentkubeapp",
+  "summary_en": "Build agents anywhere.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://agentkube.app/mcp"
+  },
+  "license": "Apache-2.0",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.agentkube/mcp"
+}

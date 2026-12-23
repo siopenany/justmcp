@@ -1,0 +1,25 @@
+{
+  "name": "apogeoapi-mcp",
+  "repo": "https://github.com/APOGEOAPI/apogeoapi-mcp",
+  "summary_en": "Query geographic data API: 250+ countries, 150K+ cities, IP geolocation, 161 live FX rates.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@apogeoapi/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@apogeoapi/mcp"
+    ]
+  },
+  "license": "MIT",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "com.apogeoapi/apogeoapi-mcp"
+}
