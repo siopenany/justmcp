@@ -14,7 +14,8 @@ import {
   listedServerCount,
   listingsInCategory,
 } from "../lib/load.ts";
-import { allMcpPath, allPagePath, categoryPath, collectionPath, serverPath, submitDirectoriesPath, withLocale } from "../lib/paths.ts";
+import { popularCards } from "../lib/popular.ts";
+import { allMcpPath, allPagePath, categoryPath, collectionPath, submitDirectoriesPath, withLocale } from "../lib/paths.ts";
 import { FEED_PATH } from "../lib/digest.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import { homeDescription, homeTitle } from "../lib/titles.ts";
@@ -67,6 +68,7 @@ const siteCollectionList = siteCollections();
 const entries = directoryEntries(locale);
 const chips = taskChipIds(entries.map((entry) => entry.tasks));
 const listedCount = listedServerCount();
+const popular = variant === "home" ? popularCards(locale) : [];
 const isAllPage = variant === "all";
 const matchedEntries = directoryCatalog(locale);
 const pageStart = isAllPage ? (page - 1) * PAGE_SIZE : 0;
@@ -156,28 +158,44 @@ const jsonLd = compactJsonLd([
   </section>
 
   {!isAllPage && (
-    <section class="home-submit" aria-labelledby="home-submit-heading">
-      <div>
-        <h2 id="home-submit-heading">{zh ? "提交你的 MCP" : "Submit your MCP"}</h2>
-        <p>
-          {zh
-            ? "合并后会有按任务整理的页面，并出现在分类页和任务页。"
-            : "A merged listing gets a task-focused page and appears on category and task pages."}
-        </p>
+    <section class="home-popular" id="popular" aria-labelledby="popular-heading">
+      <div class="section-head popular-head">
+        <div>
+          <h2 id="popular-heading">{zh ? "热门 MCP" : "Popular MCPs"}</h2>
+          <p>{zh ? "常用、且已有详情页的服务器。" : "Well-known servers with a detail page."}</p>
+        </div>
+        <div class="popular-actions">
+          <a href={allHref}>{zh ? "查看全部 →" : "View all →"}</a>
+          <a class="button home-submit-cta" href={withLocale(locale, "/submit/")}>{zh ? "提交你的 MCP" : "Submit your MCP"}</a>
+        </div>
       </div>
-      <a class="button" href={withLocale(locale, "/submit/")}>{zh ? "提交你的 MCP" : "Submit your MCP"}</a>
+      {popular.length > 0 && (
+        <div class="popular-grid">
+          {popular.map((entry) => (
+            <McpCard
+              id={entry.id}
+              name={entry.name}
+              summary={entry.summary}
+              href={entry.href}
+              owner={entry.owner}
+              letter={entry.letter}
+              detailsLabel={detailsLabel}
+              installLabel={installLabel}
+              logo={entry.logo}
+              logoWebp={entry.logoWebp}
+              category={entry.category}
+              categorySlug={entry.categorySlug}
+              zh={zh}
+              compact
+            />
+          ))}
+        </div>
+      )}
     </section>
   )}
 
   {!isAllPage && (
-    <section class="home-links" id="categories" aria-labelledby="categories-heading">
-      <div class="section-head">
-        <div>
-          <h2 id="categories-heading">{zh ? "分类" : "Categories"}</h2>
-          <p>{zh ? "按服务器能完成的工作浏览。" : "Browse servers by the work they do."}</p>
-        </div>
-        <a href={allHref}>{zh ? "查看全部 →" : "View all →"}</a>
-      </div>
+    <section class="home-categories" id="categories" aria-label={zh ? "分类" : "Categories"}>
       <div class="cat-tiles">
         {CATEGORIES.map((category, index) => (
           <a class="cat-tile" data-tone={String(index % 5)} href={categoryPath(locale, category.slug)}>
