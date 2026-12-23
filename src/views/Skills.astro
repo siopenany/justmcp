@@ -1,5 +1,5 @@
 ---
-import EnglishSkills from "../components/EnglishSkills.astro";
+import ExploreMore from "../components/ExploreMore.astro";
 import Base from "../layouts/Base.astro";
 import { SKILL_GROUPS, SKILLS, skillBySlug } from "../data/skills.ts";
 import { skillPageHeading } from "../lib/titles.ts";
@@ -141,8 +141,6 @@ function groupLabel(groupId: string): string {
     <button type="button" id="skill-more" class="button secondary" hidden>{zh ? "加载更多" : "Load more"}</button>
   </section>
 
-  {!zh && <EnglishSkills locale={locale} />}
-
   <section class="section panel">
     <h2>{zh ? "提交一个 Skill" : "Submit a skill"}</h2>
     <p>
@@ -152,6 +150,8 @@ function groupLabel(groupId: string): string {
     </p>
     <a class="button" href={withLocale(locale, "/submit/")}>{zh ? "去提交" : "Go to submit"}</a>
   </section>
+
+  {!zh && <ExploreMore locale={locale} skills />}
 
   <script>
     import { PAGE_SIZE } from "../lib/directory.ts";

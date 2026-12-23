@@ -41,8 +41,11 @@ test("all-server pages are paginated and listed in the sitemap", () => {
   const home = fs.readFileSync("src/views/Home.astro", "utf8");
   assert.doesNotMatch(home, /id="home-directory"/);
   assert.match(home, /View all servers/);
-  assert.match(home, /QueryLinks/);
+  assert.match(home, /ExploreMore/);
   const all = fs.readFileSync("src/views/Home.astro", "utf8");
-  assert.match(all, /QueryLinks/);
+  assert.match(all, /ExploreMore/);
+  const explore = fs.readFileSync("src/components/ExploreMore.astro", "utf8");
+  assert.match(explore, /QueryLinks/);
+  assert.match(explore, /EnglishSkills/);
   assert.match(home, /directoryJsonPath/);
 });

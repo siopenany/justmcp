@@ -1,5 +1,5 @@
 ---
-import EnglishSkills from "../components/EnglishSkills.astro";
+import ExploreMore from "../components/ExploreMore.astro";
 import Base from "../layouts/Base.astro";
 import { withLocale } from "../lib/paths.ts";
 import { organizationJsonLd } from "../lib/jsonld.ts";
@@ -37,7 +37,6 @@ const intro = zh
       ? "JustMCP（也写作 Just MCP）是一个中立、公开的 MCP 服务器目录。它按任务列出这些服务器。英文在根路径，有中文原文的条目才有中文页。"
       : "JustMCP (also written Just MCP) is a neutral, open directory of MCP servers. It lists them by the task they do. English lives at the root. A Chinese page exists only when the listing has a Chinese description."}
   </p>
-  <EnglishSkills locale={locale} />
   <h2>{zh ? "谁在维护" : "Who maintains it"}</h2>
   <p>
     {zh
@@ -77,4 +76,5 @@ const intro = zh
     {" · "}
     <a href={site.issues}>{site.issues}</a>
   </p>
+  <ExploreMore locale={locale} skills />
 </Base>

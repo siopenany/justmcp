@@ -56,7 +56,8 @@ test("english hubs link english skill urls for the query pages", () => {
   assert.match(component, /ENGLISH_HUB_SKILLS/);
   assert.match(component, /skillDetailPath\("en"/);
   assert.doesNotMatch(component, /skillDetailPath\(locale/);
-  assert.match(skillsPage, /EnglishSkills/);
+  assert.match(skillsPage, /ExploreMore/);
+  assert.match(skillsPage, /skills/);
   for (const slug of ["stripe-docs", "expo-native-ui", "spec-driven-development", "docx", "frameworks-on-cloudflare", "cloudflare-one"]) {
     assert.ok(ENGLISH_HUB_SKILLS.includes(slug), slug);
     const href = skillDetailPath("en", slug);

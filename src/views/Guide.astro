@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import CodeBlock from "../components/CodeBlock.astro";
 import { GUIDES, type GuideDef } from "../content/guides.ts";
-import QueryLinks from "../components/QueryLinks.astro";
+import ExploreMore from "../components/ExploreMore.astro";
 import {
   CODEX_DOCS,
   CODEX_HTTP_TOML,
@@ -214,5 +214,5 @@ const codexToml = CODEX_JUSTMCP_TOML;
       <a href={guidePath(locale, item.slug)}>{zh ? item.title_zh : item.title_en}</a>
     ))}
   </p>
-  <QueryLinks locale={locale} />
+  <ExploreMore locale={locale} queries />
 </Base>

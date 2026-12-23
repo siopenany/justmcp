@@ -1,0 +1,24 @@
+---
+import EnglishSkills from "./EnglishSkills.astro";
+import QueryLinks from "./QueryLinks.astro";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+  skills?: boolean;
+  queries?: boolean;
+}
+const { locale, skills = false, queries = false } = Astro.props;
+const zh = locale === "zh";
+const both = skills && queries;
+---
+
+{(skills || queries) && (
+  <section class="explore-more" id="explore-more" aria-labelledby="explore-more-heading">
+    <h2 id="explore-more-heading">{zh ? "继续浏览" : "Explore more"}</h2>
+    <div class:list={["explore-more-grid", { "is-single": !both }]}>
+      {skills && <EnglishSkills locale={locale} />}
+      {queries && <QueryLinks locale={locale} />}
+    </div>
+  </section>
+)}

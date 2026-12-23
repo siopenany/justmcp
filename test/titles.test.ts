@@ -550,8 +550,10 @@ test("query titles and descriptions cover the current Search Console pages", () 
   const home = readFileSync(new URL("../src/views/Home.astro", import.meta.url), "utf8");
   const collection = readFileSync(new URL("../src/views/Collection.astro", import.meta.url), "utf8");
   const category = readFileSync(new URL("../src/views/Category.astro", import.meta.url), "utf8");
-  assert.match(home, /QueryLinks/);
-  assert.match(collection, /QueryLinks/);
-  assert.match(category, /QueryLinks/);
+  assert.match(home, /ExploreMore/);
+  assert.match(collection, /ExploreMore/);
+  assert.match(category, /ExploreMore/);
+  const explore = readFileSync(new URL("../src/components/ExploreMore.astro", import.meta.url), "utf8");
+  assert.match(explore, /QueryLinks/);
   assert.match(collection, /members.length >= 3/);
 });

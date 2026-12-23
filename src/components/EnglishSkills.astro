@@ -18,8 +18,8 @@ const featured = ENGLISH_HUB_SKILLS
   .filter((item): item is { href: string; name: string } => item !== null);
 ---
 
-<section class="home-links" aria-label={zh ? "热门 Skills" : "Popular skills"}>
-  <h2>{zh ? "热门 Skills" : "Popular skills"}</h2>
+<section class="home-links explore-group" aria-labelledby="popular-skills-heading">
+  <h3 id="popular-skills-heading">{zh ? "热门 Skills" : "Popular skills"}</h3>
   <nav>
     {featured.map((item) => (
       <a href={item.href}>{item.name}</a>

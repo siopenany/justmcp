@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import CopyButton from "../components/CopyButton.astro";
 import ServerCard from "../components/ServerCard.astro";
 import { type CollectionDef } from "../content/collections.ts";
-import QueryLinks from "../components/QueryLinks.astro";
+import ExploreMore from "../components/ExploreMore.astro";
 import { collectionPageTitle, metaDescription } from "../lib/titles.ts";
 import { pairsTouching } from "../content/matchups.ts";
 import { allListings, displayName, type Listing } from "../lib/load.ts";
@@ -225,6 +225,6 @@ function needsKey(server: Listing): string {
       </div>
     ))}
   </section>
-  <QueryLinks locale={locale} />
   <p class="muted">{zh ? `最后核对日期：${collection.updated}` : `Last checked ${collection.updated}.`}</p>
+  <ExploreMore locale={locale} queries />
 </Base>
