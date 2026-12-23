@@ -91,19 +91,22 @@ export function serverPageHeading(
 ): string {
   if (owner === "modelcontextprotocol" && slug === "fetch") return "Fetch MCP Server (mcp-server-fetch)";
   if (owner === "siopenany" && slug === "stackoverflow-question-research-mcp") {
-    return locale === "zh" ? "Stack Overflow MCP：按标签搜索问题" : "Stack Overflow MCP Server: Unofficial Tag Search";
+    return locale === "zh" ? "Stack Overflow MCP：搜索并研究问题" : "Stack Overflow MCP Server: search and research questions";
   }
   if (owner === "graphify-labs" && slug === "graphify") {
     return locale === "zh" ? "Graphify MCP 服务器" : "Graphify MCP Server";
   }
   if (owner === "j-acks0n" && slug === "mcp") {
-    return locale === "zh" ? "Clip Studio MCP 服务器" : "Clip Studio MCP Server";
+    return locale === "zh" ? "Clip Studio MCP：生成视频和图片" : "Clip Studio MCP: generate video and images";
   }
   if (owner === "automindz-solutions" && slug === "hyreflow") {
-    return locale === "zh" ? "Hyreflow MCP 服务器" : "Hyreflow MCP Server";
+    return locale === "zh" ? "Hyreflow MCP：招聘候选人工具" : "Hyreflow MCP: source and sequence candidates";
   }
   if (owner === "mergetai" && slug === "merget") {
-    return locale === "zh" ? "Merget MCP 服务器" : "Merget MCP Server";
+    return locale === "zh" ? "Merget MCP：GitHub 语义合并队列" : "Merget MCP: GitHub semantic merge queue";
+  }
+  if (owner === "onkasolutions" && slug === "songwriter") {
+    return locale === "zh" ? "OnMusic Songwriter MCP：写歌提示" : "OnMusic Songwriter MCP: song prompts and lyrics";
   }
   if (owner === "ethandong16" && slug === "chrome-cdp") {
     return locale === "zh" ? "Chrome CDP MCP 服务器" : "Chrome CDP MCP Server";
@@ -182,11 +185,11 @@ const EN_QUERY_TITLES: Record<string, { titles: string[]; description?: string }
   },
   "siopenany/stackoverflow-question-research-mcp": {
     titles: [
-      `Stack Overflow MCP Server: Unofficial Tag Search${BRAND}`,
-      `Stack Overflow MCP: Unofficial OpenAny Search${BRAND}`,
+      `Stack Overflow MCP: Search Research Questions${BRAND}`,
+      `Stack Overflow MCP Server: Search Questions${BRAND}`,
     ],
     description:
-      "Unofficial Stack Overflow MCP server from OpenAny (siopenany). Search questions by tag. npx -y @openanysi/stackoverflow-question-research-mcp.",
+      "Search Stack Overflow questions from Claude or Cursor. Unofficial siopenany MCP from OpenAny. npx -y @openanysi/stackoverflow-question-research-mcp.",
   },
   "graphify-labs/graphify": {
     titles: [
@@ -207,25 +210,25 @@ const EN_QUERY_TITLES: Record<string, { titles: string[]; description?: string }
       "Fetch MCP Server. It fetches one URL and returns markdown. Run uvx mcp-server-fetch. The PyPI package is mcp-server-fetch.",
   },
   "onkasolutions/songwriter": {
-    titles: [`OnMusic Songwriter MCP (Free, No Sign-in)${BRAND}`],
+    titles: [`OnMusic Songwriter MCP: Song Prompts${BRAND}`],
     description: SONGWRITER_LEAD,
   },
   "j-acks0n/mcp": {
-    titles: [`Clip Studio MCP: Hosted Video Tools${BRAND}`],
+    titles: [`Clip Studio MCP: Generate Video & Images${BRAND}`],
     description:
-      "Clip Studio MCP is hosted at https://clipstudio.ai/api/mcp (Streamable HTTP, OAuth), on the same plan as clipstudio.ai. JustMCP has not run it.",
+      "Clip Studio MCP generates video and images at https://clipstudio.ai/api/mcp (OAuth). The listing is clipstudio.ai, not Clip Studio Paint.",
   },
   "automindz-solutions/hyreflow": {
     titles: [
-      `Hyreflow MCP: Recruiting Tools & OAuth${BRAND}`,
+      `Hyreflow MCP: Source & Sequence Candidates${BRAND}`,
       `Hyreflow MCP Server: Recruiting Setup${BRAND}`,
     ],
     description:
-      "Hyreflow MCP finds, enriches, and sequences candidates for an ATS. Connect at https://recruit.hyreflow.ai/api/v2/mcp with OAuth.",
+      "Hyreflow MCP sources, enriches, and sequences candidates, then pushes them to an ATS. Connect at https://recruit.hyreflow.ai/api/v2/mcp with OAuth.",
   },
   "mergetai/merget": {
     titles: [
-      `Merget MCP: Semantic Merge Queue${BRAND}`,
+      `Merget MCP: GitHub Semantic Merge Queue${BRAND}`,
       `Merget MCP Server: GitHub Merge Queue${BRAND}`,
     ],
     description:
@@ -424,26 +427,26 @@ const ZH_SKILL_QUERY: Record<string, { title: string; describe: (summary: string
     title: `React 与 Next.js 性能约定（Vercel）${BRAND}`,
     describe: (summary) => {
       const lead =
-        "Vercel 的 React 与 Next.js 性能约定，按影响排序：先消除请求瀑布，再减小打包体积，然后是服务端、客户端取数和重渲染。";
+        "React best practices：Vercel 的 React 与 Next.js 性能约定。先消除请求瀑布，再减小打包体积，然后是服务端、客户端取数和重渲染。";
       return summary ? `${lead}${summary}` : `${lead}这是 Agent Skill，不是 MCP 服务器。`;
     },
   },
   "using-git-worktrees": {
-    title: `列出并使用 git worktree${BRAND}`,
+    title: `Git list worktrees：列出并使用工作树${BRAND}`,
     describe: () => worktreeSkillMeta("zh"),
   },
   "stripe-docs": {
-    title: `Stripe Docs：用 CLI 查 Stripe 文档${BRAND}`,
-    describe: () => "Stripe docs 是一份 Agent Skill，用 Stripe CLI 的 stripe docs 查阅文档和 API 参考。它不是 Stripe MCP 服务器。",
+    title: `Stripe MCP 文档技能：用 CLI 查文档${BRAND}`,
+    describe: () => "要找 Stripe MCP？这一页是 Stripe docs 技能，用 Stripe CLI 查文档。Stripe MCP 服务器在 mcp.stripe.com，另有条目。",
   },
   "expo-native-ui": {
-    title: `原生 iOS 与 Android 的 Expo 界面技能${BRAND}`,
+    title: `Expo Native UI：iOS 与 Android 界面${BRAND}`,
     describe: () =>
-      "Expo Native UI 是一份 Agent Skill，按 Apple HIG（iOS）和 Material Design 3（Android）做界面，并写了 SF Symbols 与 @expo/ui。它不是 MCP 服务器。",
+      "Expo Native UI 按 Apple HIG（iOS）和 Material Design 3（Android）做界面，并写了 SF Symbols 与 @expo/ui。它是 Agent Skill，不是 MCP 服务器。",
   },
   "spec-driven-development": {
-    title: `先写规格再写代码的 Agent Skill${BRAND}`,
-    describe: () => "Spec-driven development 是给 AI agent 的 Agent Skill：先写规格，再计划、拆任务、实现。它不是 MCP 服务器。",
+    title: `MCP Spec Driven：先写规格${BRAND}`,
+    describe: () => "MCP spec driven development：先写规格，再计划、拆任务、实现。这是给 AI agent 的 Agent Skill，不是 MCP 服务器。",
   },
   docx: {
     title: `DOCX Skill：创建和编辑 Word 文档${BRAND}`,
@@ -454,14 +457,14 @@ const ZH_SKILL_QUERY: Record<string, { title: string; describe: (summary: string
     describe: () => "Frameworks on Cloudflare 是一份 Agent Skill，把 Web 框架部署到 Cloudflare Workers。它不是 MCP 服务器。",
   },
   "cloudflare-one": {
-    title: `零信任与 SASE：Cloudflare One 技能${BRAND}`,
+    title: `Cloudflare One MSSP：零信任与 SASE${BRAND}`,
     describe: () =>
-      "Cloudflare One 是一份 Agent Skill，用来设计或复查零信任与 SASE 部署，包括 Access、Gateway 和远程托管的 Tunnel。它不是 MCP 服务器。",
+      "Cloudflare One MSSP 技能用来设计或复查零信任与 SASE 部署，包括 Access、Gateway 和远程托管的 Tunnel。它不是 MCP 服务器。",
   },
   "supabase-postgres-best-practices": {
-    title: `Supabase Postgres 实践（SKILL.md）${BRAND}`,
+    title: `Supabase 最佳实践：Postgres 技能${BRAND}`,
     describe: () =>
-      "Supabase 维护的 Postgres 实践 Agent Skill，覆盖表结构、迁移、RLS、索引和查询性能。它不是 Supabase MCP 服务器。",
+      "Supabase best practices：Postgres 表结构、迁移、RLS、索引和查询性能。这是 Agent Skill，不是 Supabase MCP 服务器。",
   },
   "spanner-basics": {
     title: `Cloud Spanner：实例、schema 与查询${BRAND}`,
@@ -493,7 +496,7 @@ const EN_SKILL_QUERY: Record<string, { titles: string[]; description: string }> 
       `React Best Practices Skill (Vercel)${BRAND}`,
     ],
     description:
-      "React best practices from Vercel Engineering for React and Next.js: eliminate waterfalls, shrink bundles, then server, client fetching, and re-renders.",
+      "React best practices from Vercel for React and Next.js: eliminate waterfalls, shrink bundles, then server work, client fetching, and re-renders.",
   },
   "using-git-worktrees": {
     titles: [
@@ -508,19 +511,19 @@ const EN_SKILL_QUERY: Record<string, { titles: string[]; description: string }> 
       "Frameworks on Cloudflare is an Agent Skill for deploying a web framework onto Cloudflare Workers. It is not an MCP server.",
   },
   "stripe-docs": {
-    titles: [`Stripe Docs Skill, Not the Stripe MCP${BRAND}`],
+    titles: [`Stripe MCP Docs Skill: CLI Docs Lookup${BRAND}`],
     description:
-      "Stripe docs is an Agent Skill that looks up Stripe documentation with the Stripe CLI. It is not a Stripe MCP server.",
+      "Looking for Stripe MCP? This page is the Stripe docs skill (stripe docs CLI). The Stripe MCP server is listed separately at mcp.stripe.com.",
   },
   "expo-native-ui": {
-    titles: [`Expo Native UI: HIG, SF Symbols, Expo UI${BRAND}`],
+    titles: [`Expo Native UI: iOS and Android Screens${BRAND}`],
     description:
-      "Expo Native UI is an Agent Skill: Apple HIG on iOS, Material Design 3 on Android, SF Symbols, and @expo/ui in Expo Go on SDK 56+. It is not an MCP server.",
+      "Expo Native UI: Apple HIG on iOS, Material Design 3 on Android, SF Symbols, and @expo/ui on SDK 56+. An Agent Skill, not an MCP server.",
   },
   "spec-driven-development": {
-    titles: [`Spec-Driven Development for AI Agents${BRAND}`],
+    titles: [`MCP Spec Driven Development Agent Skill${BRAND}`],
     description:
-      "Spec-driven development for an AI agent: write the spec before code, then plan, split tasks, and implement. An Agent Skill, not an MCP server.",
+      "MCP spec driven development: write the spec before code, then plan, split tasks, and implement. An Agent Skill, not an MCP server.",
   },
   docx: {
     titles: [`DOCX Skill for Word Documents (.docx)${BRAND}`],
@@ -528,17 +531,17 @@ const EN_SKILL_QUERY: Record<string, { titles: string[]; description: string }> 
       "The DOCX skill creates, reads, and edits Word documents (.docx and .dotx). It is an Agent Skill, not a DOCX MCP server.",
   },
   "cloudflare-one": {
-    titles: [`Cloudflare One Skill: Zero Trust & SASE${BRAND}`],
+    titles: [`Cloudflare One MSSP Skill: Zero Trust${BRAND}`],
     description:
-      "Cloudflare One is an Agent Skill for Zero Trust and SASE, including Access, Gateway, and remotely managed tunnels. It is not an MCP server.",
+      "Cloudflare One MSSP skill for Zero Trust and SASE, including Access, Gateway, and remotely managed tunnels. It is not an MCP server.",
   },
   "supabase-postgres-best-practices": {
     titles: [
-      `Supabase Best Practices: Postgres Skill${BRAND}`,
+      `Supabase Best Practices for Postgres${BRAND}`,
       `Supabase Postgres Practices Skill${BRAND}`,
     ],
     description:
-      "Supabase Postgres best practices is an Agent Skill for schema, migrations, RLS, indexes, and query performance. It is not a Supabase MCP server.",
+      "Supabase best practices for Postgres: schema, migrations, RLS, indexes, and query performance. An Agent Skill, not a Supabase MCP server.",
   },
   "spanner-basics": {
     titles: [
@@ -613,13 +616,13 @@ const EN_SKILL_QUERY: Record<string, { titles: string[]; description: string }> 
 const EN_SKILL_HEADING: Record<string, string> = {
   "react-best-practices": "React best practices for React and Next.js",
   "using-git-worktrees": "List and use git worktrees",
-  "stripe-docs": "Stripe docs skill",
-  "expo-native-ui": "Expo Native UI",
-  "spec-driven-development": "Spec-driven development for AI agents",
+  "stripe-docs": "Stripe MCP docs skill",
+  "expo-native-ui": "Expo Native UI for iOS and Android",
+  "spec-driven-development": "MCP spec driven development for AI agents",
   docx: "DOCX skill for Word documents",
   "frameworks-on-cloudflare": "Frameworks on Cloudflare Workers",
-  "cloudflare-one": "Cloudflare One Zero Trust and SASE",
-  "supabase-postgres-best-practices": "Supabase Postgres best practices",
+  "cloudflare-one": "Cloudflare One MSSP Zero Trust and SASE",
+  "supabase-postgres-best-practices": "Supabase best practices for Postgres",
   "spanner-basics": "Cloud Spanner schema, keys, and queries",
   pdf: "PDF skill, not a PDF MCP server",
   "agents-md": "AGENTS.md skill for project setup",
@@ -636,15 +639,15 @@ const EN_SKILL_HEADING: Record<string, string> = {
 };
 
 const ZH_SKILL_HEADING: Record<string, string> = {
-  "react-best-practices": "React 与 Next.js 性能约定",
-  "using-git-worktrees": "列出并使用 git worktree",
-  "stripe-docs": "Stripe docs：查阅 Stripe 文档",
-  "expo-native-ui": "Expo Native UI：原生界面",
-  "spec-driven-development": "Spec-driven development：先写规格",
+  "react-best-practices": "React best practices：React 与 Next.js",
+  "using-git-worktrees": "Git list worktrees：列出并使用工作树",
+  "stripe-docs": "Stripe MCP 文档技能",
+  "expo-native-ui": "Expo Native UI：iOS 与 Android",
+  "spec-driven-development": "MCP spec driven development：先写规格",
   docx: "DOCX Skill：Word 文档",
   "frameworks-on-cloudflare": "Cloudflare Workers 上的框架",
-  "cloudflare-one": "Cloudflare One：零信任与 SASE",
-  "supabase-postgres-best-practices": "Supabase Postgres 实践",
+  "cloudflare-one": "Cloudflare One MSSP：零信任与 SASE",
+  "supabase-postgres-best-practices": "Supabase best practices：Postgres",
   "spanner-basics": "Cloud Spanner：schema、主键与查询",
   pdf: "PDF Skill：阅读和填写 PDF",
   "agents-md": "AGENTS.md Skill：项目说明",
@@ -737,7 +740,7 @@ export function serverPageLead(input: {
     if (input.locale === "zh") {
       return `Stack Overflow MCP 按标签搜索公开问题，用来做有来源的技术研究。用 stdio 连接：${command}。辅助工具不需要密钥。数据工具需要 OPENANY_API_KEY。`;
     }
-    return `Stack Overflow MCP searches by tag. ${command}. Keyless utilities; data tools need OPENANY_API_KEY.`;
+    return `Stack Overflow MCP searches questions from Claude or Cursor. ${command}. Data tools need OPENANY_API_KEY.`;
   }
   if (id === "graphify-labs/graphify" && input.locale === "en") {
     return `Graphify MCP queries a code graph at ${command} (Streamable HTTP). Local stdio: uv tool install graphifyy mcp extra, then graphify-mcp.`;
@@ -749,14 +752,17 @@ export function serverPageLead(input: {
     return `FinVector searches SEC filings by meaning and cites each result on sec.gov. Connect at ${command}. It does not mention Finviz.`;
   }
   if (id === "onkasolutions/songwriter" && input.locale === "en") return SONGWRITER_LEAD;
+  if (id === "onkasolutions/songwriter" && input.locale === "zh") {
+    return `OnMusic Songwriter MCP 免费、无需登录，提供写歌提示、歌词检查、结构和流派指南。连接 ${command}。`;
+  }
   if (id === "stripe/agent-toolkit" && input.locale === "en") {
     return `Stripe MCP is hosted at ${command} (Streamable HTTP, OAuth). The stripe/ai README deprecates the old toolkit. JustMCP has not called it.`;
   }
   if (id === "j-acks0n/mcp" && input.locale === "en") {
-    return `Clip Studio MCP is hosted at ${command} (Streamable HTTP, OAuth), on the same plan as clipstudio.ai. JustMCP has not run it.`;
+    return `Clip Studio MCP generates video and images at ${command} (OAuth). The listing is clipstudio.ai, not Clip Studio Paint.`;
   }
   if (id === "automindz-solutions/hyreflow" && input.locale === "en") {
-    return `Hyreflow MCP finds, enriches, and sequences candidates for an ATS. Connect at ${command} with OAuth.`;
+    return `Hyreflow MCP sources, enriches, and sequences candidates, then pushes them to an ATS. Connect at ${command} with OAuth.`;
   }
   if (id === "mergetai/merget" && input.locale === "en") {
     return `Merget MCP connects a coding agent to Merget's semantic merge queue for GitHub at ${command}. JustMCP has not run it.`;
@@ -935,7 +941,7 @@ export function alternativesTitle(name: string, locale: "en" | "zh"): string {
 
 const COLLECTION_TITLES: Record<string, { en: string; zh: string }> = {
   "web-search": { en: "Web Search MCP Servers | JustMCP", zh: "联网搜索 MCP 服务器 | JustMCP" },
-  sourcing: { en: "Sourcing MCP Servers: Taobao, 1688, Amazon | JustMCP", zh: "选品 MCP：淘宝、亚马逊、Walmart | JustMCP" },
+  sourcing: { en: "Sourcing MCP: Taobao, 1688, Amazon, Walmart | JustMCP", zh: "选品 MCP：淘宝、亚马逊、Walmart | JustMCP" },
   "keyword-research": { en: "Keyword Research MCP Servers | JustMCP", zh: "关键词研究 MCP 服务器 | JustMCP" },
   seo: { en: "SEO MCP Servers for Keyword Research | JustMCP", zh: "SEO 与关键词研究 MCP | JustMCP" },
   "travel-research": { en: "Flight Search MCP Servers | JustMCP", zh: "航班搜索 MCP 服务器 | JustMCP" },

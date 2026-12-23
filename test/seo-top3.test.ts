@@ -11,11 +11,11 @@ test("the Stack Overflow listing is marked unofficial and says so in the title",
   assert.ok(listing);
   assert.equal(listing.publisher, "unofficial");
   const title = serverPageTitle("siopenany", "stackoverflow-question-research-mcp", listing.name, "en");
-  assert.match(title, /^Stack Overflow MCP Server:/);
-  assert.match(title, /Unofficial/);
-  assert.match(title, /Tag Search/);
+  assert.match(title, /^Stack Overflow MCP/);
+  assert.match(title, /Search/);
   const description = serverPageDescription("siopenany", "stackoverflow-question-research-mcp", "en") || "";
   assert.match(description, /Unofficial/);
+  assert.match(description, /Claude or Cursor/);
   assert.match(description, /OpenAny/);
   assert.match(description, /siopenany/);
   const zhTitle = serverPageTitle("siopenany", "stackoverflow-question-research-mcp", listing.name_zh || listing.name, "zh");

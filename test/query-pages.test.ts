@@ -31,7 +31,8 @@ test("react practices follow the skill outline and stay off catalog totals", () 
   assert.match(blob, /Promise\.all/);
   assert.match(reactPracticeIntro("zh"), /性能约定/);
   const zh = skillPageDescription("react-best-practices", "在编写或复查界面代码时采用 Vercel 的 React 与 Next.js 性能约定。", "zh");
-  assert.match(zh, /^Vercel 的 React 与 Next\.js 性能约定/);
+  assert.match(zh, /React best practices/);
+  assert.match(zh, /Vercel 的 React 与 Next\.js 性能约定/);
   assert.equal(zh.includes("React Best Practices (Vercel)"), false);
   const en = skillPageLead("react-best-practices", "en") || "";
   assert.match(en, /waterfalls/);

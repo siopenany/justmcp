@@ -12,6 +12,7 @@ interface IntentTask {
   decision_en: string;
   decision_zh: string;
   ids: string[];
+  indexable?: boolean;
 }
 
 const criteriaEn = [
@@ -343,6 +344,111 @@ const TASKS: IntentTask[] = [
       "Windows-MCP 用 uvx windows-mcp 驱动 Windows 桌面。DesktopCommanderMCP 读取本机文件、运行进程并管理终端会话。Auten 的条目写的是给 Claude Code、Codex、Cursor 或任意 MCP 客户端做电脑操作，包括本机和 Android。",
     ids: ["cursortouch/windows-mcp", "wonderwhy-er/desktopcommandermcp", "auten-ai/mcp"],
   },
+  {
+    slug: "github",
+    title_en: "GitHub MCP servers",
+    title_zh: "GitHub MCP 服务器",
+    lede_en: "These listings connect to GitHub's hosted MCP, research public repositories, draw a repository diagram, or scan a GitHub repository.",
+    lede_zh: "这些条目连接 GitHub 托管 MCP、研究公开仓库、画仓库结构图，或扫描一个 GitHub 仓库。",
+    card_en: "GitHub's hosted MCP, repository research, diagrams, or a repository scan.",
+    card_zh: "GitHub 托管 MCP、仓库研究、结构图或仓库扫描。",
+    decision_en:
+      "github/github-mcp-server is GitHub's hosted MCP URL. github-repository-research-mcp reads public repository samples and names an API key. GitDiagram reads architecture diagrams for public repositories. Sekura scans a GitHub repository for vulnerabilities.",
+    decision_zh:
+      "github/github-mcp-server 是 GitHub 的托管 MCP 地址。github-repository-research-mcp 读取公开仓库样本并写了 API Key。GitDiagram 读取公开仓库的结构图。Sekura 扫描 GitHub 仓库里的漏洞。",
+    ids: [
+      "github/github-mcp-server",
+      "siopenany/github-repository-research-mcp",
+      "ahmedkhaleel2004/gitdiagram",
+      "sekuraai/sekura",
+    ],
+    indexable: false,
+  },
+  {
+    slug: "slack",
+    title_en: "Slack MCP servers",
+    title_zh: "Slack MCP 服务器",
+    lede_en: "These listings name Slack in the summary: agent chat in Slack, messages across networks that include Slack, or customer context from Slack.",
+    lede_zh: "这些条目的摘要写了 Slack：在 Slack 里和 Agent 对话、读取包含 Slack 的消息，或从 Slack 取客户上下文。",
+    card_en: "Slack agent chat, Slack messages, or Slack customer context.",
+    card_zh: "Slack 里的 Agent 对话、Slack 消息，或 Slack 客户上下文。",
+    decision_en:
+      "Slackline chats with agents from Slack. Chesly reads messages on networks that include Slack. Backengine reads customer context from Slack, email, transcripts, and tickets.",
+    decision_zh:
+      "Slackline 从 Slack 和 Agent 对话。Chesly 读取包含 Slack 的消息网络。Backengine 从 Slack、邮件、转录和工单读取客户上下文。",
+    ids: ["wakeshift/slackline", "chesly-app/chesly", "backengine-ai/backengine-mcp"],
+    indexable: false,
+  },
+  {
+    slug: "notion",
+    title_en: "Notion MCP servers",
+    title_zh: "Notion MCP 服务器",
+    lede_en: "These listings query or edit Notion pages, or connect Notion with other workspace tools.",
+    lede_zh: "这些条目查询或编辑 Notion 页面，或把 Notion 和其他工作区工具接在一起。",
+    card_en: "Notion pages, workspaces, or a gateway that includes Notion.",
+    card_zh: "Notion 页面、工作区，或包含 Notion 的网关。",
+    decision_en:
+      "makenotion/notion-mcp-server is the self-hosted Notion MCP. Foreverworks Notion searches and writes workspaces. DataToRAG is a hosted gateway that names Notion.",
+    decision_zh:
+      "makenotion/notion-mcp-server 是自托管的 Notion MCP。Foreverworks Notion 搜索并写入工作区。DataToRAG 是写了 Notion 的托管网关。",
+    ids: ["makenotion/notion-mcp-server", "foreverworks/notion", "datatorag/mcp-gateway"],
+    indexable: false,
+  },
+  {
+    slug: "postgres",
+    title_en: "Postgres MCP servers",
+    title_zh: "Postgres MCP 服务器",
+    lede_en: "These listings inspect Postgres schemas, run SQL, or query PostgreSQL through a local process.",
+    lede_zh: "这些条目查看 Postgres 结构、运行 SQL，或通过本地进程查询 PostgreSQL。",
+    card_en: "Inspect Postgres, run SQL, or query PostgreSQL locally.",
+    card_zh: "查看 Postgres、运行 SQL，或在本地查询 PostgreSQL。",
+    decision_en:
+      "postgres-mcp inspects schemas, runs SQL, and reviews query plans. PostgreSQL Sharp MCP lists databases and keeps SQL read-only by default. DBHub names PostgreSQL among the databases one process can query. Kaiva Postgres is a read-only PostgreSQL server.",
+    decision_zh:
+      "postgres-mcp 查看结构、运行 SQL 并复查查询计划。PostgreSQL Sharp MCP 列出数据库，默认只读。DBHub 写明一个进程可以查询 PostgreSQL。Kaiva Postgres 是只读的 PostgreSQL 服务器。",
+    ids: [
+      "crystaldba/postgres-mcp",
+      "codegiveness/postgresql-sharp-mcp",
+      "bytebase/dbhub",
+      "ai-kaiva/postgres",
+    ],
+    indexable: false,
+  },
+  {
+    slug: "developer-research",
+    title_en: "Developer research MCP servers",
+    title_zh: "开发者研究 MCP 服务器",
+    lede_en: "These listings search Stack Overflow questions, Wikipedia articles, scholarly papers, or Reddit and Hacker News threads.",
+    lede_zh: "这些条目搜索 Stack Overflow 问题、维基百科文章、学术论文，或 Reddit 和 Hacker News 讨论。",
+    card_en: "Stack Overflow, Wikipedia, papers, or Reddit and Hacker News.",
+    card_zh: "Stack Overflow、维基百科、论文，或 Reddit 与 Hacker News。",
+    decision_en:
+      "stackoverflow-question-research-mcp searches questions by tag. wikipedia-source-research-mcp reads an article and its references. academic-paper-research-mcp reads paper metadata. reddit-hn-painpoint-mcp searches Reddit and Hacker News threads.",
+    decision_zh:
+      "stackoverflow-question-research-mcp 按标签搜索问题。wikipedia-source-research-mcp 读取文章和参考文献。academic-paper-research-mcp 读取论文元数据。reddit-hn-painpoint-mcp 搜索 Reddit 和 Hacker News 讨论。",
+    ids: [
+      "siopenany/stackoverflow-question-research-mcp",
+      "siopenany/wikipedia-source-research-mcp",
+      "siopenany/academic-paper-research-mcp",
+      "siopenany/reddit-hn-painpoint-mcp",
+    ],
+    indexable: false,
+  },
+  {
+    slug: "gmail",
+    title_en: "Gmail and mailbox MCP servers",
+    title_zh: "Gmail 与邮箱 MCP 服务器",
+    lede_en: "These listings search or work in Gmail or other IMAP mailboxes. They are not the email-lookup page.",
+    lede_zh: "这些条目在 Gmail 或其他 IMAP 邮箱里搜索或处理邮件。它们不是邮箱查找页。",
+    card_en: "Gmail, Google Workspace mail, or IMAP mailboxes.",
+    card_zh: "Gmail、Google Workspace 邮件，或 IMAP 邮箱。",
+    decision_en:
+      "Foreverworks Google works in Gmail with Calendar and Drive. Multi Mail reads Gmail and other IMAP mailboxes. FGAC reads multiple Gmail accounts under deny-by-default rules.",
+    decision_zh:
+      "Foreverworks Google 在 Gmail 以及日历和云端硬盘里工作。Multi Mail 读取 Gmail 和其他 IMAP 邮箱。FGAC 按默认拒绝的规则读取多个 Gmail 账号。",
+    ids: ["foreverworks/google", "lumman-lab/mail", "fgac-ai/fgac"],
+    indexable: false,
+  },
 ];
 
 const faqEn = [
@@ -400,6 +506,7 @@ export function intentCollections(): CollectionDef[] {
       faq_zh: faqZh,
       decision_en: task.decision_en,
       decision_zh: task.decision_zh,
+      indexable: task.indexable,
     };
   });
 }

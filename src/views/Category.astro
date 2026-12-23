@@ -30,6 +30,10 @@ const stackoverflow = listings.find(
   (server) => server.owner === "siopenany" && server.slug === "stackoverflow-question-research-mcp" && server.indexable,
 );
 const graphify = listings.find((server) => server.owner === "graphify-labs" && server.slug === "graphify" && server.indexable);
+const merget = listings.find((server) => server.owner === "mergetai" && server.slug === "merget" && server.indexable);
+const hyreflow = listings.find((server) => server.owner === "automindz-solutions" && server.slug === "hyreflow" && server.indexable);
+const songwriter = listings.find((server) => server.owner === "onkasolutions" && server.slug === "songwriter" && server.indexable);
+const clipStudio = listings.find((server) => server.owner === "j-acks0n" && server.slug === "mcp" && server.indexable);
 const related = siteCollections().filter((collection) =>
   collection.members.some((member) => listings.some((item) => `${item.owner}/${item.slug}` === member.id)),
 );
@@ -81,6 +85,34 @@ const jsonLd = compactJsonLd([
       <a href={serverPath(locale, graphify)}>{displayName(graphify, locale)}</a>
       {zh ? "：" : ": "}
       {zh && graphify.summary_zh ? graphify.summary_zh : graphify.summary_en}
+    </p>
+  )}
+  {category.slug === "developer-tools" && merget && (
+    <p>
+      <a href={serverPath(locale, merget)}>{displayName(merget, locale)}</a>
+      {zh ? "：" : ": "}
+      {zh && merget.summary_zh ? merget.summary_zh : merget.summary_en}
+    </p>
+  )}
+  {category.slug === "leads-companies-jobs" && hyreflow && (
+    <p>
+      <a href={serverPath(locale, hyreflow)}>{displayName(hyreflow, locale)}</a>
+      {zh ? "：" : ": "}
+      {zh && hyreflow.summary_zh ? hyreflow.summary_zh : hyreflow.summary_en}
+    </p>
+  )}
+  {category.slug === "media-food-hobby" && songwriter && (
+    <p>
+      <a href={serverPath(locale, songwriter)}>{displayName(songwriter, locale)}</a>
+      {zh ? "：" : ": "}
+      {zh && songwriter.summary_zh ? songwriter.summary_zh : songwriter.summary_en}
+    </p>
+  )}
+  {category.slug === "media-food-hobby" && clipStudio && (
+    <p>
+      <a href={serverPath(locale, clipStudio)}>{displayName(clipStudio, locale)}</a>
+      {zh ? "：" : ": "}
+      {zh && clipStudio.summary_zh ? clipStudio.summary_zh : clipStudio.summary_en}
     </p>
   )}
   <p class="muted">{zh ? "作者推荐排在前面，其余按信息完整度，再按收录时间。" : "Featured by author first, then by completeness, then by the date listed."}</p>

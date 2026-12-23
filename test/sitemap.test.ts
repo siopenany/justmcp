@@ -54,3 +54,26 @@ test("the three Search Console unknown URLs are in the sitemaps IndexNow reads",
   assert.match(detail, /Which networks does the desktop extension set up\?/);
   assert.match(detail, /mcp\.agenticaffiliate\.ai\/mcp/);
 });
+
+test("new best and compare pages stay out of the sitemap while they are noindex", () => {
+  const groups = sitemapGroups("2026-12-23");
+  const guides = groups.guides.join("\n");
+  for (const path of [
+    "/best/github/",
+    "/best/slack/",
+    "/best/notion/",
+    "/best/postgres/",
+    "/best/developer-research/",
+    "/best/gmail/",
+    "/compare/firecrawl-vs-apify/",
+    "/compare/playwright-vs-chrome-devtools/",
+    "/compare/postgres-mcp-vs-dbhub/",
+    "/compare/tavily-vs-exa/",
+    "/compare/firecrawl-vs-brightdata/",
+    "/compare/neon-vs-dbhub/",
+  ]) {
+    assert.doesNotMatch(guides, new RegExp(path.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  }
+  assert.match(guides, /https:\/\/justmcp\.openany\.si\/best\/seo\//);
+  assert.match(guides, /https:\/\/justmcp\.openany\.si\/compare\/supabase-vs-neon\//);
+});

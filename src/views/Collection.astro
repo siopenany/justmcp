@@ -41,7 +41,7 @@ const firstPartyCount = ordered.filter((item) => item.server.first_party).length
 const title = zh ? collection.title_zh : collection.title_en;
 const documentTitle = collectionPageTitle(collection.slug, title, locale);
 const lede = zh ? collection.lede_zh : collection.lede_en;
-const indexable = collection.members.length >= 3;
+const indexable = collection.indexable !== false && collection.members.length >= 3;
 const relatedPairs = pairsTouching(collection.members.map((member) => member.id));
 const faqs = zh ? collection.faq_zh : collection.faq_en;
 const criteria = zh ? collection.criteria_zh : collection.criteria_en;

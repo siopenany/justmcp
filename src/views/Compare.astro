@@ -95,7 +95,7 @@ const compareFaqs = [
   canonical={canonicalFor(locale, path)}
   alternates={alternatesFor(path, true)}
   alternateHref={switchHref(locale, path, true)}
-  indexable={true}
+  indexable={pair.indexable !== false}
   jsonLd={compactJsonLd([
     itemListJsonLd(heading, [left, right].map((server) => ({ name: displayName(server, locale), url: absolute(serverPath(locale, server)) }))),
     faqJsonLd(compareFaqs),
