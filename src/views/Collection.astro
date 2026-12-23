@@ -3,6 +3,8 @@ import Base from "../layouts/Base.astro";
 import CopyButton from "../components/CopyButton.astro";
 import ServerCard from "../components/ServerCard.astro";
 import { type CollectionDef } from "../content/collections.ts";
+import QueryLinks from "../components/QueryLinks.astro";
+import { collectionPageTitle, metaDescription } from "../lib/titles.ts";
 import { pairsTouching } from "../content/matchups.ts";
 import { allListings, displayName, type Listing } from "../lib/load.ts";
 import { compactJsonLd, faqJsonLd, itemListJsonLd } from "../lib/jsonld.ts";
@@ -33,17 +35,9 @@ const ordered = collection.listed_order
     });
 const firstPartyCount = ordered.filter((item) => item.server.first_party).length;
 const title = zh ? collection.title_zh : collection.title_en;
-const documentTitle =
-  collection.slug === "web-search"
-    ? zh
-      ? "联网搜索 MCP 服务器 | JustMCP"
-      : "Web Search MCP Servers | JustMCP"
-    : collection.slug === "sourcing"
-      ? zh
-        ? "选品 MCP：1688、淘宝、亚马逊 | JustMCP"
-        : "Sourcing MCP: 1688, Taobao, Amazon | JustMCP"
-      : `${title} — JustMCP`;
+const documentTitle = collectionPageTitle(collection.slug, title, locale);
 const lede = zh ? collection.lede_zh : collection.lede_en;
+const indexable = collection.members.length >= 3;
 const relatedPairs = pairsTouching(collection.members.map((member) => member.id));
 const faqs = zh ? collection.faq_zh : collection.faq_en;
 const criteria = zh ? collection.criteria_zh : collection.criteria_en;
@@ -69,11 +63,11 @@ function needsKey(server: Listing): string {
 <Base
   locale={locale}
   title={documentTitle}
-  description={lede}
+  description={metaDescription(lede)}
   canonical={canonicalFor(locale, path)}
   alternates={alternatesFor(path, true)}
   alternateHref={switchHref(locale, path, true)}
-  indexable={true}
+  indexable={indexable}
   jsonLd={jsonLd}
   crumbs={[
     { name: "JustMCP", href: zh ? "/zh/" : "/" },
@@ -231,5 +225,6 @@ function needsKey(server: Listing): string {
       </div>
     ))}
   </section>
+  <QueryLinks locale={locale} />
   <p class="muted">{zh ? `最后核对日期：${collection.updated}` : `Last checked ${collection.updated}.`}</p>
 </Base>

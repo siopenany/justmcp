@@ -47,7 +47,8 @@ test("hubs are indexed only with three listings and a written intro", () => {
     }
   }
   assert.equal(serviceHubBySlug("stackoverflow").indexable, false);
-  assert.equal(serviceHubBySlug("fetch").indexable, false);
+  assert.equal(serviceHubBySlug("fetch").indexable, true);
+  assert.equal(serviceHubBySlug("supabase").indexable, true);
   assert.equal(serviceHubBySlug("codex").indexable, false);
   assert.equal(serviceHubBySlug("stripe").indexable, true);
 });
@@ -89,10 +90,14 @@ test("search-console brands and the largest clusters resolve", () => {
   const fetchHub = serviceHubBySlug("fetch");
   const fetchServer = fetchHub.official[0];
   assert.ok(fetchServer);
-  assert.equal(fetchHub.listingCount, 1);
+  assert.equal(fetchHub.listingCount, 3);
   assert.equal(fetchHub.hasOfficial, true);
   assert.equal(fetchHub.eligible, true);
   assert.equal(primaryInstallCommand(fetchServer), "uvx mcp-server-fetch");
+  assert.ok(fetchHub.community.some((server) => server.owner === "siopenany" && server.slug === "web-content-extraction-mcp"));
+  const supabaseHub = serviceHubBySlug("supabase");
+  assert.equal(supabaseHub.official[0]?.install.url, "https://mcp.supabase.com/mcp");
+  assert.ok(supabaseHub.skills.some((skill) => skill.slug === "supabase-postgres-best-practices"));
 
   const stack = serviceHubBySlug("stackoverflow");
   assert.equal(stack.listingCount, 1);

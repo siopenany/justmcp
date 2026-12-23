@@ -27,7 +27,14 @@ const servers = page.ids.map((id) => {
 });
 if (servers.length < 3) throw new Error(`Thin for page ${page.client}/${page.task}`);
 const path = `/for/${page.client}/${page.task}/`;
-const heading = zh ? page.title_zh : page.title_en;
+const heading =
+  page.task === "keyword-research"
+    ? zh
+      ? `${client.label_zh} 的关键词研究 MCP`
+      : `Keyword Research MCP for ${client.label_en}`
+    : zh
+      ? page.title_zh
+      : page.title_en;
 const lede = zh ? page.lede_zh : page.lede_en;
 const faqs = [
   {

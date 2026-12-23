@@ -38,11 +38,12 @@ const TASKS: IntentTask[] = [
     card_en: "Keyword, ranking, or Search Console data from the listing text.",
     card_zh: "条目写明的关键词、排名或 Search Console 数据。",
     decision_en:
-      "competitor-seo-research-mcp is the row whose tools include ranked keywords and a backlink summary, and it names an API key for the data tools. OpenSEO, AltoRank, bisibility, DidYouSEO, and CallAI SEO also name keyword or rank data. Use a remote HTTP row when the install cell is a URL. Use a stdio row when the install cell is a local command.",
+      "competitor-seo-research-mcp is the row whose tools include ranked keywords and a backlink summary, and it names an API key for the data tools. Robot Speed's listing names keyword ideas next to a URL audit. OpenSEO, AltoRank, bisibility, DidYouSEO, and CallAI SEO also name keyword or rank data. Use a remote HTTP row when the install cell is a URL. Use a stdio row when the install cell is a local command.",
     decision_zh:
       "competitor-seo-research-mcp 这一行写了排名关键词和外链概览，数据工具需要 API Key。OpenSEO、AltoRank、bisibility、DidYouSEO 和 CallAI SEO 也写了关键词或排名数据。安装格是网址时用远程 HTTP。安装格是本地命令时用 stdio。",
     ids: [
       "siopenany/competitor-seo-research-mcp",
+      "robot-speed/mcp",
       "every-app/openseo",
       "altorank/altorank",
       "corgicorner/mcp",
@@ -308,6 +309,39 @@ const TASKS: IntentTask[] = [
       "siopenany/wikipedia-source-research-mcp",
       "siopenany/reddit-hn-painpoint-mcp",
     ],
+  },
+  {
+    slug: "job-search",
+    title_en: "Job search MCP servers",
+    title_zh: "职位搜索 MCP",
+    lede_en: "These listings search public job posts, remote-job listings, or company hiring signals. Apply Guy's listing says it can also submit an application.",
+    lede_zh: "这些条目搜索公开职位、远程职位列表，或公司招聘信号。Apply Guy 的条目写明还可以提交申请。",
+    card_en: "Public job posts, remote-job listings, or company hiring signals.",
+    card_zh: "公开职位、远程职位列表，或公司招聘信号。",
+    decision_en:
+      "remote-job-research-mcp reads public remote-job listings for a role and location. hiring-signal-research-mcp reads company hiring signals. Apply Guy's listing says it searches jobs and can submit an application. GWIX's listing names pay, hiring, and workforce notes. The OpenAny rows name an API key for the data tools.",
+    decision_zh:
+      "remote-job-research-mcp 按职位和地点读取公开远程职位。hiring-signal-research-mcp 读取公司招聘信号。Apply Guy 的条目写明搜索职位并可以提交申请。GWIX 的条目写了薪酬、招聘和劳动力说明。OpenAny 那几行的数据工具写了 API Key。",
+    ids: [
+      "siopenany/remote-job-research-mcp",
+      "siopenany/hiring-signal-research-mcp",
+      "applyguy/apply-guy",
+      "gwix-ai/gwix",
+    ],
+  },
+  {
+    slug: "computer-use",
+    title_en: "Computer use MCP servers",
+    title_zh: "电脑操作 MCP",
+    lede_en: "These listings drive a Windows desktop, local files and processes, or a computer-use session. They are not a browser-only snapshot tool.",
+    lede_zh: "这些条目驱动 Windows 桌面、本机文件和进程，或一次电脑操作会话。它们不是只做浏览器快照的工具。",
+    card_en: "Windows desktop control, local files and processes, or computer use.",
+    card_zh: "Windows 桌面控制、本机文件和进程，或电脑操作。",
+    decision_en:
+      "Windows-MCP drives a Windows desktop with uvx windows-mcp. DesktopCommanderMCP reads local files, runs processes, and manages terminal sessions. Auten's listing says it covers computer use for Claude Code, Codex, Cursor, or any MCP client, including the computer and Android.",
+    decision_zh:
+      "Windows-MCP 用 uvx windows-mcp 驱动 Windows 桌面。DesktopCommanderMCP 读取本机文件、运行进程并管理终端会话。Auten 的条目写的是给 Claude Code、Codex、Cursor 或任意 MCP 客户端做电脑操作，包括本机和 Android。",
+    ids: ["cursortouch/windows-mcp", "wonderwhy-er/desktopcommandermcp", "auten-ai/mcp"],
   },
 ];
 

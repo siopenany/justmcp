@@ -95,20 +95,32 @@ export const SERVICE_HUBS: ServiceHubDef[] = [
     name: "Fetch",
     name_zh: "Fetch",
     lede_en:
-      "The Fetch listing is the server in modelcontextprotocol/servers, folder src/fetch. The package is mcp-server-fetch and the command in the listing is uvx mcp-server-fetch. Its fetch tool reads one URL and returns markdown. The listing says a start_index argument continues a long page, the server follows robots.txt unless started with --ignore-robots-txt, and it refuses private addresses unless started with --allow-private-ips. It does not crawl a site.",
+      "The Fetch listing is the server in modelcontextprotocol/servers, folder src/fetch. The package is mcp-server-fetch and the command in the listing is uvx mcp-server-fetch. Its fetch tool reads one URL and returns markdown. The listing says a start_index argument continues a long page, the server follows robots.txt unless started with --ignore-robots-txt, and it refuses private addresses unless started with --allow-private-ips. It does not crawl a site. This page also lists web-content-extraction-mcp, which fetches a URL and extracts page text, and Parallel Search MCP, which searches the web and fetches a page.",
     lede_zh:
-      "Fetch 条目是 modelcontextprotocol/servers 仓库里 src/fetch 的服务器。包名是 mcp-server-fetch，条目里的命令是 uvx mcp-server-fetch。fetch 工具读取一个 URL 并返回 markdown。条目写明 start_index 可以继续读长页面，默认遵守 robots.txt，除非启动时加上 --ignore-robots-txt；默认拒绝私有地址，除非加上 --allow-private-ips。它不爬整站。",
-    servers: [{ id: "modelcontextprotocol/fetch", role: "official" }],
+      "Fetch 条目是 modelcontextprotocol/servers 仓库里 src/fetch 的服务器。包名是 mcp-server-fetch，条目里的命令是 uvx mcp-server-fetch。fetch 工具读取一个 URL 并返回 markdown。条目写明 start_index 可以继续读长页面，默认遵守 robots.txt，除非启动时加上 --ignore-robots-txt；默认拒绝私有地址，除非加上 --allow-private-ips。它不爬整站。同页还有 web-content-extraction-mcp 和 Parallel Search MCP，它们的摘要也写了抓取 URL。",
+    servers: [
+      { id: "modelcontextprotocol/fetch", role: "official" },
+      { id: "siopenany/web-content-extraction-mcp", role: "community" },
+      { id: "parallel-web/search-mcp", role: "community" },
+    ],
     faqs_en: [
       {
         q: "Is this the Fetch server from modelcontextprotocol/servers?",
         a: "Yes. The listing's repo is https://github.com/modelcontextprotocol/servers, subfolder src/fetch. The package is mcp-server-fetch and the command is uvx mcp-server-fetch.",
+      },
+      {
+        q: "Which other listed servers fetch a URL?",
+        a: "web-content-extraction-mcp fetches a URL and extracts page text. Parallel Search MCP searches the web and fetches a page. Each listing names its own install line.",
       },
     ],
     faqs_zh: [
       {
         q: "这是 modelcontextprotocol/servers 里的 Fetch 服务器吗？",
         a: "是。条目的仓库是 https://github.com/modelcontextprotocol/servers，子目录 src/fetch。包名 mcp-server-fetch，命令 uvx mcp-server-fetch。",
+      },
+      {
+        q: "还有哪些条目会抓取 URL？",
+        a: "web-content-extraction-mcp 抓取 URL 并提取页面文字。Parallel Search MCP 搜索网页并抓取页面。各自的安装行写在条目里。",
       },
     ],
   },
@@ -324,6 +336,37 @@ export const SERVICE_HUBS: ServiceHubDef[] = [
       "playwright",
       "playwright-interactive",
       "webapp-testing",
+    ],
+  },
+  {
+    slug: "supabase",
+    name: "Supabase",
+    name_zh: "Supabase",
+    lede_en:
+      "Supabase MCP is the hosted server at https://mcp.supabase.com/mcp. The listing says a local endpoint is also available when the Supabase CLI is already running. The same vendor publishes Agent Skills: supabase covers the product, and supabase-postgres-best-practices covers schema, migrations, RLS, indexes, and query performance. Those skills are not the MCP server.",
+    lede_zh:
+      "Supabase MCP 是托管服务器 https://mcp.supabase.com/mcp。条目写明，Supabase CLI 已在运行时还有本地地址。同一厂商还发布了 Agent Skill：supabase 覆盖产品本身，supabase-postgres-best-practices 覆盖表结构、迁移、RLS、索引和查询性能。这些技能不是 MCP 服务器。",
+    servers: [{ id: "supabase/mcp", role: "official" }],
+    skillSlugs: ["supabase", "supabase-postgres-best-practices"],
+    faqs_en: [
+      {
+        q: "Where does the Supabase MCP listing point?",
+        a: "https://mcp.supabase.com/mcp. The listing says the README also documents a local endpoint when the Supabase CLI is already running.",
+      },
+      {
+        q: "Is the Postgres practices skill a Supabase MCP server?",
+        a: "No. supabase-postgres-best-practices is a SKILL.md. The hosted MCP server is the supabase/mcp listing.",
+      },
+    ],
+    faqs_zh: [
+      {
+        q: "Supabase MCP 条目指向哪里？",
+        a: "https://mcp.supabase.com/mcp。条目写明 README 还记录了 Supabase CLI 已在运行时的本地地址。",
+      },
+      {
+        q: "Postgres 实践技能是 Supabase MCP 服务器吗？",
+        a: "不是。supabase-postgres-best-practices 是一份 SKILL.md。托管 MCP 服务器是 supabase/mcp 这一条。",
+      },
     ],
   },
 ];

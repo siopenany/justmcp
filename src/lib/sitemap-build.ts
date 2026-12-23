@@ -81,7 +81,9 @@ export function sitemapGroups(today = utcDay()) {
       const path = `/category/${item.slug}/`;
       return urlEntry(path, true, dayFor(path, latestDay(listingsInCategory(item.slug).map(serverDay), today)));
     }),
-    ...siteCollections().map((item) => {
+    ...siteCollections()
+      .filter((item) => item.members.length >= 3)
+      .map((item) => {
       const path = `/best/${item.slug}/`;
       return urlEntry(
         path,

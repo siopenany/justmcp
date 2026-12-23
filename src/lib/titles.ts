@@ -91,7 +91,7 @@ export function serverPageHeading(
 ): string {
   if (owner === "modelcontextprotocol" && slug === "fetch") return "Fetch MCP Server (mcp-server-fetch)";
   if (owner === "siopenany" && slug === "stackoverflow-question-research-mcp") {
-    return locale === "zh" ? "Stack Overflow MCP：按标签搜索问题" : "Stack Overflow MCP: Unofficial Tag Search";
+    return locale === "zh" ? "Stack Overflow MCP：按标签搜索问题" : "Stack Overflow MCP Server: Unofficial Tag Search";
   }
   if (owner === "graphify-labs" && slug === "graphify") {
     return locale === "zh" ? "Graphify MCP 服务器" : "Graphify MCP Server";
@@ -104,6 +104,39 @@ export function serverPageHeading(
   }
   if (owner === "mergetai" && slug === "merget") {
     return locale === "zh" ? "Merget MCP 服务器" : "Merget MCP Server";
+  }
+  if (owner === "ethandong16" && slug === "chrome-cdp") {
+    return locale === "zh" ? "Chrome CDP MCP 服务器" : "Chrome CDP MCP Server";
+  }
+  if (owner === "cursortouch" && slug === "windows-mcp") {
+    return locale === "zh" ? "Windows MCP 服务器" : "Windows MCP Server";
+  }
+  if (owner === "siopenany" && slug === "walmart-product-research-mcp") {
+    return locale === "zh" ? "Walmart MCP 服务器" : "Walmart MCP Server";
+  }
+  if (owner === "siopenany" && slug === "zillow-property-research-mcp") {
+    return locale === "zh" ? "Zillow MCP 服务器" : "Zillow MCP Server";
+  }
+  if (owner === "siopenany" && slug === "flight-fare-research-mcp") {
+    return locale === "zh" ? "航班搜索 MCP 服务器" : "Flight Search MCP Server";
+  }
+  if (owner === "callmcp" && slug === "server") {
+    return locale === "zh" ? "打电话用的 MCP 服务器" : "MCP Server for Calling";
+  }
+  if (owner === "siopenany" && slug === "hiring-signal-research-mcp") {
+    return locale === "zh" ? "招聘信号 MCP 服务器" : "Hiring Signal MCP Server";
+  }
+  if (owner === "siopenany" && slug === "remote-job-research-mcp") {
+    return locale === "zh" ? "职位搜索 MCP 服务器" : "Job Search MCP Server";
+  }
+  if (owner === "supabase" && slug === "mcp") {
+    return locale === "zh" ? "Supabase MCP 服务器" : "Supabase MCP Server";
+  }
+  if (owner === "just-done" && slug === "just") {
+    return locale === "zh" ? "Just. MCP 服务器" : "Just. MCP Server";
+  }
+  if (owner === "eximagent" && slug === "eximagent") {
+    return locale === "zh" ? "EximAgent MCP 服务器" : "EximAgent MCP Server";
   }
   return serverHeading(name, listingText);
 }
@@ -119,11 +152,11 @@ const EN_QUERY_TITLES: Record<string, { titles: string[]; description?: string }
   },
   "siopenany/stackoverflow-question-research-mcp": {
     titles: [
+      `Stack Overflow MCP Server: Unofficial Tag Search${BRAND}`,
       `Stack Overflow MCP: Unofficial OpenAny Search${BRAND}`,
-      `Stack Overflow MCP: Unofficial Tag Search${BRAND}`,
     ],
     description:
-      "Unofficial Stack Overflow MCP from OpenAny (siopenany). Tag-based question search. npx -y @openanysi/stackoverflow-question-research-mcp.",
+      "Unofficial Stack Overflow MCP server from OpenAny (siopenany). Search questions by tag. npx -y @openanysi/stackoverflow-question-research-mcp.",
   },
   "graphify-labs/graphify": {
     titles: [
@@ -173,6 +206,61 @@ const EN_QUERY_TITLES: Record<string, { titles: string[]; description?: string }
     description:
       "Affiliate Networks MCP reports affiliate networks over stdio: npx -y affiliate-networks-mcp. Bring your own keys. Most adapters are experimental.",
   },
+  "ethandong16/chrome-cdp": {
+    titles: [`Chrome CDP MCP Server: Local Chrome Window${BRAND}`],
+    description:
+      "Chrome CDP MCP drives a local Chrome window over the DevTools protocol. Install chrome-cdp, then run chrome-cdp mcp --native.",
+  },
+  "cursortouch/windows-mcp": {
+    titles: [`Windows MCP Server: Desktop Automation${BRAND}`],
+    description:
+      "Windows MCP Server drives a Windows desktop from an MCP client. The listing command is uvx windows-mcp over stdio.",
+  },
+  "siopenany/walmart-product-research-mcp": {
+    titles: [`Walmart MCP Server: Product Search Samples${BRAND}`],
+    description:
+      "Walmart MCP server researches Walmart product search results. Data tools need OPENANY_API_KEY. npx -y @openanysi/walmart-product-research-mcp.",
+  },
+  "siopenany/zillow-property-research-mcp": {
+    titles: [`Zillow MCP Server: Property Listing Samples${BRAND}`],
+    description:
+      "Zillow MCP server researches Zillow property listings. Data tools need OPENANY_API_KEY. npx -y @openanysi/zillow-property-research-mcp.",
+  },
+  "siopenany/flight-fare-research-mcp": {
+    titles: [`Flight Search MCP: Google Flights Fare Quotes${BRAND}`],
+    description:
+      "Flight search MCP researches Google Flights itineraries and fare quotes. Data tools need OPENANY_API_KEY. npx -y @openanysi/flight-fare-research-mcp.",
+  },
+  "callmcp/server": {
+    titles: [`MCP Server for Calling: CallMCP Phone Calls${BRAND}`],
+    description:
+      "CallMCP is a phone-call MCP server. The listing says agents place and answer calls, text, email, and WhatsApp. Package @callmcp/server.",
+  },
+  "siopenany/hiring-signal-research-mcp": {
+    titles: [`Hiring Signal MCP Server: Public Job Data${BRAND}`],
+    description:
+      "Hiring Signal MCP researches company hiring signals and public business changes. Data tools need OPENANY_API_KEY.",
+  },
+  "siopenany/remote-job-research-mcp": {
+    titles: [`Job Search MCP Server: Remote Job Listings${BRAND}`],
+    description:
+      "Job search MCP researches public remote-job listings for a role and location. Data tools need OPENANY_API_KEY.",
+  },
+  "supabase/mcp": {
+    titles: [`Supabase MCP Server: Hosted Project Tools${BRAND}`],
+    description:
+      "Supabase MCP server is hosted at https://mcp.supabase.com/mcp. The listing also notes a local endpoint when the Supabase CLI is running.",
+  },
+  "just-done/just": {
+    titles: [`Just. MCP Server: Domain Names, Not JustMCP${BRAND}`],
+    description:
+      "Just. is an MCP server for domain names and websites. It is not the JustMCP directory. Connect at https://mcp.just-done.ai/.",
+  },
+  "eximagent/eximagent": {
+    titles: [`EximAgent MCP Server: HS Codes and Tariffs${BRAND}`],
+    description:
+      "EximAgent MCP reads HS codes, tariffs, OFAC screening, and buyer search from customs shipment records. Hosted at https://mcp.eximagent.ai/mcp.",
+  },
 };
 
 const ZH_SERVER_QUERY: Record<string, string> = {
@@ -210,14 +298,14 @@ export function serverTitle(name: string, locale: "en" | "zh", listingText = "")
     : `${clipName(labels.stem, 60 - " MCP | JustMCP".length)} MCP${BRAND}`;
   if (locale === "zh") {
     return fitTitle([
-      `${labels.server}：安装配置、工具与认证${BRAND}`,
+      `${labels.server}：安装到 Claude、Cursor、Codex${BRAND}`,
       `${labels.short}：安装与认证${BRAND}`,
       clipped,
     ]);
   }
   return fitTitle([
-    `${labels.server}: Setup, Tools & Auth${BRAND}`,
-    `${labels.short}: Setup & Auth${BRAND}`,
+    `${labels.server}: Install for Claude, Cursor${BRAND}`,
+    `${labels.short}: Claude, Cursor, Codex${BRAND}`,
     `${labels.server}${BRAND}`,
     clipped,
   ]);
@@ -300,6 +388,22 @@ const ZH_SKILL_QUERY: Record<string, { title: string; describe: (summary: string
     describe: () =>
       "Spanner Basics 是一份 Agent Skill，用来在 Google Cloud 上创建 Cloud Spanner 实例和数据库、设计 schema 并查询数据。它不是 MCP 服务器。",
   },
+  pdf: {
+    title: `PDF Skill：阅读、合并和填写 PDF${BRAND}`,
+    describe: () => "PDF Skill 用来阅读、合并、拆分和填写 PDF。它是 Agent Skill，不是 PDF MCP 服务器。",
+  },
+  "agents-md": {
+    title: `AGENTS.md Skill：给仓库写说明${BRAND}`,
+    describe: () => "agents-md 是一份 Agent Skill，用来给仓库写简短的 AGENTS.md 或 CLAUDE.md。它不是 MCP 服务器。",
+  },
+  "cloud-trace-querying": {
+    title: `Cloud Trace Skill：查询 span${BRAND}`,
+    describe: () => "Cloud Trace 是一份 Agent Skill，用来查询 Cloud Trace 的 span，并把慢请求对应到日志。它不是 MCP 服务器。",
+  },
+  "api-gateway-troubleshooting": {
+    title: `API Gateway 排错 Skill${BRAND}`,
+    describe: () => "API Gateway troubleshooting 是一份 Agent Skill，用来排查返回 4xx 或 5xx 的请求。它不是 MCP 服务器。",
+  },
 };
 
 const EN_SKILL_QUERY: Record<string, { titles: string[]; description: string }> = {
@@ -364,6 +468,36 @@ const EN_SKILL_QUERY: Record<string, { titles: string[]; description: string }> 
     description:
       "Spanner Basics is an Agent Skill for Cloud Spanner instances, schemas, primary keys, and queries on Google Cloud. It is not an MCP server.",
   },
+  pdf: {
+    titles: [`PDF Skill: Read, Merge, and Fill PDFs${BRAND}`],
+    description:
+      "The PDF skill reads, merges, splits, and fills PDF files. It is an Agent Skill, not a PDF MCP server.",
+  },
+  "agents-md": {
+    titles: [`AGENTS.md Skill: Project Setup Notes${BRAND}`],
+    description:
+      "agents-md is an Agent Skill that writes a short AGENTS.md or CLAUDE.md for a repository. It is not an MCP server.",
+  },
+  "cloud-trace-querying": {
+    titles: [`Cloud Trace Skill: Query Spans and Logs${BRAND}`],
+    description:
+      "Cloud Trace is an Agent Skill that queries Cloud Trace spans and ties slow requests to logs. It is not an MCP server.",
+  },
+  "api-gateway-troubleshooting": {
+    titles: [`API Gateway Skill: Diagnose Gateway Errors${BRAND}`],
+    description:
+      "API Gateway troubleshooting is an Agent Skill for requests that return client or server errors. It is not an MCP server.",
+  },
+  "grill-me": {
+    titles: [`Grill Me Skill: Pressure-Test a Plan${BRAND}`],
+    description:
+      "Grill Me is an Agent Skill that pressure-tests a plan until the weak points show. It is not an MCP server.",
+  },
+  impeccable: {
+    titles: [`Impeccable Skill: Critique a Frontend${BRAND}`],
+    description:
+      "Impeccable is an Agent Skill that designs, critiques, or polishes a frontend. It is not an MCP server.",
+  },
 };
 
 const EN_SKILL_HEADING: Record<string, string> = {
@@ -377,6 +511,12 @@ const EN_SKILL_HEADING: Record<string, string> = {
   "cloudflare-one": "Cloudflare One Zero Trust and SASE",
   "supabase-postgres-best-practices": "Supabase Postgres best practices",
   "spanner-basics": "Cloud Spanner schema, keys, and queries",
+  pdf: "PDF skill for reading and filling PDFs",
+  "agents-md": "AGENTS.md skill for project setup",
+  "cloud-trace-querying": "Cloud Trace skill",
+  "api-gateway-troubleshooting": "API Gateway troubleshooting skill",
+  "grill-me": "Grill Me skill",
+  impeccable: "Impeccable skill",
 };
 
 const ZH_SKILL_HEADING: Record<string, string> = {
@@ -390,6 +530,10 @@ const ZH_SKILL_HEADING: Record<string, string> = {
   "cloudflare-one": "Cloudflare One：零信任与 SASE",
   "supabase-postgres-best-practices": "Supabase Postgres 实践",
   "spanner-basics": "Cloud Spanner：schema、主键与查询",
+  pdf: "PDF Skill：阅读和填写 PDF",
+  "agents-md": "AGENTS.md Skill：项目说明",
+  "cloud-trace-querying": "Cloud Trace Skill",
+  "api-gateway-troubleshooting": "API Gateway 排错 Skill",
 };
 
 export function skillPageTitle(slug: string, name: string, locale: "en" | "zh"): string {
@@ -439,6 +583,12 @@ const SKILL_LEADS = new Set([
   "cloudflare-one",
   "supabase-postgres-best-practices",
   "spanner-basics",
+  "pdf",
+  "agents-md",
+  "cloud-trace-querying",
+  "api-gateway-troubleshooting",
+  "grill-me",
+  "impeccable",
 ]);
 
 /** First paragraph for a skill page when the summary alone does not answer the query. */
@@ -491,6 +641,39 @@ export function serverPageLead(input: {
   }
   if (id === "bobberrisford/affiliate-networks-mcp" && input.locale === "en") {
     return `Affiliate Networks MCP reports affiliate networks over stdio: ${command}. Bring your own keys. Most adapters are experimental.`;
+  }
+  if (id === "ethandong16/chrome-cdp" && input.locale === "en") {
+    return `Chrome CDP MCP drives a local Chrome window over the DevTools protocol. Run ${command}.`;
+  }
+  if (id === "cursortouch/windows-mcp" && input.locale === "en") {
+    return `Windows MCP Server drives a Windows desktop from an MCP client. Run ${command}.`;
+  }
+  if (id === "siopenany/walmart-product-research-mcp" && input.locale === "en") {
+    return `Walmart MCP server researches Walmart product search results. Run ${command}. Data tools need OPENANY_API_KEY.`;
+  }
+  if (id === "siopenany/zillow-property-research-mcp" && input.locale === "en") {
+    return `Zillow MCP server researches Zillow property listings. Run ${command}. Data tools need OPENANY_API_KEY.`;
+  }
+  if (id === "siopenany/flight-fare-research-mcp" && input.locale === "en") {
+    return `Flight search MCP researches Google Flights itineraries and fare quotes. Run ${command}. Data tools need OPENANY_API_KEY.`;
+  }
+  if (id === "callmcp/server" && input.locale === "en") {
+    return `CallMCP is a phone-call MCP server. The listing says agents place and answer calls. Run ${command}.`;
+  }
+  if (id === "siopenany/hiring-signal-research-mcp" && input.locale === "en") {
+    return `Hiring Signal MCP researches company hiring signals. Run ${command}. Data tools need OPENANY_API_KEY.`;
+  }
+  if (id === "siopenany/remote-job-research-mcp" && input.locale === "en") {
+    return `Job search MCP researches public remote-job listings. Run ${command}. Data tools need OPENANY_API_KEY.`;
+  }
+  if (id === "supabase/mcp" && input.locale === "en") {
+    return `Supabase MCP server is hosted at ${command}. The listing also notes a local endpoint when the Supabase CLI is running.`;
+  }
+  if (id === "just-done/just" && input.locale === "en") {
+    return `Just. is an MCP server for domain names and websites. It is not the JustMCP directory. Connect at ${command}.`;
+  }
+  if (id === "eximagent/eximagent" && input.locale === "en") {
+    return `EximAgent MCP reads HS codes, tariffs, OFAC screening, and buyer search. Connect at ${command}.`;
   }
   return undefined;
 }
@@ -592,23 +775,42 @@ export function alternativesTitle(name: string, locale: "en" | "zh"): string {
     ]);
   }
   return fitTitle([
-    `${clean} MCP Alternatives: Verified Options${BRAND}`,
+    `${clean} MCP Alternative: Other Listed Servers${BRAND}`,
     `${clean} MCP Alternatives${BRAND}`,
     `${clipName(clean, 60 - " MCP Alternatives | JustMCP".length)} MCP Alternatives${BRAND}`,
   ]);
 }
 
+const COLLECTION_TITLES: Record<string, { en: string; zh: string }> = {
+  "web-search": { en: "Web Search MCP Servers | JustMCP", zh: "联网搜索 MCP 服务器 | JustMCP" },
+  sourcing: { en: "Sourcing MCP: Taobao, Amazon, Walmart | JustMCP", zh: "选品 MCP：淘宝、亚马逊、Walmart | JustMCP" },
+  "keyword-research": { en: "Keyword Research MCP Servers | JustMCP", zh: "关键词研究 MCP 服务器 | JustMCP" },
+  seo: { en: "SEO MCP Servers for Keyword Research | JustMCP", zh: "SEO 与关键词研究 MCP | JustMCP" },
+  "travel-research": { en: "Flight Search MCP Servers | JustMCP", zh: "航班搜索 MCP 服务器 | JustMCP" },
+  "job-search": { en: "Job Search MCP Servers | JustMCP", zh: "职位搜索 MCP 服务器 | JustMCP" },
+  "computer-use": { en: "Computer Use MCP Servers | JustMCP", zh: "电脑操作 MCP 服务器 | JustMCP" },
+  browser: { en: "Browser Automation MCP Servers | JustMCP", zh: "浏览器自动化 MCP 服务器 | JustMCP" },
+  pdf: { en: "PDF MCP Servers | JustMCP", zh: "PDF MCP 服务器 | JustMCP" },
+  email: { en: "Email MCP Servers for Lookup | JustMCP", zh: "邮箱查找 MCP 服务器 | JustMCP" },
+};
+
+export function collectionPageTitle(slug: string, title: string, locale: "en" | "zh"): string {
+  const row = COLLECTION_TITLES[slug];
+  if (row) return fitTitle([row[locale], `${title} | JustMCP`]);
+  return fitTitle([`${title} | JustMCP`, title]);
+}
+
 const CLIENT_TITLES: Record<string, { en: string; zh: string }> = {
   "claude-code": {
-    en: "Best MCP Servers for Claude Code | JustMCP",
+    en: "Add MCP to Claude Code: claude mcp add | JustMCP",
     zh: "Claude Code 接入 MCP（claude mcp add）| JustMCP",
   },
   cursor: {
-    en: "Best MCP Servers for Cursor | JustMCP",
+    en: "Add MCP to Cursor: mcp.json Setup | JustMCP",
     zh: "Cursor 的 MCP 配置（mcp.json）| JustMCP",
   },
   codex: {
-    en: "OpenAI Codex MCP: codex mcp add | JustMCP",
+    en: "Codex MCP Server: Add with codex mcp add | JustMCP",
     zh: "OpenAI Codex MCP（codex mcp add）| JustMCP",
   },
   claude: {
@@ -620,7 +822,7 @@ const CLIENT_TITLES: Record<string, { en: string; zh: string }> = {
     zh: "VS Code 接入 MCP（.vscode/mcp.json）| JustMCP",
   },
   windsurf: {
-    en: "Add MCP Servers in Windsurf | JustMCP",
+    en: "Windsurf MCP Server: mcp_config.json | JustMCP",
     zh: "Windsurf 接入 MCP（mcp_config.json）| JustMCP",
   },
   cline: {

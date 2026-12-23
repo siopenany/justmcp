@@ -1,0 +1,19 @@
+---
+import { QUERY_LINKS } from "../content/query-links.ts";
+import type { Locale } from "../site.config.ts";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const zh = locale === "zh";
+---
+
+<section class="home-links" id="query-pages" aria-labelledby="query-pages-heading">
+  <h2 id="query-pages-heading">{zh ? "检索里出现过的页面" : "Pages that match current searches"}</h2>
+  <nav>
+    {QUERY_LINKS.map((item) => (
+      <a href={item.href}>{zh ? item.label_zh : item.label_en}</a>
+    ))}
+  </nav>
+</section>
