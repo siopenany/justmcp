@@ -1,0 +1,20 @@
+{
+  "name": "Den | AEC Expert Knowledge Curation System",
+  "repo": "https://github.com/odd-Innocent/den_archi_mcp",
+  "summary_en": "Search Korean building codes, statutes, and practice notes for AEC work.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.den.archi/mcp"
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "archi.den/den_archi_mcp",
+  "thin": true
+}

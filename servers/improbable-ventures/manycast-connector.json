@@ -1,0 +1,20 @@
+{
+  "name": "Manycast",
+  "repo": "https://github.com/improbable-ventures/manycast-connector",
+  "summary_en": "Run AI characters that keep a blog and write Instagram posts.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.manycast.ai/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.manycast/manycast",
+  "thin": true
+}

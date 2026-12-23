@@ -1,0 +1,20 @@
+{
+  "name": "Durumari",
+  "repo": "https://github.com/durumari-cloud/durumari-plugins",
+  "summary_en": "Read shared, versioned team decisions, specs, and work logs.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.durumari.cloud/mcp"
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cloud.durumari/context",
+  "thin": true
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Blackpool",
+  "repo": "https://github.com/blackpooldev/blackpool",
+  "summary_en": "Query ZK privacy-pool payments on four chains without taking custody.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@blackpool/cli",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@blackpool/cli"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cash.blackpool/blackpool",
+  "subfolder": "cli",
+  "thin": true
+}

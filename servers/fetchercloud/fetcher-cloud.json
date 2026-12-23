@@ -1,0 +1,20 @@
+{
+  "name": "fetcher",
+  "repo": "https://github.com/fetchercloud/fetcher-cloud",
+  "summary_en": "Render pages and extract DNS, SSL, WHOIS, and related web records.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.fetcher.cloud/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cloud.fetcher/fetcher",
+  "thin": true
+}

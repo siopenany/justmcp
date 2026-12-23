@@ -1,0 +1,20 @@
+{
+  "name": "ChinaPulse \u2014 Bilingual China Tech, Finance & Sentiment",
+  "repo": "https://github.com/bbscs/chinapulse-api",
+  "summary_en": "Monitor bilingual Chinese tech, finance, developer, and trending news.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://pulse.cnpulse.cn/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cn.cnpulse.pulse/chinapulse",
+  "thin": true
+}

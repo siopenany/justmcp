@@ -1,0 +1,20 @@
+{
+  "name": "traxy",
+  "repo": "https://github.com/traxy-ai/traxy-plugin",
+  "summary_en": "Find B2B leads and ICP prospects for outbound GTM work.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.traxy.ai/api/v1/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.traxy/traxy",
+  "thin": true
+}

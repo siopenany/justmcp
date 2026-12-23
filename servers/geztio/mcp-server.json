@@ -1,0 +1,20 @@
+{
+  "name": "Geztio Platform",
+  "repo": "https://github.com/geztio/mcp-server",
+  "summary_en": "Query construction cost, APU analysis, budgets, price lists, and site execution.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.geztio.co/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.geztio/platform",
+  "thin": true
+}

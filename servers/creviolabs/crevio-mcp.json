@@ -1,0 +1,20 @@
+{
+  "name": "Crevio",
+  "repo": "https://github.com/creviolabs/crevio-mcp",
+  "summary_en": "Run small-business tasks through Crevio or script the Crevio API.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.crevio.co/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.crevio/crevio",
+  "thin": true
+}

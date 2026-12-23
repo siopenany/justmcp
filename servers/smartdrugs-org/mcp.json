@@ -1,0 +1,20 @@
+{
+  "name": "SmartDrugs",
+  "repo": "https://github.com/smartdrugs-org/mcp",
+  "summary_en": "Search sourced evidence on nootropics, peptides, mushrooms, and interactions.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://smartdrugs.com.br/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "br.com.smartdrugs/mcp",
+  "thin": true
+}

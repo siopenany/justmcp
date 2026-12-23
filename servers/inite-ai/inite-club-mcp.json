@@ -1,0 +1,25 @@
+{
+  "name": "INITE Club",
+  "repo": "https://github.com/inite-ai/inite-club-mcp",
+  "summary_en": "Ask the agent of someone whose calendar you could not get.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@inite/club-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@inite/club-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "club.inite/inite-club",
+  "thin": true
+}

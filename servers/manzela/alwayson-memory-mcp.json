@@ -1,0 +1,20 @@
+{
+  "name": "AlwaysOn Memory Docs",
+  "repo": "https://github.com/Manzela/alwayson-memory-mcp",
+  "summary_en": "Read AlwaysOn Memory setup guides, tool definitions, and fixes.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://always-on.cloud/docs/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cloud.always-on/docs",
+  "thin": true
+}

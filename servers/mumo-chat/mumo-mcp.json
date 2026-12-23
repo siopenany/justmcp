@@ -1,0 +1,20 @@
+{
+  "name": "mumo",
+  "repo": "https://github.com/mumo-chat/mumo-mcp",
+  "summary_en": "Run multi-model deliberation and return typed cross-model reactions.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mumo.chat/api/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "chat.mumo/mcp",
+  "thin": true
+}

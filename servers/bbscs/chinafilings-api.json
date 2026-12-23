@@ -1,0 +1,20 @@
+{
+  "name": "ChinaFilings \u2014 China SEC EDGAR, Supply Chain & Global Proxy",
+  "repo": "https://github.com/bbscs/chinafilings-api",
+  "summary_en": "Fetch official CNINFO A-share filings, supply-chain proxies, roadshows, and IR Q&A.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://filings.cnpulse.cn/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cn.cnpulse.filings/chinafilings",
+  "thin": true
+}

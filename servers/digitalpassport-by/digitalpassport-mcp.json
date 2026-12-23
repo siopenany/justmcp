@@ -1,0 +1,53 @@
+{
+  "name": "Digital Passport Belarus",
+  "repo": "https://github.com/digitalpassport-by/digitalpassport-mcp",
+  "summary_en": "Verify Belarusian companies by UNP, legal status, and knowledge graph.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://digitalpassport.by/api/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "by.digitalpassport/registry-mcp",
+  "tools": [
+    {
+      "name": "GET /api/v1/companies",
+      "description": "Search active Belarusian organizations (q, city, category, specialization, perpage)"
+    },
+    {
+      "name": "GET /api/v1/companies/{identifier}",
+      "description": "Retrieve full structured passport JSON by UNP or company slug"
+    },
+    {
+      "name": "GET /api/v1/knowledge-graph",
+      "description": "Retrieve sectors, specializations, and company counts"
+    },
+    {
+      "name": "Portal",
+      "description": "Portal"
+    },
+    {
+      "name": "Catalog",
+      "description": "Catalog"
+    },
+    {
+      "name": "Contact",
+      "description": "info@digitalpassport.by"
+    }
+  ],
+  "example_prompts": [
+    "Remote Streamable HTTP MCP Server: Connect directly to without local installation or API keys",
+    "4 Read-Only MCP Tools",
+    "getcompanypassport \u2014 Fetch a verified company profile by 9-digit UNP or slug (json or markdown)",
+    "searchbelaruscompanies \u2014 Search organizations by name, UNP, city, industry rubric, specialization, or market age",
+    "exploreknowledgegraph \u2014 Browse the two-level Belarusian business knowledge graph (broad sectors and specializations)"
+  ],
+  "description_en": "Digital Passport Belarus \u2014 MCP Server & Open REST API ![License: MIT](LICENSE) ![MCP Protocol]( ![OpenAPI 3.1]( Public read-only Model Context Protocol (MCP) server and OpenAPI 3.1 REST API documentation for Digital Passport Belarus (digitalpassport.by) \u2014 an open institutional directory of Belarusian legal entities backed by official state registries (EGR, GRP MNS, BelGIE) and structured company p"
+}

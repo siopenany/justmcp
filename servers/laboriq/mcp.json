@@ -1,0 +1,20 @@
+{
+  "name": "LaborIQ Salary Data",
+  "repo": "https://github.com/LaborIQ/mcp",
+  "summary_en": "Look up US median salary by job title and location, plus Pro forecasts.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.laboriq.co/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.laboriq/mcp-server",
+  "thin": true
+}

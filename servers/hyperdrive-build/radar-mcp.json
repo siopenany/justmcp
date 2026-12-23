@@ -1,0 +1,20 @@
+{
+  "name": "Radar \u2014 US App Store Intelligence & Review Monitor",
+  "repo": "https://github.com/hyperdrive-build/radar-mcp",
+  "summary_en": "Monitor US App Store rating drops, movers, thin SERPs, and release tests.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://appstoreradar.com/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "build.hyperdrive/radar",
+  "thin": true
+}

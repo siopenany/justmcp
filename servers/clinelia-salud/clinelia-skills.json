@@ -1,0 +1,20 @@
+{
+  "name": "Clinelia \u00b7 Telemedicina Chile (Zero-PII)",
+  "repo": "https://github.com/clinelia-salud/clinelia-skills",
+  "summary_en": "Read Clinelia live agenda, RNPI team, fees, and exam records.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://clinelia.cl/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cl.clinelia/telemedicina",
+  "thin": true
+}

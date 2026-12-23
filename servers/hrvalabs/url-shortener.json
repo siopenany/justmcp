@@ -1,0 +1,20 @@
+{
+  "name": "hrva.cc",
+  "repo": "https://github.com/HrvaLabs/url-shortener",
+  "summary_en": "Create, list, and check hrva.cc short links and read click statistics.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://hrva.cc/mcp"
+  },
+  "license": "GPL-3.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cc.hrva/url-shortener",
+  "thin": true
+}

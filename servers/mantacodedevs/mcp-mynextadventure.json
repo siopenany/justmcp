@@ -1,0 +1,20 @@
+{
+  "name": "My Next Adventure",
+  "repo": "https://github.com/MantaCodeDevs/mcp-mynextadventure",
+  "summary_en": "Create trips, compare variants, and add stay, transport, and event options.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.mynextadventure.cloud/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cloud.mynextadventure/trip-planner",
+  "thin": true
+}

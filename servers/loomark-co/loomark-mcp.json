@@ -1,0 +1,25 @@
+{
+  "name": "Loomark",
+  "repo": "https://github.com/loomark-co/loomark-mcp",
+  "summary_en": "Query ad spend, ROAS, conversions, and store profit across ads and Shopify.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@loomark/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@loomark/mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.loomark/mcp",
+  "thin": true
+}

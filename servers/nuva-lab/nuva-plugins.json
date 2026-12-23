@@ -1,0 +1,21 @@
+{
+  "name": "Nuva Video",
+  "repo": "https://github.com/Nuva-Lab/nuva-plugins",
+  "summary_en": "Generate videos with synchronized native audio on Nuva Platform.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.nuvalab.ai/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.nuvalab/nuva-video",
+  "subfolder": "plugins/nuva-video",
+  "thin": true
+}

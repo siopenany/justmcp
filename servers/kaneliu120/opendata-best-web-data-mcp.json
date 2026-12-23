@@ -1,0 +1,20 @@
+{
+  "name": "OpenData Shop Web Intelligence (x402)",
+  "repo": "https://github.com/kaneliu120/opendata-best-web-data-mcp",
+  "summary_en": "Fetch live web data billed per row through x402 or MPP.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://x402.opendata.best/via/registry/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "best.opendata.x402/web-intelligence",
+  "thin": true
+}

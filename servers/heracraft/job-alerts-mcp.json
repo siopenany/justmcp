@@ -1,0 +1,20 @@
+{
+  "name": "Job Alerts: internships and new-grad roles",
+  "repo": "https://github.com/Heracraft/job-alerts-mcp",
+  "summary_en": "Find US internship and new-grad roles from company career sites.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://recruiting.herakraft.co/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.herakraft.recruiting/job-alerts",
+  "thin": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "IP Location MCP",
+  "repo": "https://github.com/boy-373/ip-location-mcp",
+  "summary_en": "Look up IPv4 geolocation, ISP, and ASN with Chinese output.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.pianam.cn/ip-mcp/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cn.pianam.mcp/ip-location-mcp",
+  "thin": true
+}

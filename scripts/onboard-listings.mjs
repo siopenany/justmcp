@@ -4,22 +4,23 @@
  *   GITHUB_TOKEN=$(gh auth token) node scripts/onboard-listings.mjs --collect
  *   node scripts/onboard-listings.mjs --write --servers 81 --skills 100 --indexable 11
  *
- * Quality gates: public non-fork GitHub repo, created before 2026-12-16T11:00:00Z,
- * pushed within 12 months, accepted license, README, and a real install method.
- * Pass --indexable 0 to write every new row as thin / noindex.
+ * Quality gates: public non-fork GitHub repo, created at least 7 days ago
+ * (override with --created-before or --age-hold-days), pushed within 12 months,
+ * accepted license, README, and a real install method.
+ * --added defaults to today UTC. Pass --indexable 0 to write every new row as thin / noindex.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { classifySignals, loadOverrides } from "./lib/classify.mjs";
+import { intakeDates } from "./lib/intake-dates.mjs";
 import { ROOT, SERVERS_DIR, checkSummary, repoParts, walkListings } from "./lib/rules.mjs";
 
 const MODE_COLLECT = process.argv.includes("--collect");
 const MODE_WRITE = process.argv.includes("--write");
 const MODE_REHYDRATE = process.argv.includes("--rehydrate");
 const CACHE = "/tmp/justmcp-onboard-candidates.json";
-const ADDED = "2026-12-23";
-const CREATED_BEFORE = Date.parse("2026-12-16T11:00:00Z");
-const PUSHED_AFTER = Date.now() - 366 * 24 * 60 * 60 * 1000;
+const { added: ADDED, createdBefore: CREATED_BEFORE, pushedAfter: PUSHED_AFTER, pushedAfterDay: PUSHED_AFTER_DAY } =
+  intakeDates();
 const REGISTRY = "https://registry.modelcontextprotocol.io/v0/servers";
 const PERMISSIVE_SERVER = new Set([
   "MIT",
@@ -325,7 +326,7 @@ async function collectGithubSearch(out) {
   ];
   for (const q of queries) {
     for (let page = 1; page <= 5; page += 1) {
-      const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(`${q} pushed:>2025-12-23`)}&sort=updated&order=desc&per_page=100&page=${page}`;
+      const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(`${q} pushed:>${PUSHED_AFTER_DAY}`)}&sort=updated&order=desc&per_page=100&page=${page}`;
       const response = await fetchJson(url, { headers: githubHeaders() });
       if (!response.ok) break;
       for (const repo of response.body.items || []) {

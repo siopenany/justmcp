@@ -1,0 +1,57 @@
+{
+  "name": "FlowLeap Patent AI",
+  "repo": "https://github.com/flowleap-ai/flowleap-mcp",
+  "summary_en": "Search EPO and USPTO patents, citations, OCR, and PATSTAT portfolio analytics.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.flowleap.co/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.flowleap/flowleap",
+  "tools": [
+    {
+      "name": "EPO OPS",
+      "description": "live reads from the European Patent Office's Open Patent"
+    },
+    {
+      "name": "USPTO ODP",
+      "description": "live reads from the USPTO Open Data Portal"
+    },
+    {
+      "name": "EPO PATSTAT Global",
+      "description": "a self-hosted copy of the EPO's worldwide patent"
+    },
+    {
+      "name": "Read-only",
+      "description": "every tool declares readOnlyHint: true. The server never"
+    },
+    {
+      "name": "Documentation",
+      "description": "Documentation"
+    },
+    {
+      "name": "Terms",
+      "description": "Terms"
+    },
+    {
+      "name": "Support",
+      "description": "contact@flowleap.co"
+    }
+  ],
+  "example_prompts": [
+    "\"Show me Siemens' patent filings by year and office since 2016.\"",
+    "\"Who dominates solid-state batteries?\"",
+    "\"Who cites EP3477840, and how?\"",
+    "\"Which CPC codes do perovskite tandem solar cell filings use?\"",
+    "\"How many of Siemens' EP patents were opposed, by year?\""
+  ],
+  "description_en": "FlowLeap Patent AI: hosted MCP server FlowLeap Patent AI is a hosted, remote Model Context Protocol (MCP) server for patent data. It gives your AI assistant read-only tools for EPO and USPTO records, patent searches, patent-law references and PATSTAT analytics. What it is | | | |---|---| | Server URL | | | Transport | Streamable HTTP (remote; nothing to install) | | Tools | 49 tools, all read-only"
+}

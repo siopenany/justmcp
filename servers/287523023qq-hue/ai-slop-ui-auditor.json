@@ -1,0 +1,20 @@
+{
+  "name": "AI Slop UI Auditor & WCAG 2.2 Checker",
+  "repo": "https://github.com/287523023qq-hue/ai-slop-ui-auditor",
+  "summary_en": "Inspect UI code against 12 anti-generic rules and WCAG 2.2 contrast checks.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://gaoyaguo.eu.cc/mcp/ui-auditor"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cc.eu.gaoyaguo/ai-slop-ui-auditor",
+  "thin": true
+}

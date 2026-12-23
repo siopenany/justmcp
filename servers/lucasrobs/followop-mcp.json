@@ -1,0 +1,20 @@
+{
+  "name": "Followop",
+  "repo": "https://github.com/LucasRobs/followop-mcp",
+  "summary_en": "Manage WhatsApp sales CRM, follow-ups, Meta templates, and an AI agent.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://pay.followop.com.br/followop/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "br.com.followop.www/followop",
+  "thin": true
+}

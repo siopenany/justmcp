@@ -1,0 +1,32 @@
+{
+  "name": "Website Security Audit",
+  "repo": "https://github.com/eazetech-co/website-security-audit-mcp",
+  "summary_en": "Inspect a public website for HTTPS, headers, cookies, TLS, DNS, and email security.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@eazetech/website-security-audit-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@eazetech/website-security-audit-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.eazetech/website-security-audit",
+  "example_prompts": [
+    "\"Audit the security of example.com and tell me what to fix first.\"",
+    "\"Check the security headers on and write the Netlify headers rules that would fix the problems.\"",
+    "\"Does example.com publish a security.txt? If not, draft one with our security contact.\"",
+    "\"Audit our three marketing sites and put every high and critical finding in one table.\"",
+    "\"We just deployed new headers. Run the header check on example.com again and confirm the HSTS finding is gone.\""
+  ],
+  "description_en": "Website Security Audit MCP server An MCP server that runs a passive security audit of a public website and returns a grade, the problems it found and a fix for each one. It runs the same checks as Eazetech's free website security audit, so Claude Code, Claude Desktop, Cursor and other MCP clients can check a site's public security setup. It is read-only. It asks a site only for what the site sends"
+}

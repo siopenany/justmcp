@@ -1,0 +1,20 @@
+{
+  "name": "BuyTravelInsurance.ca \u2014 Canada Travel & Super Visa",
+  "repo": "https://github.com/browoz/buytravelinsurance-mcp",
+  "summary_en": "Look up published Canadian Super Visa and travel insurance rate tables.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.buytravelinsurance.ca/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ca.buytravelinsurance/travel-quotes",
+  "thin": true
+}

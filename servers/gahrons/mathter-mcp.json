@@ -1,0 +1,20 @@
+{
+  "name": "Mathter",
+  "repo": "https://github.com/gahrons/mathter-mcp",
+  "summary_en": "Generate printable K-12 math worksheet packs with answer keys.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mathter.ca/api/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ca.mathter/mathter",
+  "thin": true
+}

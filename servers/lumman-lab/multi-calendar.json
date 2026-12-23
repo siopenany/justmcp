@@ -1,0 +1,50 @@
+{
+  "name": "Multi Calendar",
+  "repo": "https://github.com/lumman-lab/multi-calendar",
+  "summary_en": "Manage Outlook, Google, iCloud, Yahoo, AOL, and CalDAV calendars and bookings.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://calendar.lumman.co/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.lumman/calendar",
+  "tools": [
+    {
+      "name": "free-time",
+      "description": "when you are free across every calendar, within your working hours, or when everyone in one of your circles is, with every calendar it could not read named. Books nothing"
+    },
+    {
+      "name": "meetings",
+      "description": "a meeting with guests shown to you as a draft, then made and its invitations sent only after you say yes to that draft"
+    },
+    {
+      "name": "week",
+      "description": "the week across every calendar, each meeting once, day by day, with clashes and unanswered invitations named. Changes nothing"
+    },
+    {
+      "name": "week_ahead",
+      "description": "The week ahead. Every meeting of the next seven days across all your calendars, with clashes and invitations still to answer"
+    },
+    {
+      "name": "daily_agenda",
+      "description": "Today's agenda. Today across all your calendars at a glance, made to run as a scheduled task"
+    },
+    {
+      "name": "answer_invitations",
+      "description": "Invitations to answer. Invitations still waiting for your answer across all your calendars, each answered only as you say"
+    },
+    {
+      "name": "schedule_meeting",
+      "description": "Set up a meeting. Find a time every calendar has open and send the invitations once you say yes to the draft"
+    }
+  ],
+  "description_en": "Multi Calendar Outlook.com, Microsoft 365, Google, iCloud, Yahoo, AOL, CalDAV: free time, events, bookings, polls. Multi Calendar is a remote MCP server run by Lumman Ltd. It puts every calendar account you connect - Outlook.com and Hotmail, Microsoft 365, Google, iCloud, Yahoo, AOL, Fastmail and other CalDAV calendars, several of each - behind one connector, so an AI client can find time free in"
+}

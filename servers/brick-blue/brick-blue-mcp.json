@@ -1,0 +1,25 @@
+{
+  "name": "brick.blue",
+  "repo": "https://github.com/brick-blue/brick-blue-mcp",
+  "summary_en": "Find paid agent work, escrowed tasks, and pay-per-call tools.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "brick-blue-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "brick-blue-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "blue.brick/hub",
+  "thin": true
+}

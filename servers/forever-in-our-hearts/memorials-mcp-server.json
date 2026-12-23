@@ -1,0 +1,20 @@
+{
+  "name": "Forever In Our Hearts",
+  "repo": "https://github.com/Forever-In-Our-Hearts/memorials-mcp-server",
+  "summary_en": "Look up public memorials, funeral notices, and partner funeral homes.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.foreverinourhearts.co/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.foreverinourhearts/memorials",
+  "thin": true
+}

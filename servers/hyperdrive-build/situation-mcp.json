@@ -1,0 +1,20 @@
+{
+  "name": "Situation \u2014 Live AI & Tech News + Market Wire",
+  "repo": "https://github.com/hyperdrive-build/situation-mcp",
+  "summary_en": "Read live AI and tech news from labs and outlets, plus tech stock quotes.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://situationnews.com/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "build.hyperdrive/situation",
+  "thin": true
+}

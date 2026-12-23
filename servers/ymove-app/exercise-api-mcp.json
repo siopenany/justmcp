@@ -1,0 +1,25 @@
+{
+  "name": "Your Move Exercise Video API",
+  "repo": "https://github.com/ymove-app/exercise-api-mcp",
+  "summary_en": "Look up exercise videos with muscles and instructions, plus workout generation.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "ymove-exercise-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "ymove-exercise-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.ymove/exercise-api",
+  "thin": true
+}

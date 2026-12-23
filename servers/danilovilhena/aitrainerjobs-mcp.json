@@ -1,0 +1,45 @@
+{
+  "name": "AI Trainer Jobs",
+  "repo": "https://github.com/danilovilhena/aitrainerjobs-mcp",
+  "summary_en": "Find remote AI trainer jobs and compare the companies that hire for them.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://aitrainerjobs.co/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.aitrainerjobs/jobs",
+  "tools": [
+    {
+      "name": "Docs",
+      "description": "Docs"
+    },
+    {
+      "name": "Privacy",
+      "description": "Privacy"
+    },
+    {
+      "name": "Terms",
+      "description": "Terms"
+    },
+    {
+      "name": "Contact",
+      "description": "danilo@aitrainerjobs.co"
+    }
+  ],
+  "example_prompts": [
+    "\"Find remote AI training jobs for nurses that accept people in Brazil.\"",
+    "\"Which AI training companies pay the most per hour, and how do they pay?\"",
+    "\"Is Prolific legit? How does it pay, and what do workers say?\"",
+    "\"Show me Spanish-language AI tutor jobs that pay at least $30 an hour.\"",
+    "\"Compare Mercor and micro1 for a software engineer.\""
+  ],
+  "description_en": "<p align=\"center\"<img src=\"logo.png\" width=\"96\" height=\"96\" alt=\"AI Trainer Jobs logo\"</p <h1 align=\"center\"AI Trainer Jobs MCP server</h1 <p align=\"center\"Find remote AI trainer jobs and compare the companies that hire for them, from any AI assistant.<brFree, read-only, no account, no API key.</p <p align=\"center\" <a href=\" src=\" alt=\"Add to Cursor\" height=\"32\"</a <a href=\" src=\" alt=\"Install in"
+}

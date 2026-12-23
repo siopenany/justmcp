@@ -1,0 +1,20 @@
+{
+  "name": "eResource Scheduler",
+  "repo": "https://github.com/enbraun-org/eRS-MCP",
+  "summary_en": "Schedule enterprise resources for utilization and margin planning.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.eresourcescheduler.cloud/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cloud.eresourcescheduler.app/eresource-scheduler",
+  "thin": true
+}

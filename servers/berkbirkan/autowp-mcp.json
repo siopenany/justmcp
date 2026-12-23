@@ -1,0 +1,20 @@
+{
+  "name": "AutoWP",
+  "repo": "https://github.com/berkbirkan/autowp-mcp",
+  "summary_en": "Automate WordPress posts, hosted sites, domains, and scheduled publishing.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.autowp.cloud/mcp/autowp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cloud.autowp/autowp",
+  "thin": true
+}

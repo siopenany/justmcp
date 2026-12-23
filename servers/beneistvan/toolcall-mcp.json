@@ -1,0 +1,20 @@
+{
+  "name": "Toolcall",
+  "repo": "https://github.com/BeneIstvan/toolcall-mcp",
+  "summary_en": "Call pay-per-call APIs for compliance, trade, safety, web, and data tasks.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://toolcall.click/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "click.toolcall/toolcall",
+  "thin": true
+}

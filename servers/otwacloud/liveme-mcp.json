@@ -1,0 +1,25 @@
+{
+  "name": "liveme.cloud",
+  "repo": "https://github.com/otwacloud/liveme-mcp",
+  "summary_en": "Deploy and inspect liveme.cloud hosting, domains, email, and databases.",
+  "categories": [
+    "seo-keywords"
+  ],
+  "tasks": [
+    "keyword research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "liveme-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "liveme-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cloud.liveme/liveme",
+  "thin": true
+}

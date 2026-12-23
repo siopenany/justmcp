@@ -1,0 +1,20 @@
+{
+  "name": "WeJob",
+  "repo": "https://github.com/WeJob-IT/WeJob-MCP",
+  "summary_en": "Search public WeJob jobs, formations, and companies.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.wejob.ch/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ch.wejob/wejob",
+  "thin": true
+}

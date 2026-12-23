@@ -1,0 +1,20 @@
+{
+  "name": "The 07:00 Brief",
+  "repo": "https://github.com/ANTEVO-CH/antevo-mcp",
+  "summary_en": "Read a daily market briefing prepared for the agent.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.antevo.ch/mcp/0700/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ch.antevo/0700-brief",
+  "thin": true
+}

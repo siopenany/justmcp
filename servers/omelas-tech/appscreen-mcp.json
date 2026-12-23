@@ -1,0 +1,25 @@
+{
+  "name": "AppScreen",
+  "repo": "https://github.com/omelas-tech/appscreen-mcp",
+  "summary_en": "Render App Store and Google Play screenshots with device frames and sizes.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@appscreen/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@appscreen/mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.appscreen/mcp",
+  "thin": true
+}

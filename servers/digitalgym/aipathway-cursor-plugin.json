@@ -1,0 +1,20 @@
+{
+  "name": "AI Pathway",
+  "repo": "https://github.com/digitalgym/aipathway-cursor-plugin",
+  "summary_en": "Read Xero, ServiceM8, and Simpro records, then draft notes for approval.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://connect.aipathway.com.au/api/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "au.com.aipathway/connect",
+  "thin": true
+}

@@ -1,0 +1,51 @@
+{
+  "name": "fuel-mcp",
+  "repo": "https://github.com/boy-373/fuel-mcp",
+  "summary_en": "Query China gasoline and diesel prices across 31 provinces.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.pianam.cn/fuel-mcp/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cn.pianam.mcp/fuel-mcp",
+  "tools": [
+    {
+      "name": "Try it in 30 seconds",
+      "description": "a free public MCP endpoint is already running \u2014 just paste the URL into your MCP client (no install, no API key)"
+    },
+    {
+      "name": "Or self-host",
+      "description": "a small FastMCP server. A bundled static price table (clearly dated) guarantees answers even when no live source is reachable"
+    },
+    {
+      "name": "fuel_server.py",
+      "description": "the MCP server: price table, province-name normalization, live-source attempts with static fallback, FastMCP tool definition"
+    },
+    {
+      "name": "server.py",
+      "description": "standalone Streamable HTTP entry point (serves the MCP app at /mcp)"
+    },
+    {
+      "name": "requirements.txt",
+      "description": "Python dependencies"
+    },
+    {
+      "name": "LICENSE",
+      "description": "MIT"
+    }
+  ],
+  "example_prompts": [
+    "\"\u5c71\u4e1c\u4eca\u5929 92 \u53f7\u6c7d\u6cb9\u591a\u5c11\u94b1\uff1f\" \u2192 Shandong fuel prices",
+    "\"\u5e7f\u4e1c\u6cb9\u4ef7\" \u2192 Guangdong prices",
+    "\"\u5168\u56fd\u6cb9\u4ef7\u5217\u8868\" \u2192 all regions"
+  ],
+  "description_en": "China Fuel Price MCP ![License: MIT](LICENSE) ![MCP]( ![Remote]( China domestic refined-fuel (gasoline & diesel) prices for AI agents: query pump prices for 92 / 95 / 98 gasoline and 0 diesel in any of China's 31 provincial-level regions, or get the full national list, plus the next expected price-adjustment window. - Try it in 30 seconds: a free public MCP endpoint is already running \u2014 just paste"
+}

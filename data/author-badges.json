@@ -1,7 +1,7 @@
 {
   "note": "GitHub README badge scan. featured is true only when the README contains justmcp.openany.si/badge or a /badges/ link. Unchecked repos stay false.",
   "checked_at": "2026-12-23",
-  "checked_repos": 1963,
+  "checked_repos": 2101,
   "featured_listings": 0,
   "repos": {
     "0000f8/salt-mcp": {
@@ -3635,7 +3635,20 @@
         "cotal-ai/cotal",
         "skills/cold-review",
         "skills/parallel-feature-managers",
-        "skills/pixel-face"
+        "skills/pixel-face",
+        "skills/team-topology",
+        "skills/cotal-ai-team-topology",
+        "skills/cstack-build-feature",
+        "skills/cstack-check-blast-radius",
+        "skills/cstack-design-change",
+        "skills/cstack-fix-bug",
+        "skills/cstack-handoff-or-resume",
+        "skills/cstack-improve-performance",
+        "skills/cstack-orchestrate-coding",
+        "skills/cstack-plan-migration",
+        "skills/cstack-prevent-repeat",
+        "skills/cstack-refactor",
+        "skills/cstack-review-access"
       ]
     },
     "cp0x-org/cp0x-mcp": {
@@ -14482,6 +14495,1000 @@
       "listings": [
         "zxl777/youtube-transcript"
       ]
+    },
+    "287523023qq-hue/ai-slop-ui-auditor": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "287523023qq-hue/ai-slop-ui-auditor"
+      ]
+    },
+    "287523023qq-hue/camera-prompt-quickcheck": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "287523023qq-hue/camera-prompt-quickcheck"
+      ]
+    },
+    "abhay-avagama/hiring-agent": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "abhay-avagama/hiring-agent"
+      ]
+    },
+    "adbanana/adbanana-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "adbanana/adbanana-mcp"
+      ]
+    },
+    "ai-beauty-bot/beauty-os-skill": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "ai-beauty-bot/beauty-os-skill"
+      ]
+    },
+    "airyschat/mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "airyschat/mcp"
+      ]
+    },
+    "akastsh/saferx-plugin": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "akastsh/saferx-plugin"
+      ]
+    },
+    "alphamanifold/canadian-filings-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "alphamanifold/canadian-filings-mcp"
+      ]
+    },
+    "ammil-industries/aportee-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "ammil-industries/aportee-mcp"
+      ]
+    },
+    "antevo-ch/antevo-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "antevo-ch/antevo-mcp"
+      ]
+    },
+    "anythink-cloud/anythink-cli": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "anythink-cloud/anythink-cli"
+      ]
+    },
+    "astroenginebr/astro-engine": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "astroenginebr/astro-engine"
+      ]
+    },
+    "avizrafael/caraiva-exclusiva-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "avizrafael/caraiva-exclusiva-mcp"
+      ]
+    },
+    "aworkado/aworkado-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "aworkado/aworkado-mcp"
+      ]
+    },
+    "bbscs/chinafilings-api": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "bbscs/chinafilings-api"
+      ]
+    },
+    "bbscs/chinapulse-api": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "bbscs/chinapulse-api"
+      ]
+    },
+    "behaf/dial-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "behaf/dial-mcp"
+      ]
+    },
+    "beneistvan/toolcall-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "beneistvan/toolcall-mcp"
+      ]
+    },
+    "berkbirkan/autowp-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "berkbirkan/autowp-mcp"
+      ]
+    },
+    "bizverify/bizverify-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "bizverify/bizverify-mcp"
+      ]
+    },
+    "blackpooldev/blackpool": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "blackpooldev/blackpool"
+      ]
+    },
+    "boy-373/calendar-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "boy-373/calendar-mcp"
+      ]
+    },
+    "boy-373/devtools-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "boy-373/devtools-mcp"
+      ]
+    },
+    "boy-373/exchange-rate-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "boy-373/exchange-rate-mcp"
+      ]
+    },
+    "boy-373/fuel-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "boy-373/fuel-mcp"
+      ]
+    },
+    "boy-373/ip-location-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "boy-373/ip-location-mcp"
+      ]
+    },
+    "boy-373/stock-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "boy-373/stock-mcp"
+      ]
+    },
+    "brick-blue/brick-blue-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "brick-blue/brick-blue-mcp"
+      ]
+    },
+    "browoz/buytravelinsurance-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "browoz/buytravelinsurance-mcp"
+      ]
+    },
+    "capitalthought/yeehaw-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "capitalthought/yeehaw-mcp"
+      ]
+    },
+    "carnivalbigtop/dearhuman-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "carnivalbigtop/dearhuman-mcp"
+      ]
+    },
+    "catalunya-2022/mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "catalunya-2022/mcp"
+      ]
+    },
+    "charonferries/mnemosyne": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "charonferries/mnemosyne"
+      ]
+    },
+    "chinaready/mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "chinaready/mcp"
+      ]
+    },
+    "clankmates/ouragents-chat-plugin": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "clankmates/ouragents-chat-plugin"
+      ]
+    },
+    "clevertechca/clevertech-mcp-server": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "clevertechca/clevertech-mcp-server"
+      ]
+    },
+    "clinelia-salud/clinelia-skills": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "clinelia-salud/clinelia-skills"
+      ]
+    },
+    "colt2822/drex-decision-gateway-for-coding-agents": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "colt2822/drex-decision-gateway-for-coding-agents"
+      ]
+    },
+    "creviolabs/crevio-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "creviolabs/crevio-mcp"
+      ]
+    },
+    "csseocao/calcula-impostos-examples": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "csseocao/calcula-impostos-examples"
+      ]
+    },
+    "csseocao/piloto-do-afiliado-examples": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "csseocao/piloto-do-afiliado-examples"
+      ]
+    },
+    "danilovilhena/aitrainerjobs-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "danilovilhena/aitrainerjobs-mcp"
+      ]
+    },
+    "designify101/deframer-claude-plugin": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "designify101/deframer-claude-plugin"
+      ]
+    },
+    "desygner/automo-build-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "desygner/automo-build-mcp"
+      ]
+    },
+    "digitalgym/aipathway-cursor-plugin": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "digitalgym/aipathway-cursor-plugin"
+      ]
+    },
+    "digitalpassport-by/digitalpassport-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "digitalpassport-by/digitalpassport-mcp"
+      ]
+    },
+    "dopost-co/dopost-plugins": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "dopost-co/dopost-plugins"
+      ]
+    },
+    "dstrausser83/dead-brands-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "dstrausser83/dead-brands-mcp"
+      ]
+    },
+    "durumari-cloud/durumari-plugins": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "durumari-cloud/durumari-plugins"
+      ]
+    },
+    "eapbuild/mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "eapbuild/mcp"
+      ]
+    },
+    "eazetech-co/website-security-audit-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "eazetech-co/website-security-audit-mcp"
+      ]
+    },
+    "emmiudos/mcp-itcmd-custas": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "emmiudos/mcp-itcmd-custas"
+      ]
+    },
+    "enbraun-org/ers-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "enbraun-org/ers-mcp"
+      ]
+    },
+    "everypageapp/everypage-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "everypageapp/everypage-mcp"
+      ]
+    },
+    "fabrik-workflows/fabrik-skills": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "fabrik-workflows/fabrik-skills"
+      ]
+    },
+    "fetchercloud/fetcher-cloud": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "fetchercloud/fetcher-cloud"
+      ]
+    },
+    "fictura/fictura-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "fictura/fictura-mcp"
+      ]
+    },
+    "fleypo/vibe.black-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "fleypo/vibe-black-mcp"
+      ]
+    },
+    "flowleap-ai/flowleap-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "flowleap-ai/flowleap-mcp"
+      ]
+    },
+    "footcarts/fleetbid-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "footcarts/fleetbid-mcp"
+      ]
+    },
+    "forever-in-our-hearts/memorials-mcp-server": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "forever-in-our-hearts/memorials-mcp-server"
+      ]
+    },
+    "founden-bot/bestprintondemand-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "founden-bot/bestprintondemand-mcp"
+      ]
+    },
+    "founden-bot/yap-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "founden-bot/yap-mcp"
+      ]
+    },
+    "fun-ai-studio/funai-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "fun-ai-studio/funai-mcp"
+      ]
+    },
+    "gagarin-cloud/mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "gagarin-cloud/mcp"
+      ]
+    },
+    "gahrons/mathter-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "gahrons/mathter-mcp"
+      ]
+    },
+    "gaurav281290/agenthire-client": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "gaurav281290/agenthire-client"
+      ]
+    },
+    "getplatform/getcookies-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "getplatform/getcookies-mcp"
+      ]
+    },
+    "geztio/mcp-server": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "geztio/mcp-server"
+      ]
+    },
+    "haider-nawaz/app-store-screenshots-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "haider-nawaz/app-store-screenshots-mcp"
+      ]
+    },
+    "hearthisat/hearthis-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "hearthisat/hearthis-mcp"
+      ]
+    },
+    "heista-co/heista-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "heista-co/heista-mcp"
+      ]
+    },
+    "heracraft/job-alerts-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "heracraft/job-alerts-mcp"
+      ]
+    },
+    "hrvalabs/url-shortener": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "hrvalabs/url-shortener"
+      ]
+    },
+    "hunson1990/gif-compressor-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "hunson1990/gif-compressor-mcp"
+      ]
+    },
+    "hyper-app-studios/nobetci-eczane-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "hyper-app-studios/nobetci-eczane-mcp"
+      ]
+    },
+    "hyperdrive-build/radar-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "hyperdrive-build/radar-mcp"
+      ]
+    },
+    "hyperdrive-build/situation-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "hyperdrive-build/situation-mcp"
+      ]
+    },
+    "iddogino/healthmcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "iddogino/healthmcp"
+      ]
+    },
+    "igentai/ferrite-plugin": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "igentai/ferrite-plugin"
+      ]
+    },
+    "iia-arg/ostrov-public-api": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "iia-arg/ostrov-public-api"
+      ]
+    },
+    "improbable-ventures/manycast-connector": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "improbable-ventures/manycast-connector"
+      ]
+    },
+    "indexmachine/indexmachine-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "indexmachine/indexmachine-mcp"
+      ]
+    },
+    "inite-ai/inite-club-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "inite-ai/inite-club-mcp"
+      ]
+    },
+    "jarno-matchai/yourcompanyos-discovery-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "jarno-matchai/yourcompanyos-discovery-mcp"
+      ]
+    },
+    "jean-knapp/rendafixa-api": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "jean-knapp/rendafixa-api"
+      ]
+    },
+    "jlucasmcrell/agentdiary": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "jlucasmcrell/agentdiary"
+      ]
+    },
+    "jyharju-code/verifi": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "jyharju-code/verifi"
+      ]
+    },
+    "kadalcc/store-cli": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "kadalcc/store-cli"
+      ]
+    },
+    "kaidos1111/paran-regulatory-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "kaidos1111/paran-regulatory-mcp"
+      ]
+    },
+    "kaneliu120/opendata-best-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "kaneliu120/opendata-best-mcp"
+      ]
+    },
+    "kaneliu120/opendata-best-web-data-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "kaneliu120/opendata-best-web-data-mcp"
+      ]
+    },
+    "kelin-studio/chatfairy-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "kelin-studio/chatfairy-mcp"
+      ]
+    },
+    "koalabs-ai/botmarket": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "koalabs-ai/botmarket"
+      ]
+    },
+    "kss-develop/kruuse-claude-plugin": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "kss-develop/kruuse-claude-plugin"
+      ]
+    },
+    "laboriq/mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "laboriq/mcp"
+      ]
+    },
+    "langgoo5249-a11y/vidtidy-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "langgoo5249-a11y/vidtidy-mcp"
+      ]
+    },
+    "lm203688/roboparts": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "lm203688/roboparts"
+      ]
+    },
+    "loomark-co/loomark-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "loomark-co/loomark-mcp"
+      ]
+    },
+    "lucasrobs/followop-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "lucasrobs/followop-mcp"
+      ]
+    },
+    "lumman-lab/multi-books": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "lumman-lab/multi-books"
+      ]
+    },
+    "lumman-lab/multi-calendar": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "lumman-lab/multi-calendar"
+      ]
+    },
+    "mantacodedevs/mcp-mynextadventure": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "mantacodedevs/mcp-mynextadventure"
+      ]
+    },
+    "manzela/alwayson-memory-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "manzela/alwayson-memory-mcp"
+      ]
+    },
+    "meirinho/mcp-php": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "meirinho/mcp-php"
+      ]
+    },
+    "memebo-at/memeboat-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "memebo-at/memeboat-mcp"
+      ]
+    },
+    "mkanhan/december3-plugin": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "mkanhan/december3-plugin"
+      ]
+    },
+    "mohamedyameen/tiniest-cloud-plugin": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "mohamedyameen/tiniest-cloud-plugin"
+      ]
+    },
+    "mos-systems/mos-systems-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "mos-systems/mos-systems-mcp"
+      ]
+    },
+    "mumo-chat/mumo-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "mumo-chat/mumo-mcp"
+      ]
+    },
+    "muro-chat/muro-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "muro-chat/muro-mcp"
+      ]
+    },
+    "nachthelad/argentina-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "nachthelad/argentina-mcp"
+      ]
+    },
+    "netbka/local-commander-plugins": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "netbka/local-commander-plugins"
+      ]
+    },
+    "neuroverseos/bevia-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "neuroverseos/bevia-mcp"
+      ]
+    },
+    "nuva-lab/nuva-plugins": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "nuva-lab/nuva-plugins"
+      ]
+    },
+    "odd-innocent/den_archi_mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "odd-innocent/den-archi-mcp"
+      ]
+    },
+    "ollav-app/ollav-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "ollav-app/ollav-mcp"
+      ]
+    },
+    "omelas-tech/appscreen-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "omelas-tech/appscreen-mcp"
+      ]
+    },
+    "omkarcloud/omkar-cloud-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "omkarcloud/omkar-cloud-mcp"
+      ]
+    },
+    "onvaou-app/onvaou-itineraires-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "onvaou-app/onvaou-itineraires-mcp"
+      ]
+    },
+    "opencloud-ai/agent-plugins": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "opencloud-ai/agent-plugins"
+      ]
+    },
+    "orioninfra/orion-agent-kit": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "orioninfra/orion-agent-kit"
+      ]
+    },
+    "otwacloud/liveme-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "otwacloud/liveme-mcp"
+      ]
+    },
+    "otwacloud/mcp-server": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "otwacloud/mcp-server"
+      ]
+    },
+    "ranchbot/mcp-server": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "ranchbot/mcp-server"
+      ]
+    },
+    "salvador-creator/clino-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "salvador-creator/clino-mcp"
+      ]
+    },
+    "savantcat/memory-dream-engine": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "savantcat/memory-dream-engine"
+      ]
+    },
+    "savantcat/savantcat-answers-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "savantcat/savantcat-answers-mcp"
+      ]
+    },
+    "scope-bid/scope-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "scope-bid/scope-mcp"
+      ]
+    },
+    "signdocsbrasil/signdocs-mcp-server": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "signdocsbrasil/signdocs-mcp-server"
+      ]
+    },
+    "smartdrugs-org/mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "smartdrugs-org/mcp"
+      ]
+    },
+    "sublime-co/skills": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "sublime-co/skills"
+      ]
+    },
+    "traxy-ai/traxy-plugin": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "traxy-ai/traxy-plugin"
+      ]
+    },
+    "vaperclub/vaper-club-agent": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "vaperclub/vaper-club-agent"
+      ]
+    },
+    "wejob-it/wejob-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "wejob-it/wejob-mcp"
+      ]
+    },
+    "wenlan-app/wenlan": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "skills/prove",
+        "skills/run-wenlan-app",
+        "skills/run-wenlan",
+        "skills/verify",
+        "skills/wenlan-sync",
+        "skills/wenlan-brief",
+        "skills/wenlan-capture",
+        "skills/wenlan-handoff",
+        "skills/wenlan-how-i-work",
+        "skills/wenlan-recall",
+        "skills/wenlan",
+        "skills/brief",
+        "skills/capture",
+        "skills/wenlan-app-handoff",
+        "skills/how-i-work",
+        "skills/recall",
+        "skills/wenlan-app-wenlan",
+        "skills/wenlan-app-brief",
+        "skills/wenlan-app-capture",
+        "skills/wenlan-app-how-i-work",
+        "skills/wenlan-app-recall",
+        "skills/curate",
+        "skills/forget",
+        "skills/lint",
+        "skills/pages",
+        "skills/setup",
+        "skills/steep",
+        "skills/theme",
+        "skills/wiki"
+      ]
+    },
+    "ymove-app/exercise-api-mcp": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "ymove-app/exercise-api-mcp"
+      ]
+    },
+    "zolvaagent/zolva": {
+      "status": "ok",
+      "featured": false,
+      "listings": [
+        "zolvaagent/zolva"
+      ]
     }
   },
   "listings": {
@@ -14498,6 +15505,8 @@
     "1mcp-app/agent": false,
     "21st-dev/magic-mcp": false,
     "222wcnm/bilistalkermcp": false,
+    "287523023qq-hue/ai-slop-ui-auditor": false,
+    "287523023qq-hue/camera-prompt-quickcheck": false,
     "2s-io/sdk": false,
     "3dneweraai/3d-new-era-ai": false,
     "3doptix/skills": false,
@@ -14525,6 +15534,7 @@
     "aashishvanand/ccreward-ai": false,
     "abab7575/mcp": false,
     "abc000cool/stopover": false,
+    "abhay-avagama/hiring-agent": false,
     "abhibotsx/seed-protocol-mcp": false,
     "abhiindigloo/evalharness": false,
     "abigaildavised/mcp": false,
@@ -14545,6 +15555,7 @@
     "adanos-software/mcp": false,
     "adanuk231/heyly": false,
     "adaptionlabs/adaption": false,
+    "adbanana/adbanana-mcp": false,
     "addcal/mcp": false,
     "skills/accessibility-engineering": false,
     "skills/addyosmani-test-driven-development": false,
@@ -14621,6 +15632,7 @@
     "ahmlvs/ailiste-mcp": false,
     "ahujasid/ableton-mcp": false,
     "ahujasid/mcp-for-blender": false,
+    "ai-beauty-bot/beauty-os-skill": false,
     "ai-directory-partners/tooldirectory-mcp": false,
     "ai-kaiva/bridge": false,
     "ai-kaiva/postgres": false,
@@ -14635,6 +15647,7 @@
     "aiqbee/aiqbee-ai": false,
     "airroi/mcp": false,
     "airshelf/toolbox-mcp": false,
+    "airyschat/mcp": false,
     "aiseewhy/mcp": false,
     "aisenseapi/aisense-free-public-rest-apis": false,
     "aistlabs-ai/aistlabs": false,
@@ -14647,6 +15660,7 @@
     "aiybiz/mcp": false,
     "aizaloapp/aeorank-geo-mcp": false,
     "ajantoniou/uploadcheck-mcp": false,
+    "akastsh/saferx-plugin": false,
     "al-global-org/martllm": false,
     "alainsvrd/mcp": false,
     "alalanet/alalanet-agent": false,
@@ -14678,6 +15692,7 @@
     "alp82/goodwatch-webapp": false,
     "alphabazaar/arena": false,
     "alphadl/mesh-repair-mcp": false,
+    "alphamanifold/canadian-filings-mcp": false,
     "alter-ego-eng/aedis": false,
     "alternately-ai/alternately": false,
     "altmetric/altmetric-mcp": false,
@@ -14693,6 +15708,7 @@
     "amikai/openings-mcp": false,
     "amine-mhiri/creatorscompanion": false,
     "amkentech/oyeh": false,
+    "ammil-industries/aportee-mcp": false,
     "amplifyx-labs/mcp": false,
     "amz666-ai/amz666-mcp": false,
     "anakior/atlas-mind": false,
@@ -14710,6 +15726,7 @@
     "anltd/mcp": false,
     "anomalyarmor/armor-mcp": false,
     "antcolombo/investor-research": false,
+    "antevo-ch/antevo-mcp": false,
     "skills/agent-development": false,
     "skills/attack-surface-analysis": false,
     "skills/ci-review": false,
@@ -14753,6 +15770,7 @@
     "antvis/mcp-server-chart": false,
     "anurag-ships/relay": false,
     "anypush/anypush-mcp": false,
+    "anythink-cloud/anythink-cli": false,
     "apero-builder-lab/wandura-mcp": false,
     "apexai-academy/apex-ai-academy": false,
     "api-blitz/b2b-data": false,
@@ -14807,6 +15825,7 @@
     "asset-monkey/game-assets": false,
     "assettrackhq/routly": false,
     "astraltrekkin/stealthee-mcp-tools": false,
+    "astroenginebr/astro-engine": false,
     "atlantic-agentic-labs/ask": false,
     "atlas-compiler/mcp": false,
     "atlaso-labs/mcp": false,
@@ -14838,10 +15857,12 @@
     "auxen-ai/auxen": false,
     "avaloncompany/web-content-url-tools": false,
     "avalonreset/gambit": false,
+    "avizrafael/caraiva-exclusiva-mcp": false,
     "awaistechnologist/llm-sidecar": false,
     "awardtravelfinder/mcp": false,
     "aweedman/agentsnailmail-examples": false,
     "awesomemotive/forminal": false,
+    "aworkado/aworkado-mcp": false,
     "awslabs/aws-documentation-mcp-server": false,
     "awslabs/aws-knowledge-mcp-server": false,
     "awslabs/ecs-mcp-server": false,
@@ -14857,17 +15878,22 @@
     "bash-bash/mcp": false,
     "bazichart/bazichart-mcp": false,
     "bazobehram/commandcore": false,
+    "bbscs/chinafilings-api": false,
+    "bbscs/chinapulse-api": false,
     "beadhive/beadhive": false,
     "bebotech-ou/scrapewise": false,
     "becoolme/openuptime": false,
+    "behaf/dial-mcp": false,
     "beilunyang/moemail": false,
     "bekroz/basko-ai": false,
     "ben-elhayani/regga": false,
     "benahammond/code-auditor-mcp": false,
     "benborla/mcp-server-mysql": false,
     "benchgecko/benchgecko": false,
+    "beneistvan/toolcall-mcp": false,
     "benseverndev-oss/goldenmatch": false,
     "benswork-space/govauctions-mcp": false,
+    "berkbirkan/autowp-mcp": false,
     "bernardjhuang/agenttune": false,
     "betterpost/server": false,
     "bewary-app/bewary": false,
@@ -14877,8 +15903,10 @@
     "bitculator/market-data": false,
     "bitroadai/bitroad": false,
     "bittlebitsai/bittlebits": false,
+    "bizverify/bizverify-mcp": false,
     "bkraad47/ramen": false,
     "bkrigmo1/x402-services": false,
+    "blackpooldev/blackpool": false,
     "skills/humanizer": false,
     "blazickjp/arxiv-mcp-server": false,
     "blitzworks-io/mcp": false,
@@ -14906,7 +15934,13 @@
     "botsai-app/botsai-mcp": false,
     "bowmark-ai/bowmark": false,
     "boy-373/12306-train-mcp": false,
+    "boy-373/calendar-mcp": false,
+    "boy-373/devtools-mcp": false,
+    "boy-373/exchange-rate-mcp": false,
+    "boy-373/fuel-mcp": false,
     "boy-373/hot-trending-mcp": false,
+    "boy-373/ip-location-mcp": false,
+    "boy-373/stock-mcp": false,
     "boy-373/weather-mcp-china": false,
     "braikers/pilot": false,
     "brainlets-ai/brainlets": false,
@@ -14922,12 +15956,14 @@
     "breakreach/instagram-mcp": false,
     "breakreach/linkedin-mcp": false,
     "breakreach/tiktok-mcp": false,
+    "brick-blue/brick-blue-mcp": false,
     "brigaide-ai/brigaide": false,
     "brightdata/brightdata-mcp": false,
     "briq-cloud/briq": false,
     "brissux-labs/4bl1ty-mcp": false,
     "briver59/mapmyapp-control-plane": false,
     "bros-ai/mcp": false,
+    "browoz/buytravelinsurance-mcp": false,
     "browoz/canada-weather": false,
     "browseai-official/browse-ai": false,
     "browser-use/browser-use": false,
@@ -14973,17 +16009,20 @@
     "canvora/canvora": false,
     "cap-go/mcp": false,
     "capaxelabs/mcp": false,
+    "capitalthought/yeehaw-mcp": false,
     "cappz-ai/cappz-market": false,
     "capturebatch/capturebatch": false,
     "capxule/capxule": false,
     "carbackground/carbackground": false,
     "cardleforall/cardlakeforall": false,
     "carlosjeer/rocketship": false,
+    "carnivalbigtop/dearhuman-mcp": false,
     "carsjudgeai/carsjudge": false,
     "carsxe/carsxe-mcp-server": false,
     "cartesia-ai/mcp": false,
     "casama-ai/casama": false,
     "caspianmoon/knwn-mcp": false,
+    "catalunya-2022/mcp": false,
     "skills/diagram-design": false,
     "causely-oss/causely-client": false,
     "skills/vn-design": false,
@@ -14997,10 +16036,12 @@
     "chainai-org/helpwell": false,
     "charleswei118/web2mcp": false,
     "charmotion/charmotion-mcp": false,
+    "charonferries/mnemosyne": false,
     "chaskadevtech/auditor": false,
     "chat-mago/whatsapp-mcp": false,
     "chattee-ai/chattee": false,
     "chesly-app/chesly": false,
+    "chinaready/mcp": false,
     "chir24/unreal-engine-mcp": false,
     "chistara/chistara": false,
     "chrisroge/agent-rendezvous": false,
@@ -15013,17 +16054,20 @@
     "ciddowme/sonarsense-mcp": false,
     "circuittwin/circuittwin": false,
     "citarium/futbolatlas-mcp": false,
+    "clankmates/ouragents-chat-plugin": false,
     "clavaa/offendersearch-quickstart": false,
     "clawfetch/mcp": false,
     "clay-good/gridprims": false,
     "cleanor-app/cleanor-mcp": false,
     "clevbot/merchant-check": false,
+    "clevertechca/clevertech-mcp-server": false,
     "skills/chdb-sql": false,
     "skills/clickhouse-js-node-coding": false,
     "skills/clickhouse-js-node-troubleshooting": false,
     "skills/clickstack-otel-collector": false,
     "clickhouse/loom": false,
     "clickhouse/mcp-clickhouse": false,
+    "clinelia-salud/clinelia-skills": false,
     "skills/klynt": false,
     "skills/engineering-judgment": false,
     "clintuk/litescribe": false,
@@ -15075,6 +16119,7 @@
     "colinize/mcp-server": false,
     "collagerai/ai-collage-maker": false,
     "colorcatalyst/evidence-graph": false,
+    "colt2822/drex-decision-gateway-for-coding-agents": false,
     "commercializer-ai/commercializer": false,
     "commonninja/mcp": false,
     "compellerai/compel": false,
@@ -15107,6 +16152,19 @@
     "skills/cold-review": false,
     "skills/parallel-feature-managers": false,
     "skills/pixel-face": false,
+    "skills/team-topology": false,
+    "skills/cotal-ai-team-topology": false,
+    "skills/cstack-build-feature": false,
+    "skills/cstack-check-blast-radius": false,
+    "skills/cstack-design-change": false,
+    "skills/cstack-fix-bug": false,
+    "skills/cstack-handoff-or-resume": false,
+    "skills/cstack-improve-performance": false,
+    "skills/cstack-orchestrate-coding": false,
+    "skills/cstack-plan-migration": false,
+    "skills/cstack-prevent-repeat": false,
+    "skills/cstack-refactor": false,
+    "skills/cstack-review-access": false,
     "cp0x-org/public-data": false,
     "crawlio-app/crawlio-browser": false,
     "crazyleg/clearprose": false,
@@ -15119,6 +16177,7 @@
     "creatordeskai-prog/machine-growth": false,
     "creatorriver/creatorriver": false,
     "cresva/cresva": false,
+    "creviolabs/crevio-mcp": false,
     "crimson-pass/nabit": false,
     "cristianoaredes/mcp-dadosbr": false,
     "crookbond/chord": false,
@@ -15128,6 +16187,8 @@
     "cryptoquantofficial/mcp-server": false,
     "cryptozephyr/beam": false,
     "crystaldba/postgres-mcp": false,
+    "csseocao/calcula-impostos-examples": false,
+    "csseocao/piloto-do-afiliado-examples": false,
     "ctasca/spechatch": false,
     "cubibase/mcp": false,
     "cubigcorp/syntitan-mcp": false,
@@ -15152,6 +16213,7 @@
     "dahoai/mcp": false,
     "danafitkowski/cpp-cpm-engine": false,
     "danielkoh/new-launches": false,
+    "danilovilhena/aitrainerjobs-mcp": false,
     "skills/blue-pencil": false,
     "daoudandiaye98-alt/mare-liberum": false,
     "dapta-tech/dforms": false,
@@ -15188,8 +16250,10 @@
     "denkopsai/denkops": false,
     "derechtemilan/tradelino-mcp": false,
     "skills/design-mobile-apps": false,
+    "designify101/deframer-claude-plugin": false,
     "desktop-commander/remote-desktop-commander": false,
     "dessn-ai/mcp": false,
+    "desygner/automo-build-mcp": false,
     "deusdata/codebase-memory-mcp": false,
     "devadflipr/mcp": false,
     "devthomy/adrails": false,
@@ -15201,6 +16265,8 @@
     "skills/ponytail-debt": false,
     "skills/ponytail-review": false,
     "digital-science/analytics-mcp": false,
+    "digitalgym/aipathway-cursor-plugin": false,
+    "digitalpassport-by/digitalpassport-mcp": false,
     "digvan/5am-cli": false,
     "dinadirections/stardays-mcp": false,
     "dinglebear-ai/cortex": false,
@@ -15225,6 +16291,7 @@
     "docuwriter-ai/docuwriter": false,
     "skills/ste80-humanizer": false,
     "doomscrollr/mcp": false,
+    "dopost-co/dopost-plugins": false,
     "dos/law": false,
     "dotlink-ops/ariadne-nexus-mcp": false,
     "doublespeed-main/mcp": false,
@@ -15239,8 +16306,10 @@
     "drumworks/ssid-mcp": false,
     "drurls/drurls": false,
     "drylandbeard/switchbooks": false,
+    "dstrausser83/dead-brands-mcp": false,
     "durely/garmin-insights-mcp": false,
     "durmem/durmem": false,
+    "durumari-cloud/durumari-plugins": false,
     "durwardjohnson/travel-connector": false,
     "duvinc/studio": false,
     "dxpert-ai/mcp": false,
@@ -15249,10 +16318,12 @@
     "eachlabs/mcp": false,
     "eamwhite1/xrpl-referee": false,
     "eantoniomota/aidoo": false,
+    "eapbuild/mcp": false,
     "easy-peasy-ai/mcp": false,
     "easydeploy-ai/easydeploy-ai-mcp": false,
     "easyonward/mcp-server": false,
     "easyparser-com/easyparser": false,
+    "eazetech-co/website-security-audit-mcp": false,
     "echo-mem/echo-mem": false,
     "echoteka/mastering": false,
     "eclipsesource/review-guard": false,
@@ -15311,7 +16382,9 @@
     "skills/find-animation-opportunities": false,
     "skills/mobile-native": false,
     "skills/write-swift": false,
+    "emmiudos/mcp-itcmd-custas": false,
     "empiriolabs-ai/mcp": false,
+    "enbraun-org/ers-mcp": false,
     "encited/encited": false,
     "endformdev/mcp": false,
     "enerlence/connect": false,
@@ -15345,6 +16418,7 @@
     "every-app/openseo": false,
     "everydaysecurity-ai/context": false,
     "everyinfra/everyinfra": false,
+    "everypageapp/everypage-mcp": false,
     "evgertner/foxaway": false,
     "evil0ctal/douyin-tiktok-download-api": false,
     "evlek/evlek-mcp": false,
@@ -15376,6 +16450,7 @@
     "extend-hq/extend": false,
     "faablecloud/mcp": false,
     "faas19/gathergate": false,
+    "fabrik-workflows/fabrik-skills": false,
     "fairmind-gen-ai-studio/project-context": false,
     "famous-labs/deal-ai": false,
     "fastero/fastero": false,
@@ -15383,9 +16458,11 @@
     "fazal-bhinder/discord-timestamp": false,
     "feixuefeixuefu/botpolis": false,
     "felpra-ai/felpra-trading-mcp": false,
+    "fetchercloud/fetcher-cloud": false,
     "fetchtranscript/fetchtranscript": false,
     "fgac-ai/fgac": false,
     "fiber-ai/mcp": false,
+    "fictura/fictura-mcp": false,
     "fidonis/qdrant-mcp-rbac": false,
     "fifth-room/mcp": false,
     "figma/mcp-server-guide": false,
@@ -15407,6 +16484,7 @@
     "fitz1567/calendars-ingredients": false,
     "flashift/mcp-server": false,
     "flavo-ai/flavo": false,
+    "fleypo/vibe-black-mcp": false,
     "flight-queue/flightqueue": false,
     "flightclaw/flightclaw": false,
     "flightseatmap/flightseatmap": false,
@@ -15416,6 +16494,7 @@
     "flowdot-llc/mcp-server": false,
     "flowershow/flowershow": false,
     "flowfiengine/mcp": false,
+    "flowleap-ai/flowleap-mcp": false,
     "flowlines-ai/flowlines": false,
     "fluxmailai/cloud": false,
     "fluxvita/server": false,
@@ -15423,6 +16502,8 @@
     "follownabil/rutbot": false,
     "fontego-ai/fontego": false,
     "foodtrail/khaugully-mcp": false,
+    "footcarts/fleetbid-mcp": false,
+    "forever-in-our-hearts/memorials-mcp-server": false,
     "foreverlearning-engineering/conversations-mcp": false,
     "foreverlearning-engineering/learn": false,
     "foreverlearning-engineering/memory-mcp": false,
@@ -15437,7 +16518,9 @@
     "forumtrust/forum": false,
     "foster-systems/career": false,
     "foto-master/gridcrew": false,
+    "founden-bot/bestprintondemand-mcp": false,
     "founden-bot/soho-houses-map": false,
+    "founden-bot/yap-mcp": false,
     "founder-sweep/supplier-feeds": false,
     "founder-sweep/data-quality-gate": false,
     "fouradata/mcp": false,
@@ -15455,8 +16538,11 @@
     "ftwagency/wpconvert-devtools": false,
     "fudge-ai/fudge": false,
     "full-vibe/server": false,
+    "fun-ai-studio/funai-mcp": false,
     "fyn-labs/commandmail-plugin": false,
     "gabrielamz/web-anatomy": false,
+    "gagarin-cloud/mcp": false,
+    "gahrons/mathter-mcp": false,
     "galatic-ai/galatic": false,
     "gallaghern51-art/calaf": false,
     "galon-ai/galon": false,
@@ -15469,6 +16555,7 @@
     "skills/gstack": false,
     "skills/gstack-qa": false,
     "gatyh/3dtexel-mcp": false,
+    "gaurav281290/agenthire-client": false,
     "gauraviitkgp/newzai": false,
     "gavelin-ai/mcp": false,
     "geekflare/mcp": false,
@@ -15485,6 +16572,7 @@
     "getfacade/mcp": false,
     "getmarrow/marrow": false,
     "getosmo/osmo-ai-plugins": false,
+    "getplatform/getcookies-mcp": false,
     "skills/document-api-endpoint": false,
     "skills/pr-link-issue": false,
     "skills/review-loop": false,
@@ -15519,6 +16607,7 @@
     "skills/typing-exclusion-worker": false,
     "getwinly/winly": false,
     "getwowlink/mcp": false,
+    "geztio/mcp-server": false,
     "ggozad/haiku-rag": false,
     "ghcardhq/mcp": false,
     "giacomobartoloni/mathboard": false,
@@ -15653,6 +16742,7 @@
     "gwix-ai/gwix": false,
     "h2-papers/mcp-server": false,
     "hachly/madops": false,
+    "haider-nawaz/app-store-screenshots-mcp": false,
     "hamir-app/mcp": false,
     "handlehaul/social-data": false,
     "handlepilot/handlepilot": false,
@@ -15689,11 +16779,14 @@
     "haymon-ai/database": false,
     "haymon-ai/dbmcp": false,
     "healthvietnam/healthvietnam-mcp": false,
+    "hearthisat/hearthis-mcp": false,
     "hedging8563/tokenlab-mcp-server": false,
     "heindewilde/yungle-clients": false,
+    "heista-co/heista-mcp": false,
     "helixar-ai/mcp": false,
     "helixbox/mcp": false,
     "heliyos-ai/heliyos-mcp": false,
+    "heracraft/job-alerts-mcp": false,
     "skills/survey": false,
     "hexahedral-inc/siren": false,
     "hey-cactus/cactus": false,
@@ -15746,6 +16839,7 @@
     "howseen-ai/howseen-mcp": false,
     "hpmszk/paralens": false,
     "hproxy-com/free-proxy-list": false,
+    "hrvalabs/url-shortener": false,
     "htristram/trustydata-mcp-server": false,
     "skills/hf-cloud-python-env-setup": false,
     "skills/huggingface-zerogpu": false,
@@ -15762,12 +16856,16 @@
     "skills/trl-training": false,
     "human-beyond/bank-statement-converter": false,
     "humansfixai/humansfix": false,
+    "hunson1990/gif-compressor-mcp": false,
     "hunterint/mcp": false,
     "huuhuybn/downloader": false,
     "hyeonsang010716/opendockit": false,
     "hyparam/hypaware": false,
+    "hyper-app-studios/nobetci-eczane-mcp": false,
     "skills/sibyl": false,
     "skills/agent-activity-audit": false,
+    "hyperdrive-build/radar-mcp": false,
+    "hyperdrive-build/situation-mcp": false,
     "hyperglove/mcp": false,
     "hypernaturalai/hypernatural": false,
     "hypotizeai/hypotize": false,
@@ -15781,8 +16879,11 @@
     "skills/site-audit": false,
     "skills/internal-links": false,
     "skills/ai-search-visibility": false,
+    "iddogino/healthmcp": false,
     "idescat/mcp": false,
     "idiolect-ai/idiolect-mcp": false,
+    "igentai/ferrite-plugin": false,
+    "iia-arg/ostrov-public-api": false,
     "skills/launchscore": false,
     "ilang-ai/functions": false,
     "ilia-sokolov/officeagent-net": false,
@@ -15792,7 +16893,9 @@
     "imboard-ai/dossier": false,
     "immopix/mcp": false,
     "immurray/verification": false,
+    "improbable-ventures/manycast-connector": false,
     "in-parallel-oy/in-parallel": false,
+    "indexmachine/indexmachine-mcp": false,
     "indianopinion/mcp": false,
     "infillbuild/infill": false,
     "inflowpayai/inflow": false,
@@ -15800,6 +16903,7 @@
     "infranodus/infranodus-mcp-server-infranodus": false,
     "inite-ai/directory": false,
     "inite-ai/site-agents": false,
+    "inite-ai/inite-club-mcp": false,
     "inite-ai/atlas": false,
     "inite-ai/atlas-owners": false,
     "inite-ai/inite": false,
@@ -15831,6 +16935,7 @@
     "james-webdev/trustrails-mcp-server": false,
     "jamieframe/mcp": false,
     "janwilmake/openpolsia": false,
+    "jarno-matchai/yourcompanyos-discovery-mcp": false,
     "jaspertvdm/mcp-server-gemini-bridge": false,
     "jaspertvdm/mcp-server-ollama-bridge": false,
     "jaspertvdm/mcp-server-openai-bridge": false,
@@ -15838,11 +16943,13 @@
     "jaybro2042-alt/liminality": false,
     "jaytheskier/fedlex-connector": false,
     "jdguggs10/flaim-fantasy": false,
+    "jean-knapp/rendafixa-api": false,
     "jeun27/shystudio": false,
     "jfaccioli/mcp": false,
     "jimmylv/youtube-video-summarizer": false,
     "jjman2321/ankidecks": false,
     "jkanselaar/python-code-validator": false,
+    "jlucasmcrell/agentdiary": false,
     "jmoak/chrono-mcp": false,
     "jnuo/salta-mcp": false,
     "joaobarrosodev/leis-portugal": false,
@@ -15881,6 +16988,7 @@
     "just-done/just-publish": false,
     "justinrainbow/azlex": false,
     "jwconsultancyteam/limitguard": false,
+    "jyharju-code/verifi": false,
     "jynxapp/jynx": false,
     "jyswee/mocopo": false,
     "jyswee/remote-mcp": false,
@@ -15891,14 +16999,18 @@
     "skills/citation-management": false,
     "skills/experimental-design": false,
     "kadalcc/deck": false,
+    "kadalcc/store-cli": false,
     "kadmo-gmbh/kadmo": false,
     "kaduno-systems/pullpush-mcp": false,
     "kaiden8/autotunempc": false,
+    "kaidos1111/paran-regulatory-mcp": false,
     "kaiser-data/kitsune-mcp": false,
     "kaizerapp/theagentcy-plugin": false,
     "kallehiitola/celgrid": false,
     "kallehiitola/mcp": false,
     "kamilmm21/monity": false,
+    "kaneliu120/opendata-best-mcp": false,
+    "kaneliu120/opendata-best-web-data-mcp": false,
     "kanonik-llc/kanonik": false,
     "kansei-link/kansei-mcp-server": false,
     "katonic-dev/leadgreen-mcp": false,
@@ -15910,6 +17022,7 @@
     "keeno-corp/paprika3d": false,
     "keeploopapp/keeploop": false,
     "keepstateai/ks": false,
+    "kelin-studio/chatfairy-mcp": false,
     "kelion/anyscribe-mcp": false,
     "kelion/palabring-mcp": false,
     "kelm2021/submission": false,
@@ -15941,6 +17054,7 @@
     "kneelinghorse/reasonbook": false,
     "knowall-ai/reverie": false,
     "koala73/worldmonitor": false,
+    "koalabs-ai/botmarket": false,
     "skills/memory-sync": false,
     "skills/superreview": false,
     "skills/task-board": false,
@@ -15948,6 +17062,7 @@
     "konstantinstarovoytov/kitden": false,
     "kronstadtsoft/portofoliu": false,
     "krovacloud/krova-node": false,
+    "kss-develop/kruuse-claude-plugin": false,
     "kubit-ai/mcp-server": false,
     "kugu-ai/kugu": false,
     "kuhakucai/douyin-mcp": false,
@@ -15959,10 +17074,12 @@
     "la-rebelion/linkedin": false,
     "la-salida/hypnothera": false,
     "la-viral-studio/flashloop": false,
+    "laboriq/mcp": false,
     "lancasteragentic/universalmcp": false,
     "lanesra-aeo/mcp": false,
     "skills/langfuse": false,
     "skills/migrate-to-langfuse": false,
+    "langgoo5249-a11y/vidtidy-mcp": false,
     "skills/lark-doc": false,
     "skills/lark-base": false,
     "skills/lark-approval": false,
@@ -16036,16 +17153,21 @@
     "lksrz/cnvs-whiteboard-skills": false,
     "llm-preneur/mcp": false,
     "llmrelevance/gateway": false,
+    "lm203688/roboparts": false,
     "logbrewco/mcp": false,
     "longevitymaniac/mcp": false,
+    "loomark-co/loomark-mcp": false,
     "louvain-ai/louvain": false,
     "lttxzmj/proofstack-mcp": false,
     "lucasbabur/cutokyo": false,
+    "lucasrobs/followop-mcp": false,
     "ludo-ai/game-assets": false,
     "lumberroom/lumberroom": false,
     "lumifyai/sports-intelligence": false,
     "lumimusic-ai/mcp": false,
     "luminc/peil-mcp": false,
+    "lumman-lab/multi-books": false,
+    "lumman-lab/multi-calendar": false,
     "lumman-lab/multi-drive": false,
     "lumman-lab/mail": false,
     "lustoapp/app-store-screenshots": false,
@@ -16069,6 +17191,8 @@
     "managed-digital-llc/mcp": false,
     "mandalorianbatman/austere-axi": false,
     "maniprabhamca-star/mcp": false,
+    "mantacodedevs/mcp-mynextadventure": false,
+    "manzela/alwayson-memory-mcp": false,
     "marchward/mcp-server": false,
     "mareasw/ontoskills": false,
     "marginsystems/mcp": false,
@@ -16140,8 +17264,10 @@
     "megalens/mcp": false,
     "megberts/mcp-websitepublisher-ai": false,
     "meill2486/ghosthand": false,
+    "meirinho/mcp-php": false,
     "membaseai/membase": false,
     "memcell-ai/memcell": false,
+    "memebo-at/memeboat-mcp": false,
     "skills/kite-memory": false,
     "memolyn/memolyn": false,
     "memory-brain/memorybrain": false,
@@ -16205,6 +17331,7 @@
     "misko4b/love-oracle-tarot-dataset": false,
     "missiver/relay-cut": false,
     "mixelpixx/nimrod": false,
+    "mkanhan/december3-plugin": false,
     "mkro11/mcp": false,
     "mlapeter/memory": false,
     "mobile-next/mobile-mcp": false,
@@ -16222,6 +17349,7 @@
     "modelrunner/mcp": false,
     "mofa-si/chatimg-skills": false,
     "mofa-si/sunomv-skill": false,
+    "mohamedyameen/tiniest-cloud-plugin": false,
     "mohdibrahimaiml/epi-recorder": false,
     "mohocp/mcp": false,
     "mojobase/mojobase": false,
@@ -16236,6 +17364,7 @@
     "skills/mongodb-search-and-ai": false,
     "monteduro/killmyidea": false,
     "mooshee/highlevel-agency-mcp": false,
+    "mos-systems/mos-systems-mcp": false,
     "moscaleai/namova": false,
     "motherduckdb/mcp-server-motherduck": false,
     "mr0b0t0/plinth": false,
@@ -16244,6 +17373,8 @@
     "mshahbazm/socialmcp": false,
     "mtnrabi/booking": false,
     "mumentayyem/mcp": false,
+    "mumo-chat/mumo-mcp": false,
+    "muro-chat/muro-mcp": false,
     "muserayai/mcp": false,
     "mustafaakmese/agentmart": false,
     "mustafaakmese/core": false,
@@ -16258,6 +17389,7 @@
     "na77tech-creator/aikstockdata": false,
     "nace-ai/drex-goose": false,
     "nace-ai/mcp": false,
+    "nachthelad/argentina-mcp": false,
     "nagax-k/accounting-harness-plugin": false,
     "nahuelsoria/llmaudit-mcp": false,
     "namekart/nameai-mcp": false,
@@ -16282,9 +17414,11 @@
     "skills/neon-realtime": false,
     "skills/neon": false,
     "neondatabase/mcp-server-neon": false,
+    "netbka/local-commander-plugins": false,
     "netloop-ai/mcp": false,
     "netzo/app": false,
     "neuralverge/neuralverge": false,
+    "neuroverseos/bevia-mcp": false,
     "neverinfamous/memory-journal-mcp": false,
     "newodysseyconsulting/kleos": false,
     "newodysseyconsulting/zerosdr-mcp": false,
@@ -16328,6 +17462,7 @@
     "numradar/mcp": false,
     "nuonco/nuon": false,
     "skills/hallmark": false,
+    "nuva-lab/nuva-plugins": false,
     "skills/agent-backend-master": false,
     "skills/agent-cli-artisan": false,
     "skills/nxtg-ai-agent-development": false,
@@ -16355,16 +17490,21 @@
     "octodamus/octodamus-core": false,
     "octotrip/flights": false,
     "octotrip/rental-cars": false,
+    "odd-innocent/den-archi-mcp": false,
     "oddessentials/agent-guild": false,
     "ohdearquant/khive": false,
     "ohmyx-ai/bughunter": false,
     "ohspotted/mcp": false,
+    "ollav-app/ollav-mcp": false,
+    "omelas-tech/appscreen-mcp": false,
     "omelas-tech/connector": false,
     "omerdeb/computer-use-linux": false,
+    "omkarcloud/omkar-cloud-mcp": false,
     "omnisignal-ai/omnisignal": false,
     "onkasolutions/onmusic": false,
     "onkasolutions/songwriter": false,
     "onkasolutions/onvid": false,
+    "onvaou-app/onvaou-itineraires-mcp": false,
     "oobe-protocol/sap-mcp": false,
     "open-kanvas/kanvas": false,
     "openags/paper-search-mcp": false,
@@ -16400,6 +17540,7 @@
     "skills/winui-app": false,
     "skills/yeet": false,
     "openarx-ai/openarx": false,
+    "opencloud-ai/agent-plugins": false,
     "opencurrenthq/opencurrent": false,
     "openkrill-labs/agent-tools-plugins": false,
     "openkrill-labs/api": false,
@@ -16417,12 +17558,15 @@
     "orangeproai/mcp": false,
     "orggen-ai/orggen": false,
     "origozero/zeromind": false,
+    "orioninfra/orion-agent-kit": false,
     "orphextech/orphex-agent-plugin": false,
     "orrery-node/orrery": false,
     "osainow/property-passports": false,
     "oscarsterling/clelp-mcp-server": false,
     "oteroag01/agentbroker-index": false,
     "skills/planning-with-files": false,
+    "otwacloud/liveme-mcp": false,
+    "otwacloud/mcp-server": false,
     "outerframe-studio/screenweaver": false,
     "outlitai/outlit": false,
     "outset-ai/mcp": false,
@@ -16535,6 +17679,7 @@
     "radmail-ai/radmail-mcp": false,
     "ramadasmr/ramadasmr-networkcalc-mcp": false,
     "ramyachinnadurai/agentmash": false,
+    "ranchbot/mcp-server": false,
     "rankjet-co/mcp": false,
     "rapiercraft/mcp-server": false,
     "rasterwise/mcp": false,
@@ -16617,6 +17762,7 @@
     "sajaddp/sonjoo-seo-audit": false,
     "sakkoulasgiannis/addsynapse-rooms": false,
     "saloprj/dialogbrain": false,
+    "salvador-creator/clino-mcp": false,
     "sambel/expired-domains": false,
     "sami-abdul/t3-watch": false,
     "samuelar2/mcp": false,
@@ -16625,11 +17771,14 @@
     "satohubai/onchain-agents": false,
     "satohubai/kit": false,
     "satriahq/taskaid": false,
+    "savantcat/memory-dream-engine": false,
+    "savantcat/savantcat-answers-mcp": false,
     "savasana-ai/gptease": false,
     "sayitagainai/sayitagain": false,
     "saypage-ai/saypage": false,
     "schemasketch-dev/mcp-server": false,
     "scientiaai/mcp": false,
+    "scope-bid/scope-mcp": false,
     "scoutfly/scoutfly": false,
     "scrapeadlibrary/scrapeadlibrary": false,
     "scrapecrate/scrapecrate": false,
@@ -16715,6 +17864,7 @@
     "shumi-ai/mcp": false,
     "sifr0-dev/trust-mcp": false,
     "signal8ai/mcp": false,
+    "signdocsbrasil/signdocs-mcp-server": false,
     "silverstein/minutes": false,
     "simonediroma/ghost-writer": false,
     "simonmak-ascent/hkex-filing-scraper": false,
@@ -16852,6 +18002,7 @@
     "slurpsyrup/mcp": false,
     "sm4527/prism-mcp": false,
     "smartbear/smartbear-mcp": false,
+    "smartdrugs-org/mcp": false,
     "smartmemory/stratum-mcp": false,
     "snaphost-ai/snaphost": false,
     "snapshot-labs/sx-monorepo": false,
@@ -16927,6 +18078,7 @@
     "skills/stripe-implementation-planner": false,
     "skills/stripe-pay": false,
     "skills/stripe-best-practices": false,
+    "sublime-co/skills": false,
     "sugra-systems/api-mcp": false,
     "sunub/obsidian-mcp-server": false,
     "skills/supabase": false,
@@ -17015,6 +18167,7 @@
     "traderouter/trade-router-mcp": false,
     "trags-garden/poppy": false,
     "transcenduk/api": false,
+    "traxy-ai/traxy-plugin": false,
     "trenzai/mcp": false,
     "tripledownab/mcp": false,
     "trnt-ai/trent-agent-plugin": false,
@@ -17052,6 +18205,7 @@
     "vaaya-ai/vaaya-mcp": false,
     "valeronlabs/network-migration": false,
     "valuein/valuein": false,
+    "vaperclub/vaper-club-agent": false,
     "skills/visionengine": false,
     "skills/visionengine-bgm": false,
     "veecle/chiplab": false,
@@ -17096,6 +18250,36 @@
     "webxtekstudio/hestiacp-mcp": false,
     "wednesday-solutions/scheduler": false,
     "wefetch-ai/gtinfetch": false,
+    "wejob-it/wejob-mcp": false,
+    "skills/prove": false,
+    "skills/run-wenlan-app": false,
+    "skills/run-wenlan": false,
+    "skills/verify": false,
+    "skills/wenlan-sync": false,
+    "skills/wenlan-brief": false,
+    "skills/wenlan-capture": false,
+    "skills/wenlan-handoff": false,
+    "skills/wenlan-how-i-work": false,
+    "skills/wenlan-recall": false,
+    "skills/wenlan": false,
+    "skills/brief": false,
+    "skills/capture": false,
+    "skills/wenlan-app-handoff": false,
+    "skills/how-i-work": false,
+    "skills/recall": false,
+    "skills/wenlan-app-wenlan": false,
+    "skills/wenlan-app-brief": false,
+    "skills/wenlan-app-capture": false,
+    "skills/wenlan-app-how-i-work": false,
+    "skills/wenlan-app-recall": false,
+    "skills/curate": false,
+    "skills/forget": false,
+    "skills/lint": false,
+    "skills/pages": false,
+    "skills/setup": false,
+    "skills/steep": false,
+    "skills/theme": false,
+    "skills/wiki": false,
     "wgjsg/docs": false,
     "wh1isper/mcp-email-server": false,
     "whappyai/whappy": false,
@@ -17131,6 +18315,7 @@
     "yeongjunyoo/tiktok-shop-alerts": false,
     "yeyuhants-prog/codex-bridge": false,
     "yihui-dev/bizpeel": false,
+    "ymove-app/exercise-api-mcp": false,
     "yomio-tech-inc/rubii-roleplay-mcp": false,
     "yotsuda/splashshell": false,
     "youneslaaroussi/vidova-skills": false,
@@ -17151,6 +18336,7 @@
     "zhouxiaoka/autoclip": false,
     "zihin-ai/zihin-mcp": false,
     "zoharvan12/kolbo": false,
+    "zolvaagent/zolva": false,
     "zooza-dev/zooza-mcp-server": false,
     "zr2021dc/mcp": false,
     "zsky-ai/skills": false,

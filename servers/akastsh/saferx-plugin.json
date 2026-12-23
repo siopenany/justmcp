@@ -1,0 +1,20 @@
+{
+  "name": "SafeRx",
+  "repo": "https://github.com/akastsh/saferx-plugin",
+  "summary_en": "Check whether medicines, supplements, foods, and drinks may interact.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://saferx.care/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "care.saferx/saferx",
+  "thin": true
+}

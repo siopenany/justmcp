@@ -1,0 +1,20 @@
+{
+  "name": "Health MCP",
+  "repo": "https://github.com/iddogino/HealthMCP",
+  "summary_en": "Read encrypted Apple Health records from an MCP client.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.healthmcp.cc/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cc.healthmcp/health",
+  "thin": true
+}

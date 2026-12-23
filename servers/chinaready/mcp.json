@@ -1,0 +1,20 @@
+{
+  "name": "Chinaready China Market-Entry Search",
+  "repo": "https://github.com/chinaready/mcp",
+  "summary_en": "Search China market-entry notes for Western software teams.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.chinaready.co/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.chinaready/search",
+  "thin": true
+}

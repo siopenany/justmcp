@@ -1,0 +1,20 @@
+{
+  "name": "ASCDocket CMS Surgical Centers",
+  "repo": "https://github.com/kaidos1111/paran-regulatory-mcp",
+  "summary_en": "Search US CMS ambulatory surgical center safety events and OAS CAHPS scores.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://ascdocket.paran.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.paran.ascdocket/ascdocket",
+  "thin": true
+}

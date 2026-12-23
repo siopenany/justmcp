@@ -1,0 +1,20 @@
+{
+  "name": "RoboParts \u673a\u5668\u4eba\u96f6\u90e8\u4ef6\u517c\u5bb9\u6027",
+  "repo": "https://github.com/lm203688/roboparts",
+  "summary_en": "Search humanoid and bionic robot parts and check compatibility.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://roboparts.cc/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cc.roboparts/roboparts",
+  "thin": true
+}

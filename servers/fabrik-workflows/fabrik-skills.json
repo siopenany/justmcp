@@ -1,0 +1,20 @@
+{
+  "name": "Fabrik",
+  "repo": "https://github.com/fabrik-workflows/fabrik-skills",
+  "summary_en": "Build, test, and ship webhook workflows that call APIs or start agent tasks.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.fbrk.cloud/api/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cloud.fbrk/fabrik",
+  "thin": true
+}

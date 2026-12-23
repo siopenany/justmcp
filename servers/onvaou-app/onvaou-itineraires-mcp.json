@@ -1,0 +1,25 @@
+{
+  "name": "On va o\u00f9 ? Routing API",
+  "repo": "https://github.com/onvaou-app/onvaou-itineraires-mcp",
+  "summary_en": "Geocode addresses and plan bike, scooter, motorcycle, wheelchair, and walking routes.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "onvaou-itineraires-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "onvaou-itineraires-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.onvaou/itineraires",
+  "thin": true
+}

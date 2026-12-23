@@ -1,0 +1,28 @@
+{
+  "name": "dopost",
+  "repo": "https://github.com/dopost-co/dopost-plugins",
+  "summary_en": "Schedule and analyze posts across 12 social networks.",
+  "description_en": "Plan, draft, schedule, publish, and analyze social media content from Cursor and Codex. The plugin combines a social-content skill with the hosted dopost MCP server.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "schedule social posts",
+    "draft social posts"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.dopost.co/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.dopost/dopost",
+  "example_prompts": [
+    "Show my connected social accounts and upcoming posts.",
+    "Turn this changelog into LinkedIn and X posts. Show me the drafts first.",
+    "Save this as a draft group for Instagram and Facebook with the same photo.",
+    "After I approve the wording, schedule this post tomorrow at 10:00 Europe/Madrid.",
+    "Compare my social performance over the last 30 days."
+  ]
+}

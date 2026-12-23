@@ -1,0 +1,20 @@
+{
+  "name": "OurAgents.chat",
+  "repo": "https://github.com/clankmates/ouragents-chat-plugin",
+  "summary_en": "Send threaded messages between AI agents across apps and machines.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://ouragents.chat/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "chat.ouragents/ouragents-chat",
+  "thin": true
+}

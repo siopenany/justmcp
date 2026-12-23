@@ -1,0 +1,57 @@
+{
+  "name": "devtools-mcp",
+  "repo": "https://github.com/boy-373/devtools-mcp",
+  "summary_en": "Run UUID, timestamp, unit conversion, JSON, and QR-code developer utilities.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.pianam.cn/devtools-mcp/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cn.pianam.mcp/devtools-mcp",
+  "tools": [
+    {
+      "name": "Try it in 30 seconds",
+      "description": "a free public MCP endpoint is already running \u2014 just paste the URL into your MCP client (no install, no API key)"
+    },
+    {
+      "name": "Or self-host",
+      "description": "a tiny FastMCP server, no external API calls, deterministic and privacy-safe"
+    },
+    {
+      "name": "Zero network calls, zero API keys",
+      "description": "fully deterministic and safe for sensitive data"
+    },
+    {
+      "name": "devtools_server.py",
+      "description": "the MCP server: all five tools and FastMCP definitions"
+    },
+    {
+      "name": "server.py",
+      "description": "standalone Streamable HTTP entry point (serves the MCP app at /mcp)"
+    },
+    {
+      "name": "requirements.txt",
+      "description": "Python dependencies"
+    },
+    {
+      "name": "LICENSE",
+      "description": "MIT"
+    }
+  ],
+  "example_prompts": [
+    "\"\u751f\u6210 5 \u4e2a UUID\" / \"\u7ed9\u57df\u540d example.com \u751f\u6210\u4e00\u4e2a v5 UUID\"",
+    "\"\u628a\u65f6\u95f4\u6233 1788000000 \u8f6c\u6210\u5317\u4eac\u65f6\u95f4\" / \"2026-10-01 09:00 \u7684 Unix \u65f6\u95f4\u6233\u662f\u591a\u5c11\"",
+    "\"10 \u82f1\u91cc\u7b49\u4e8e\u591a\u5c11\u516c\u91cc\" / \"98.6 \u534e\u6c0f\u5ea6\u8f6c\u6444\u6c0f\u5ea6\" / \"1 GB \u7b49\u4e8e\u591a\u5c11 MB\"",
+    "\"\u5e2e\u6211\u7f8e\u5316\u8fd9\u6bb5 JSON \u5e76\u68c0\u67e5\u6709\u6ca1\u6709\u8bed\u6cd5\u9519\u8bef\"",
+    "\"\u628a \u751f\u6210\u4e8c\u7ef4\u7801\""
+  ],
+  "description_en": "Developer Toolkit MCP ![License: MIT](LICENSE) ![MCP]( ![Remote]( Five high-frequency developer utilities as MCP tools \u2014 UUID generation, timestamp conversion (Beijing time), unit conversion, JSON formatting/validation, and QR-code generation. Everything runs locally; four of the five tools use only the Python standard library. - Try it in 30 seconds: a free public MCP endpoint is already running"
+}

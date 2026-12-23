@@ -31,7 +31,7 @@
       "repo": "https://github.com/Jackalope-Dev/allmcps-server",
       "stars": 5,
       "install": "npm",
-      "summary_en": "Look up official MCP server for AllMCPs.com \u2014 submit MCP servers to the directory directly from your AI agent."
+      "summary_en": "Look up official MCP server for AllMCPs.com — submit MCP servers to the directory directly from your AI agent."
     },
     {
       "rank": 5,
@@ -319,7 +319,7 @@
       "repo": "https://github.com/GTCC777/mcp-pulsenetwork",
       "stars": 3,
       "install": "npm",
-      "summary_en": "Look up mCP server for PulseNetwork \u2014 discover & pay (x402, USDC on Base + Solana) for 73 real-time intelligence APIs (851 endpoints)."
+      "summary_en": "Look up mCP server for PulseNetwork — discover & pay (x402, USDC on Base + Solana) for 73 real-time intelligence APIs (851 endpoints)."
     },
     {
       "rank": 41,
@@ -383,7 +383,7 @@
       "repo": "https://github.com/Trusty-Squire/trusty-squire",
       "stars": 3,
       "install": "npm",
-      "summary_en": "Look up provision, ship, and pay from your coding agent \u2014 keys and cards never leave the vault."
+      "summary_en": "Look up provision, ship, and pay from your coding agent — keys and cards never leave the vault."
     },
     {
       "rank": 49,
@@ -399,7 +399,7 @@
       "repo": "https://github.com/vidofy/mcp",
       "stars": 3,
       "install": "npm",
-      "summary_en": "Generate video, images, audio and speech with Vidofy \u2014 Veo 3.1, Kling 3.0, Flux 2 and 570+ models."
+      "summary_en": "Generate video, images, audio and speech with Vidofy — Veo 3.1, Kling 3.0, Flux 2 and 570+ models."
     },
     {
       "rank": 51,
@@ -407,7 +407,7 @@
       "repo": "https://github.com/8randonpickart5/alderpost-mcp",
       "stars": 2,
       "install": "npm",
-      "summary_en": "Query Alderpost Intelligence API \u2014 8 bundled intelligence endpoints powered by premium data sources."
+      "summary_en": "Query Alderpost Intelligence API — 8 bundled intelligence endpoints powered by premium data sources."
     },
     {
       "rank": 52,

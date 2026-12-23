@@ -1,0 +1,25 @@
+{
+  "name": "IndexMachine",
+  "repo": "https://github.com/indexmachine/indexmachine-mcp",
+  "summary_en": "Check a site's Google pages and request indexing or IndexNow from the assistant.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "indexmachine-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "indexmachine-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.indexmachine/mcp",
+  "thin": true
+}

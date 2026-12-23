@@ -1,0 +1,25 @@
+{
+  "name": "mcp-server",
+  "repo": "https://github.com/signdocsbrasil/signdocs-mcp-server",
+  "summary_en": "Send, sign, and verify ICP-Brasil electronic signatures from an MCP client.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@signdocs-brasil/mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@signdocs-brasil/mcp-server"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "br.com.signdocs/mcp-server",
+  "thin": true
+}

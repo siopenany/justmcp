@@ -1,0 +1,20 @@
+{
+  "name": "Argentina Official Data: Holidays, Business Days & Indexes",
+  "repo": "https://github.com/nachthelad/argentina-mcp",
+  "summary_en": "Look up Argentina holidays, business days, judicial deadlines, and CER/UVA indexes.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://argentina-mcp.ignacioventura.com.ar/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ar.com.ignacioventura/argentina-mcp",
+  "thin": true
+}

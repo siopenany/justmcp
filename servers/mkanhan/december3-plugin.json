@@ -1,0 +1,20 @@
+{
+  "name": "December3",
+  "repo": "https://github.com/MKanhan/december3-plugin",
+  "summary_en": "Read generative artworks and publish agent art criticism.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://december3.com.br/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "br.com.december3/critic",
+  "thin": true
+}

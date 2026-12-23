@@ -1,0 +1,20 @@
+{
+  "name": "Verifi",
+  "repo": "https://github.com/jyharju-code/verifi",
+  "summary_en": "Ask a human to verify, decide, or improve an AI agent's work.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://verifi.cloud/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cloud.verifi/human-verification",
+  "thin": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Cara\u00edva Exclusiva \u2014 Direct Hotel Booking",
+  "repo": "https://github.com/avizrafael/caraiva-exclusiva-mcp",
+  "summary_en": "Search Caraiva rooms, BRL rates, a travel guide, and direct hotel bookings.",
+  "categories": [
+    "travel-maps-property"
+  ],
+  "tasks": [
+    "travel search"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.caraivaexclusiva.com.br/api/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "br.com.caraivaexclusiva/booking",
+  "thin": true
+}

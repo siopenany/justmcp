@@ -1,0 +1,20 @@
+{
+  "name": "Yap",
+  "repo": "https://github.com/founden-bot/yap-mcp",
+  "summary_en": "Transcribe audio files on device and search saved Yap dictations.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://yapapp.cc/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cc.yapapp/yap",
+  "thin": true
+}

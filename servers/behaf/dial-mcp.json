@@ -1,0 +1,20 @@
+{
+  "name": "Dial by Behaf",
+  "repo": "https://github.com/behaf/dial-mcp",
+  "summary_en": "Call Indian businesses for bookings, enquiries, and status checks.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://dial.behaf.co/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.behaf/dial",
+  "thin": true
+}

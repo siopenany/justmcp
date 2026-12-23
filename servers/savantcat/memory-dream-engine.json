@@ -1,0 +1,20 @@
+{
+  "name": "\u8bb0\u5fc6\u68a6\u5883\u5f15\u64ce \u00b7 AI \u7684\u7761\u7720\u7cfb\u7edf",
+  "repo": "https://github.com/savantcat/memory-dream-engine",
+  "summary_en": "Store local agent memory with fact extraction, scoring, decay, and review.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://m8ven.ai/badge/mcp/savantcat/memory-dream-engine?variant=verified)](https://m8ven.ai/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cn.savantcat/memory-dream-engine",
+  "thin": true
+}

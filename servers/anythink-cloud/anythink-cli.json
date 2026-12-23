@@ -1,0 +1,20 @@
+{
+  "name": "Anythink all-in-one backend: data, auth, files, workflows",
+  "repo": "https://github.com/anythink-cloud/anythink-cli",
+  "summary_en": "Manage backend data, auth, files, and workflows from one hosted connector.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.anythink.cloud/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cloud.anythink/anythink",
+  "thin": true
+}
