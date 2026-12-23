@@ -1,5 +1,6 @@
 import { siteCollections } from "../content/collections.ts";
 import { applyDirectory, PAGE_SIZE, type DirectoryEntry } from "./directory.ts";
+import { listingToolNames } from "./card.ts";
 import { allListings, categoryBySlug, displayName, displaySummary } from "./load.ts";
 import { serverPath } from "./paths.ts";
 import { listedDate } from "./recent.ts";
@@ -39,6 +40,10 @@ export function directoryEntries(locale: Locale): DirectoryEntry[] {
         tasks,
         categories: catNames,
         categoryLabel: firstCategory ? (locale === "zh" ? firstCategory.name_zh : firstCategory.name_en) : "",
+        categorySlug: firstCategory?.slug || categories[0] || "",
+        tools: listingToolNames(server),
+        transport: server.transport || "",
+        license: server.license || "",
         collections: collectionsById.get(id) ?? [],
         added: server.added || "",
         listed: listedDate(server),

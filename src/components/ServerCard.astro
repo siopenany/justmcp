@@ -1,6 +1,7 @@
 ---
 import Logo from "./Logo.astro";
 import Views from "./Views.astro";
+import { cardFacts, listingToolNames, ownerByline } from "../lib/card.ts";
 import { categoryBySlug, displayName, displaySummary, type Listing } from "../lib/load.ts";
 import { serverPath } from "../lib/paths.ts";
 import { relativeTime } from "../lib/views.ts";
@@ -14,18 +15,24 @@ interface Props {
   hideThin?: boolean;
 }
 const { server, locale, compact = false, embedded = false, hideThin = false } = Astro.props;
-const shown = locale === "zh" && server.hasZh ? "zh" : "en";
+const zh = locale === "zh";
+const shown = zh && server.hasZh ? "zh" : "en";
 const href = serverPath(shown, server);
 const name = displayName(server, shown);
 const summary = displaySummary(server, shown);
 const letter = (name.trim().charAt(0) || "?").toUpperCase();
 const id = `${server.owner}/${server.slug}`;
-const when = server.added ? relativeTime(server.added, Date.now(), locale === "zh") : "";
+const when = server.added ? relativeTime(server.added, Date.now(), zh) : "";
 const firstCategory = server.categories?.[0] ? categoryBySlug(server.categories[0]) : undefined;
-const categoryLabel = firstCategory ? (locale === "zh" ? firstCategory.name_zh : firstCategory.name_en) : "";
+const categoryLabel = firstCategory ? (zh ? firstCategory.name_zh : firstCategory.name_en) : "";
+const categorySlug = firstCategory?.slug || server.categories?.[0] || "";
+const tools = listingToolNames(server);
+const facts = cardFacts(server.transport, server.license, zh);
+const detailsLabel = zh ? "详情" : "Details";
+const installLabel = zh ? "接入" : "Install";
 ---
 
-<a class:list={["server-card", compact && "compact", embedded && "embedded"]} href={href}>
+<article class:list={["server-card", compact && "compact", embedded && "embedded"]}>
   <span class="server-card-head">
     <Logo
       owner={server.owner}
@@ -35,16 +42,28 @@ const categoryLabel = firstCategory ? (locale === "zh" ? firstCategory.name_zh :
       localOnly={server.source === "community"}
     />
     <span class="server-card-id">
-      <span class="server-card-name">{name}</span>
-      {!compact && <span class="server-card-author">{server.owner}</span>}
+      <a class="server-card-name card-primary" href={href}>{name}</a>
+      {!compact && <span class="server-card-author">{ownerByline(server.owner, zh)}</span>}
     </span>
   </span>
-  {!compact && categoryLabel && <span class="server-card-category">{categoryLabel}</span>}
+  {!compact && categoryLabel && <span class="server-card-category" data-cat={categorySlug || undefined}>{categoryLabel}</span>}
   {!compact && <p class="server-card-summary">{summary}</p>}
+  {!compact && tools.length > 0 && (
+    <span class="mcp-card-tools">
+      {tools.map((tool) => <code class="mcp-card-tool">{tool}</code>)}
+    </span>
+  )}
+  {!compact && facts && <p class="mcp-card-facts">{facts}</p>}
   <span class="server-card-foot">
     <Views id={id} />
     {when && <time data-added={server.added} datetime={server.added}>{when}</time>}
-    {!hideThin && server.tier === "L0" && <span class="thin-mark">{locale === "zh" ? "资料较少" : "Thin"}</span>}
-    {server.source === "community" && <span class="thin-mark">{locale === "zh" ? "社区" : "Community"}</span>}
+    {!hideThin && server.tier === "L0" && <span class="thin-mark">{zh ? "资料较少" : "Thin"}</span>}
+    {server.source === "community" && <span class="thin-mark">{zh ? "社区" : "Community"}</span>}
+    {!compact && (
+      <span class="mcp-card-actions">
+        <a class="card-btn card-btn-outline" href={href}>{detailsLabel}</a>
+        <a class="card-btn card-btn-primary" href={`${href}#install`}>{installLabel}</a>
+      </span>
+    )}
   </span>
-</a>
+</article>

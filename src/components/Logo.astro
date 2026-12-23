@@ -8,11 +8,10 @@ interface Props {
   localOnly?: boolean;
 }
 const { owner, letter, src = "", webp = "", localOnly = false } = Astro.props;
-const hue = [...owner].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 6;
 const image = src || (localOnly ? "" : `https://github.com/${owner}.png?size=96`);
 ---
 
-<span class="logo" data-hue={hue}>
+<span class="logo">
   {image ? (
     <picture>
       {webp && <source srcset={webp} type="image/webp" />}

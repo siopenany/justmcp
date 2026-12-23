@@ -1,5 +1,6 @@
 ---
 import Views from "./Views.astro";
+import { cardFacts, ownerByline } from "../lib/card.ts";
 
 interface Props {
   id: string;
@@ -15,14 +16,38 @@ interface Props {
   logo?: string;
   logoWebp?: string;
   category?: string;
+  categorySlug?: string;
+  tools?: string[];
+  transport?: string;
+  license?: string;
+  zh?: boolean;
 }
-const { id, name, summary, href, owner, letter, added = "", when = "", detailsLabel, installLabel, logo = "", logoWebp = "", category = "" } = Astro.props;
-const hue = [...owner].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 6;
+const {
+  id,
+  name,
+  summary,
+  href,
+  owner,
+  letter,
+  added = "",
+  when = "",
+  detailsLabel,
+  installLabel,
+  logo = "",
+  logoWebp = "",
+  category = "",
+  categorySlug = "",
+  tools = [],
+  transport = "",
+  license = "",
+  zh = false,
+} = Astro.props;
+const facts = cardFacts(transport, license, zh);
 ---
 
 <article class="mcp-card">
   <span class="mcp-card-head">
-    <span class="logo" data-hue={hue}>
+    <span class="logo">
       <picture>
         {logoWebp && <source srcset={logoWebp} type="image/webp" />}
         <img
@@ -37,16 +62,24 @@ const hue = [...owner].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 6;
       </picture>
     </span>
     <span class="mcp-card-id">
-      <a class="mcp-card-name" href={href} title={name}>{name}</a>
-      <span class="mcp-card-author">{owner}</span>
+      <a class="mcp-card-name card-primary" href={href} title={name}>{name}</a>
+      <span class="mcp-card-author">{ownerByline(owner, zh)}</span>
     </span>
   </span>
-  {category && <span class="mcp-card-category">{category}</span>}
+  {category && <span class="mcp-card-category" data-cat={categorySlug || undefined}>{category}</span>}
   <p class="mcp-card-summary" title={summary}>{summary}</p>
+  {tools.length > 0 && (
+    <span class="mcp-card-tools">
+      {tools.map((tool) => <code class="mcp-card-tool">{tool}</code>)}
+    </span>
+  )}
+  {facts && <p class="mcp-card-facts">{facts}</p>}
   <p class="mcp-card-meta">
     <Views id={id} />
-    <a href={href}>{detailsLabel}</a>
-    <a href={`${href}#install`}>{installLabel}</a>
     {when && added && <time data-added={added} datetime={added}>{when}</time>}
+    <span class="mcp-card-actions">
+      <a class="card-btn card-btn-outline" href={href}>{detailsLabel}</a>
+      <a class="card-btn card-btn-primary" href={`${href}#install`}>{installLabel}</a>
+    </span>
   </p>
 </article>

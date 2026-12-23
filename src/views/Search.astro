@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import { listingToolNames } from "../lib/card.ts";
 import { allListings, categoryBySlug, displayName, displaySummary } from "../lib/load.ts";
 import { serverPath, withLocale } from "../lib/paths.ts";
 import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
@@ -26,6 +27,10 @@ const directory = allListings().map((server) => {
       const first = server.categories?.[0] ? categoryBySlug(server.categories[0]) : undefined;
       return first ? (zh ? first.name_zh : first.name_en) : "";
     })(),
+    categorySlug: server.categories?.[0] || "",
+    tools: listingToolNames(server),
+    transport: server.transport || "",
+    license: server.license || "",
     avatar: server.logo || (server.source === "community" ? "" : `https://github.com/${server.owner}.png?size=96`),
     haystack: [server.name, server.name_zh, server.summary_en, server.summary_zh, server.owner, server.slug, ...(server.tasks ?? [])]
       .filter(Boolean)
@@ -63,6 +68,7 @@ const payload = JSON.stringify(directory).replace(/</g, "\\u003c");
   <div id="results"></div>
   <script id="directory" type="application/json" set:html={payload} />
   <script>
+    import { cardFacts, ownerByline } from "../lib/card.ts";
     import { matchByText, retryQueries, searchNotice } from "../lib/search-text.ts";
 
     const input = document.querySelector<HTMLInputElement>("#q");
@@ -82,15 +88,18 @@ const payload = JSON.stringify(directory).replace(/</g, "\\u003c");
       letter: string;
       avatar: string;
       category: string;
+      categorySlug: string;
+      tools: string[];
+      transport: string;
+      license: string;
       haystack: string;
     }[];
     const params = new URLSearchParams(location.search);
     if (input && params.get("q")) input.value = params.get("q") || "";
 
     function card(item: (typeof directory)[number]) {
-      const link = document.createElement("a");
-      link.className = "server-card";
-      link.href = item.href;
+      const article = document.createElement("article");
+      article.className = "server-card";
       const head = document.createElement("span");
       head.className = "server-card-head";
       const logo = document.createElement("span");
@@ -112,12 +121,13 @@ const payload = JSON.stringify(directory).replace(/</g, "\\u003c");
       }
       const id = document.createElement("span");
       id.className = "server-card-id";
-      const name = document.createElement("span");
-      name.className = "server-card-name";
+      const name = document.createElement("a");
+      name.className = "server-card-name card-primary";
+      name.href = item.href;
       name.textContent = item.name;
       const author = document.createElement("span");
       author.className = "server-card-author";
-      author.textContent = item.owner;
+      author.textContent = ownerByline(item.owner, zhUi);
       id.append(name, author);
       head.append(logo, id);
       const summary = document.createElement("p");
@@ -138,15 +148,47 @@ const payload = JSON.stringify(directory).replace(/</g, "\\u003c");
         time.textContent = item.added;
         foot.append(time);
       }
-      link.append(head);
+      const actions = document.createElement("span");
+      actions.className = "mcp-card-actions";
+      const details = document.createElement("a");
+      details.className = "card-btn card-btn-outline";
+      details.href = item.href;
+      details.textContent = zhUi ? "详情" : "Details";
+      const install = document.createElement("a");
+      install.className = "card-btn card-btn-primary";
+      install.href = `${item.href}#install`;
+      install.textContent = zhUi ? "接入" : "Install";
+      actions.append(details, install);
+      foot.append(actions);
+      article.append(head);
       if (item.category) {
         const category = document.createElement("span");
         category.className = "server-card-category";
+        if (item.categorySlug) category.dataset.cat = item.categorySlug;
         category.textContent = item.category;
-        link.append(category);
+        article.append(category);
       }
-      link.append(summary, foot);
-      return link;
+      article.append(summary);
+      if (item.tools?.length) {
+        const tools = document.createElement("span");
+        tools.className = "mcp-card-tools";
+        for (const tool of item.tools.slice(0, 3)) {
+          const chip = document.createElement("code");
+          chip.className = "mcp-card-tool";
+          chip.textContent = tool;
+          tools.append(chip);
+        }
+        article.append(tools);
+      }
+      const facts = cardFacts(item.transport, item.license, zhUi);
+      if (facts) {
+        const line = document.createElement("p");
+        line.className = "mcp-card-facts";
+        line.textContent = facts;
+        article.append(line);
+      }
+      article.append(foot);
+      return article;
     }
 
     function paint(items: (typeof directory)[number][]) {

@@ -274,6 +274,7 @@ const crumbLd =
             const num = node.querySelector(".views-num");
             if (num) num.textContent = formatCount(value);
             node.setAttribute("aria-label", zh ? `${formatCount(value)} 次查看` : `${formatCount(value)} views`);
+            if (node.closest(".mcp-card, .server-card")) node.classList.toggle("has-count", value > 0);
           }
         };
         if (!ids.length) return;
