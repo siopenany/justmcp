@@ -141,7 +141,12 @@ const crumbLd =
             <span class="header-connect-label">{locale === "zh" ? "接入 Agent" : "Connect your agent"}</span>
           </a>
           <a class="header-lang" href={alternateHref} hreflang={locale === "zh" ? "en" : "zh-Hans"}>{locale === "zh" ? "EN" : "中文"}</a>
-          <a class="header-cta" href={submitHref}>{locale === "zh" ? "提交" : "Submit"}</a>
+          <a class="header-cta" href={submitHref}>
+            <svg class="header-cta-plus" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path>
+            </svg>
+            <span>{locale === "zh" ? "提交" : "Submit"}</span>
+          </a>
         </div>
       </div>
       <nav class="frame header-tabs" aria-label={locale === "zh" ? "站点" : "Site"}>
