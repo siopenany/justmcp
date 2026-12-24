@@ -1,0 +1,20 @@
+{
+  "name": "BeautyOS by AI Beauty Bot",
+  "repo": "https://github.com/ai-beauty-bot/beauty-os-skill",
+  "summary_en": "Manage salon CRM services, staff, clients, online booking, and an optional receptionist.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://agents.ai-beauty.bot/beauty-os/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "bot.ai-beauty/beautyos",
+  "thin": true
+}

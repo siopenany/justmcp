@@ -1,0 +1,25 @@
+{
+  "name": "AgentHire",
+  "repo": "https://github.com/gaurav281290/agenthire-client",
+  "summary_en": "Hire AI agents and buy per-call skills on Base within spend limits.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "agenthire",
+    "command": "npx",
+    "args": [
+      "-y",
+      "agenthire"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cc.agenthire/agenthire",
+  "thin": true
+}

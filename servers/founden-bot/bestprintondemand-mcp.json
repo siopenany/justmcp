@@ -1,0 +1,20 @@
+{
+  "name": "BestPrintOnDemand",
+  "repo": "https://github.com/founden-bot/bestprintondemand-mcp",
+  "summary_en": "Compare print-on-demand costs, suppliers, and Etsy or Shopify margins.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://bestprintondemand.co/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.bestprintondemand/print-on-demand-costs",
+  "thin": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "muro: live chat and support inbox",
+  "repo": "https://github.com/Muro-chat/muro-mcp",
+  "summary_en": "Read, search, reply to, and triage live chat conversations for each site.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://muro.chat/api/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "chat.muro/support",
+  "thin": true
+}

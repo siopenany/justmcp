@@ -1,0 +1,25 @@
+{
+  "name": "GIF Compressor",
+  "repo": "https://github.com/hunson1990/gif-compressor-mcp",
+  "summary_en": "Inspect and compress local GIF files without uploading them.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "gif-compressor-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "gif-compressor-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cc.gifcompressor/gif-compressor",
+  "thin": true
+}

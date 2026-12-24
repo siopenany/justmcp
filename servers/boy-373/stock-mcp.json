@@ -1,0 +1,60 @@
+{
+  "name": "stock-mcp",
+  "repo": "https://github.com/boy-373/stock-mcp",
+  "summary_en": "Query China A-share stock quotes and major indices.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.pianam.cn/stock-mcp/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cn.pianam.mcp/stock-mcp",
+  "tools": [
+    {
+      "name": "Try it in 30 seconds",
+      "description": "a free public MCP endpoint is already running \u2014 just paste the URL into your MCP client (no install, no API key)"
+    },
+    {
+      "name": "Or self-host",
+      "description": "a small FastMCP server using only free public quote endpoints (Tencent Finance primary, Sina Finance fallback). No paid API, no key"
+    },
+    {
+      "name": "Primary",
+      "description": "Tencent Finance real-time quote endpoint (qt.gtimg.cn) \u2014 free public interface, GBK encoded, no key"
+    },
+    {
+      "name": "Fallback",
+      "description": "Sina Finance (hq.sinajs.cn, sent with a Referer header) \u2014 automatically used if the primary source fails"
+    },
+    {
+      "name": "stock_server.py",
+      "description": "the MCP server: code/name resolution, Tencent + Sina quote parsing, FastMCP tool definitions"
+    },
+    {
+      "name": "server.py",
+      "description": "standalone Streamable HTTP entry point (serves the MCP app at /mcp)"
+    },
+    {
+      "name": "requirements.txt",
+      "description": "Python dependencies"
+    },
+    {
+      "name": "LICENSE",
+      "description": "MIT"
+    }
+  ],
+  "example_prompts": [
+    "\"\u8d35\u5dde\u8305\u53f0\u73b0\u5728\u591a\u5c11\u94b1\uff1f\" \u2192 live quote for Kweichow Moutai",
+    "\"\u67e5\u4e00\u4e0b 300750\" \u2192 quote for CATL (\u5b81\u5fb7\u65f6\u4ee3)",
+    "\"\u4eca\u5929\u5927\u76d8\u600e\u4e48\u6837\uff1f\" \u2192 the three indices and market trend"
+  ],
+  "description_en": "China A-Share Stock Quotes MCP ![License: MIT](LICENSE) ![MCP]( ![Remote]( Real-time China A-share stock & market-index quotes for AI agents. Query by stock code (sh600519, 600519) or by Chinese name (\u8d35\u5dde\u8305\u53f0), with automatic name resolution and dual data sources. - Try it in 30 seconds: a free public MCP endpoint is already running \u2014 just paste the URL into your MCP client (no install, no API key)",
+  "thin": true
+}

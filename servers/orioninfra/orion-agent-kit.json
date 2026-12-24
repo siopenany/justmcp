@@ -1,0 +1,63 @@
+{
+  "name": "Orion Celestia Intel",
+  "repo": "https://github.com/orioninfra/orion-agent-kit",
+  "summary_en": "Query Celestia network analysis, anomaly signals, and DA metrics.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://orionlabsone.cc/mcp"
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cc.orionlabsone/orion-agent-kit",
+  "tools": [
+    {
+      "name": "orion://latest",
+      "description": "the most recent daily report"
+    },
+    {
+      "name": "orion://reports",
+      "description": "the archive index"
+    },
+    {
+      "name": "orion://report/{date}",
+      "description": "any archived report by date"
+    },
+    {
+      "name": "daily_celestia_briefing",
+      "description": "produce a grounded, source-cited daily briefing"
+    },
+    {
+      "name": "rollup_da_check",
+      "description": "survey who dominates blobspace and the current DA cost context"
+    },
+    {
+      "name": "DA utilization &amp; fees",
+      "description": "per-block volume and fees over the last day vs the recent daily baseline"
+    },
+    {
+      "name": "Blob-volume z-score",
+      "description": "statistical spikes/drops in data posted"
+    },
+    {
+      "name": "Namespace shift",
+      "description": "only when the DA leader changes or its share moves materially"
+    },
+    {
+      "name": "Staking &amp; concentration",
+      "description": "bonded-ratio moves, Nakamoto-coefficient changes, new jailings"
+    },
+    {
+      "name": "Market &amp; protocol",
+      "description": "notable TIA price moves, active governance proposals, new celestia-app releases"
+    }
+  ],
+  "description_en": "<div align=\"center\" Orion Agent Kit Celestia network intelligence for AI agents. An MCP server over Orion's daily analysis: anomaly signals, network verdicts, staking &amp; DA metrics, live namespace and validator drill-downs \u2014 each figure linked back to the source it came from. ![MCP]( ![Celestia]( ![Node]( ![License: Apache-2.0](./LICENSE) </div --- What this is Orion watches Celestia mainnet co",
+  "thin": true
+}

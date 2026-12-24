@@ -31,7 +31,7 @@
       "repo": "https://github.com/Jackalope-Dev/allmcps-server",
       "stars": 5,
       "install": "npm",
-      "summary_en": "Look up official MCP server for AllMCPs.com \u2014 submit MCP servers to the directory directly from your AI agent."
+      "summary_en": "Look up official MCP server for AllMCPs.com — submit MCP servers to the directory directly from your AI agent."
     },
     {
       "rank": 5,
@@ -319,7 +319,7 @@
       "repo": "https://github.com/GTCC777/mcp-pulsenetwork",
       "stars": 3,
       "install": "npm",
-      "summary_en": "Look up mCP server for PulseNetwork \u2014 discover & pay (x402, USDC on Base + Solana) for 73 real-time intelligence APIs (851 endpoints)."
+      "summary_en": "Look up mCP server for PulseNetwork — discover & pay (x402, USDC on Base + Solana) for 73 real-time intelligence APIs (851 endpoints)."
     },
     {
       "rank": 41,
@@ -383,7 +383,7 @@
       "repo": "https://github.com/Trusty-Squire/trusty-squire",
       "stars": 3,
       "install": "npm",
-      "summary_en": "Look up provision, ship, and pay from your coding agent \u2014 keys and cards never leave the vault."
+      "summary_en": "Look up provision, ship, and pay from your coding agent — keys and cards never leave the vault."
     },
     {
       "rank": 49,
@@ -399,7 +399,7 @@
       "repo": "https://github.com/vidofy/mcp",
       "stars": 3,
       "install": "npm",
-      "summary_en": "Generate video, images, audio and speech with Vidofy \u2014 Veo 3.1, Kling 3.0, Flux 2 and 570+ models."
+      "summary_en": "Generate video, images, audio and speech with Vidofy — Veo 3.1, Kling 3.0, Flux 2 and 570+ models."
     },
     {
       "rank": 51,
@@ -407,7 +407,7 @@
       "repo": "https://github.com/8randonpickart5/alderpost-mcp",
       "stars": 2,
       "install": "npm",
-      "summary_en": "Query Alderpost Intelligence API \u2014 8 bundled intelligence endpoints powered by premium data sources."
+      "summary_en": "Query Alderpost Intelligence API — 8 bundled intelligence endpoints powered by premium data sources."
     },
     {
       "rank": 52,
@@ -552,6 +552,174 @@
       "summary_en": "Generate AntV charts from an MCP client.",
       "score": 85,
       "rank": 69
+    },
+    {
+      "id": "alphamanifold/canadian-filings-mcp",
+      "repo": "https://github.com/AlphaManifold/canadian-filings-mcp",
+      "install": "url",
+      "summary_en": "Query Canadian public filings for TSX, TSXV, CSE, and NEO issuers.",
+      "score": 104,
+      "rank": 70
+    },
+    {
+      "id": "boy-373/calendar-mcp",
+      "repo": "https://github.com/boy-373/calendar-mcp",
+      "install": "url",
+      "summary_en": "Look up China holidays, lunar dates, solar-to-lunar conversion, and yearly schedules.",
+      "score": 104,
+      "rank": 71
+    },
+    {
+      "id": "boy-373/stock-mcp",
+      "repo": "https://github.com/boy-373/stock-mcp",
+      "install": "url",
+      "summary_en": "Query China A-share stock quotes and major indices.",
+      "score": 104,
+      "rank": 72
+    },
+    {
+      "id": "boy-373/devtools-mcp",
+      "repo": "https://github.com/boy-373/devtools-mcp",
+      "install": "url",
+      "summary_en": "Run UUID, timestamp, unit conversion, JSON, and QR-code developer utilities.",
+      "score": 103,
+      "rank": 73
+    },
+    {
+      "id": "flowleap-ai/flowleap-mcp",
+      "repo": "https://github.com/flowleap-ai/flowleap-mcp",
+      "install": "url",
+      "summary_en": "Search EPO and USPTO patents, citations, OCR, and PATSTAT portfolio analytics.",
+      "score": 103,
+      "rank": 74
+    },
+    {
+      "id": "digitalpassport-by/digitalpassport-mcp",
+      "repo": "https://github.com/digitalpassport-by/digitalpassport-mcp",
+      "install": "url",
+      "summary_en": "Verify Belarusian companies by UNP, legal status, and knowledge graph.",
+      "score": 99,
+      "rank": 75
+    },
+    {
+      "id": "boy-373/fuel-mcp",
+      "repo": "https://github.com/boy-373/fuel-mcp",
+      "install": "url",
+      "summary_en": "Query China gasoline and diesel prices across 31 provinces.",
+      "score": 96,
+      "rank": 76
+    },
+    {
+      "id": "orioninfra/orion-agent-kit",
+      "repo": "https://github.com/orioninfra/orion-agent-kit",
+      "install": "url",
+      "summary_en": "Query Celestia network analysis, anomaly signals, and DA metrics.",
+      "score": 95,
+      "rank": 77
+    },
+    {
+      "id": "otwacloud/mcp-server",
+      "repo": "https://github.com/otwacloud/mcp-server",
+      "install": "npm",
+      "summary_en": "Manage otwa.cloud servers, domains, DNS, BGP, billing, and support tickets.",
+      "score": 95,
+      "rank": 78
+    },
+    {
+      "id": "danilovilhena/aitrainerjobs-mcp",
+      "repo": "https://github.com/danilovilhena/aitrainerjobs-mcp",
+      "install": "url",
+      "summary_en": "Find remote AI trainer jobs and compare the companies that hire for them.",
+      "score": 91,
+      "rank": 79
+    },
+    {
+      "id": "lumman-lab/multi-books",
+      "repo": "https://github.com/lumman-lab/multi-books",
+      "install": "url",
+      "summary_en": "Query Zoho Books, FreeAgent, and FreshBooks across companies.",
+      "score": 91,
+      "rank": 80
+    },
+    {
+      "id": "lumman-lab/multi-calendar",
+      "repo": "https://github.com/lumman-lab/multi-calendar",
+      "install": "url",
+      "summary_en": "Manage Outlook, Google, iCloud, Yahoo, AOL, and CalDAV calendars and bookings.",
+      "score": 91,
+      "rank": 81
+    },
+    {
+      "id": "boy-373/exchange-rate-mcp",
+      "repo": "https://github.com/boy-373/exchange-rate-mcp",
+      "install": "url",
+      "summary_en": "Query live currency exchange rates, conversion, ISO codes, and Chinese currency names.",
+      "score": 83,
+      "rank": 82
+    },
+    {
+      "id": "footcarts/fleetbid-mcp",
+      "repo": "https://github.com/footcarts/fleetbid-mcp",
+      "install": "url",
+      "summary_en": "Search government and fleet vehicle auctions, sold prices, and VIN reports.",
+      "score": 83,
+      "rank": 83
+    },
+    {
+      "id": "designify101/deframer-claude-plugin",
+      "repo": "https://github.com/Designify101/deframer-claude-plugin",
+      "install": "url",
+      "summary_en": "Convert a published Framer site to Next.js, Astro, or HTML code.",
+      "score": 73,
+      "rank": 84
+    },
+    {
+      "id": "omkarcloud/omkar-cloud-mcp",
+      "repo": "https://github.com/omkarcloud/omkar-cloud-mcp",
+      "install": "url",
+      "summary_en": "Scrape Google Maps, Amazon, Zillow, LinkedIn Jobs, TikTok, Instagram, and other sites.",
+      "score": 67,
+      "rank": 85
+    },
+    {
+      "id": "dopost-co/dopost-plugins",
+      "repo": "https://github.com/dopost-co/dopost-plugins",
+      "install": "url",
+      "summary_en": "Schedule and analyze posts across 12 social networks.",
+      "score": 75,
+      "rank": 86
+    },
+    {
+      "id": "eazetech-co/website-security-audit-mcp",
+      "repo": "https://github.com/eazetech-co/website-security-audit-mcp",
+      "install": "npm",
+      "summary_en": "Inspect a public website for HTTPS, headers, cookies, TLS, DNS, and email security.",
+      "score": 75,
+      "rank": 87
+    },
+    {
+      "id": "aworkado/aworkado-mcp",
+      "repo": "https://github.com/aworkado/aworkado-mcp",
+      "install": "url",
+      "summary_en": "Find live remote and hybrid jobs from employer career pages.",
+      "score": 63,
+      "rank": 88
+    },
+    {
+      "id": "memebo-at/memeboat-mcp",
+      "repo": "https://github.com/memebo-at/memeboat-mcp",
+      "install": "npm",
+      "summary_en": "Search meme templates and make shareable memes on memebo.at.",
+      "score": 63,
+      "rank": 89
+    },
+    {
+      "id": "ranchbot/mcp-server",
+      "repo": "https://github.com/RanchBot/mcp-server",
+      "install": "npm",
+      "summary_en": "Read and write cattle and sheep records with farm-scoped, revocable access.",
+      "score": 63,
+      "rank": 90
     }
   ],
   "pages": [

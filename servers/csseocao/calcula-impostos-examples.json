@@ -1,0 +1,20 @@
+{
+  "name": "Calcula Impostos",
+  "repo": "https://github.com/CssEoCAO/calcula-impostos-examples",
+  "summary_en": "Calculate Brazilian IBS, CBS, NCM, NBS, and Simples tax fields.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://calculaimpostos.com.br/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "br.com.calculaimpostos/calcula-impostos",
+  "thin": true
+}

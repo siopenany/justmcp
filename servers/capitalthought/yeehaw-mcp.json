@@ -1,0 +1,20 @@
+{
+  "name": "events",
+  "repo": "https://github.com/capitalthought/yeehaw-mcp",
+  "summary_en": "Search sourced answers about events happening in Austin.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://yeehaw.bot/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "bot.yeehaw/events",
+  "thin": true
+}

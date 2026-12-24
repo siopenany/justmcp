@@ -1,0 +1,20 @@
+{
+  "name": "ChatFairy",
+  "repo": "https://github.com/Kelin-Studio/chatfairy-mcp",
+  "summary_en": "Estimate WhatsApp and Telegram assistant pricing and read an inbox with an account.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://chatfairy.chat/api/mcp/public"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "chat.chatfairy/mcp",
+  "thin": true
+}

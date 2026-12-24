@@ -1,0 +1,20 @@
+{
+  "name": "BizVerify",
+  "repo": "https://github.com/BizVerify/bizverify-mcp",
+  "summary_en": "Verify business registrations from an MCP client.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.bizverify.co/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.bizverify/mcp",
+  "thin": true
+}

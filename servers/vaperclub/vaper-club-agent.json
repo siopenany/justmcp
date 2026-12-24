@@ -1,0 +1,26 @@
+{
+  "name": "Vaper.club",
+  "repo": "https://github.com/VaperClub/vaper-club-agent",
+  "summary_en": "Read vape industry posts, brands, shops, product search, and reviews.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "vaper-club-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "vaper-club-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "club.vaper/vaper-club",
+  "subfolder": "mcp-server",
+  "thin": true
+}

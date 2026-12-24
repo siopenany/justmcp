@@ -1,0 +1,25 @@
+{
+  "name": "AirysChat MCP Server",
+  "repo": "https://github.com/AirysChat/mcp",
+  "summary_en": "Manage AirysChat conversations, CRM records, AI agents, and WhatsApp campaigns.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@airyschat/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@airyschat/mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "chat.airys/mcp",
+  "thin": true
+}

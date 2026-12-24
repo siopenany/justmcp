@@ -1,0 +1,20 @@
+{
+  "name": "Openings",
+  "repo": "https://github.com/abhay-avagama/hiring-agent",
+  "summary_en": "Search jobs on verified employer job boards.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://openings.avagama.co/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.avagama/openings",
+  "thin": true
+}

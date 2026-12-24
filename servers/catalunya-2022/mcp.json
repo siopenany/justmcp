@@ -1,0 +1,20 @@
+{
+  "name": "Catalunya 2022",
+  "repo": "https://github.com/Catalunya-2022/mcp",
+  "summary_en": "Search the Catalunya 2022 RESET plan by full text.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.2022.cat"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cat.2022/catalunya-2022",
+  "thin": true
+}

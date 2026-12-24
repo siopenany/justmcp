@@ -1,0 +1,25 @@
+{
+  "name": "Scope (AEC) - Preview",
+  "repo": "https://github.com/scope-bid/scope-mcp",
+  "summary_en": "Preview AEC subcontractor procurement records and bid data.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@scope-bid/scope-aec-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@scope-bid/scope-aec-mcp"
+    ]
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "bid.scope/aec",
+  "thin": true
+}

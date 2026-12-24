@@ -1,0 +1,25 @@
+{
+  "name": "hearthis.at",
+  "repo": "https://github.com/HearthisAt/hearthis-mcp",
+  "summary_en": "Browse, search, upload, edit, and message as a hearthis.at account.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "hearthis-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "hearthis-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "at.hearthis/hearthis-mcp",
+  "thin": true
+}

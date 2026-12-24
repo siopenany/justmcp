@@ -1,0 +1,20 @@
+{
+  "name": "MOS Systems",
+  "repo": "https://github.com/MOS-Systems/mos-systems-mcp",
+  "summary_en": "Look up contacts, invoices, projects, docs, and Swiss UID, IBAN, and QR refs.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mos-systems.ch/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ch.mos-systems/mcp",
+  "thin": true
+}

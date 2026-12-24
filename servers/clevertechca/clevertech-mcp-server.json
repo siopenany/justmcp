@@ -1,0 +1,24 @@
+{
+  "name": "CleverTech",
+  "repo": "https://github.com/clevertechca/Clevertech-mcp-server",
+  "summary_en": "Search Canadian government property, permit, zoning, census, and registry data.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "clevertech-mcp-server",
+    "command": "uvx",
+    "args": [
+      "clevertech-mcp-server"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ca.clevertech/clevertech-mcp-server",
+  "thin": true
+}

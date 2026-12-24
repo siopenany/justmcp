@@ -1,0 +1,20 @@
+{
+  "name": "Ostrov retreat center",
+  "repo": "https://github.com/iia-arg/ostrov-public-api",
+  "summary_en": "Read Ostrov retreat calendars and preliminary accommodation quotes in Karelia.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://ostrov.center/api/public/v1/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "center.ostrov/public-api",
+  "thin": true
+}

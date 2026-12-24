@@ -1,0 +1,25 @@
+{
+  "name": "Zolva",
+  "repo": "https://github.com/zolvaagent/zolva",
+  "summary_en": "Query trading-agent buys, sells, holds, reasons, and market prices on Robinhood Chain.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@zolva/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@zolva/mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.zolvaagent/zolva",
+  "thin": true
+}

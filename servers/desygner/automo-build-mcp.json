@@ -1,0 +1,21 @@
+{
+  "name": "Automo Build",
+  "repo": "https://github.com/Desygner/automo-build-mcp",
+  "summary_en": "Build apps with Automo Build, or host an app the agent writes.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.automo.build/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "build.automo/automo-build",
+  "thin": true
+}

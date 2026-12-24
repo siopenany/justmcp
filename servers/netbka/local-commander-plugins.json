@@ -1,0 +1,20 @@
+{
+  "name": "Local Commander",
+  "repo": "https://github.com/netbka/local-commander-plugins",
+  "summary_en": "Control files and commands on computers the user owns.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://localcmd.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.localcmd/local-commander",
+  "thin": true
+}

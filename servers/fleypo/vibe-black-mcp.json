@@ -1,0 +1,20 @@
+{
+  "name": "vibe.black MCP",
+  "repo": "https://github.com/fleypo/vibe.black-mcp",
+  "summary_en": "Read production specs and AI libraries for ChatGPT, Claude, and IDEs.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://vibe.black/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "black.vibe/mcp",
+  "thin": true
+}

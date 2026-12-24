@@ -1,0 +1,20 @@
+{
+  "name": "Astro Engine",
+  "repo": "https://github.com/astroenginebr/astro-engine",
+  "summary_en": "Create products, plans, and checkouts with AI agents.",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "product research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.astroengine.com.br/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "br.com.astroengine/astro-engine",
+  "thin": true
+}

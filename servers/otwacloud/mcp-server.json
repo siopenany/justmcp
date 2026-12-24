@@ -1,0 +1,76 @@
+{
+  "name": "Otwa Cloud",
+  "repo": "https://github.com/otwacloud/mcp-server",
+  "summary_en": "Manage otwa.cloud servers, domains, DNS, BGP, billing, and support tickets.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@otwa/mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@otwa/mcp-server"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cloud.otwa/otwa",
+  "tools": [
+    {
+      "name": "otwa_account",
+      "description": "current account, balance, tier"
+    },
+    {
+      "name": "otwa_list_products",
+      "description": "available plans with prices"
+    },
+    {
+      "name": "otwa_list_regions",
+      "description": "deploy regions"
+    },
+    {
+      "name": "otwa_list_os_templates",
+      "description": "OS images"
+    },
+    {
+      "name": "otwa_list_iso_library",
+      "description": "bootable custom ISOs (deploy with os: \"custom-iso\")"
+    },
+    {
+      "name": "otwa_list_servers",
+      "description": "list all servers (servers:read)"
+    },
+    {
+      "name": "otwa_get_server",
+      "description": "full detail for one server (servers:read)"
+    },
+    {
+      "name": "otwa_get_server_credentials",
+      "description": "SSH credentials (servers:read, sensitive)"
+    },
+    {
+      "name": "otwa_get_server_stats",
+      "description": "live CPU/RAM/disk metrics (servers:read)"
+    },
+    {
+      "name": "otwa_get_server_stats_history",
+      "description": "CPU/memory/network/disk over 1h, 24h or 7d (servers:read)"
+    },
+    {
+      "name": "otwa_list_plan_options",
+      "description": "same-disk plans a server can resize to (servers:read)"
+    },
+    {
+      "name": "otwa_create_server",
+      "description": "provision new server (servers:write)"
+    }
+  ],
+  "description_en": "@otwa/mcp-server ![npm version]( ![CI]( ![License: MIT]( ![Node.js]( ![MCP]( Official Model Context Protocol server for otwa.cloud. Provision and manage servers from Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Zed, Continue, OpenCode, or any other MCP-capable AI tool \u2014 just by talking to it. \"Spin up a 4 vCPU Ubuntu 22 box in Frankfurt called prod-api-01\" Claude \u2192 calls otwalistproduct",
+  "thin": true
+}

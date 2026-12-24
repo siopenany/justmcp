@@ -1,0 +1,31 @@
+{
+  "name": "Deframer",
+  "repo": "https://github.com/Designify101/deframer-claude-plugin",
+  "summary_en": "Convert a published Framer site to Next.js, Astro, or HTML code.",
+  "description_en": "Turn a published Framer site into a TypeScript project. The README says the agent checks the site, converts it, and unzips the downloaded project into the repository.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "convert a Framer site",
+    "export site code"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://deframer.co/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.deframer/deframer",
+  "tools": [
+    {
+      "name": "convert_framer_site",
+      "description": "Convert a published Framer site into a TypeScript project."
+    }
+  ],
+  "example_prompts": [
+    "Convert my Framer site to Next.js."
+  ],
+  "thin": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "N\u00f6bet\u00e7i Eczane",
+  "repo": "https://github.com/Hyper-App-Studios/nobetci-eczane-mcp",
+  "summary_en": "Look up on-duty pharmacies in Turkey for today and tomorrow.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.nobetcieczane.biz/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "biz.nobetcieczane/nobetci-eczane",
+  "thin": true
+}

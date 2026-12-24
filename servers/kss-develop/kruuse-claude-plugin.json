@@ -1,0 +1,20 @@
+{
+  "name": "Kruuse Chile",
+  "repo": "https://github.com/KSS-Develop/kruuse-claude-plugin",
+  "summary_en": "Search machinery and tools in Chile, with VAT prices, stock, and a cart.",
+  "categories": [
+    "finance-crypto"
+  ],
+  "tasks": [
+    "market data"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://kruuse.cl/api/ucp/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cl.kruuse/tienda",
+  "thin": true
+}

@@ -13,7 +13,7 @@
     "url": "https://mcp.fedlex-connector.ch/"
   },
   "license": "MIT",
-  "status": "active",
+  "status": "deprecated",
   "added": "2026-12-23",
   "registry_name": "ch.fedlex-connector/fedlex-connector",
   "thin": true

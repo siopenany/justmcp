@@ -1,0 +1,25 @@
+{
+  "name": "Kadal Store",
+  "repo": "https://github.com/kadalcc/store-cli",
+  "summary_en": "Find assets for a project, download owned files, and get a buy link to review.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@kadal/store",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@kadal/store"
+    ]
+  },
+  "license": "AGPL-3.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cc.kadal/store",
+  "thin": true
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Bevia",
+  "repo": "https://github.com/NeuroverseOS/bevia-mcp",
+  "summary_en": "Search private AI memory from local notes, docs, and chats.",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "reference lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@bevia/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@bevia/mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.bevia/bevia",
+  "thin": true
+}

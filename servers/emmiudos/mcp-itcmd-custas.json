@@ -1,0 +1,20 @@
+{
+  "name": "Em mi\u00fados: ITCMD e custas (Brasil)",
+  "repo": "https://github.com/emmiudos/mcp-itcmd-custas",
+  "summary_en": "Calculate Brazilian ITCMD estate tax, court fees, and probate cost with citations.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.emmiudos.com.br/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "br.com.emmiudos/itcmd-custas",
+  "thin": true
+}

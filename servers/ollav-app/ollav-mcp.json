@@ -1,0 +1,20 @@
+{
+  "name": "Ollav",
+  "repo": "https://github.com/ollav-app/ollav-mcp",
+  "summary_en": "Share HTML prototypes as live links and read element-pinned review comments.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.ollav.app/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.ollav/ollav",
+  "thin": true
+}

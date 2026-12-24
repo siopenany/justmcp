@@ -1,0 +1,20 @@
+{
+  "name": "Piloto do Afiliado",
+  "repo": "https://github.com/CssEoCAO/piloto-do-afiliado-examples",
+  "summary_en": "Schedule multi-network posts and DM automations for Brazilian affiliates.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://pilotodoafiliado.com.br/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "br.com.pilotodoafiliado/piloto-do-afiliado",
+  "thin": true
+}

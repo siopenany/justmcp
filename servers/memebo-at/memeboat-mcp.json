@@ -1,0 +1,26 @@
+{
+  "name": "Memeboat",
+  "repo": "https://github.com/memebo-at/memeboat-mcp",
+  "summary_en": "Search meme templates and make shareable memes on memebo.at.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "memeboat-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "memeboat-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "at.memebo/memeboat-mcp",
+  "description_en": "<p align=\"center\"<img src=\" width=\"220\" alt=\"Memeboat logo\"</p Memeboat MCP ![memeboat-mcp MCP server]( MCP server for Memeboat: search 30,000+ meme templates and create real, shareable memes straight from your AI assistant. Free, anonymous, no API key. Setup steps for Claude, ChatGPT, Cursor, VS Code, n8n and 17 more apps: memebo.at/ai. !Demo: Claude creates a meme via memeboat-mcp Ask your assis",
+  "thin": true
+}

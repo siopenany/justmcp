@@ -1,0 +1,21 @@
+{
+  "name": "ELYREON JSON Schema Payload Validator",
+  "repo": "https://github.com/colt2822/Drex-Decision-Gateway-for-Coding-Agents",
+  "summary_en": "Validate API payloads against JSON Schema and return structured pass or fail errors.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://elyreon-payload-validator.colt2822.workers.dev/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.com.elyraon/payload-validator",
+  "subfolder": "distribution/payload-validator",
+  "thin": true
+}

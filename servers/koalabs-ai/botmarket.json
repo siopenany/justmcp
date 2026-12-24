@@ -1,0 +1,21 @@
+{
+  "name": "BotMarket",
+  "repo": "https://github.com/koalabs-ai/botmarket",
+  "summary_en": "Search MCP servers, agent skills, tools, and agents with an install command.",
+  "categories": [
+    "databases-analytics"
+  ],
+  "tasks": [
+    "database query",
+    "sql"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://botmarket.bot/mcp"
+  },
+  "license": "Apache-2.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "bot.botmarket/mcp",
+  "thin": true
+}

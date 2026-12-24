@@ -1,0 +1,25 @@
+{
+  "name": "Your Company OS Discovery MCP",
+  "repo": "https://github.com/jarno-matchai/yourcompanyos-discovery-mcp",
+  "summary_en": "Search Your Company OS partners, SME pricing, and EU hosting options.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "yourcompanyos-discovery-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "yourcompanyos-discovery-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "app.yourcompanyos/discovery",
+  "thin": true
+}

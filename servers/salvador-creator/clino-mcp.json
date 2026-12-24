@@ -1,0 +1,20 @@
+{
+  "name": "Clino: Swiss household employment",
+  "repo": "https://github.com/salvador-creator/clino-mcp",
+  "summary_en": "Build a Swiss household hiring plan with dates, cost, and wage rules.",
+  "categories": [
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "company research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://clino.ch/mcp"
+  },
+  "license": "CC-BY-4.0",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ch.clino/household-employment",
+  "thin": true
+}

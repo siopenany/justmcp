@@ -1,0 +1,20 @@
+{
+  "name": "Tiniest Cloud",
+  "repo": "https://github.com/mohamedyameen/tiniest-cloud-plugin",
+  "summary_en": "Deploy web apps with sign-in, per-user storage, realtime, and AI.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://app.tiniest.cloud/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cloud.tiniest/tiniest-cloud",
+  "thin": true
+}

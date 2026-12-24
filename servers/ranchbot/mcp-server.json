@@ -1,0 +1,26 @@
+{
+  "name": "mcp-server",
+  "repo": "https://github.com/RanchBot/mcp-server",
+  "summary_en": "Read and write cattle and sheep records with farm-scoped, revocable access.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@ranchbot/mcp-server",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@ranchbot/mcp-server"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "bot.ranch/mcp-server",
+  "description_en": "Ranch.Bot MCP Server Read and write cattle and sheep records through a local MCP server on your own computer. It uses your Ranch.Bot account over the stdio transport and exposes one farm at a time. Hosted connections are not public yet. ChatGPT access is a private pilot. Ranch.Bot\u2019s Claude connector is in review; you can still connect it privately as a custom connector. Requirements: Node.js 22 or",
+  "thin": true
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Fictura",
+  "repo": "https://github.com/fictura/fictura-mcp",
+  "summary_en": "Query paywalls, onboarding, subscription analytics, A/B tests, and mobile app errors.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "@fictura/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@fictura/mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.fictura/mcp",
+  "thin": true
+}

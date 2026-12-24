@@ -1,0 +1,25 @@
+{
+  "name": "FunAI Studio",
+  "repo": "https://github.com/fun-aI-studio/funai-mcp",
+  "summary_en": "Generate images, video, audio, 3D, and text with hosted AI models.",
+  "categories": [
+    "media-food-hobby"
+  ],
+  "tasks": [
+    "media lookup"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "funai-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "funai-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "art.funai/studio",
+  "thin": true
+}

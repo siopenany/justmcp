@@ -1,0 +1,20 @@
+{
+  "name": "meirinho.com.br, leitura para agentes",
+  "repo": "https://github.com/meirinho/mcp-php",
+  "summary_en": "Use Adriano Meirinho's model comparator and read site notes and articles.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://meirinho.com.br/mcp/"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "br.com.meirinho/mcp",
+  "thin": true
+}

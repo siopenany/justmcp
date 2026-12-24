@@ -1,0 +1,20 @@
+{
+  "name": "eapbuild",
+  "repo": "https://github.com/eapbuild/mcp",
+  "summary_en": "Build a construction budget with projects, EAP items, and a client link.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://eapbuild.com.br/api/v1/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "br.com.eapbuild/eapbuild",
+  "thin": true
+}

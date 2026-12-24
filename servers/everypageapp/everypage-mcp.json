@@ -1,0 +1,25 @@
+{
+  "name": "EveryPage",
+  "repo": "https://github.com/EveryPageApp/everypage-mcp",
+  "summary_en": "Share PDFs as tracked links and see who read them and how far they got.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "everypage-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "everypage-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.everypage/mcp",
+  "thin": true
+}

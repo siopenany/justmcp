@@ -1,0 +1,20 @@
+{
+  "name": "Renda Fixa",
+  "repo": "https://github.com/jean-knapp/rendafixa-api",
+  "summary_en": "Rank Brazilian fixed-income products by net-of-tax and real return.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://rendafixa.api.br/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "br.api.rendafixa/renda-fixa",
+  "thin": true
+}

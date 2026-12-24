@@ -4,17 +4,18 @@
  *   GITHUB_TOKEN=$(gh auth token) node scripts/collect-noindex-batch.mjs
  *
  * Dedupes by repository, npm package, PyPI package, and remote URL.
- * Keeps public non-fork repos created before 2026-12-16T11:00:00Z, pushed within
- * 12 months, with an accepted license, a README, and a working install.
+ * Keeps public non-fork repos created at least 7 days ago (override with
+ * --created-before or --age-hold-days), pushed within 12 months, with an
+ * accepted license, a README, and a working install.
  */
 import fs from "node:fs";
 import path from "node:path";
+import { intakeDates } from "./lib/intake-dates.mjs";
 import { ROOT, repoParts, walkListings } from "./lib/rules.mjs";
 
 const OUT = "/tmp/justmcp-noindex-candidates.json";
 const REGISTRY = "https://registry.modelcontextprotocol.io/v0/servers";
-const CREATED_BEFORE = Date.parse("2026-12-16T11:00:00Z");
-const PUSHED_AFTER = Date.now() - 366 * 24 * 60 * 60 * 1000;
+const { createdBefore: CREATED_BEFORE, pushedAfter: PUSHED_AFTER } = intakeDates();
 const LICENSES = new Set([
   "MIT",
   "Apache-2.0",

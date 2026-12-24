@@ -1,0 +1,20 @@
+{
+  "name": "OpenData Shop Web Intelligence",
+  "repo": "https://github.com/kaneliu120/opendata-best-mcp",
+  "summary_en": "Query live web data sources and endpoints billed per row.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://ai.opendata.best/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "best.opendata.ai/web-intelligence",
+  "thin": true
+}

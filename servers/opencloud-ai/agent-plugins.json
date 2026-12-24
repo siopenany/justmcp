@@ -1,0 +1,20 @@
+{
+  "name": "OpenCloud",
+  "repo": "https://github.com/opencloud-ai/agent-plugins",
+  "summary_en": "Build, preview, verify, deploy, and operate full-stack web apps on OpenCloud.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.opencloud.ai"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "ai.opencloud/opencloud",
+  "thin": true
+}

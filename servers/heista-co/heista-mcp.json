@@ -1,0 +1,20 @@
+{
+  "name": "Heista",
+  "repo": "https://github.com/Heista-co/heista-mcp",
+  "summary_en": "Decode video ads, load brand intelligence, and generate ad scripts.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.heista.co/api/mcp/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.heista/api",
+  "thin": true
+}

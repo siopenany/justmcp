@@ -1,0 +1,25 @@
+{
+  "name": "GetCookies",
+  "repo": "https://github.com/getplatform/getcookies-mcp",
+  "summary_en": "Set up a GDPR cookie banner with Consent Mode v2 and scan cookies.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "getcookies-mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "getcookies-mcp"
+    ]
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.getcookies/getcookies-mcp",
+  "thin": true
+}

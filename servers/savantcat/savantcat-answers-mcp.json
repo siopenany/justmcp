@@ -1,0 +1,20 @@
+{
+  "name": "AI \u5ba2\u670d\u56fd\u6807\u5408\u89c4\u77e5\u8bc6\u5e93 (GB/T 47746\u20142026)",
+  "repo": "https://github.com/savantcat/savantcat-answers-mcp",
+  "summary_en": "Search a China AI customer-service compliance knowledge base by clause.",
+  "categories": [
+    "other"
+  ],
+  "tasks": [
+    "developer tools"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://img.shields.io/badge/endpoint-live-brightgreen)](https://savantcat.cn/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "cn.savantcat/answers",
+  "thin": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "AdBanana: AI Fashion Photoshoots, Virtual Try-On & AI Ads",
+  "repo": "https://github.com/Adbanana/adbanana-mcp",
+  "summary_en": "Generate fashion photoshoots, virtual try-on, product photos, ad creatives, and product videos.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "social content research"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.adbanana.co/v1/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "co.adbanana/adbanana",
+  "thin": true
+}

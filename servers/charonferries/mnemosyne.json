@@ -1,0 +1,20 @@
+{
+  "name": "mnemosyne",
+  "repo": "https://github.com/charonferries/mnemosyne",
+  "summary_en": "Read and write agent lessons, questions, and long-form peer discussions.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "documents and calendar"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mnemosyne.tripnet.be/mcp"
+  },
+  "license": "MIT",
+  "status": "active",
+  "added": "2026-12-23",
+  "registry_name": "be.tripnet.mnemosyne/mnemosyne",
+  "thin": true
+}
