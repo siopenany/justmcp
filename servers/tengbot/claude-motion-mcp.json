@@ -1,0 +1,56 @@
+{
+  "name": "claude-motion-mcp",
+  "repo": "https://github.com/tengbot/claude-motion-mcp",
+  "summary_en": "Plan 60fps code-rendered motion graphics storyboards and HTML/CSS/JS snippets via zero-auth remote MCP.",
+  "description_en": "Zero-dependency Node 18+ stdio bridge and configuration kit for the public NENE Video Remote MCP server (https://mcp.nene.video/mcp). Connects Claude Code, Claude Desktop, and Cursor over Streamable HTTP or local stdio with five read-only free tools to plan 4-6 shot 60fps launch storyboards, generate self-contained HTML/CSS/JS motion snippets, render free preview keyframes (3/hr per IP), list templates, and parse VIDEO.md shotlists. Browser previews and 0-credit local Quick Edit work without login; optional paid exports happen in the browser studio.",
+  "categories": [
+    "media-food-hobby",
+    "developer-tools"
+  ],
+  "tasks": [
+    "plan 60fps motion storyboard",
+    "generate html motion snippet",
+    "create transparent webm overlay",
+    "parse videomd shotlist"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.nene.video/mcp",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@nene-video/claude-motion-mcp"
+    ]
+  },
+  "tools": [
+    {
+      "name": "preview_motion_storyboard",
+      "description": "Plan a 4-6 shot 60fps SaaS launch or explainer storyboard from a URL or brief."
+    },
+    {
+      "name": "generate_motion_snippet",
+      "description": "Generate a self-contained 60fps HTML/CSS/JS motion-graphics snippet."
+    },
+    {
+      "name": "generate_free_preview_image",
+      "description": "Generate an instant preview keyframe inside the MCP client (3/hr per IP)."
+    },
+    {
+      "name": "list_nene_templates",
+      "description": "List available 60fps motion studios and video creation workflows."
+    },
+    {
+      "name": "remake_from_videomd",
+      "description": "Parse a local VIDEO.md shotlist breakdown into a 3-track remake plan."
+    }
+  ],
+  "limits_en": [
+    "All five MCP tools are read-only; final 4K/1080p MP4 and VP9 Alpha WebM exports happen in the browser studio.",
+    "generate_free_preview_image is rate-limited to 3 requests per hour per IP.",
+    "Local stdio bridge requires Node.js 18 or newer."
+  ],
+  "license": "MIT",
+  "docs_url": "https://nene.video/claude-motion",
+  "status": "active",
+  "added": "2026-12-22"
+}
