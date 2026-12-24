@@ -46,5 +46,6 @@
       "description": "Cash forecast. Cash 30, 60 and 90 days ahead across all your companies, from what is owed each way and what recurs, with its risks"
     }
   ],
-  "description_en": "Multi Books Zoho Books, FreeAgent and FreshBooks MCP for AI apps: one answer across all your companies. Multi Books is a remote MCP server run by Lumman Ltd. It connects the books of your Zoho Books, FreeAgent and FreshBooks companies to an AI client. One question can cover every company you run, and the client can do the bookkeeping in each. This repository holds what clients install: the manifes"
+  "description_en": "Multi Books Zoho Books, FreeAgent and FreshBooks MCP for AI apps: one answer across all your companies. Multi Books is a remote MCP server run by Lumman Ltd. It connects the books of your Zoho Books, FreeAgent and FreshBooks companies to an AI client. One question can cover every company you run, and the client can do the bookkeeping in each. This repository holds what clients install: the manifes",
+  "thin": true
 }

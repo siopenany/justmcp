@@ -72,5 +72,6 @@
     "JustMCP has not run this server.",
     "Without VIS_REQUEST_SERVER, chart rendering uses the service the package calls. A private renderer skips the geographic map tools."
   ],
-  "registry_name": "io.github.antvis/mcp-server-chart"
+  "registry_name": "io.github.antvis/mcp-server-chart",
+  "thin": true
 }

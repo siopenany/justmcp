@@ -55,5 +55,6 @@
     "\"\u67e5\u4e00\u4e0b 300750\" \u2192 quote for CATL (\u5b81\u5fb7\u65f6\u4ee3)",
     "\"\u4eca\u5929\u5927\u76d8\u600e\u4e48\u6837\uff1f\" \u2192 the three indices and market trend"
   ],
-  "description_en": "China A-Share Stock Quotes MCP ![License: MIT](LICENSE) ![MCP]( ![Remote]( Real-time China A-share stock & market-index quotes for AI agents. Query by stock code (sh600519, 600519) or by Chinese name (\u8d35\u5dde\u8305\u53f0), with automatic name resolution and dual data sources. - Try it in 30 seconds: a free public MCP endpoint is already running \u2014 just paste the URL into your MCP client (no install, no API key)"
+  "description_en": "China A-Share Stock Quotes MCP ![License: MIT](LICENSE) ![MCP]( ![Remote]( Real-time China A-share stock & market-index quotes for AI agents. Query by stock code (sh600519, 600519) or by Chinese name (\u8d35\u5dde\u8305\u53f0), with automatic name resolution and dual data sources. - Try it in 30 seconds: a free public MCP endpoint is already running \u2014 just paste the URL into your MCP client (no install, no API key)",
+  "thin": true
 }

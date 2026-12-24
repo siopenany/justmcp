@@ -71,5 +71,6 @@
     "\"Pull the last 8 quarters of Royal Bank of Canada (RY) consolidated balance sheets as of 2025-12-31 using asOfDate.\"",
     "\"Find Baytex Energy's latest Q3 debt maturity note table and read the surrounding footnote text for leverage covenants.\""
   ],
-  "description_en": "AlphaManifold Canadian Corporate Filings MCP Read-only Streamable HTTP Model Context Protocol (MCP) server for Canadian public-company regulatory disclosures across TSX, TSXV, CSE, and Cboe Canada (NEO), including 260+ delisted historical corporate issuers back to 1926. - Live MCP Endpoint: - Documentation: alphamanifold.ca/docs/mcp - Get a Free API Key: alphamanifold.ca/app/ (Account & Settings"
+  "description_en": "AlphaManifold Canadian Corporate Filings MCP Read-only Streamable HTTP Model Context Protocol (MCP) server for Canadian public-company regulatory disclosures across TSX, TSXV, CSE, and Cboe Canada (NEO), including 260+ delisted historical corporate issuers back to 1926. - Live MCP Endpoint: - Documentation: alphamanifold.ca/docs/mcp - Get a Free API Key: alphamanifold.ca/app/ (Account & Settings",
+  "thin": true
 }

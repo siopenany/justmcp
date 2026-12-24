@@ -47,5 +47,6 @@
     "\"\u5e7f\u4e1c\u6cb9\u4ef7\" \u2192 Guangdong prices",
     "\"\u5168\u56fd\u6cb9\u4ef7\u5217\u8868\" \u2192 all regions"
   ],
-  "description_en": "China Fuel Price MCP ![License: MIT](LICENSE) ![MCP]( ![Remote]( China domestic refined-fuel (gasoline & diesel) prices for AI agents: query pump prices for 92 / 95 / 98 gasoline and 0 diesel in any of China's 31 provincial-level regions, or get the full national list, plus the next expected price-adjustment window. - Try it in 30 seconds: a free public MCP endpoint is already running \u2014 just paste"
+  "description_en": "China Fuel Price MCP ![License: MIT](LICENSE) ![MCP]( ![Remote]( China domestic refined-fuel (gasoline & diesel) prices for AI agents: query pump prices for 92 / 95 / 98 gasoline and 0 diesel in any of China's 31 provincial-level regions, or get the full national list, plus the next expected price-adjustment window. - Try it in 30 seconds: a free public MCP endpoint is already running \u2014 just paste",
+  "thin": true
 }

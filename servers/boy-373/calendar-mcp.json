@@ -55,5 +55,6 @@
     "\"2026-02-17 \u519c\u5386\u662f\u591a\u5c11\uff1f\" \u2192 lunar date, zodiac, ganzhi",
     "\"\u5217\u51fa 2026 \u5e74\u5168\u90e8\u6cd5\u5b9a\u8282\u5047\u65e5\u548c\u8c03\u4f11\u5b89\u6392\" \u2192 full year schedule"
   ],
-  "description_en": "China Calendar & Lunar MCP ![License: MIT](LICENSE) ![MCP]( ![Remote]( Chinese calendar tools for AI agents: statutory public holidays & makeup-workday schedules (2025\u20132026, per the State Council of China) plus accurate solar-to-lunar calendar conversion (lunar date, zodiac animal, ganzhi / heavenly-stems-earthly-branches). - Try it in 30 seconds: a free public MCP endpoint is already running \u2014 ju"
+  "description_en": "China Calendar & Lunar MCP ![License: MIT](LICENSE) ![MCP]( ![Remote]( Chinese calendar tools for AI agents: statutory public holidays & makeup-workday schedules (2025\u20132026, per the State Council of China) plus accurate solar-to-lunar calendar conversion (lunar date, zodiac animal, ganzhi / heavenly-stems-earthly-branches). - Try it in 30 seconds: a free public MCP endpoint is already running \u2014 ju",
+  "thin": true
 }

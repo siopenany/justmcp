@@ -38,5 +38,6 @@
       "description": "runs mcp-remote against the hosted endpoint, for stdio-only tools"
     }
   ],
-  "description_en": "FleetBid MCP server ![mcptry]( FleetBid is a search for government and fleet vehicle auctions. It reads open lots from public auction sites such as GovDeals, GSA Auctions, Municibid, Public Surplus, Purple Wave and J.J. Kane into one catalog, and keeps the winning bids of lots that sold. Each lot links to the auction site that runs the sale. FleetBid does not run auctions or take bids. This reposi"
+  "description_en": "FleetBid MCP server ![mcptry]( FleetBid is a search for government and fleet vehicle auctions. It reads open lots from public auction sites such as GovDeals, GSA Auctions, Municibid, Public Surplus, Purple Wave and J.J. Kane into one catalog, and keeps the winning bids of lots that sold. Each lot links to the auction site that runs the sale. FleetBid does not run auctions or take bids. This reposi",
+  "thin": true
 }

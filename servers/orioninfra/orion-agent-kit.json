@@ -58,5 +58,6 @@
       "description": "notable TIA price moves, active governance proposals, new celestia-app releases"
     }
   ],
-  "description_en": "<div align=\"center\" Orion Agent Kit Celestia network intelligence for AI agents. An MCP server over Orion's daily analysis: anomaly signals, network verdicts, staking &amp; DA metrics, live namespace and validator drill-downs \u2014 each figure linked back to the source it came from. ![MCP]( ![Celestia]( ![Node]( ![License: Apache-2.0](./LICENSE) </div --- What this is Orion watches Celestia mainnet co"
+  "description_en": "<div align=\"center\" Orion Agent Kit Celestia network intelligence for AI agents. An MCP server over Orion's daily analysis: anomaly signals, network verdicts, staking &amp; DA metrics, live namespace and validator drill-downs \u2014 each figure linked back to the source it came from. ![MCP]( ![Celestia]( ![Node]( ![License: Apache-2.0](./LICENSE) </div --- What this is Orion watches Celestia mainnet co",
+  "thin": true
 }

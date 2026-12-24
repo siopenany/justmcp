@@ -41,5 +41,6 @@
     "\"Show me Spanish-language AI tutor jobs that pay at least $30 an hour.\"",
     "\"Compare Mercor and micro1 for a software engineer.\""
   ],
-  "description_en": "<p align=\"center\"<img src=\"logo.png\" width=\"96\" height=\"96\" alt=\"AI Trainer Jobs logo\"</p <h1 align=\"center\"AI Trainer Jobs MCP server</h1 <p align=\"center\"Find remote AI trainer jobs and compare the companies that hire for them, from any AI assistant.<brFree, read-only, no account, no API key.</p <p align=\"center\" <a href=\" src=\" alt=\"Add to Cursor\" height=\"32\"</a <a href=\" src=\" alt=\"Install in"
+  "description_en": "<p align=\"center\"<img src=\"logo.png\" width=\"96\" height=\"96\" alt=\"AI Trainer Jobs logo\"</p <h1 align=\"center\"AI Trainer Jobs MCP server</h1 <p align=\"center\"Find remote AI trainer jobs and compare the companies that hire for them, from any AI assistant.<brFree, read-only, no account, no API key.</p <p align=\"center\" <a href=\" src=\" alt=\"Add to Cursor\" height=\"32\"</a <a href=\" src=\" alt=\"Install in",
+  "thin": true
 }

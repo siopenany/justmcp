@@ -49,5 +49,6 @@
     "searchbelaruscompanies \u2014 Search organizations by name, UNP, city, industry rubric, specialization, or market age",
     "exploreknowledgegraph \u2014 Browse the two-level Belarusian business knowledge graph (broad sectors and specializations)"
   ],
-  "description_en": "Digital Passport Belarus \u2014 MCP Server & Open REST API ![License: MIT](LICENSE) ![MCP Protocol]( ![OpenAPI 3.1]( Public read-only Model Context Protocol (MCP) server and OpenAPI 3.1 REST API documentation for Digital Passport Belarus (digitalpassport.by) \u2014 an open institutional directory of Belarusian legal entities backed by official state registries (EGR, GRP MNS, BelGIE) and structured company p"
+  "description_en": "Digital Passport Belarus \u2014 MCP Server & Open REST API ![License: MIT](LICENSE) ![MCP Protocol]( ![OpenAPI 3.1]( Public read-only Model Context Protocol (MCP) server and OpenAPI 3.1 REST API documentation for Digital Passport Belarus (digitalpassport.by) \u2014 an open institutional directory of Belarusian legal entities backed by official state registries (EGR, GRP MNS, BelGIE) and structured company p",
+  "thin": true
 }

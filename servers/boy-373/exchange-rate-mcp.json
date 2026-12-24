@@ -38,5 +38,6 @@
       "description": "mcp, uvicorn, starlette"
     }
   ],
-  "description_en": "Exchange Rate MCP ![License: MIT](LICENSE) ![MCP]( ![Remote]( Live currency exchange rates and amount conversion for 30+ currencies, accepting both ISO codes (USD) and Chinese names (\u7f8e\u5143), based on ECB daily reference rates. - Try it in 30 seconds: a free public MCP endpoint is already running \u2014 just paste the URL into your MCP client (no install, no API key). - Or self-host: a single Python file"
+  "description_en": "Exchange Rate MCP ![License: MIT](LICENSE) ![MCP]( ![Remote]( Live currency exchange rates and amount conversion for 30+ currencies, accepting both ISO codes (USD) and Chinese names (\u7f8e\u5143), based on ECB daily reference rates. - Try it in 30 seconds: a free public MCP endpoint is already running \u2014 just paste the URL into your MCP client (no install, no API key). - Or self-host: a single Python file",
+  "thin": true
 }

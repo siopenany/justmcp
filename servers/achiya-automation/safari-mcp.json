@@ -61,5 +61,6 @@
   "limits_en": [
     "JustMCP has not run this server.",
     "macOS only. The tools act on the local Safari profile, including sites that profile is signed into."
-  ]
+  ],
+  "thin": true
 }

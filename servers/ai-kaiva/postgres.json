@@ -66,5 +66,6 @@
     "JustMCP has not run this server.",
     "Anything the login can read, the agent can read. The README recommends a login that cannot write.",
     "A superuser login to a database on another machine is refused unless --allow-superuser is set."
-  ]
+  ],
+  "thin": true
 }

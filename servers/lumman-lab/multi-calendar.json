@@ -46,5 +46,6 @@
       "description": "Set up a meeting. Find a time every calendar has open and send the invitations once you say yes to the draft"
     }
   ],
-  "description_en": "Multi Calendar Outlook.com, Microsoft 365, Google, iCloud, Yahoo, AOL, CalDAV: free time, events, bookings, polls. Multi Calendar is a remote MCP server run by Lumman Ltd. It puts every calendar account you connect - Outlook.com and Hotmail, Microsoft 365, Google, iCloud, Yahoo, AOL, Fastmail and other CalDAV calendars, several of each - behind one connector, so an AI client can find time free in"
+  "description_en": "Multi Calendar Outlook.com, Microsoft 365, Google, iCloud, Yahoo, AOL, CalDAV: free time, events, bookings, polls. Multi Calendar is a remote MCP server run by Lumman Ltd. It puts every calendar account you connect - Outlook.com and Hotmail, Microsoft 365, Google, iCloud, Yahoo, AOL, Fastmail and other CalDAV calendars, several of each - behind one connector, so an AI client can find time free in",
+  "thin": true
 }

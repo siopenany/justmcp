@@ -53,5 +53,6 @@
     "\"\u5e2e\u6211\u7f8e\u5316\u8fd9\u6bb5 JSON \u5e76\u68c0\u67e5\u6709\u6ca1\u6709\u8bed\u6cd5\u9519\u8bef\"",
     "\"\u628a \u751f\u6210\u4e8c\u7ef4\u7801\""
   ],
-  "description_en": "Developer Toolkit MCP ![License: MIT](LICENSE) ![MCP]( ![Remote]( Five high-frequency developer utilities as MCP tools \u2014 UUID generation, timestamp conversion (Beijing time), unit conversion, JSON formatting/validation, and QR-code generation. Everything runs locally; four of the five tools use only the Python standard library. - Try it in 30 seconds: a free public MCP endpoint is already running"
+  "description_en": "Developer Toolkit MCP ![License: MIT](LICENSE) ![MCP]( ![Remote]( Five high-frequency developer utilities as MCP tools \u2014 UUID generation, timestamp conversion (Beijing time), unit conversion, JSON formatting/validation, and QR-code generation. Everything runs locally; four of the five tools use only the Python standard library. - Try it in 30 seconds: a free public MCP endpoint is already running",
+  "thin": true
 }

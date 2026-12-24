@@ -16,5 +16,6 @@
   "status": "active",
   "added": "2026-12-23",
   "registry_name": "co.aworkado/jobs",
-  "description_en": "Aworkado MCP server Ask Claude, ChatGPT, Cursor or any other MCP client for remote and hybrid jobs, and get live postings from Aworkado. Aworkado pulls job postings from the career pages of thousands of employers (Greenhouse, Lever, Ashby, Workable, SmartRecruiters and others) and checks each one again every day or two. This server gives your assistant access to them: it can search the postings an"
+  "description_en": "Aworkado MCP server Ask Claude, ChatGPT, Cursor or any other MCP client for remote and hybrid jobs, and get live postings from Aworkado. Aworkado pulls job postings from the career pages of thousands of employers (Greenhouse, Lever, Ashby, Workable, SmartRecruiters and others) and checks each one again every day or two. This server gives your assistant access to them: it can search the postings an",
+  "thin": true
 }

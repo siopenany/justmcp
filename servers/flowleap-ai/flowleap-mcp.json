@@ -53,5 +53,6 @@
     "\"Which CPC codes do perovskite tandem solar cell filings use?\"",
     "\"How many of Siemens' EP patents were opposed, by year?\""
   ],
-  "description_en": "FlowLeap Patent AI: hosted MCP server FlowLeap Patent AI is a hosted, remote Model Context Protocol (MCP) server for patent data. It gives your AI assistant read-only tools for EPO and USPTO records, patent searches, patent-law references and PATSTAT analytics. What it is | | | |---|---| | Server URL | | | Transport | Streamable HTTP (remote; nothing to install) | | Tools | 49 tools, all read-only"
+  "description_en": "FlowLeap Patent AI: hosted MCP server FlowLeap Patent AI is a hosted, remote Model Context Protocol (MCP) server for patent data. It gives your AI assistant read-only tools for EPO and USPTO records, patent searches, patent-law references and PATSTAT analytics. What it is | | | |---|---| | Server URL | | | Transport | Streamable HTTP (remote; nothing to install) | | Tools | 49 tools, all read-only",
+  "thin": true
 }

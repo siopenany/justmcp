@@ -26,5 +26,6 @@
   ],
   "example_prompts": [
     "Convert my Framer site to Next.js."
-  ]
+  ],
+  "thin": true
 }

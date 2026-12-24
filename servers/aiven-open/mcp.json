@@ -69,5 +69,6 @@
   "limits_en": [
     "JustMCP has not run this server.",
     "The token's Aiven permissions apply, including destructive changes."
-  ]
+  ],
+  "thin": true
 }

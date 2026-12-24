@@ -71,5 +71,6 @@
       "description": "provision new server (servers:write)"
     }
   ],
-  "description_en": "@otwa/mcp-server ![npm version]( ![CI]( ![License: MIT]( ![Node.js]( ![MCP]( Official Model Context Protocol server for otwa.cloud. Provision and manage servers from Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Zed, Continue, OpenCode, or any other MCP-capable AI tool \u2014 just by talking to it. \"Spin up a 4 vCPU Ubuntu 22 box in Frankfurt called prod-api-01\" Claude \u2192 calls otwalistproduct"
+  "description_en": "@otwa/mcp-server ![npm version]( ![CI]( ![License: MIT]( ![Node.js]( ![MCP]( Official Model Context Protocol server for otwa.cloud. Provision and manage servers from Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Zed, Continue, OpenCode, or any other MCP-capable AI tool \u2014 just by talking to it. \"Spin up a 4 vCPU Ubuntu 22 box in Frankfurt called prod-api-01\" Claude \u2192 calls otwalistproduct",
+  "thin": true
 }
