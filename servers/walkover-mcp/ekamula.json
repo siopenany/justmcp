@@ -1,0 +1,17 @@
+{
+  "name": "Ekamula",
+  "repo": "https://github.com/walkover-mcp/ekamula",
+  "summary_en": "Save and recall long-term personal and organization memory for AI assistants.",
+  "description_en": "Ekamula is one long-term memory for you and your organization. AI saves what matters as you work and recalls it in later chats.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "memory",
+    "recall notes"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.ekamula.com/mcp"
+  }
+}
