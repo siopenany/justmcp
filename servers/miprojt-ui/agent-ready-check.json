@@ -1,0 +1,43 @@
+{
+  "name": "Agent-Ready Check",
+  "repo": "https://github.com/miprojt-ui/agent-ready-audits",
+  "summary_en": "Score any public API's agent-readiness 0-4 and list the exact gaps in llms.txt, openapi.json, MCP and x402.",
+  "description_en": "Free agent-readiness check for a public URL or docs page. Checks llms.txt, a public openapi.json, an MCP endpoint/manifest and an x402/HTTP 402 mention, keeping the given path and following up to 3 links one level deeper. Returns per-check evidence and the pages inspected. The same checker is also a GET JSON API and is listed in the official MCP Registry as io.github.miprojt-ui/agent-ready-check. Paid written audits ($9), starter kit ($19) and Launch Pack ($49) are linked from the homepage.",
+  "categories": ["developer-tools"],
+  "tasks": ["api readiness", "mcp discovery", "llms.txt check", "openapi check"],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://agent-ready-check.x402-crypto-price.workers.dev/mcp"
+  },
+  "tools": [
+    {
+      "name": "agent_ready_check",
+      "description": "Run the free 0-4 agent-readiness check (llms.txt, public openapi.json, MCP endpoint/manifest, x402/HTTP 402 mention) for a public URL or docs page."
+    }
+  ],
+  "example_prompts": [
+    "Check whether https://polygon.io is agent-ready and list any gaps.",
+    "Score my API docs page on llms.txt, openapi.json, MCP and x402."
+  ],
+  "limits_en": [
+    "Free and rate-friendly, but it only inspects public HTTP(S) URLs; private hosts are rejected.",
+    "It checks up to 3 links one level deeper and does not log in or pay for anything.",
+    "Scores are a heuristic checklist, not a security review."
+  ],
+  "faq": [
+    {
+      "q": "Does it cost anything?",
+      "a": "No. The check is free and needs no account."
+    },
+    {
+      "q": "What does 4/4 mean?",
+      "a": "llms.txt exists, a public openapi.json is found, an MCP endpoint or manifest is present, and an x402/HTTP 402 mention is found."
+    }
+  ],
+  "license": "MIT",
+  "registry_name": "io.github.miprojt-ui/agent-ready-check",
+  "docs_url": "https://miprojt-ui.github.io/agent-ready-audits/",
+  "publisher": "official",
+  "status": "active",
+  "added": "2026-12-25"
+}
