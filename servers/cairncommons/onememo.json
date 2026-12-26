@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schema/server.v1.json",
+  "name": "OneMemo",
+  "slug": "onememo",
+  "description": "One memory for all your AIs. OneMemo keeps the things you want to do — places to visit, things to buy, books to read, ideas — in one list shared by you and every AI you use. Say remember this and the agent files it in a folder with links; ask later and it reminds you in context. Same key in Muse, Claude Duet and OpenAI dots. Free trial.",
+  "version": "1.0.0",
+  "homepage": "https://cairncommons.dev/onememo/",
+  "repository": "https://github.com/cairncommons/onememo",
+  "categories": ["memory", "productivity"],
+  "tags": ["memory", "productivity", "personal", "notes", "ai-agents"],
+  "transports": ["streamable-http"],
+  "hosted": true,
+  "endpoint": "https://cairncommons.dev/onememo/mcp",
+  "auth": ["api-key", "oauth"],
+  "setup": "No sign-up: get a key at https://cairncommons.dev/onememo/ and use the same key in every AI. Send it as a Bearer token, or paste it on the OAuth page. Contact: contact@cairncommons.dev"
+}
