@@ -1,7 +1,8 @@
 {
   "name": "OneMemo",
   "repo": "https://github.com/cairncommons/onememo",
-  "summary_en": "A remote MCP server that keeps places to visit, things to buy, books to read and ideas in one list shared by you and every AI you use. Say remember this and the agent files it in a folder with links; ask later and it reminds you in context. No sign-up: get a key at https://cairncommons.dev/onememo/ and use the same key in Muse, Claude Duet and OpenAI dots. Free trial.",
+  "summary_en": "One memory for all your AIs: a shared list of things to do, recalled in context.",
+  "description_en": "OneMemo keeps the things you want to do — places to visit, things to buy, books to read, ideas — in one list shared by you and every AI you use. Say remember this and the agent files it in a folder with links; ask later and it reminds you in context. No sign-up: get a key at https://cairncommons.dev/onememo/ and use the same key in Muse, Claude Duet and OpenAI dots. Free trial. Contact: contact@cairncommons.dev",
   "categories": ["research-knowledge", "productivity"],
   "tasks": ["remember things", "recall in context", "shared lists"],
   "transport": "streamable-http",
