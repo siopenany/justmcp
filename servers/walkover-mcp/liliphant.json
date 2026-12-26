@@ -1,0 +1,17 @@
+{
+  "name": "Liliphant",
+  "repo": "https://github.com/walkover-mcp/liliphant",
+  "summary_en": "Search meeting notes and recall decisions, promises and open questions across meetings.",
+  "description_en": "Liliphant joins your meetings and remembers the work across all of them.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "meeting notes",
+    "search meetings"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.liliphant.com/mcp"
+  }
+}
