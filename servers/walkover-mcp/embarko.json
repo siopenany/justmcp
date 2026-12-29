@@ -1,0 +1,17 @@
+{
+  "name": "Embarko",
+  "repo": "https://github.com/walkover-mcp/embarko",
+  "summary_en": "Publish AI-built pages, sites, reports and apps to a live URL from an MCP client.",
+  "description_en": "A shared workspace to publish, use and improve anything built with AI. Embarko handles the hosting and deployment.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "publish sites",
+    "deploy apps"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.embarko.ai/mcp"
+  }
+}
