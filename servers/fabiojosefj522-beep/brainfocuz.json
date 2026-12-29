@@ -1,0 +1,75 @@
+{
+  "name": "BrainFocuz",
+  "repo": "https://github.com/fabiojosefj522-beep/brainfocuz",
+  "summary_en": "Your AI reads your focus signal and rhythm from 30-second tests and doses your day by it.",
+  "description_en": "BrainFocuz is a hosted, remote MCP server (Streamable HTTP with OAuth) that lets an AI assistant read a user's measured focus rhythm instead of planning the day blind. A free 30-second attention and reflexes test, with no account or sign-up, measures rhythm, accuracy, variation and lapses. Once connected, the assistant reads that measured summary and doses the day by it: a heavy block, a light review or a pause, sized to the person, not to the template. Connecting is free and reads today's rhythm. It works with Claude, ChatGPT, Cursor, Notion and other MCP clients.",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "Measure focus rhythm",
+    "Recommend daily focus blocks",
+    "Check focus readiness",
+    "Forecast the day's focus",
+    "Find focus thieves"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://brainfocuz.com/mcp"
+  },
+  "tools": [
+    {
+      "name": "get_focus_now",
+      "description": "Read the user's current measured focus summary."
+    },
+    {
+      "name": "get_block_recommendation",
+      "description": "Recommend a work block sized to the user's current focus."
+    },
+    {
+      "name": "get_rhythm_pattern",
+      "description": "Read the user's focus rhythm pattern over recent tests."
+    },
+    {
+      "name": "get_recent_tests",
+      "description": "List the user's recent focus tests and their results."
+    },
+    {
+      "name": "get_focus_thieves",
+      "description": "Identify factors linked to lower focus in recent tests."
+    },
+    {
+      "name": "get_daily_forecast",
+      "description": "Forecast the user's focus for the rest of the day."
+    },
+    {
+      "name": "get_test_link",
+      "description": "Get the link for the free 30-second focus test."
+    },
+    {
+      "name": "get_recall_readiness",
+      "description": "Check the user's readiness for recall and review work."
+    }
+  ],
+  "example_prompts": [
+    "How focused am I right now?",
+    "What kind of work block should I do next?",
+    "When is my best focus window today?"
+  ],
+  "limits_en": "All tools are read-only; the server does not write or change anything. A focus test must be taken before a personal rhythm summary is available.",
+  "faq": [
+    {
+      "q": "Do I need an account to take the focus test?",
+      "a": "No. The 30-second attention and reflexes test is free and needs no account or sign-up."
+    },
+    {
+      "q": "How does the assistant connect to BrainFocuz?",
+      "a": "Connect the remote MCP server at https://brainfocuz.com/mcp using Streamable HTTP with OAuth."
+    }
+  ],
+  "registry_name": "com.brainfocuz/brainfocuz",
+  "docs_url": "https://mcp.brainfocuz.com/",
+  "publisher": "official",
+  "status": "active",
+  "added": "2026-12-28"
+}
