@@ -1,0 +1,17 @@
+{
+  "name": "DocStar",
+  "repo": "https://github.com/swayammaheshwari/docstar-mcp",
+  "summary_en": "Turn a product API into published docs that AI assistants can read and call.",
+  "description_en": "DocStar turns your product's API into published docs that your users' AI assistants can read and call.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "api documentation",
+    "call apis"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.docstar.io/mcp"
+  }
+}
