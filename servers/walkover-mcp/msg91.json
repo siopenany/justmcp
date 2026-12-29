@@ -1,0 +1,17 @@
+{
+  "name": "MSG91",
+  "repo": "https://github.com/walkover-mcp/msg91",
+  "summary_en": "Access MSG91 communication APIs for SMS, WhatsApp, email, voice and OTP.",
+  "description_en": "MSG91 is a cloud communication platform for SMS, WhatsApp, email, voice calls and OTP verification.",
+  "categories": [
+    "social-content"
+  ],
+  "tasks": [
+    "send messages",
+    "otp verification"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.msg91.com/mcp"
+  }
+}
