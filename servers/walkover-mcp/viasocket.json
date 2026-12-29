@@ -1,0 +1,17 @@
+{
+  "name": "ViaSocket",
+  "repo": "https://github.com/walkover-mcp/viasocket",
+  "summary_en": "Discover viaSocket integrations, APIs and automation capabilities from an MCP client.",
+  "description_en": "Infrastructure for building apps and AI agents, with integrations, automation and AI capabilities.",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "integrations",
+    "workflow automation"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://connect.viasocket.com/mcp"
+  }
+}
