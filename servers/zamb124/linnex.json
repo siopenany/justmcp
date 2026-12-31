@@ -1,0 +1,10 @@
+{
+  "name": "Linnex",
+  "repo": "https://github.com/zamb124/linnex-plugins",
+  "summary_en": "Find contract clauses in company documents and compare them with decisions in project memory. Workspace access requires OAuth.",
+  "categories": ["research-knowledge", "productivity"],
+  "tasks": ["search company documents", "recall project decisions"],
+  "transport": "streamable-http",
+  "install": {"url": "https://linnex.io/mcp"},
+  "registry_name": "io.linnex/linnex"
+}
