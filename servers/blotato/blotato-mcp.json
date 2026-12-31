@@ -1,0 +1,14 @@
+{
+  "name": "Blotato",
+  "repo": "https://github.com/blotato/blotato-mcp",
+  "summary_en": "Schedule and publish social posts, review post analytics, reply to comments and DMs, and manage comment-to-DM automations.",
+  "categories": ["social-content"],
+  "tasks": ["schedule social posts", "publish social posts", "review post analytics", "manage comments and DMs", "manage DM automations"],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.blotato.com/mcp"
+  },
+  "license": "MIT",
+  "registry_name": "com.blotato/mcp",
+  "docs_url": "https://help.blotato.com/start-with-an-ai-agent/mcp/setup"
+}
