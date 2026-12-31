@@ -1,0 +1,25 @@
+{
+  "name": "Clink",
+  "repo": "https://github.com/clinkpay/agent-pay-plugin",
+  "summary_en": "Lets AI agents discover products, complete purchases within user-approved spending limits, and check orders.",
+  "description_en": "Clink is the Agentic Commerce Layer for personal and work AI agents. It gives agents more ability to take real-world action: discover products from supported merchants, complete purchases within user-approved spending limits, and check orders, powered by Visa Intelligent Commerce and Mastercard Agent Pay. Hosted remote Streamable HTTP MCP server.",
+  "categories": [
+    "ecommerce-sourcing",
+    "finance-crypto"
+  ],
+  "tasks": [
+    "discover products",
+    "complete a purchase",
+    "check order status"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://api.clink.ai/mcp"
+  },
+  "license": "MIT",
+  "registry_name": "ai.clink/agent-pay-plugin",
+  "docs_url": "https://docs.clinkbill.com/guides/agent/overview",
+  "publisher": "official",
+  "status": "active",
+  "added": "2026-12-31"
+}
