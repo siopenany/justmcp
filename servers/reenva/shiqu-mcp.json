@@ -1,0 +1,49 @@
+{
+  "name": "Shiqu MCP",
+  "repo": "https://github.com/reenva/shiqu-MCP",
+  "summary_en": "Search new tech products, browse daily, weekly and monthly rankings, and read product details from Shiqu.",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "search products",
+    "browse product rankings",
+    "read product details"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://www.shiqu.net/api/mcp"
+  },
+  "tools": [
+    {
+      "name": "list_top",
+      "description": "Read daily, weekly or monthly product rankings; no login required."
+    },
+    {
+      "name": "get_product",
+      "description": "Read details for a product by id; no login required."
+    },
+    {
+      "name": "search",
+      "description": "Search products by keyword; no login required."
+    },
+    {
+      "name": "draft_product",
+      "description": "Generate a product draft from its official website; requires submit permission."
+    },
+    {
+      "name": "submit_product",
+      "description": "Submit a product entry; requires submit permission."
+    }
+  ],
+  "limits_en": [
+    "Read-only tools list_top, get_product and search work without a token.",
+    "draft_product and submit_product require OAuth authorization with submit scope."
+  ],
+  "license": "MIT",
+  "registry_name": "io.github.reenva/shiqu-mcp",
+  "docs_url": "https://www.shiqu.net/mcp",
+  "publisher": "official",
+  "status": "active",
+  "added": "2027-01-02"
+}
