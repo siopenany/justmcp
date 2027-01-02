@@ -1,0 +1,21 @@
+{
+  "name": "iShine B2B Catalog MCP",
+  "repo": "https://github.com/WHONOTDESIGNIT/ishine-b2b-mcp",
+  "summary_en": "Look up B2B factory facts: IPL hair-removal and LED therapy mask specs, MOQ, order terms, certifications.",
+  "categories": [
+    "ecommerce-sourcing",
+    "leads-companies-jobs"
+  ],
+  "tasks": [
+    "factory product specs",
+    "MOQ and order terms",
+    "certification scope",
+    "buyer inquiry workflow"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.iplmanufacturer.com/mcp"
+  },
+  "registry_name": "com.iplmanufacturer/ishine-ipl-manufacturer-mcp",
+  "added": "2027-01-01"
+}
