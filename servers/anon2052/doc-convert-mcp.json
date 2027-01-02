@@ -2,7 +2,7 @@
   "name": "IOConnex Doc Convert",
   "repo": "https://github.com/Anon2052/doc-convert-mcp",
   "summary_en": "Document conversion to Markdown and clean text, plus OCR and spreadsheet parsing, free tier and x402 pricing.",
-  "description_en": "Remote MCP server converting documents for agents: pdf_to_markdown, ocr_image, parse_spreadsheet, convert_document and url_to_clean_text. Freemium: 50 free calls per IP per month, then $0.008 per call in USDC via x402 on Base, Solana, Arbitrum or Polygon. No API key or account needed to start.",
+  "description_en": "Remote MCP server converting documents for agents: pdf_to_markdown, ocr_image, parse_spreadsheet, convert_document and url_to_clean_text. Freemium: 50 free calls per IP per month, then $0.008 per call in USDC via x402 on Base, Solana, Arbitrum or Polygon. No API key or account needed to start. Also available via the IOConnex Bundle: one key for all four IOConnex services, $25/month for 3,000 shared credits (1,000 search sub-cap), at https://ioconnex.dev/bundle.",
   "categories": [
     "productivity",
     "developer-tools"
@@ -40,7 +40,8 @@
     }
   ],
   "limits_en": [
-    "Free tier: 50 calls per IP per month; then $0.008 per call via x402 USDC (Base, Solana, Arbitrum, Polygon)."
+    "Free tier: 50 calls per IP per month; then $0.008 per call via x402 USDC (Base, Solana, Arbitrum, Polygon).",
+    "IOConnex Bundle: $25/month, one key across all four IOConnex services, 3,000 shared credits/month (1,000 search sub-cap); details https://ioconnex.dev/bundle"
   ],
   "docs_url": "https://ioconnex.dev",
   "publisher": "official",
