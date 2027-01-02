@@ -2,7 +2,7 @@
   "name": "IOConnex Price Tracker",
   "repo": "https://github.com/Anon2052/price-tracker-mcp",
   "summary_en": "Product price checks and cross-store price comparison with offer evidence, free tier and x402 pricing.",
-  "description_en": "Remote MCP server for shopping agents: check_price reads one product page's listed price; find_best_price searches reputable stores for one product and returns ranked offers with evidence, abstaining when no confident match exists. Freemium: 50 free calls per IP per month, then check_price $0.008 and find_best_price $0.03 per call in USDC via x402 on Base, Solana, Arbitrum or Polygon.",
+  "description_en": "Remote MCP server for shopping agents: check_price reads one product page's listed price; find_best_price searches reputable stores for one product and returns ranked offers with evidence, abstaining when no confident match exists. Freemium: 50 free calls per IP per month, then check_price $0.008 and find_best_price $0.03 per call in USDC via x402 on Base, Solana, Arbitrum or Polygon. Also available via the IOConnex Bundle: one key for all four IOConnex services, $25/month for 3,000 shared credits (1,000 search sub-cap), at https://ioconnex.dev/bundle.",
   "categories": [
     "ecommerce-sourcing",
     "search-scraping"
@@ -31,7 +31,8 @@
     }
   ],
   "limits_en": [
-    "Free tier: 50 calls per IP per month; then check_price $0.008 / find_best_price $0.03 per call via x402 USDC."
+    "Free tier: 50 calls per IP per month; then check_price $0.008 / find_best_price $0.03 per call via x402 USDC.",
+    "IOConnex Bundle: $25/month, one key across all four IOConnex services, 3,000 shared credits/month (1,000 search sub-cap); details https://ioconnex.dev/bundle"
   ],
   "docs_url": "https://ioconnex.dev",
   "publisher": "official",
